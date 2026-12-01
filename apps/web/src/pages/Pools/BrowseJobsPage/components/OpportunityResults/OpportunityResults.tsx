@@ -15,6 +15,7 @@ import { toast } from "@gc-digital-talent/toast";
 import { Button, Ul } from "@gc-digital-talent/ui";
 
 import JobCard from "~/components/JobCard/JobCard";
+import SpinnerIcon from "~/components/SpinnerIcon/SpinnerIcon";
 
 const OpenOpportunitiesMoreResults_Query = graphql(/* GraphQL */ `
   query OpenOpportunitiesMoreResults(
@@ -133,7 +134,8 @@ const OpportunityResults = ({
         <div className="mt-6 self-center">
           <Button
             color="secondary"
-            icon={ArrowPathIcon}
+            icon={fetchingMore ? SpinnerIcon : ArrowPathIcon}
+            aria-busy={fetchingMore}
             onClick={handleLoadMore}
           >
             {intl.formatMessage({
