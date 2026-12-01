@@ -48,7 +48,6 @@ trait HasNotificationFamilyChannels
             $emailAddresses[] = $notifiable->email;
         }
 
-        // only a verified work email is sendable
         if (in_array($family->name, $notifiable->enabled_work_email_notifications ?? [])
             && $notifiable->has_a_verified_work_email_address) {
             $emailAddresses[] = $notifiable->work_email;

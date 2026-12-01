@@ -40,11 +40,8 @@ class System extends Notification implements CanBeSentViaGcNotifyEmail, LowPrior
      */
     public function via(User $notifiable): array
     {
-        // System messages can't be ignored for contact email or in-app, but the
-        // work email copy is opt-in.
         $enabledChannels = $this->channelsForFamily($notifiable, NotificationFamily::SYSTEM_MESSAGE);
 
-        // the channels requested for this message command
         $requestedChannels = [];
         if ($this->channelApp) {
             $requestedChannels[] = 'database';
