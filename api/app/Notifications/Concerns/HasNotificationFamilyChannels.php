@@ -20,7 +20,7 @@ trait HasNotificationFamilyChannels
     {
         $enabledChannels = [];
 
-        $contactEmailEnabled = $family->isAlwaysEnabledForContactEmailAndInApp()
+        $contactEmailEnabled = $family == NotificationFamily::SYSTEM_MESSAGE
             || in_array($family->name, $notifiable->enabled_email_notifications ?? []);
         if ($contactEmailEnabled) {
             $enabledChannels[] = GcNotifyEmailChannel::class;
@@ -37,7 +37,7 @@ trait HasNotificationFamilyChannels
             }
         }
 
-        $inAppEnabled = $family->isAlwaysEnabledForContactEmailAndInApp()
+        $inAppEnabled = NotificationFamily::SYSTEM_MESSAGE
             || in_array($family->name, $notifiable->enabled_in_app_notifications ?? []);
         if ($inAppEnabled) {
             $enabledChannels[] = 'database';
