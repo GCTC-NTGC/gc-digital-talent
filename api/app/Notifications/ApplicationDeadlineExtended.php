@@ -58,6 +58,16 @@ class ApplicationDeadlineExtended extends Notification implements CanBeSentViaGc
     }
 
     /**
+     * Get the email addresses to send the GC Notify message to.
+     *
+     * @return array<int, string>
+     */
+    public function toGcNotifyEmailAddresses(User $notifiable): array
+    {
+        return $this->emailAddressesForFamily($notifiable, NotificationFamily::APPLICATION_UPDATE);
+    }
+
+    /**
      * Get the GC Notify representation of the notification.
      */
     public function toGcNotifyEmail(User $notifiable): GcNotifyEmailMessage
@@ -71,7 +81,6 @@ class ApplicationDeadlineExtended extends Notification implements CanBeSentViaGc
             // English notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.application_deadline_extended_en'),
-                $notifiable->email,
                 [
                     'user name' => $this->userName,
                     'opportunity title' => $this->poolNameEn,
@@ -83,7 +92,6 @@ class ApplicationDeadlineExtended extends Notification implements CanBeSentViaGc
             // French notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.application_deadline_extended_fr'),
-                $notifiable->email,
                 [
                     'user name' => $this->userName,
                     'opportunity title' => $this->poolNameFr,

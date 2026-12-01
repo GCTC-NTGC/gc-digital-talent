@@ -5,7 +5,6 @@ namespace Tests\Feature\Notifications;
 use App\Enums\NotificationFamily;
 use App\Models\User;
 use App\Notifications\GcNotifyEmailChannel;
-use App\Notifications\GcNotifyWorkEmailChannel;
 use App\Notifications\System;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -57,10 +56,9 @@ class SystemTest extends TestCase
     {
         $user = $this->createUser();
 
-        assertEqualsCanonicalizing(
-            [GcNotifyEmailChannel::class, GcNotifyWorkEmailChannel::class, 'database'],
-            $this->makeNotification(true, true)->via($user)
-        );
+        $notification = $this->makeNotification(true, true);
+        assertEqualsCanonicalizing([GcNotifyEmailChannel::class, 'database'], $notification->via($user));
+        assertEquals(['contact@example.com', 'work@gc.ca'], $notification->toGcNotifyEmailAddresses($user));
     }
 
     public function testInAppOnlyNotSentToWorkEmail(): void
@@ -76,21 +74,27 @@ class SystemTest extends TestCase
             'enabled_work_email_notifications' => [NotificationFamily::JOB_ALERT->name],
         ]);
 
-        assertEquals([GcNotifyEmailChannel::class], $this->makeNotification(true, false)->via($user));
+        $notification = $this->makeNotification(true, false);
+        assertEquals([GcNotifyEmailChannel::class], $notification->via($user));
+        assertEquals(['contact@example.com'], $notification->toGcNotifyEmailAddresses($user));
     }
 
     public function testNotSentToUnverifiedWorkEmail(): void
     {
         $user = $this->createUser(['work_email_verified_at' => null]);
 
-        assertEquals([GcNotifyEmailChannel::class], $this->makeNotification(true, false)->via($user));
+        $notification = $this->makeNotification(true, false);
+        assertEquals([GcNotifyEmailChannel::class], $notification->via($user));
+        assertEquals(['contact@example.com'], $notification->toGcNotifyEmailAddresses($user));
     }
 
     public function testNotSentToMissingWorkEmail(): void
     {
         $user = $this->createUser(['work_email' => null, 'work_email_verified_at' => null]);
 
-        assertEquals([GcNotifyEmailChannel::class], $this->makeNotification(true, false)->via($user));
+        $notification = $this->makeNotification(true, false);
+        assertEquals([GcNotifyEmailChannel::class], $notification->via($user));
+        assertEquals(['contact@example.com'], $notification->toGcNotifyEmailAddresses($user));
     }
 
     public function testNotSentToWorkEmailSameAsContactEmail(): void

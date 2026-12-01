@@ -51,7 +51,6 @@ class System extends Notification implements CanBeSentViaGcNotifyEmail, LowPrior
         }
         if ($this->channelEmail) {
             $requestedChannels[] = GcNotifyEmailChannel::class;
-            $requestedChannels[] = GcNotifyWorkEmailChannel::class;
         }
 
         return array_values(array_intersect($enabledChannels, $requestedChannels));
@@ -78,6 +77,16 @@ class System extends Notification implements CanBeSentViaGcNotifyEmail, LowPrior
     }
 
     /**
+     * Get the email addresses to send the GC Notify message to.
+     *
+     * @return array<int, string>
+     */
+    public function toGcNotifyEmailAddresses(User $notifiable): array
+    {
+        return $this->emailAddressesForFamily($notifiable, NotificationFamily::SYSTEM_MESSAGE);
+    }
+
+    /**
      * Get the GC Notify representation of the notification.
      */
     public function toGcNotifyEmail(User $notifiable): GcNotifyEmailMessage
@@ -88,7 +97,6 @@ class System extends Notification implements CanBeSentViaGcNotifyEmail, LowPrior
             // English notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.system_notification_en'),
-                $notifiable->email,
                 [
                     'message subject' => trim(View::make($this->emailSubjectEn, ['user' => $notifiable])->render()),
                     'message content' => View::make($this->emailContentEn, ['user' => $notifiable])->render(),
@@ -98,7 +106,6 @@ class System extends Notification implements CanBeSentViaGcNotifyEmail, LowPrior
             // French notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.system_notification_fr'),
-                $notifiable->email,
                 [
                     'message subject' => trim(View::make($this->emailSubjectFr, ['user' => $notifiable])->render()),
                     'message content' => View::make($this->emailContentFr, ['user' => $notifiable])->render(),

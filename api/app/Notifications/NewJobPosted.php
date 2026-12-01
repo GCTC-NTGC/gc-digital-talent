@@ -55,6 +55,16 @@ class NewJobPosted extends Notification implements CanBeSentViaGcNotifyEmail, Lo
     }
 
     /**
+     * Get the email addresses to send the GC Notify message to.
+     *
+     * @return array<int, string>
+     */
+    public function toGcNotifyEmailAddresses(User $notifiable): array
+    {
+        return $this->emailAddressesForFamily($notifiable, NotificationFamily::JOB_ALERT);
+    }
+
+    /**
      * Get the GC Notify representation of the notification.
      */
     public function toGcNotifyEmail(User $notifiable): GcNotifyEmailMessage
@@ -65,7 +75,6 @@ class NewJobPosted extends Notification implements CanBeSentViaGcNotifyEmail, Lo
             // English notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.new_job_posted_en'),
-                $notifiable->email,
                 [
                     'applicant name' => $notifiable->first_name,
                     'opportunity title' => $this->poolNameEn,
@@ -76,7 +85,6 @@ class NewJobPosted extends Notification implements CanBeSentViaGcNotifyEmail, Lo
             // French notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.new_job_posted_fr'),
-                $notifiable->email,
                 [
                     'applicant name' => $notifiable->first_name,
                     'opportunity title' => $this->poolNameFr,

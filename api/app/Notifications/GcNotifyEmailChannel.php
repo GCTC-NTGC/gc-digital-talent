@@ -4,21 +4,24 @@ namespace App\Notifications;
 
 use App\Contracts\LowPriorityJob;
 use App\Jobs\GcNotifyApiRequest;
-use App\Notifications\Messages\GcNotifyEmailMessage;
 use Illuminate\Support\Facades\Log;
 
 class GcNotifyEmailChannel
 {
     /**
      * Send the given notification.
+     *
+     * Dispatches one GC Notify request for each distinct recipient address.
      */
     public function send(object $notifiable, CanBeSentViaGcNotifyEmail $notification): void
     {
-        $message = $this->buildMessage($notifiable, $notification);
+        $emailAddresses = $this->resolveEmailAddresses($notifiable, $notification);
 
-        if (is_null($message)) {
+        if (empty($emailAddresses)) {
             return;
         }
+
+        $message = $notification->toGcNotifyEmail($notifiable);
 
         if (! config('notify.client.apiKey')) {
             $errorMessage = 'GC Notify API key is missing.';
@@ -28,21 +31,31 @@ class GcNotifyEmailChannel
             $errorMessage = 'GC Notify Template ID is missing.';
             Log::error($errorMessage);
             throw new \Exception($errorMessage);
-        } else {
-            GcNotifyApiRequest::dispatch($message)->onQueue(
-                $this->resolveQueuePriority($notification)
-            );
+        }
+
+        $queue = $this->resolveQueuePriority($notification);
+        foreach ($emailAddresses as $emailAddress) {
+            GcNotifyApiRequest::dispatch($message, $emailAddress)->onQueue($queue);
         }
     }
 
     /**
-     * Build the message to send.
+     * Get the non-empty recipient addresses, without case-insensitive duplicates
      *
-     * Subclasses can override this to adjust the message, or return null to skip sending.
+     * @return array<int, string>
      */
-    protected function buildMessage(object $notifiable, CanBeSentViaGcNotifyEmail $notification): ?GcNotifyEmailMessage
+    private function resolveEmailAddresses(object $notifiable, CanBeSentViaGcNotifyEmail $notification): array
     {
-        return $notification->toGcNotifyEmail($notifiable);
+        $emailAddresses = [];
+        foreach ($notification->toGcNotifyEmailAddresses($notifiable) as $emailAddress) {
+            if (! is_string($emailAddress) || trim($emailAddress) === '') {
+                continue;
+            }
+            $key = mb_strtolower(trim($emailAddress));
+            $emailAddresses[$key] ??= $emailAddress;
+        }
+
+        return array_values($emailAddresses);
     }
 
     /**

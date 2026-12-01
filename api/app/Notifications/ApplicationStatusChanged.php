@@ -51,6 +51,16 @@ class ApplicationStatusChanged extends Notification implements CanBeSentViaGcNot
     }
 
     /**
+     * Get the email addresses to send the GC Notify message to.
+     *
+     * @return array<int, string>
+     */
+    public function toGcNotifyEmailAddresses(User $notifiable): array
+    {
+        return $this->emailAddressesForFamily($notifiable, NotificationFamily::APPLICATION_UPDATE);
+    }
+
+    /**
      * Get the GC Notify representation of the notification.
      */
     public function toGcNotifyEmail(User $notifiable): GcNotifyEmailMessage
@@ -61,7 +71,6 @@ class ApplicationStatusChanged extends Notification implements CanBeSentViaGcNot
             // English notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.application_status_changed_en'),
-                $notifiable->email,
                 [
                     'applicant name' => $notifiable->first_name,
                     'opportunity title' => $this->poolNameEn,
@@ -71,7 +80,6 @@ class ApplicationStatusChanged extends Notification implements CanBeSentViaGcNot
             // French notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.application_status_changed_fr'),
-                $notifiable->email,
                 [
                     'applicant name' => $notifiable->first_name,
                     'opportunity title' => $this->poolNameFr,

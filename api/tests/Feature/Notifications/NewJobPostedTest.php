@@ -115,7 +115,6 @@ class NewJobPostedTest extends TestCase
         $message = $this->fixtureNotification->toGcNotifyEmail($user);
 
         assertEquals(config('notify.templates.new_job_posted_en'), $message->templateId);
-        assertEquals('example@example.org', $message->emailAddress);
         assertEquals([
             'applicant name' => 'firstname',
             'opportunity title' => 'poolNameEn',
@@ -137,7 +136,6 @@ class NewJobPostedTest extends TestCase
         $message = $this->fixtureNotification->toGcNotifyEmail($user);
 
         assertEquals(config('notify.templates.new_job_posted_fr'), $message->templateId);
-        assertEquals('example@example.org', $message->emailAddress);
         assertEquals([
             'applicant name' => 'firstname',
             'opportunity title' => 'poolNameFr',

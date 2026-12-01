@@ -58,6 +58,16 @@ class ApplicationDeadlineApproaching extends Notification implements CanBeSentVi
     }
 
     /**
+     * Get the email addresses to send the GC Notify message to.
+     *
+     * @return array<int, string>
+     */
+    public function toGcNotifyEmailAddresses(User $notifiable): array
+    {
+        return $this->emailAddressesForFamily($notifiable, NotificationFamily::APPLICATION_UPDATE);
+    }
+
+    /**
      * Get the GC Notify representation of the notification.
      */
     public function toGcNotifyEmail(User $notifiable): GcNotifyEmailMessage
@@ -71,7 +81,6 @@ class ApplicationDeadlineApproaching extends Notification implements CanBeSentVi
             // English notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.application_deadline_approaching_en'),
-                $notifiable->email,
                 [
                     'closing date' => $localizedClosingDateString,
                     'opportunity title' => $this->poolNameEn,
@@ -83,7 +92,6 @@ class ApplicationDeadlineApproaching extends Notification implements CanBeSentVi
             // French notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.application_deadline_approaching_fr'),
-                $notifiable->email,
                 [
                     'closing date' => $localizedClosingDateString,
                     'opportunity title' => $this->poolNameFr,

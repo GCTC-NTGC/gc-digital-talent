@@ -7,7 +7,6 @@ use App\Models\Notification;
 use App\Models\User;
 use App\Notifications\ApplicationStatusChanged;
 use App\Notifications\GcNotifyEmailChannel;
-use App\Notifications\GcNotifyWorkEmailChannel;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
@@ -55,7 +54,8 @@ class ApplicationStatusChangedTest extends TestCase
         $user = $this->createUserWithWorkEmail([
             'enabled_work_email_notifications' => [NotificationFamily::APPLICATION_UPDATE->name],
         ]);
-        assertEquals([GcNotifyWorkEmailChannel::class], $this->fixtureNotification->via($user));
+        assertEquals([GcNotifyEmailChannel::class], $this->fixtureNotification->via($user));
+        assertEquals(['work@gc.ca'], $this->fixtureNotification->toGcNotifyEmailAddresses($user));
     }
 
     public function testWorkEmailWithContactEmailAndInApp(): void
@@ -66,8 +66,12 @@ class ApplicationStatusChangedTest extends TestCase
             'enabled_work_email_notifications' => [NotificationFamily::APPLICATION_UPDATE->name],
         ]);
         assertEqualsCanonicalizing(
-            [GcNotifyEmailChannel::class, GcNotifyWorkEmailChannel::class, 'database'],
+            [GcNotifyEmailChannel::class, 'database'],
             $this->fixtureNotification->via($user)
+        );
+        assertEquals(
+            ['contact@example.com', 'work@gc.ca'],
+            $this->fixtureNotification->toGcNotifyEmailAddresses($user)
         );
     }
 
@@ -116,7 +120,8 @@ class ApplicationStatusChangedTest extends TestCase
             'work_email' => 'same@gc.ca',
             'enabled_work_email_notifications' => [NotificationFamily::APPLICATION_UPDATE->name],
         ]);
-        assertEquals([GcNotifyWorkEmailChannel::class], $this->fixtureNotification->via($user));
+        assertEquals([GcNotifyEmailChannel::class], $this->fixtureNotification->via($user));
+        assertEquals(['same@gc.ca'], $this->fixtureNotification->toGcNotifyEmailAddresses($user));
     }
 
     // respects each user's notification preferences
@@ -196,7 +201,6 @@ class ApplicationStatusChangedTest extends TestCase
         $message = $this->fixtureNotification->toGcNotifyEmail($user);
 
         assertEquals(config('notify.templates.application_status_changed_en'), $message->templateId);
-        assertEquals('example@example.org', $message->emailAddress);
         assertEquals([
             'applicant name' => 'firstname',
             'opportunity title' => 'poolNameEn'],
@@ -216,7 +220,6 @@ class ApplicationStatusChangedTest extends TestCase
         $message = $this->fixtureNotification->toGcNotifyEmail($user);
 
         assertEquals(config('notify.templates.application_status_changed_fr'), $message->templateId);
-        assertEquals('example@example.org', $message->emailAddress);
         assertEquals([
             'applicant name' => 'firstname',
             'opportunity title' => 'poolNameFr'],

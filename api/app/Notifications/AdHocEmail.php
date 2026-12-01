@@ -32,6 +32,16 @@ class AdHocEmail extends Notification implements CanBeSentViaGcNotifyEmail, LowP
     }
 
     /**
+     * Get the email addresses to send the GC Notify message to.
+     *
+     * @return array<int, string>
+     */
+    public function toGcNotifyEmailAddresses(User $notifiable): array
+    {
+        return [$notifiable->email];
+    }
+
+    /**
      * Get the GC Notify representation of the notification.
      */
     public function toGcNotifyEmail(User $notifiable): GcNotifyEmailMessage
@@ -45,7 +55,6 @@ class AdHocEmail extends Notification implements CanBeSentViaGcNotifyEmail, LowP
 
         $message = new GcNotifyEmailMessage(
             $templateId,
-            $notifiable->email,
             [
                 'first_name' => $notifiable->first_name,
                 'last_name' => $notifiable->last_name,
