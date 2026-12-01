@@ -13,6 +13,7 @@ const RUNTIME_VARS = [
   "FEATURE_AUTH_IN_APP_MIGRATION",
   "FEATURE_CAREER_EXPERIENCE",
   "FEATURE_JOB_ALERTS",
+  "FEATURE_JOB_POSTER_POLICY_COMPLIANCE",
 ] as const;
 
 export const getRuntimeConfig = () => {
