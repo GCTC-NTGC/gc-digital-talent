@@ -26,6 +26,7 @@ final class CreateJobAlertValidator extends Validator
         $user = Auth::user();
 
         return [
+            'jobAlert.name' => ['string', 'max:255'],
             // paused alerts count towards the limit
             'jobAlert' => [
                 function (string $attribute, mixed $value, Closure $fail) use ($user) {

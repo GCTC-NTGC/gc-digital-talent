@@ -17,7 +17,7 @@ final class UpdateJobAlertValidator extends Validator
     {
         // both fields are optional, but a field that is sent can't be null or blank
         return [
-            'jobAlert.name' => ['filled'],
+            'jobAlert.name' => ['filled', 'string', 'max:255'],
             'jobAlert.isPaused' => ['filled'],
         ];
     }

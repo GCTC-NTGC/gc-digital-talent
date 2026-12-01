@@ -186,6 +186,27 @@ class JobAlertTest extends TestCase
             ->assertGraphQLValidationError('jobAlert.jobAlertFilter.create.classifications.sync.0', ErrorCode::CLASSIFICATION_NOT_FOUND->name);
     }
 
+    public function testNameIsLimitedTo255Characters(): void
+    {
+        $this->actingAs($this->applicant, 'api')
+            ->graphQL($this->createMutation, [
+                'jobAlert' => [
+                    'name' => str_repeat('x', 256),
+                    'jobAlertFilter' => ['create' => ['eligibility' => [PoolAreaOfSelection::PUBLIC->name]]],
+                ],
+            ])
+            ->assertGraphQLValidationKeys(['jobAlert.name']);
+
+        $jobAlert = JobAlert::factory()->for($this->applicant)->create();
+
+        $this->actingAs($this->applicant, 'api')
+            ->graphQL($this->updateMutation, [
+                'id' => $jobAlert->id,
+                'jobAlert' => ['name' => str_repeat('x', 256)],
+            ])
+            ->assertGraphQLValidationKeys(['jobAlert.name']);
+    }
+
     public function testOwnerCanUpdateJobAlert(): void
     {
         $jobAlert = JobAlert::factory()->for($this->applicant)->create();
