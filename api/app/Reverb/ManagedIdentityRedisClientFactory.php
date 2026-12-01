@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Redis;
+namespace App\Reverb;
 
+use App\Redis\ManagedIdentityCredentials;
 use Clue\React\Redis\Client;
 use Laravel\Reverb\Servers\Reverb\Publishing\RedisClientFactory;
 use React\EventLoop\LoopInterface;
@@ -11,7 +12,7 @@ use Throwable;
 use function React\Promise\reject;
 
 /* Reverb's Redis client factory, logging in with the app's managed identity. */
-class ManagedIdentityReverbClientFactory extends RedisClientFactory
+class ManagedIdentityRedisClientFactory extends RedisClientFactory
 {
     public function __construct(protected ManagedIdentityCredentials $credentials) {}
 

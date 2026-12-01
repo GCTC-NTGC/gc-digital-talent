@@ -3,10 +3,11 @@
 namespace Tests\Unit;
 
 use App\Contracts\ManagedIdentityService;
-use App\Providers\RedisManagedIdentityProvider;
+use App\Providers\ReverbManagedIdentityProvider;
 use App\Redis\ManagedIdentityCredentials;
 use App\Redis\ManagedIdentityPhpRedisConnector;
-use App\Redis\ManagedIdentityReverbClientFactory;
+use App\Reverb\ManagedIdentityRedisClientFactory;
+use App\Services\DummyManagedIdentityService;
 use Laravel\Reverb\Servers\Reverb\Publishing\RedisClientFactory;
 use Mockery;
 use ReflectionMethod;
@@ -45,25 +46,31 @@ class RedisManagedIdentityTest extends TestCase
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('no oid claim');
 
-        // the dummy identity service used outside Azure
-        $this->credentialsFor('X')->get();
+        $this->credentialsFor($this->jwt(['aud' => 'https://redis.azure.com']))->get();
     }
 
-    public function testDisabledByDefault(): void
+    public function testDummyIdentityServiceTokenHasObjectId(): void
     {
-        $this->app->register(RedisManagedIdentityProvider::class, true);
+        $credentials = (new ManagedIdentityCredentials(new DummyManagedIdentityService()))->get();
 
-        $this->assertNotInstanceOf(ManagedIdentityReverbClientFactory::class, app(RedisClientFactory::class));
+        $this->assertSame('00000000-0000-0000-0000-000000000000', $credentials['username']);
+    }
+
+    public function testDefaultClientsAreUnchanged(): void
+    {
+        $this->app->register(ReverbManagedIdentityProvider::class, true);
+
+        $this->assertNotInstanceOf(ManagedIdentityRedisClientFactory::class, app(RedisClientFactory::class));
         $this->assertNotInstanceOf(ManagedIdentityPhpRedisConnector::class, $this->redisConnector());
     }
 
-    public function testEnabledSwapsLaravelAndReverbClients(): void
+    public function testManagedIdentityClientSwapsLaravelAndReverbClients(): void
     {
-        config(['azure.redis.use_managed_identity' => true]);
+        config(['database.redis.client' => ManagedIdentityPhpRedisConnector::CLIENT]);
         $this->app->forgetInstance('redis');
-        $this->app->register(RedisManagedIdentityProvider::class, true);
+        $this->app->register(ReverbManagedIdentityProvider::class, true);
 
-        $this->assertInstanceOf(ManagedIdentityReverbClientFactory::class, app(RedisClientFactory::class));
+        $this->assertInstanceOf(ManagedIdentityRedisClientFactory::class, app(RedisClientFactory::class));
         $this->assertInstanceOf(ManagedIdentityPhpRedisConnector::class, $this->redisConnector());
     }
 

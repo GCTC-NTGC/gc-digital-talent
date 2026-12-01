@@ -7,6 +7,9 @@ use Illuminate\Redis\Connectors\PhpRedisConnector;
 /* phpredis connector that logs in with the app's managed identity. */
 class ManagedIdentityPhpRedisConnector extends PhpRedisConnector
 {
+    /* REDIS_CLIENT value that selects this connector. */
+    public const CLIENT = 'phpredis_managed_identity';
+
     public function __construct(protected ManagedIdentityCredentials $credentials) {}
 
     /* Also runs when Laravel reconnects a dropped connection, so a reconnect picks up a fresh token. */
