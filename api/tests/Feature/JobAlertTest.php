@@ -65,6 +65,9 @@ class JobAlertTest extends TestCase
         mutation deleteJobAlert($id: UUID!) {
             deleteJobAlert(id: $id) {
                 id
+                jobAlertFilter {
+                    id
+                }
             }
         }
     GRAPHQL;
@@ -293,7 +296,10 @@ class JobAlertTest extends TestCase
             ->graphQL($this->deleteMutation, ['id' => $jobAlert->id])
             ->assertJson([
                 'data' => [
-                    'deleteJobAlert' => ['id' => $jobAlert->id],
+                    'deleteJobAlert' => [
+                        'id' => $jobAlert->id,
+                        'jobAlertFilter' => ['id' => $filterId],
+                    ],
                 ],
             ]);
 

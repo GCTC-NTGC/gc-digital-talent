@@ -24,6 +24,9 @@ class JobAlert extends Model
 
     protected $keyType = 'string';
 
+    // Loaded with the alert so a deleted alert can still return its filter, which the delete cascades away
+    protected $with = ['jobAlertFilter'];
+
     protected $casts = [
         'is_paused' => 'boolean',
     ];
