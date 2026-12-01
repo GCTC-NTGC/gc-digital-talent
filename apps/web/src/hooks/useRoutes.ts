@@ -3,8 +3,8 @@ import { useIntl } from "react-intl";
 import type { Locales } from "@gc-digital-talent/i18n";
 import { getLocale } from "@gc-digital-talent/i18n";
 
-import type { PageSectionId as UserProfilePageSectionId } from "~/constants/sections/userProfile";
 import type { PageSectionId as ApplicantDashboardSectionId } from "~/constants/sections/applicantDashboard";
+import type { PageSectionId as UserProfilePageSectionId } from "~/constants/sections/userProfile";
 import type { ExperienceType } from "~/types/experience";
 
 const createSearchQuery = (parameters: Map<string, string>): string => {
@@ -232,9 +232,12 @@ const getRoutes = (lang: Locales) => {
     iapManager: () => [baseUrl, "indigenous-it-apprentice", "hire"].join("/"),
 
     // Jobs
-    jobs: () => `${baseUrl}/jobs`,
+    jobs: () => `${baseUrl}/jobs`, // tab group landing page
+    openOpportunities: () => `${baseUrl}/jobs`,
     closedJobs: () => `${baseUrl}/jobs/closed`,
     jobPoster: (processId: string) => `${baseUrl}/jobs/${processId}`,
+    jobPosterArchive: (processId: string) =>
+      `${baseUrl}/jobs/closed/${processId}`,
 
     // Applications
     application: (applicationId: string) =>

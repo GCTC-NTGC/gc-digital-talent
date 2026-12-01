@@ -8,10 +8,8 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "prettier": "prettier --check .",
-    "prettier:fix": "prettier --write .",
-    "lint": "eslint",
-    "lint:fix": "eslint --fix"
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
   },
   "dependencies": {
     "@faker-js/faker": "^10.6.0",
@@ -22,9 +20,7 @@
     "lodash": "^4.18.1"
   },
   "devDependencies": {
-    "@gc-digital-talent/eslint-config": "workspace:*",
     "@types/lodash": "^4.17.27",
-    "eslint": "^9.20.1",
     "tsconfig": "workspace:*",
     "typescript": "^6.0.3"
   }
