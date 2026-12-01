@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
 
+import type { SnapshotProps } from "../types";
+import { getSupportedVersionComponent } from "../utils";
 import type { LanguageProfileSnapshotV1 } from "./LanguageProfileV1";
 import LanguageProfileV1 from "./LanguageProfileV1";
-import { getSupportedVersionComponent } from "../utils";
-import type { SnapshotProps } from "../types";
 
 type LanguageProfileSnapshotProps = SnapshotProps<LanguageProfileSnapshotV1>;
 
@@ -23,6 +23,6 @@ export default function LanguageProfileSnapshot(
   if (!Component) return null;
 
   // componentMap is constant, so this is always the same component, not a new one.
-  // eslint-disable-next-line react-hooks/static-components
+  // oxlint-disable-next-line react/static-components
   return <Component {...props} />;
 }

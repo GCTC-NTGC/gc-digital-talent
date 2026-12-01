@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
 
+import type { SnapshotProps } from "../types";
+import { getSupportedVersionComponent } from "../utils";
 import type { CitizenVeteranPrioritySnapshotV1 } from "./CitizenVeteranPriorityV1";
 import CitizenVeteranPriorityV1 from "./CitizenVeteranPriorityV1";
-import { getSupportedVersionComponent } from "../utils";
-import type { SnapshotProps } from "../types";
 
 type CitizenVeteranPrioritySnapshotProps =
   SnapshotProps<CitizenVeteranPrioritySnapshotV1>;
@@ -24,6 +24,6 @@ export default function CitizenVeteranPrioritySnapshot(
   if (!Component) return null;
 
   // componentMap is constant, so this is always the same component, not a new one.
-  // eslint-disable-next-line react-hooks/static-components
+  // oxlint-disable-next-line react/static-components
   return <Component {...props} />;
 }

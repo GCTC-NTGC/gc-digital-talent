@@ -2,8 +2,8 @@ import { expect } from "@playwright/test";
 import type { Locator, Page } from "@playwright/test";
 
 import AppPage from "./AppPage";
-import ExperiencePage from "./ExperiencePage";
 import CommunityInterest from "./CommunityInterest";
+import ExperiencePage from "./ExperiencePage";
 import ProfilePage from "./ProfilePage";
 
 const FIELD = {
@@ -145,7 +145,7 @@ class ApplicantDashboardPage extends AppPage {
 
     for (const subSectionName of subSectionNames) {
       const subSectionLink = this.page.getByRole("link", {
-        name: new RegExp(`${subSectionName}`, "i"),
+        name: new RegExp(subSectionName, "i"),
       });
       await expect(subSectionLink.first()).toBeVisible();
       await subSectionLink.first().click();

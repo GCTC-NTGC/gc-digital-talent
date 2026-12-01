@@ -1,18 +1,18 @@
 import { useIntl } from "react-intl";
 import { tv } from "tailwind-variants";
 
-import { Accordion, UNICODE_CHAR } from "@gc-digital-talent/ui";
-import {
-  commonMessages,
-  getLocalizedName,
-  getSkillLevelMessages,
-} from "@gc-digital-talent/i18n";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
   SkillCategory,
   getFragment,
   graphql,
 } from "@gc-digital-talent/graphql";
+import {
+  commonMessages,
+  getLocalizedName,
+  getSkillLevelMessages,
+} from "@gc-digital-talent/i18n";
+import { Accordion, UNICODE_CHAR } from "@gc-digital-talent/ui";
 
 const context = tv({
   base: "font-bold",
@@ -116,10 +116,10 @@ const PoolSkillAccordion = ({
     ? intl.formatMessage(definitionAndLevel.name)
     : intl.formatMessage(commonMessages.notFound);
 
-  const skillLevelItem = `${`${
+  const skillLevelItem = `${
     intl.formatMessage(commonMessages.level) +
     intl.formatMessage(commonMessages.dividingColon)
-  } ${skillLevel}`}`;
+  } ${skillLevel}`;
 
   const screeningTime =
     poolSkill.skill.category.value === SkillCategory.Technical

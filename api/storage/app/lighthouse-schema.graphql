@@ -650,9 +650,7 @@ type Mutation {
   updateUserSub(updateUserSubInput: UpdateUserSubInput!): UserAuthInfo
   updateUserRoles(updateUserRolesInput: UpdateUserRolesInput!): UserAuthInfo
   updateEmployeeProfile(id: UUID!, employeeProfile: UpdateEmployeeProfileInput!): EmployeeProfile
-  createCommunityInterest(communityInterest: CreateCommunityInterestInput!): CommunityInterest @deprecated(reason: "replaced by createCommunityInterestWithDevelopmentPrograms")
   createCommunityInterestWithDevelopmentPrograms(communityInterestWithDevelopmentPrograms: CreateCommunityInterestWithDevelopmentProgramsInput!): CommunityInterest
-  updateCommunityInterest(communityInterest: UpdateCommunityInterestInput!): CommunityInterest @deprecated(reason: "replaced by updateCommunityInterestWithDevelopmentPrograms")
   updateCommunityInterestWithDevelopmentPrograms(communityInterestWithDevelopmentPrograms: UpdateCommunityInterestWithDevelopmentProgramsInput!): CommunityInterest
   deleteCommunityInterest(id: UUID!): CommunityInterest
   createOffPlatformRecruitmentProcess(process: CreateOffPlatformRecruitmentProcessInput!): OffPlatformRecruitmentProcess
@@ -760,6 +758,9 @@ type Mutation {
   deleteNotification(id: UUID!): Notification
   markAllNotificationsAsRead: [Notification]
   updateEnabledNotifications(enabledEmailNotifications: [NotificationFamily], enabledInAppNotifications: [NotificationFamily]): User
+  createJobAlert(jobAlert: CreateJobAlertInput!): JobAlert
+  updateJobAlert(id: UUID!, jobAlert: UpdateJobAlertInput!): JobAlert
+  deleteJobAlert(id: UUID!): JobAlert
   createUserSkill(userId: UUID!, skillId: UUID!, userSkill: CreateUserSkillInput): UserSkill
   updateUserSkill(id: UUID!, userSkill: UpdateUserSkillInput): UserSkill
   updateUserSkillRankings(userId: UUID!, userSkillRanking: UpdateUserSkillRankingsInput!): User
@@ -919,6 +920,7 @@ type User {
   enabledEmailNotifications: [NotificationFamily]
   enabledInAppNotifications: [NotificationFamily]
   offPlatformRecruitmentProcesses: [OffPlatformRecruitmentProcess!]
+  jobAlerts: [JobAlert!]
   poolBookmarks: [Pool]
   poolCandidateBookmarks: [PoolCandidate]
   talentRequests: [TalentRequest!]
@@ -935,7 +937,6 @@ type CommunityInterest {
   jobInterest: Boolean
   trainingInterest: Boolean
   additionalInformation: String
-  interestInDevelopmentPrograms: [DevelopmentProgramInterest!] @deprecated(reason: "replaced by user.developmentProgramUserRecords")
   financeIsChief: Boolean
   communityInterestAdditionalDuties: [LocalizedCommunityInterestAdditionalDuty!]
   financeOtherRoles: [LocalizedFinanceChiefRole!]
@@ -953,14 +954,6 @@ type OffPlatformRecruitmentProcess {
   classification: Classification!
   platform: LocalizedHiringPlatform!
   platformOther: String
-}
-
-type DevelopmentProgramInterest {
-  id: UUID!
-  communityDevelopmentProgram: CommunityDevelopmentProgram!
-  developmentProgram: DevelopmentProgram!
-  participationStatus: DevelopmentProgramParticipationStatus
-  completionDate: Date
 }
 
 type EmployeeProfile {
@@ -1434,8 +1427,6 @@ type DevelopmentProgram {
   id: UUID!
   name: LocalizedString!
   descriptionForProfile: LocalizedString!
-  descriptionForNominations: LocalizedString @deprecated(reason: "replaced by description on community_development_program_talent_nomination_event pivot")
-  eligibleClassifications: [Classification!]
   communityDevelopmentPrograms: [CommunityDevelopmentProgram!]
   associatedCommunities: [Community!]
   informationUrl: LocalizedString
@@ -1617,6 +1608,23 @@ type PoolCandidateFilter {
   operationalRequirements: [LocalizedOperationalRequirement]
   workRegions: [LocalizedWorkRegion]
   pools: [Pool]
+}
+
+type JobAlert {
+  id: UUID!
+  name: String!
+  isPaused: Boolean!
+  jobAlertFilter: JobAlertFilter!
+}
+
+type JobAlertFilter {
+  id: UUID!
+  keywordSearch: [String!]
+  eligibility: [LocalizedPoolAreaOfSelection!]
+  departments: [Department!]
+  classifications: [Classification!]
+  languages: [LocalizedLanguageAbility!]
+  salaryRange: LocalizedSalaryRange
 }
 
 type ApplicantFilter {
@@ -2644,10 +2652,6 @@ input UpdateCommunityInput {
   contactEmail: String
 }
 
-input DevelopmentProgramBelongsToMany {
-  sync: [UUID!]
-}
-
 input CommunityDevelopmentProgramBelongsToMany {
   sync: [UUID!]
 }
@@ -2801,6 +2805,29 @@ input CreateApplicantFilterInput {
 
 input ApplicantFilterBelongsTo {
   create: CreateApplicantFilterInput!
+}
+
+input CreateJobAlertFilterInput {
+  keywordSearch: [String!]
+  eligibility: [PoolAreaOfSelection!]
+  departments: DepartmentBelongsToMany
+  classifications: ClassificationBelongsToMany
+  languages: [LanguageAbility!]
+  salaryRange: SalaryRange
+}
+
+input JobAlertFilterHasOne {
+  create: CreateJobAlertFilterInput!
+}
+
+input CreateJobAlertInput {
+  name: String!
+  jobAlertFilter: JobAlertFilterHasOne!
+}
+
+input UpdateJobAlertInput {
+  name: String
+  isPaused: Boolean
 }
 
 input CreateTalentRequestInput {
@@ -4270,11 +4297,11 @@ enum ErrorCode {
   COMMUNITY_DEVELOPMENT_PROGRAM_NOT_FOUND
   COMMUNITY_DEVELOPMENT_PROGRAM_NOT_FOUND_OR_INVALID
   DEVELOPMENT_PROGRAM_NOT_FOUND
-  DEVELOPMENT_PROGRAM_COMPLETION_DATE_REQUIRED
-  DEVELOPMENT_PROGRAM_COMPLETION_DATE_PROHIBITED
   DEVELOPMENT_PROGRAM_MUST_CONNECT_OWN_EDUCATION_EXPERIENCE
   ENUM_NOT_FOUND
   ENUM_NOT_LOCALIZED
+  JOB_ALERT_LIMIT_REACHED
+  JOB_ALERT_FILTER_REQUIRED
   ESSENTIAL_SKILL_REQUIRES_LEVEL
   NONESSENTIAL_SKILL_PROHIBITS_LEVEL
   CANNOT_ENABLE_NOTIFICATION_FAMILY

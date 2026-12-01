@@ -1,9 +1,9 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
-import type { Mock } from "vitest";
-import { parse } from "graphql";
 import { createRequest, makeOperation } from "@urql/core";
 import type { SubscriptionForwarder } from "@urql/core";
 import { makeFetchBody } from "@urql/core/internal";
+import { parse } from "graphql";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import type { Mock } from "vitest";
 
 import { ACCESS_TOKEN } from "@gc-digital-talent/auth";
 
@@ -146,7 +146,6 @@ describe("createPusher connection lifetime", () => {
     sendResponse(
       Response.json({
         data: null,
-        // eslint-disable-next-line camelcase -- Lighthouse controls this name, we cannot change it
         extensions: { lighthouse_subscriptions: { channel: "private-test" } },
       }),
     );

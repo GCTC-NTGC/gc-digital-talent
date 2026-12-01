@@ -5,13 +5,6 @@ import type {
   EquitySelectionsInput,
   WorkRegion,
 } from "@gc-digital-talent/graphql";
-import type {
-  Classification,
-  LocalizedTalentRequestSource,
-  Skill,
-  WorkStream,
-} from "@gc-digital-talent/graphql/schema-types";
-import { TalentRequestSource } from "@gc-digital-talent/graphql/schema-types";
 import {
   FlexibleWorkLocation,
   LanguageAbility,
@@ -19,6 +12,13 @@ import {
   PositionDuration,
   TalentRequestReason,
 } from "@gc-digital-talent/graphql";
+import type {
+  Classification,
+  LocalizedTalentRequestSource,
+  Skill,
+  WorkStream,
+} from "@gc-digital-talent/graphql/schema-types";
+import { TalentRequestSource } from "@gc-digital-talent/graphql/schema-types";
 
 import { generateUniqueTestId } from "~/utils/id";
 
@@ -144,10 +144,6 @@ class TalentSearch extends AppPage {
   readonly regionsMap = regionsMap;
   readonly reasonMap = reasonMap;
   readonly locationPrefUpdate = new LocationPreferenceUpdatePage(this.page);
-
-  constructor(page: Page) {
-    super(page);
-  }
 
   async goToIndex() {
     await this.page.goto(this.baseUrl);
