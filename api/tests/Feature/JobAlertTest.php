@@ -131,7 +131,7 @@ class JobAlertTest extends TestCase
 
     public function testUserWithoutPermissionCannotCreateJobAlert(): void
     {
-        $baseUser = User::factory()->create();
+        $baseUser = User::factory()->createOne();
 
         $this->actingAs($baseUser, 'api')
             ->graphQL($this->createMutation, $this->createInput([
