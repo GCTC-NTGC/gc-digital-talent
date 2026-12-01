@@ -5,12 +5,10 @@ import { useQuery } from "urql";
 import type { CheckboxOption } from "@gc-digital-talent/forms";
 import {
   Checklist,
-  Field,
   RadioGroup,
   Select,
   localizedEnumToOptions,
 } from "@gc-digital-talent/forms";
-import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
   FlexibleWorkLocation,
   TalentRequestSource,
@@ -28,8 +26,6 @@ import {
 } from "@gc-digital-talent/i18n";
 import { Link, Ul } from "@gc-digital-talent/ui";
 
-import SkillBrowser from "~/components/SkillBrowser/SkillBrowser";
-import type { SkillBrowser_Fragment } from "~/components/SkillBrowser/SkillBrowser";
 import useRoutes from "~/hooks/useRoutes";
 import adminMessages from "~/messages/adminMessages";
 import processMessages from "~/messages/processMessages";
@@ -44,6 +40,7 @@ import { NullSelection } from "~/types/talentRequestForm";
 import { getClassificationAriaLabel } from "../utils";
 import AdvancedFilters from "./AdvancedFilters";
 import FilterBlock from "./FilterBlock";
+import SkillsFilter from "./SkillsFilter";
 
 const SearchRequestOptions_Query = graphql(/* GraphQL */ `
   query SearchRequestOptions {
@@ -82,7 +79,6 @@ const SearchRequestOptions_Query = graphql(/* GraphQL */ `
 
 interface FormFieldsProps {
   classifications: TalentRequestClassification[];
-  skills: FragmentType<typeof SkillBrowser_Fragment>[];
   workStreams: TalentRequestWorkStream[];
 }
 
@@ -90,11 +86,7 @@ const internalLink = (href: string, chunks: ReactNode) => (
   <Link href={href}>{chunks}</Link>
 );
 
-const FormFields = ({
-  classifications,
-  skills,
-  workStreams,
-}: FormFieldsProps) => {
+const FormFields = ({ classifications, workStreams }: FormFieldsProps) => {
   const intl = useIntl();
   const paths = useRoutes();
   const [{ data }] = useQuery({
@@ -309,15 +301,7 @@ const FormFields = ({
           },
         )}
       >
-        <SkillBrowser query={skills} name="skills" />
-        <Field.Context className="mt-1.5">
-          {intl.formatMessage({
-            defaultMessage:
-              "<strong>Note:</strong> Results will include any candidate that matches <strong>1 or more</strong> of the selected skills",
-            id: "kLGIuJ",
-            description: "Context for skills selection filter in search form.",
-          })}
-        </Field.Context>
+        <SkillsFilter />
       </FilterBlock>
       <FilterBlock
         id="workingLanguageFilter"
