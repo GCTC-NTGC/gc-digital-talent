@@ -19,7 +19,7 @@ return new class() extends Migration
             $table->string('area_of_selection_criteria')->nullable();
             $table->jsonb('area_of_selection_exception_reason')->nullable();
             $table->boolean('includes_sliding_area')->default(false);
-            $table->jsonb('sliding_area_of_selection')->nullable();
+            $table->jsonb('custom_area_of_selection')->nullable();
             $table->jsonb('position_duration')->default(json_encode(['en' => '', 'fr' => '']));
             $table->jsonb('indeterminate_staffing_type')->nullable();
             $table->jsonb('fixed_length_staffing_type')->nullable();
@@ -27,6 +27,7 @@ return new class() extends Migration
             $table->unsignedInteger('employment_length_months')->nullable();
             $table->string('staffing_intent')->nullable()
                 ->comment('The intended purpose of the process (specific or generic).');
+            $table->string('known_number_of_positions')->nullable();
             $table->unsignedInteger('number_of_positions')->nullable();
             $table->boolean('exceeds_location_limit')->default(false);
             $table->jsonb('territory_agreements')->default(json_encode([]));
@@ -47,13 +48,14 @@ return new class() extends Migration
                 'area_of_selection_criteria',
                 'area_of_selection_exception_reason',
                 'includes_sliding_area',
-                'sliding_area_of_selection',
+                'custom_area_of_selection',
                 'position_duration',
                 'indeterminate_staffing_type',
                 'fixed_length_staffing_type',
                 'employment_length_years',
                 'employment_length_months',
                 'staffing_intent',
+                'known_number_of_positions',
                 'number_of_positions',
                 'exceeds_location_limit',
                 'territory_agreements',
