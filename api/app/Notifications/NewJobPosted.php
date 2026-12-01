@@ -27,6 +27,11 @@ class NewJobPosted extends Notification implements CanBeSentViaGcNotifyEmail, Lo
         public string $displayNameFr,
     ) {}
 
+    protected function family(): NotificationFamily
+    {
+        return NotificationFamily::JOB_ALERT;
+    }
+
     /**
      * Get the notification's delivery channels.
      *
@@ -34,7 +39,7 @@ class NewJobPosted extends Notification implements CanBeSentViaGcNotifyEmail, Lo
      */
     public function via(User $notifiable): array
     {
-        return $this->channelsForFamily($notifiable, NotificationFamily::JOB_ALERT);
+        return $this->familyChannels($notifiable);
     }
 
     /**
@@ -52,16 +57,6 @@ class NewJobPosted extends Notification implements CanBeSentViaGcNotifyEmail, Lo
             ],
             'poolId' => $this->poolId,
         ];
-    }
-
-    /**
-     * Get the email addresses to send the GC Notify message to.
-     *
-     * @return array<int, string>
-     */
-    public function toGcNotifyEmailAddresses(User $notifiable): array
-    {
-        return $this->emailAddressesForFamily($notifiable, NotificationFamily::JOB_ALERT);
     }
 
     /**

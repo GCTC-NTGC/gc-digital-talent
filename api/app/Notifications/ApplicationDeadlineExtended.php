@@ -28,6 +28,11 @@ class ApplicationDeadlineExtended extends Notification implements CanBeSentViaGc
         public string $poolCandidateId,
     ) {}
 
+    protected function family(): NotificationFamily
+    {
+        return NotificationFamily::APPLICATION_UPDATE;
+    }
+
     /**
      * Get the notification's delivery channels.
      *
@@ -35,7 +40,7 @@ class ApplicationDeadlineExtended extends Notification implements CanBeSentViaGc
      */
     public function via(User $notifiable): array
     {
-        return $this->channelsForFamily($notifiable, NotificationFamily::APPLICATION_UPDATE);
+        return $this->familyChannels($notifiable);
     }
 
     /**
@@ -55,16 +60,6 @@ class ApplicationDeadlineExtended extends Notification implements CanBeSentViaGc
             ],
             'poolCandidateId' => $this->poolCandidateId,
         ];
-    }
-
-    /**
-     * Get the email addresses to send the GC Notify message to.
-     *
-     * @return array<int, string>
-     */
-    public function toGcNotifyEmailAddresses(User $notifiable): array
-    {
-        return $this->emailAddressesForFamily($notifiable, NotificationFamily::APPLICATION_UPDATE);
     }
 
     /**

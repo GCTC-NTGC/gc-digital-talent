@@ -24,6 +24,11 @@ class ApplicationStatusChanged extends Notification implements CanBeSentViaGcNot
         public string $poolNameFr,
     ) {}
 
+    protected function family(): NotificationFamily
+    {
+        return NotificationFamily::APPLICATION_UPDATE;
+    }
+
     /**
      * Get the notification's delivery channels.
      *
@@ -31,7 +36,7 @@ class ApplicationStatusChanged extends Notification implements CanBeSentViaGcNot
      */
     public function via(User $notifiable): array
     {
-        return $this->channelsForFamily($notifiable, NotificationFamily::APPLICATION_UPDATE);
+        return $this->familyChannels($notifiable);
     }
 
     /**
@@ -48,16 +53,6 @@ class ApplicationStatusChanged extends Notification implements CanBeSentViaGcNot
                 'fr' => $this->poolNameFr,
             ],
         ];
-    }
-
-    /**
-     * Get the email addresses to send the GC Notify message to.
-     *
-     * @return array<int, string>
-     */
-    public function toGcNotifyEmailAddresses(User $notifiable): array
-    {
-        return $this->emailAddressesForFamily($notifiable, NotificationFamily::APPLICATION_UPDATE);
     }
 
     /**

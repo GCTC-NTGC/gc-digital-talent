@@ -12,14 +12,17 @@ use App\Notifications\GcNotifyEmailChannel;
  */
 trait HasNotificationFamilyChannels
 {
+    abstract protected function family(): NotificationFamily;
+
     /**
      * @return array<int, string>
      */
-    protected function channelsForFamily(User $notifiable, NotificationFamily $family): array
+    protected function familyChannels(User $notifiable): array
     {
+        $family = $this->family();
         $enabledChannels = [];
 
-        if (! empty($this->emailAddressesForFamily($notifiable, $family))) {
+        if (! empty($this->toGcNotifyEmailAddresses($notifiable))) {
             $enabledChannels[] = GcNotifyEmailChannel::class;
         }
 
@@ -38,8 +41,9 @@ trait HasNotificationFamilyChannels
      *
      * @return array<int, string>
      */
-    protected function emailAddressesForFamily(User $notifiable, NotificationFamily $family): array
+    public function toGcNotifyEmailAddresses(User $notifiable): array
     {
+        $family = $this->family();
         $emailAddresses = [];
 
         $contactEmailEnabled = $family == NotificationFamily::SYSTEM_MESSAGE

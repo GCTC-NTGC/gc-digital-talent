@@ -33,6 +33,11 @@ class System extends Notification implements CanBeSentViaGcNotifyEmail, LowPrior
         public string $inAppHrefFr,
     ) {}
 
+    protected function family(): NotificationFamily
+    {
+        return NotificationFamily::SYSTEM_MESSAGE;
+    }
+
     /**
      * Get the notification's delivery channels.
      *
@@ -40,7 +45,7 @@ class System extends Notification implements CanBeSentViaGcNotifyEmail, LowPrior
      */
     public function via(User $notifiable): array
     {
-        $enabledChannels = $this->channelsForFamily($notifiable, NotificationFamily::SYSTEM_MESSAGE);
+        $enabledChannels = $this->familyChannels($notifiable);
 
         $requestedChannels = [];
         if ($this->channelApp) {
@@ -71,16 +76,6 @@ class System extends Notification implements CanBeSentViaGcNotifyEmail, LowPrior
                 'fr' => trim(View::make($this->inAppHrefFr, ['user' => $notifiable])->render()),
             ],
         ];
-    }
-
-    /**
-     * Get the email addresses to send the GC Notify message to.
-     *
-     * @return array<int, string>
-     */
-    public function toGcNotifyEmailAddresses(User $notifiable): array
-    {
-        return $this->emailAddressesForFamily($notifiable, NotificationFamily::SYSTEM_MESSAGE);
     }
 
     /**
