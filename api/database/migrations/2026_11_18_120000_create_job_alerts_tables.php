@@ -38,8 +38,7 @@ return new class() extends Migration
         Schema::create('department_job_alert_filter', function (Blueprint $table) {
             $table->uuid('id')->primary()->default(new Expression('gen_random_uuid()'));
             $table->foreignUuid('department_id')
-                ->constrained()
-                ->onDelete('cascade');
+                ->constrained();
             $table->foreignUuid('job_alert_filter_id')
                 ->constrained()
                 ->onDelete('cascade');
@@ -49,8 +48,7 @@ return new class() extends Migration
         Schema::create('classification_job_alert_filter', function (Blueprint $table) {
             $table->uuid('id')->primary()->default(new Expression('gen_random_uuid()'));
             $table->foreignUuid('classification_id')
-                ->constrained()
-                ->onDelete('cascade');
+                ->constrained();
             $table->foreignUuid('job_alert_filter_id')
                 ->constrained()
                 ->onDelete('cascade');
