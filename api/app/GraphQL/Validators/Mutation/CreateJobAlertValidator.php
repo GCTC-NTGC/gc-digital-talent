@@ -46,6 +46,8 @@ final class CreateJobAlertValidator extends Validator
                     }
                 },
             ],
+            // a blank keyword matches every pool name
+            'jobAlert.jobAlertFilter.create.keywordSearch.*' => ['filled'],
             'jobAlert.jobAlertFilter.create.departments.sync.*' => ['uuid', 'exists:departments,id'],
             'jobAlert.jobAlertFilter.create.classifications.sync.*' => ['uuid', 'exists:classifications,id'],
         ];

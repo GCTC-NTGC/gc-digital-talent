@@ -186,6 +186,16 @@ class JobAlertTest extends TestCase
             ->assertGraphQLValidationError('jobAlert.jobAlertFilter.create.classifications.sync.0', ErrorCode::CLASSIFICATION_NOT_FOUND->name);
     }
 
+    public function testCreateRejectsBlankKeywords(): void
+    {
+        // inline, because blank variables are already turned into nulls that String! rejects
+        foreach (['""', '" "'] as $keyword) {
+            $this->actingAs($this->applicant, 'api')
+                ->graphQL('mutation { createJobAlert(jobAlert: { name: "A", jobAlertFilter: { create: { keywordSearch: ["dev", '.$keyword.'] } } }) { id } }')
+                ->assertGraphQLValidationKeys(['jobAlert.jobAlertFilter.create.keywordSearch.1']);
+        }
+    }
+
     public function testNameIsLimitedTo255Characters(): void
     {
         $this->actingAs($this->applicant, 'api')
