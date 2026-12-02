@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'internal' => 'Internal',
-    'external' => 'External',
+    'internal' => 'Internally advertised',
+    'external' => 'Externally advertised',
 ];

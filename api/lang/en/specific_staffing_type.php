@@ -8,4 +8,5 @@ return [
     'acting' => 'Acting',
     'seasonal' => 'Seasonal',
     'student' => 'Student',
+    'casual' => 'Casual',
 ];
