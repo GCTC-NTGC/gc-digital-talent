@@ -296,6 +296,21 @@ class Pool extends Model
         return $this->hasMany(AssessmentStep::class)->orderBy('sort_order', 'asc');
     }
 
+    /** @return BelongsToMany<Location, $this> */
+    public function locations(): BelongsToMany
+    {
+        return $this->belongsToMany(Location::class)
+            ->using(LocationPool::class)
+            ->withPivot(['id', 'is_main_office'])
+            ->withTimestamps();
+    }
+
+    /** @return BelongsToMany<Location, $this> */
+    public function mainOffice(): BelongsToMany
+    {
+        $this->locations()->wherePivot('is_main_office', true);
+    }
+
     public function aggregateActivities($root, array $args = [])
     {
         return Activity::whereIsAggregatePoolActivity($args, $root);
