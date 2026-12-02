@@ -773,6 +773,8 @@ type Mutation {
   createPool(communityId: ID, pool: CreatePoolInput!): Pool
   duplicatePool(id: ID!, pool: DuplicatePoolInput!): Pool
   updatePool(id: ID!, pool: UpdatePoolInput!): Pool
+  updateProcessAreaOfSelection(id: UUID!, pool: UpdateProcessAreaOfSelectionInput!): Pool
+  updateProcessCoreRequirements(id: UUID!, pool: UpdateProcessCoreRequirementsInput!): Pool
   updatePublishedPool(id: ID!, pool: UpdatePublishedPoolInput!): Pool
   togglePoolUserBookmark(poolId: UUID!): Pool
   createPoolSkill(poolSkill: CreatePoolSkillInput!): PoolSkill
@@ -1242,6 +1244,24 @@ type Pool implements HasRoleAssignments {
   areaOfSelection: LocalizedPoolAreaOfSelection
   selectionLimitations: [LocalizedPoolSelectionLimitation!]
   contactEmail: String
+  additionalInformation: LocalizedString
+  selectionScope: LocalizedSelectionScope
+  areaOfSelectionScope: LocalizedAreaOfSelectionScope
+  areaOfSelectionExclusionReason: LocalizedAreaOfSelectionExclusionReason
+  areOfSelectionCriteria: LocalizedAreaOfSelectionCriteria
+  includesSlidingArea: Boolean
+  customAreaOfSelection: LocalizedString
+  positionDuration: LocalizedPositionDuration
+  indeterminateType: LocalizedIndeterminateType
+  specificStaffingType: LocalizedSpecificStaffingType
+  employmentLengthYears: Int
+  employmentLengthMonths: Int
+  processIntent: LocalizedProcessIntent
+  knownNumberOfPositions: LocalizedNumberOfPositions
+  numberOfPositions: Int
+  exceedsLocationLimit: Boolean
+  territoryAgreements: LocalizedTerritoryAgreements
+  officePresence: LocalizedFlexibleWorkLocation
   archives(type: JobPosterArchiveType): [JobPosterArchive!]
   applicantsCount: Int
   isHidden: Boolean
@@ -3150,6 +3170,7 @@ input UpdatePoolInput {
   specialNote: LocalizedStringInput
   whatToExpectAdmission: LocalizedStringInput
   aboutUs: LocalizedStringInput
+  additionalInformation: LocalizedStringInput
   language: PoolLanguage
   securityClearance: SecurityStatus
   location: LocalizedStringInput
@@ -3160,6 +3181,29 @@ input UpdatePoolInput {
   selectionLimitations: [PoolSelectionLimitation!]
   contactEmail: String
   isHidden: Boolean
+}
+
+input UpdateProcessAreaOfSelectionInput {
+  selectionScope: SelectionScope
+  areaOfSelectionScope: AreaOfSelectionScope
+  areaOfSelectionExclusionReason: AreaOfSelectionExclusionReason
+  areOfSelectionCriteria: AreaOfSelectionCriteria
+  includesSlidingArea: Boolean
+  customAreaOfSelection: LocalizedStringInput
+  positionDuration: PositionDuration
+  indeterminateType: IndeterminateType
+  specificStaffingType: SpecificStaffingType
+  employmentLengthYears: Int
+  employmentLengthMonths: Int
+}
+
+input UpdateProcessCoreRequirementsInput {
+  processIntent: ProcessIntent
+  knownNumberOfPositions: NumberOfPositions
+  numberOfPositions: Int
+  exceedsLocationLimit: Boolean
+  territoryAgreements: [TerritoryAgreements]
+  officePresence: FlexibleWorkLocation
 }
 
 input UpdatePublishedPoolInput {

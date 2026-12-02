@@ -29,6 +29,21 @@ type LocalizedApplicationStatus implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
+type LocalizedAreaOfSelectionCriteria implements LocalizedEnumOption {
+  value: AreaOfSelectionCriteria!
+  label: LocalizedString!
+}
+
+type LocalizedAreaOfSelectionExclusionReason implements LocalizedEnumOption {
+  value: AreaOfSelectionExclusionReason!
+  label: LocalizedString!
+}
+
+type LocalizedAreaOfSelectionScope implements LocalizedEnumOption {
+  value: AreaOfSelectionScope!
+  label: LocalizedString!
+}
+
 type LocalizedArmedForcesStatus implements LocalizedEnumOption {
   value: ArmedForcesStatus!
   label: LocalizedString!
@@ -249,6 +264,11 @@ type LocalizedHiringPlatform implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
+type LocalizedIndeterminateType implements LocalizedEnumOption {
+  value: IndeterminateType!
+  label: LocalizedString!
+}
+
 type LocalizedIndigenousCommunity implements LocalizedEnumOption {
   value: IndigenousCommunity!
   label: LocalizedString!
@@ -276,6 +296,16 @@ type LocalizedMentorship implements LocalizedEnumOption {
 
 type LocalizedNineBoxRating implements LocalizedEnumOption {
   value: NineBoxRating!
+  label: LocalizedString!
+}
+
+type LocalizedNumberOfPositions implements LocalizedEnumOption {
+  value: NumberOfPositions!
+  label: LocalizedString!
+}
+
+type LocalizedOfficePresence implements LocalizedEnumOption {
+  value: OfficePresence!
   label: LocalizedString!
 }
 
@@ -349,6 +379,11 @@ type LocalizedPriorityWeight implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
+type LocalizedProcessIntent implements LocalizedEnumOption {
+  value: ProcessIntent!
+  label: LocalizedString!
+}
+
 type LocalizedProvinceOrTerritory implements LocalizedEnumOption {
   value: ProvinceOrTerritory!
   label: LocalizedString!
@@ -369,6 +404,11 @@ type LocalizedSecurityStatus implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
+type LocalizedSelectionScope implements LocalizedEnumOption {
+  value: SelectionScope!
+  label: LocalizedString!
+}
+
 type LocalizedSkillCategory implements LocalizedEnumOption {
   value: SkillCategory!
   label: LocalizedString!
@@ -381,6 +421,11 @@ type LocalizedSkillLevel implements LocalizedEnumOption {
 
 type LocalizedSpecialApplicationType implements LocalizedEnumOption {
   value: SpecialApplicationType!
+  label: LocalizedString!
+}
+
+type LocalizedSpecificStaffingType implements LocalizedEnumOption {
+  value: SpecificStaffingType!
   label: LocalizedString!
 }
 
@@ -481,6 +526,11 @@ type LocalizedTalentRequestTrackedUserStatus implements LocalizedEnumOption {
 
 type LocalizedTargetRole implements LocalizedEnumOption {
   value: TargetRole!
+  label: LocalizedString!
+}
+
+type LocalizedTerritoryAgreements implements LocalizedEnumOption {
+  value: TerritoryAgreements!
   label: LocalizedString!
 }
 
@@ -1161,6 +1211,28 @@ enum ApplicationStep {
   REVIEW_AND_SUBMIT
 }
 
+enum AreaOfSelectionCriteria {
+  GEOGRAPHIC
+  ORGANIZATIONAL
+  OCCUPATIONAL
+  DESIGNATED_EQUITY_GROUPS
+}
+
+enum AreaOfSelectionExclusionReason {
+  AUTHORITY_APPROVED
+  EQUITY_UNDER_REPRESENTATION
+  SIX_MONTHS_OR_LESS
+  SEASONAL
+  STUDENT_APPOINTMENT
+}
+
+enum AreaOfSelectionScope {
+  NATIONAL
+  EXCEPTION
+  DEPARTMENT
+  CUSTOM
+}
+
 enum ArmedForcesStatus {
   VETERAN
   MEMBER
@@ -1682,6 +1754,11 @@ enum HiringPlatform {
   OTHER
 }
 
+enum IndeterminateType {
+  APPOINTMENT
+  DEPLOYMENT
+}
+
 enum IndigenousCommunity {
   STATUS_FIRST_NATIONS
   NON_STATUS_FIRST_NATIONS
@@ -1734,6 +1811,17 @@ enum NotificationFamily {
 enum NullsOption {
   ORDER_FIRST
   ORDER_LAST
+}
+
+enum NumberOfPositions {
+  SPECIFIED
+  UNSPECIFIED
+}
+
+enum OfficePresence {
+  REMOTE
+  HYBRID
+  ON_SITE
 }
 
 enum OldEducationType {
@@ -1843,6 +1931,8 @@ enum PoolStatus {
 enum PositionDuration {
   TEMPORARY
   PERMANENT
+  INDETERMINATE
+  SPECIFIC
 }
 
 enum PriorityWeight {
@@ -1850,6 +1940,12 @@ enum PriorityWeight {
   VETERAN
   CITIZEN_OR_PERMANENT_RESIDENT
   OTHER
+}
+
+enum ProcessIntent {
+  SPECIFIC_POSITIONS
+  POOL_CANDIDATES
+  ANTICIPATORY
 }
 
 enum ProvinceOrTerritory {
@@ -1890,6 +1986,11 @@ enum SecurityStatus {
   TOP_SECRET
 }
 
+enum SelectionScope {
+  INTERNAL
+  EXTERNAL
+}
+
 enum SkillCategory {
   TECHNICAL
   BEHAVIOURAL
@@ -1911,6 +2012,17 @@ enum SpecialApplicationType {
   PSC_REQUEST
   EMPLOYEE_CURRENTLY_ON_LEAVE
   OTHER
+}
+
+enum SpecificStaffingType {
+  TERM_APPOINTMENT
+  TERM_DEPLOYMENT
+  ASSIGNMENT
+  SECONDMENT
+  ACTING
+  SEASONAL
+  STUDENT
+  CASUAL
 }
 
 enum SupervisoryStatus {
@@ -2064,6 +2176,11 @@ enum TargetRole {
 
 enum TbsSecurityLoggingEventId {
   EMAIL_SENT
+}
+
+enum TerritoryAgreements {
+  NUNAVUT
+  YUKON
 }
 
 enum TimeFrame {

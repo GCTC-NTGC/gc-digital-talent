@@ -537,6 +537,35 @@ type Pool implements HasRoleAssignments {
   selectionLimitations: [LocalizedPoolSelectionLimitation!]
     @rename(attribute: "selection_limitations")
   contactEmail: String @rename(attribute: "contact_email")
+  additionalInformation: LocalizedString
+    @rename(attribute: "additional_information")
+  selectionScope: LocalizedSelectionScope @rename(attribute: "selection_scope")
+  areaOfSelectionScope: LocalizedAreaOfSelectionScope
+    @rename(attribute: "area_of_selection_scope")
+  areaOfSelectionExclusionReason: LocalizedAreaOfSelectionExclusionReason
+    @rename(attribute: "area_of_selection_exception_reason")
+  areOfSelectionCriteria: LocalizedAreaOfSelectionCriteria
+    @rename(attribute: "area_of_selection_criteria")
+  includesSlidingArea: Boolean @rename(attribute: "includes_sliding_area")
+  customAreaOfSelection: LocalizedString
+    @rename(attribute: "custom_area_of_selection")
+  positionDuration: LocalizedPositionDuration
+    @rename(attribute: "position_duration")
+  indeterminateType: LocalizedIndeterminateType
+    @rename(attribute: "indeterminate_staffing_type")
+  specificStaffingType: LocalizedSpecificStaffingType
+    @rename(attribute: "fixed_length_staffing_type")
+  employmentLengthYears: Int @rename(attribute: "employment_length_years")
+  employmentLengthMonths: Int @rename(attribute: "employment_length_months")
+  processIntent: LocalizedProcessIntent @rename(attribute: "staffing_intent")
+  knownNumberOfPositions: LocalizedNumberOfPositions
+    @rename(attribute: "known_number_of_positions")
+  numberOfPositions: Int @rename(attribute: "number_of_positions")
+  exceedsLocationLimit: Boolean @rename(attribute: "exceeds_location_limit")
+  territoryAgreements: [LocalizedTerritoryAgreements!]
+    @rename(attribute: "territory_agreements")
+  officePresence: LocalizedFlexibleWorkLocation
+    @rename(attribute: "office_presence")
   archives(type: JobPosterArchiveType @where): [JobPosterArchive!]
     @hasMany(relation: "jobPosterArchives")
   activities(
@@ -3136,6 +3165,10 @@ input UpdatePoolInput {
     @rename(attribute: "what_to_expect_admission")
   # About us (team, department, etc.)
   aboutUs: LocalizedStringInput @rename(attribute: "about_us")
+  # Any additional information not covered by other fields
+  additionalInformation: LocalizedStringInput
+    @rename(attribute: "additional_information")
+
   # Other requirements
   language: PoolLanguage @rename(attribute: "advertisement_language")
   securityClearance: SecurityStatus @rename(attribute: "security_clearance")
@@ -3149,6 +3182,37 @@ input UpdatePoolInput {
     @rename(attribute: "selection_limitations")
   contactEmail: String @rename(attribute: "contact_email")
   isHidden: Boolean @rename(attribute: "is_hidden")
+}
+
+input UpdateProcessAreaOfSelectionInput @validator {
+  selectionScope: SelectionScope @rename(attribute: "selection_scope")
+  areaOfSelectionScope: AreaOfSelectionScope
+    @rename(attribute: "area_of_selection_scope")
+  areaOfSelectionExclusionReason: AreaOfSelectionExclusionReason
+    @rename(attribute: "area_of_selection_exclusion_reason")
+  areOfSelectionCriteria: AreaOfSelectionCriteria
+    @rename(attribute: "area_of_selection_criteria")
+  includesSlidingArea: Boolean @rename(attribute: "includes_sliding_area")
+  customAreaOfSelection: LocalizedStringInput
+    @rename(attribute: "custom_area_of_selection")
+  positionDuration: PositionDuration @rename(attribute: "position_duration")
+  indeterminateType: IndeterminateType
+    @rename(attribute: "indeterminate_staffing_type")
+  specificStaffingType: SpecificStaffingType
+    @rename(attribute: "specific_staffing_type")
+  employmentLengthYears: Int @rename(attribute: "employment_length_years")
+  employmentLengthMonths: Int @rename(attribute: "employment_length_months")
+}
+
+input UpdateProcessCoreRequirementsInput @validator {
+  processIntent: ProcessIntent @rename(attribute: "process_intent")
+  knownNumberOfPositions: NumberOfPositions
+    @rename(attribute: "known_number_of_positions")
+  numberOfPositions: Int @rename(attribute: "number_of_positions")
+  exceedsLocationLimit: Boolean @rename(attribute: "exceeds_location_limit")
+  territoryAgreements: [TerritoryAgreements]
+    @rename(attribute: "territory_agreements")
+  officePresence: FlexibleWorkLocation @rename(attribute: "office_presence")
 }
 
 input UpdatePublishedPoolInput @validator {
@@ -3954,6 +4018,28 @@ type Mutation {
       scopes: ["withPolicyEagerLoads"]
     )
     @validator(class: "Mutation\\UpdatePoolValidator")
+  updateProcessAreaOfSelection(
+    id: UUID!
+    pool: UpdateProcessAreaOfSelectionInput! @spread
+  ): Pool
+    @update
+    @guard
+    @canFind(
+      ability: "updateDraft"
+      find: "id"
+      scopes: ["withPolicyEagerLoads"]
+    )
+  updateProcessCoreRequirements(
+    id: UUID!
+    pool: UpdateProcessCoreRequirementsInput! @spread
+  ): Pool
+    @update
+    @guard
+    @canFind(
+      ability: "updateDraft"
+      find: "id"
+      scopes: ["withPolicyEagerLoads"]
+    )
   updatePublishedPool(id: ID!, pool: UpdatePublishedPoolInput! @spread): Pool
     @update
     @guard
