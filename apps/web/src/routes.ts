@@ -94,7 +94,10 @@ export default [
             layout("./pages/Pools/BrowseJobsPage/BrowseJobsLayout.tsx", [
               index("./pages/Pools/BrowseJobsPage/OpenOpportunitiesPage.tsx"),
             ]),
-            route("closed", "./pages/Pools/BrowseJobsPage/ClosedJobsPage.tsx"),
+            route(
+              "closed",
+              "./pages/Pools/BrowseJobsPage/ClosedJobsPageDeprecated.tsx",
+            ),
             route(
               ":poolId",
               "./pages/Pools/PoolAdvertisementPage/PoolAdvertisementPage.tsx",

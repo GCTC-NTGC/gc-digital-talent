@@ -7,7 +7,7 @@ import {
   MockGraphqlDecorator,
 } from "@gc-digital-talent/storybook-helpers";
 
-import ClosedJobs from "./ClosedJobsPage";
+import ClosedJobs from "./ClosedJobsPageDeprecated";
 
 const mockPools = fakePools(3).map((advert) => ({
   ...advert,
