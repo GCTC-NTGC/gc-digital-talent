@@ -4778,8 +4778,6 @@ enum PoolStatus {
 enum PositionDuration {
   TEMPORARY
   PERMANENT
-  INDETERMINATE
-  SPECIFIC
 }
 
 enum PriorityWeight {
