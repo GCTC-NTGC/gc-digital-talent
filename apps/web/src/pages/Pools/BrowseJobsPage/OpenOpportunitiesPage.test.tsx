@@ -166,8 +166,8 @@ describe("OpenOpportunitiesPage", () => {
 
     await addKeyword(user, "analyst");
 
-    expect(lastVariables()?.where?.keywordSearch).toEqual(["analyst"]);
     await waitFor(() => expect(getCards()).toHaveLength(2));
+    expect(lastVariables()?.where?.keywordSearch).toEqual(["analyst"]);
   });
 
   it("shows 'open' with no filters and 'matching' once a filter is set", async () => {
