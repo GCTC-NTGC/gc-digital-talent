@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Support\Carbon;
 
 /**
  * Class LocationPool
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
  * @property string $id
  * @property Carbon $created_at
  * @property ?Carbon $updated_at
- * @property bool $is_main_office
+ * @property ?bool $is_main_office
  */
 class LocationPool extends Pivot
 {
