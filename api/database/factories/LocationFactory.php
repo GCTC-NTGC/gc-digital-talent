@@ -4,7 +4,6 @@ namespace Database\Factories;
 
 use App\Enums\ProvinceOrTerritory;
 use App\Models\Location;
-use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
