@@ -38,7 +38,11 @@ const Template: StoryFn<ToggleSectionRootAndHeader> = () => {
         action("onOpenToggle")(open);
       }}
     >
-      <ToggleSection.Header icon={AcademicCapIcon} toggle={<Toggle />}>
+      <ToggleSection.Header
+        rank="h2"
+        icon={AcademicCapIcon}
+        toggle={<Toggle />}
+      >
         Toggle section header
       </ToggleSection.Header>
       <ToggleSection.Content className="text-center">
@@ -68,7 +72,11 @@ const NestedTemplate: StoryFn<ToggleSectionRootAndHeader> = () => {
         action("onOpenToggle")(open);
       }}
     >
-      <ToggleSection.Header icon={AcademicCapIcon} toggle={<Toggle />}>
+      <ToggleSection.Header
+        rank="h2"
+        icon={AcademicCapIcon}
+        toggle={<Toggle />}
+      >
         Toggle section header
       </ToggleSection.Header>
       <ToggleSection.Content className="text-center">

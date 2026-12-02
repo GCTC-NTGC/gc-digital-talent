@@ -64,7 +64,7 @@ const TalentRequestSidebar = ({
   return (
     <Card>
       <div className="flex flex-col gap-y-1">
-        <Heading size="h6" className="order-2 my-0">
+        <Heading rank="h2" size="h6" className="order-2 my-0">
           {talentRequest.fullName}
         </Heading>
         <p className="order-1 text-sm text-gray-500 dark:text-gray-200">

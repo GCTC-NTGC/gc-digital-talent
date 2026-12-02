@@ -2,7 +2,7 @@ import type { HTMLAttributes } from "react";
 import { forwardRef } from "react";
 import { tv, type VariantProps } from "tailwind-variants";
 
-import type { IconType } from "../../types";
+import type { HeadingRank, IconType } from "../../types";
 import type { HeadingRef } from "./types";
 
 const heading = tv({
@@ -72,13 +72,13 @@ export interface HeadingProps
   extends
     Omit<HeadingVariants, "hasIcon">,
     Omit<HTMLAttributes<HTMLHeadingElement>, "color" | "icon"> {
-  rank?: HeadingVariants["size"];
+  rank: HeadingRank;
   icon?: IconType;
 }
 
 const Heading = forwardRef<HeadingRef, HeadingProps>(
   (
-    { rank = "h2", size, icon, color, center, children, className, ...rest },
+    { rank, size, icon, color, center, children, className, ...rest },
     forwardedRef,
   ) => {
     const El = rank;

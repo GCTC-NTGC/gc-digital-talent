@@ -122,7 +122,7 @@ export const Component = () => {
     <>
       <Hero title={pageTitle} subtitle={subtitle} crumbs={crumbs} />
       <Container size="sm" className="my-18">
-        <Heading size="h3" className="mt-0 mb-6">
+        <Heading rank="h2" size="h3" className="mt-0 mb-6">
           {pageTitle}
         </Heading>
         <p className="my-6">

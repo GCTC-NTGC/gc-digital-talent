@@ -34,7 +34,12 @@ const TalentEventNominationsPage = () => {
 
   return (
     <>
-      <Heading icon={EnvelopeOpenIcon} color="secondary" className="mt-0 mb-6">
+      <Heading
+        rank="h2"
+        icon={EnvelopeOpenIcon}
+        color="secondary"
+        className="mt-0 mb-6"
+      >
         {intl.formatMessage(messages.talentNominations)}
       </Heading>
       <p className="mb-9">

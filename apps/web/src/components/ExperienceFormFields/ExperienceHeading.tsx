@@ -26,7 +26,12 @@ const ExperienceHeading = ({ edit }: ExperienceHeadingProps) => {
     <div>
       {edit ? (
         <>
-          <Heading icon={PencilSquareIcon} color="secondary" className="mt-0">
+          <Heading
+            rank="h2"
+            icon={PencilSquareIcon}
+            color="secondary"
+            className="mt-0"
+          >
             {intl.formatMessage({
               defaultMessage: "Edit an experience",
               id: "RzXSJ9",
@@ -46,7 +51,12 @@ const ExperienceHeading = ({ edit }: ExperienceHeadingProps) => {
         </>
       ) : (
         <>
-          <Heading icon={PlusCircleIcon} color="secondary" className="mt-0">
+          <Heading
+            rank="h2"
+            icon={PlusCircleIcon}
+            color="secondary"
+            className="mt-0"
+          >
             {intl.formatMessage(experienceMessages.addNewExperience)}
           </Heading>
           <p className="my-6">

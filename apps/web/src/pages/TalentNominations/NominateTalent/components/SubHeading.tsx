@@ -16,13 +16,7 @@ const SubHeading = ({ preventAutoFocus, ...rest }: SubHeadingProps) => {
   });
 
   return (
-    <Heading
-      ref={headingRef}
-      rank="h2"
-      color="primary"
-      className="mt-0"
-      {...rest}
-    />
+    <Heading ref={headingRef} color="primary" className="mt-0" {...rest} />
   );
 };
 

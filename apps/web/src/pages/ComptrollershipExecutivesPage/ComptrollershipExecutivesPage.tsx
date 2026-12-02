@@ -92,6 +92,7 @@ export const Component = () => {
       />
       <Container className="my-18">
         <Heading
+          rank="h2"
           icon={UserCircleIcon}
           color="secondary"
           center
@@ -211,6 +212,7 @@ export const Component = () => {
           </li>
         </Ul>
         <Heading
+          rank="h2"
           icon={ArrowTrendingUpIcon}
           color="primary"
           center
@@ -250,6 +252,7 @@ export const Component = () => {
         </div>
         <div className="flex flex-col gap-9">
           <Heading
+            rank="h2"
             icon={UserGroupIcon}
             color="secondary"
             center
@@ -314,7 +317,12 @@ export const Component = () => {
           </div>
         </div>
         <div className="flex flex-col gap-9">
-          <Heading icon={BookOpenIcon} color="primary" className="mt-18 mb-0">
+          <Heading
+            rank="h2"
+            icon={BookOpenIcon}
+            color="primary"
+            className="mt-18 mb-0"
+          >
             {intl.formatMessage({
               defaultMessage: "The Financial Management Community",
               id: "y5xvLj",
@@ -487,6 +495,7 @@ export const Component = () => {
         </div>
         <div className="flex flex-col gap-9">
           <Heading
+            rank="h2"
             icon={BriefcaseIcon}
             color="secondary"
             className="mt-18 mb-0"

@@ -46,7 +46,7 @@ const ApplicationSidebar = ({ query }: ApplicationSidebarProps) => {
       <Card className="mb-3 flex flex-col gap-y-6">
         <div className="flex justify-between gap-3">
           <div className="grow">
-            <Heading size="h6" className="my-0">
+            <Heading rank="h2" size="h6" className="my-0">
               <Link
                 mode="inline"
                 color="black"

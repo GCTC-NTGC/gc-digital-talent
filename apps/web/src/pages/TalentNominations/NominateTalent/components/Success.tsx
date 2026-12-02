@@ -51,7 +51,7 @@ const Success = ({ successQuery, submitted }: SuccessProps) => {
 
   return (
     <Card>
-      <SubHeading color="success" icon={CheckCircleIcon}>
+      <SubHeading rank="h2" color="success" icon={CheckCircleIcon}>
         {intl.formatMessage({
           defaultMessage: "We’ve received your nomination",
           id: "I7vSfX",

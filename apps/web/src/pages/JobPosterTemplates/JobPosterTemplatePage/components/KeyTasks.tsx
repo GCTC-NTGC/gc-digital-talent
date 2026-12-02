@@ -33,6 +33,7 @@ const KeyTasks = ({ jobPosterTemplateQuery }: KeyTasksProps) => {
   return (
     <>
       <Heading
+        rank="h2"
         icon={ClipboardDocumentIcon}
         color="primary"
         className="mt-0 mb-6"

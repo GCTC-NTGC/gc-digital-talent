@@ -223,7 +223,7 @@ const Nominee = ({ nomineeQuery, optionsQuery }: NomineeProps) => {
       }}
       isPastEvent={isPastEvent}
     >
-      <SubHeading icon={UserCircleIcon}>
+      <SubHeading rank="h2" icon={UserCircleIcon}>
         {intl.formatMessage(messages.nomineeInfo)}
       </SubHeading>
       <p className="my-6">

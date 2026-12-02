@@ -283,6 +283,7 @@ export const DashboardPage = ({ query }: DashboardPageProps) => {
           {recruitmentCollectionSorted.length > 0 && (
             <div>
               <Heading
+                rank="h2"
                 icon={RocketLaunchIcon}
                 color="secondary"
                 className="mt-0 mb-6"
@@ -307,7 +308,12 @@ export const DashboardPage = ({ query }: DashboardPageProps) => {
             </div>
           )}
           <div>
-            <Heading icon={BookOpenIcon} color="primary" className="mt-0 mb-6">
+            <Heading
+              rank="h2"
+              icon={BookOpenIcon}
+              color="primary"
+              className="mt-0 mb-6"
+            >
               {intl.formatMessage({
                 defaultMessage: "Resources",
                 id: "nGSUzp",
@@ -329,6 +335,7 @@ export const DashboardPage = ({ query }: DashboardPageProps) => {
           {administrationCollectionSorted.length > 0 && (
             <div>
               <Heading
+                rank="h2"
                 className="mt-0 mb-6"
                 icon={ComputerDesktopIcon}
                 color="error"
@@ -354,7 +361,7 @@ export const DashboardPage = ({ query }: DashboardPageProps) => {
           )}
         </div>
         <div className="mt-18 mb-12">
-          <Heading icon={CogIcon} color="warning" className="mb-6">
+          <Heading rank="h2" icon={CogIcon} color="warning" className="mb-6">
             {intl.formatMessage({
               defaultMessage: "Your roles",
               id: "IJlJF1",

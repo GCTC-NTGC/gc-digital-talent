@@ -116,9 +116,7 @@ const DetailsTalentNominationEvent_Fragment = graphql(/* GraphQL */ `
 `);
 
 type NominationOption =
-  | "advancement"
-  | "lateralMovement"
-  | "developmentProgram";
+  "advancement" | "lateralMovement" | "developmentProgram";
 
 interface FormValues extends BaseFormValues {
   nineBoxPerformance?: NineBoxRating;
@@ -899,7 +897,7 @@ const Details = ({ detailsQuery, optionsQuery }: DetailsProps) => {
       }}
       isPastEvent={isPastEvent}
     >
-      <SubHeading icon={RectangleGroupIcon}>
+      <SubHeading rank="h2" icon={RectangleGroupIcon}>
         {intl.formatMessage(messages.nominationDetails)}
       </SubHeading>
       <p className="my-6">

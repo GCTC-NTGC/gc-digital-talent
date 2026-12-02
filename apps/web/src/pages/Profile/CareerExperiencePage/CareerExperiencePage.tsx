@@ -121,7 +121,12 @@ export const CareerExperience = ({
       </TableOfContents.Navigation>
       <TableOfContents.Content>
         <TableOfContents.Section id={PAGE_SECTION_ID.CAREER_EXPERIENCE}>
-          <Heading icon={NewspaperIcon} color="primary" className="mt-0 mb-6">
+          <Heading
+            rank="h2"
+            icon={NewspaperIcon}
+            color="primary"
+            className="mt-0 mb-6"
+          >
             {intl.formatMessage(pageTitle)}
           </Heading>
           <p className="mb-6">
@@ -200,7 +205,12 @@ export const CareerTimeline = ({
 
   return (
     <>
-      <Heading icon={BookmarkSquareIcon} color="error" className="mt-0 mb-6">
+      <Heading
+        rank="h2"
+        icon={BookmarkSquareIcon}
+        color="error"
+        className="mt-0 mb-6"
+      >
         {intl.formatMessage({
           defaultMessage: "Manage your career timeline",
           id: "eZYP/W",

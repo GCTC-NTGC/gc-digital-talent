@@ -137,7 +137,7 @@ const NominationGroupSidebar = ({
             consentToShareProfile={talentNominationGroup.consentToShareProfile}
           />
         </div>
-        <Heading size="h6" className="mt-0 mb-3">
+        <Heading rank="h2" size="h6" className="mt-0 mb-3">
           {getFullNameLabel(
             talentNominationGroup.nominee?.firstName,
             talentNominationGroup.nominee?.lastName,
