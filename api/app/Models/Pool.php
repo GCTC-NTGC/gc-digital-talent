@@ -296,7 +296,7 @@ class Pool extends Model
         return $this->hasMany(AssessmentStep::class)->orderBy('sort_order', 'asc');
     }
 
-    /** @return BelongsToMany<Location, $this> */
+    /** @return BelongsToMany<Location, $this, LocationPool> */
     public function locations(): BelongsToMany
     {
         return $this->belongsToMany(Location::class)
@@ -305,10 +305,10 @@ class Pool extends Model
             ->withTimestamps();
     }
 
-    /** @return BelongsToMany<Location, $this> */
+    /** @return BelongsToMany<Location, $this, LocationPool> */
     public function mainOffice(): BelongsToMany
     {
-        $this->locations()->wherePivot('is_main_office', true);
+        return $this->locations()->wherePivot('is_main_office', true);
     }
 
     public function aggregateActivities($root, array $args = [])
