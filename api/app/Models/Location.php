@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Database\Factories\LocationFactory;
-use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use App\Casts\LocalizedString;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -18,9 +18,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property ?Carbon $updated_at
  * @property ?Carbon $deleted_at
  */
-#[UseFactory(LocationFactory::class)]
 class Location extends Model
 {
+    use HasFactory;
     use SoftDeletes;
 
     protected $keyType = 'string';
