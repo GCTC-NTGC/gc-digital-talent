@@ -18,6 +18,11 @@ type LocalizedApplicationStatus implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
+type LocalizedAreaOfSelectionCriteria implements LocalizedEnumOption {
+  value: AreaOfSelectionCriteria!
+  label: LocalizedString!
+}
+
 type LocalizedAreaOfSelectionExclusionReason implements LocalizedEnumOption {
   value: AreaOfSelectionExclusionReason!
   label: LocalizedString!
@@ -285,6 +290,11 @@ type LocalizedNineBoxRating implements LocalizedEnumOption {
 
 type LocalizedNumberOfPositions implements LocalizedEnumOption {
   value: NumberOfPositions!
+  label: LocalizedString!
+}
+
+type LocalizedOfficePresence implements LocalizedEnumOption {
+  value: OfficePresence!
   label: LocalizedString!
 }
 
@@ -4044,6 +4054,13 @@ enum ApplicationStep {
   REVIEW_AND_SUBMIT
 }
 
+enum AreaOfSelectionCriteria {
+  GEOGRAPHIC
+  ORGANIZATIONAL
+  OCCUPATIONAL
+  DESIGNATED_EQUITY_GROUPS
+}
+
 enum AreaOfSelectionExclusionReason {
   AUTHORITY_APPROVED
   EQUITY_UNDER_REPRESENTATION
@@ -4644,6 +4661,12 @@ enum NumberOfPositions {
   UNSPECIFIED
 }
 
+enum OfficePresence {
+  REMOTE
+  HYBRID
+  ON_SITE
+}
+
 enum OldEducationType {
   DIPLOMA
   BACHELORS_DEGREE
@@ -4842,6 +4865,7 @@ enum SpecificStaffingType {
   ACTING
   SEASONAL
   STUDENT
+  CASUAL
 }
 
 enum SupervisoryStatus {
