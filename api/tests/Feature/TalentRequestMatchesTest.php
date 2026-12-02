@@ -650,14 +650,25 @@ class TalentRequestMatchesTest extends TestCase
         $user = $this->matchingUser($pool, [], true);
 
         $inTeam = CommunityInterest::factory()->consented()->for($user)->for($community)->create();
-        CommunityInterest::factory()->consented()->for($user)
+        $outOfTeam = CommunityInterest::factory()->consented()->for($user)
             ->for(Community::factory()->create())->create();
 
         $recruiter = User::factory()->asCommunityRecruiter($community->id)->create();
 
         $this->actingAs($recruiter, 'api')->graphQL($this->noWhereQuery)
-            ->assertJsonPath('data.talentRequestMatches.data.0.user.id', $user->id)
-            ->assertJsonPath('data.talentRequestMatches.data.0.matchingAtLevelSources', [['id' => $inTeam->id]]);
+            ->assertJson([
+                'data' => [
+                    'talentRequestMatches' => [
+                        'data' => [
+                            [
+                                'user' => ['id' => $user->id],
+                                'matchingAtLevelSources' => [['id' => $inTeam->id]],
+                            ],
+                        ],
+                    ],
+                ],
+            ])
+            ->assertJsonMissing(['id' => $outOfTeam->id]);
     }
 
     public function testNomineeSeesNoNominationGroupSourcesWithoutAWhereArgument(): void
@@ -669,8 +680,19 @@ class TalentRequestMatchesTest extends TestCase
         $nominee->addRole('applicant');
 
         $this->actingAs($nominee, 'api')->graphQL($this->noWhereQuery)
-            ->assertJsonPath('data.talentRequestMatches.data.0.user.id', $nominee->id)
-            ->assertJsonPath('data.talentRequestMatches.data.0.matchingAdvancementSources', []);
+            ->assertJson([
+                'data' => [
+                    'talentRequestMatches' => [
+                        'data' => [
+                            [
+                                'user' => ['id' => $nominee->id],
+                                'matchingAdvancementSources' => [],
+                            ],
+                        ],
+                    ],
+                ],
+            ])
+            ->assertJsonMissing(['id' => $group->id]);
     }
 
     public function testUnauthenticatedCannotQueryMatches(): void
