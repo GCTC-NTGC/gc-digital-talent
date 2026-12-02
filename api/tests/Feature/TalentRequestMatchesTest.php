@@ -36,6 +36,7 @@ use App\Models\UserSkill;
 use App\Models\WorkExperience;
 use App\Models\WorkStream;
 use Database\Seeders\RolePermissionSeeder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
@@ -626,6 +627,50 @@ class TalentRequestMatchesTest extends TestCase
         $this->runMatches([], $recruiter)
             ->assertJsonPath('data.talentRequestMatches.paginatorInfo.total', 1)
             ->assertJsonPath('data.talentRequestMatches.data.0.user.id', $visible->id);
+    }
+
+    protected string $noWhereQuery = <<<'GRAPHQL'
+        query TalentRequestMatches {
+            talentRequestMatches {
+                data {
+                    user { id }
+                    matchingAtLevelSources { id }
+                    matchingAdvancementSources { id }
+                }
+            }
+        }
+        GRAPHQL;
+
+    public function testRecruiterSeesOnlyAuthorizedSourcesWithoutAWhereArgument(): void
+    {
+        Model::preventLazyLoading(false); // production allows lazy loading, the test suite does not
+
+        $community = Community::factory()->create();
+        $pool = Pool::factory()->create(['community_id' => $community->id]);
+        $user = $this->matchingUser($pool, [], true);
+
+        $inTeam = CommunityInterest::factory()->consented()->for($user)->for($community)->create();
+        CommunityInterest::factory()->consented()->for($user)
+            ->for(Community::factory()->create())->create();
+
+        $recruiter = User::factory()->asCommunityRecruiter($community->id)->create();
+
+        $this->actingAs($recruiter, 'api')->graphQL($this->noWhereQuery)
+            ->assertJsonPath('data.talentRequestMatches.data.0.user.id', $user->id)
+            ->assertJsonPath('data.talentRequestMatches.data.0.matchingAtLevelSources', [['id' => $inTeam->id]]);
+    }
+
+    public function testNomineeSeesNoNominationGroupSourcesWithoutAWhereArgument(): void
+    {
+        Model::preventLazyLoading(false); // production allows lazy loading, the test suite does not
+
+        $group = $this->advancementUser(Community::factory()->create());
+        $nominee = User::findOrFail($group->nominee_id);
+        $nominee->addRole('applicant');
+
+        $this->actingAs($nominee, 'api')->graphQL($this->noWhereQuery)
+            ->assertJsonPath('data.talentRequestMatches.data.0.user.id', $nominee->id)
+            ->assertJsonPath('data.talentRequestMatches.data.0.matchingAdvancementSources', []);
     }
 
     public function testUnauthenticatedCannotQueryMatches(): void
