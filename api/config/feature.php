@@ -13,4 +13,5 @@ return [
     */
 
     'auth_in_app_migration' => (bool) env('FEATURE_AUTH_IN_APP_MIGRATION', false),
+    'job_poster_policy_compliance' => (bool) env('FEATURE_JOB_POSTER_POLICY_COMPLIANCE', false),
 ];
