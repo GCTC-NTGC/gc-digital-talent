@@ -20,7 +20,7 @@ class LocationFactory extends Factory
     {
         return [
             'province_territory' => $this->faker->enum(ProvinceOrTerritory::class),
-            'name' => $this->faker->city(),
+            'name' => $this->faker->localizedString(value: $this->faker->city(), suffixLocale: true),
         ];
     }
 }
