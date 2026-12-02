@@ -241,8 +241,9 @@
   --font-sans: "Open Sans", "sans-serif";
 
   /**
-   * Type scale from Figma: sm to 6xl step up by 1.125x,
-   * line heights are multiples of 1.5rem.
+   * Type scale from Figma: sm to 6xl step up by 1.125x from base.
+   * Line heights are not a scale: Figma rounds them to the
+   * nearest spacing increment, so they are spacing multiples.
    * Kept in rem so the 18px root on wide screens (below)
    * gives Figma's wide sizes with no extra breakpoints.
    * See the Styleguide "Typography" story for the Figma name of each.
@@ -251,24 +252,24 @@
   --text-2xs--line-height: calc(1 / 0.6);
   --text-xs: 0.75rem;
   --text-xs--line-height: calc(1 / 0.75);
-  --text-sm: 0.889rem;
-  --text-sm--line-height: 1.5rem;
+  --text-sm: calc(var(--text-base) / 1.125);
+  --text-sm--line-height: calc(var(--spacing) * 6);
   --text-base: 1rem;
-  --text-base--line-height: 1.5rem;
-  --text-lg: 1.125rem;
-  --text-lg--line-height: 1.5rem;
-  --text-xl: 1.266rem;
-  --text-xl--line-height: 1.5rem;
-  --text-2xl: 1.424rem;
-  --text-2xl--line-height: 1.875rem;
-  --text-3xl: 1.602rem;
-  --text-3xl--line-height: 2.25rem;
-  --text-4xl: 1.802rem;
-  --text-4xl--line-height: 2.25rem;
-  --text-5xl: 2.027rem;
-  --text-5xl--line-height: 2.625rem;
-  --text-6xl: 2.281rem;
-  --text-6xl--line-height: 3rem;
+  --text-base--line-height: calc(var(--spacing) * 6);
+  --text-lg: calc(var(--text-base) * 1.125);
+  --text-lg--line-height: calc(var(--spacing) * 6);
+  --text-xl: calc(var(--text-lg) * 1.125);
+  --text-xl--line-height: calc(var(--spacing) * 6);
+  --text-2xl: calc(var(--text-xl) * 1.125);
+  --text-2xl--line-height: calc(var(--spacing) * 7.5);
+  --text-3xl: calc(var(--text-2xl) * 1.125);
+  --text-3xl--line-height: calc(var(--spacing) * 9);
+  --text-4xl: calc(var(--text-3xl) * 1.125);
+  --text-4xl--line-height: calc(var(--spacing) * 9);
+  --text-5xl: calc(var(--text-4xl) * 1.125);
+  --text-5xl--line-height: calc(var(--spacing) * 10.5);
+  --text-6xl: calc(var(--text-5xl) * 1.125);
+  --text-6xl--line-height: calc(var(--spacing) * 12);
 }
 
 @media (min-width: 100rem) {
