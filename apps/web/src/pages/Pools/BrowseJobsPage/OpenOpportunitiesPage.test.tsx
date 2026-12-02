@@ -88,6 +88,10 @@ const addKeyword = async (user: UserEvent, keyword: string) => {
 };
 
 describe("OpenOpportunitiesPage", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it("should have no accessibility errors", async () => {
     const { container } = renderPage({
       firstPage: resultsPage(pools.slice(0, 2), { hasNextPage: true }),
