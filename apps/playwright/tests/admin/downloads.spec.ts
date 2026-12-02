@@ -16,12 +16,12 @@ import TalentManagement from "~/fixtures/TalentManagement";
 import TalentRequest from "~/fixtures/TalentRequest";
 import UserPage from "~/fixtures/UserPage";
 import WordDocument from "~/fixtures/WordDocument";
+import { getApplicationSnapshot } from "~/utils/applications";
 import { loginBySub } from "~/utils/auth";
+import { getPoolCandidatesTable } from "~/utils/candidateAssessment";
 import { getMyCommunity } from "~/utils/communities";
 import type { GraphQLContext } from "~/utils/graphql";
 import graphql from "~/utils/graphql";
-import { getApplicationSnapshot } from "~/utils/applications";
-import { getPoolCandidatesTable } from "~/utils/candidateAssessment";
 import { getPublishedPoolWithCandidates } from "~/utils/pools";
 import { getTalentNominationEventWithNominations } from "~/utils/talentNominations";
 import { getTalentRequestWithTrackedUsers } from "~/utils/talentRequests";
@@ -433,6 +433,7 @@ test.describe("Verify the downloads", { tag: "@uat" }, () => {
         talentEvent.name.en ?? "",
       );
       await talentManagement.viewNominations();
+      await tableValidation.showFirst500Rows();
 
       const names =
         await test.step(`Download nominations in Excel for the ${status.toLowerCase()} event`, async () => {

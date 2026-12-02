@@ -1,12 +1,12 @@
 import type { ReactElement } from "react";
 
+import type { SnapshotProps } from "../types";
+import { getSupportedVersionComponent } from "../utils";
 import type {
   EducationRequirementSnapshotV1,
   EducationRequirementV1Props,
 } from "./EducationRequirementV1";
 import EducationRequirementV1 from "./EducationRequirementV1";
-import { getSupportedVersionComponent } from "../utils";
-import type { SnapshotProps } from "../types";
 
 interface EducationRequirementSnapshotProps extends SnapshotProps<EducationRequirementSnapshotV1> {
   educationRequirementQuery?: EducationRequirementV1Props["educationRequirementQuery"];
@@ -28,6 +28,6 @@ export default function EducationRequirementSnapshot(
   if (!Component) return null;
 
   // componentMap is constant, so this is always the same component, not a new one.
-  // eslint-disable-next-line react-hooks/static-components
+  // oxlint-disable-next-line react/static-components
   return <Component {...props} />;
 }

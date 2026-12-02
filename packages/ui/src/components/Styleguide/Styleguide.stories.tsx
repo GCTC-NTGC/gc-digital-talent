@@ -5,8 +5,8 @@ import AcademicCapIcon from "@heroicons/react/24/outline/AcademicCapIcon";
 
 import { allModes } from "@gc-digital-talent/storybook-helpers";
 
-import Heading from "../Heading";
 import Button from "../Button/Button";
+import Heading from "../Heading";
 
 const meta: Meta = {};
 

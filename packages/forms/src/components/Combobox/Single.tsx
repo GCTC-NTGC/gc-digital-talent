@@ -1,10 +1,10 @@
-import { useState, useRef, useMemo, useEffect } from "react";
 import { useCombobox } from "downshift";
 import isEqual from "lodash/isEqual";
+import { useState, useRef, useMemo, useEffect } from "react";
 
 import Field from "../Field";
-import Menu from "./Menu";
 import Input from "./Input";
+import Menu from "./Menu";
 import type { BaseProps, Option } from "./types";
 import { comboboxInput, getSingleFilteredItems, itemToString } from "./utils";
 
@@ -85,7 +85,7 @@ const Single = ({
     },
   });
 
-  // eslint-disable-next-line react-hooks/refs -- downshift's prop getter needs the ref to wire up the input; it is not read during render
+  // oxlint-disable-next-line react/refs -- downshift's prop getter needs the ref to wire up the input; it is not read during render
   const downshiftInputProps = getInputProps({ ref: inputRef });
 
   const handleClear = () => {
