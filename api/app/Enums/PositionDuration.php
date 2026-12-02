@@ -10,8 +10,6 @@ enum PositionDuration
 
     case TEMPORARY;
     case PERMANENT;
-    case INDETERMINATE;
-    case SPECIFIC;
 
     public static function getLangFilename(): string
     {
