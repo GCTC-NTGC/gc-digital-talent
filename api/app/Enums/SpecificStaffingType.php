@@ -15,6 +15,7 @@ enum SpecificStaffingType
     case ACTING;
     case SEASONAL;
     case STUDENT;
+    case CASUAL;
 
     public static function getLangFilename(): string
     {

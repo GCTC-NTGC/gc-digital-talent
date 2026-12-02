@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'appointment' => 'Appointment',
-    'deployment' => 'Deployment',
+    'appointment' => 'Indeterminate appointment',
+    'deployment' => 'Indeterminate deployment',
 ];
