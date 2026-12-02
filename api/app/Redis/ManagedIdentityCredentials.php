@@ -10,6 +10,8 @@ class ManagedIdentityCredentials
 {
     public const RESOURCE = 'https://redis.azure.com';
 
+    public const TLS_REQUIRED = 'Managed identity login to Redis needs TLS: REDIS_URL must start with rediss://';
+
     public function __construct(protected ManagedIdentityService $identityService) {}
 
     /**

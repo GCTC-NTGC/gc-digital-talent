@@ -4,6 +4,7 @@ namespace App\Reverb;
 
 use App\Redis\ManagedIdentityCredentials;
 use Clue\React\Redis\Client;
+use InvalidArgumentException;
 use Laravel\Reverb\Servers\Reverb\Publishing\RedisClientFactory;
 use React\EventLoop\LoopInterface;
 use React\Promise\PromiseInterface;
@@ -19,6 +20,10 @@ class ManagedIdentityRedisClientFactory extends RedisClientFactory
     /* Reverb calls this on every connect and reconnect, so a reconnect picks up a fresh token. */
     public function make(LoopInterface $loop, string $redisUrl): PromiseInterface
     {
+        if (! str_starts_with($redisUrl, 'rediss://')) {
+            return reject(new InvalidArgumentException(ManagedIdentityCredentials::TLS_REQUIRED));
+        }
+
         try {
             $credentials = $this->credentials->get();
         } catch (Throwable $e) {
