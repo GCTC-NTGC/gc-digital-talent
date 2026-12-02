@@ -283,8 +283,8 @@ type LocalizedNineBoxRating implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
-type LocalizedOfficePresence implements LocalizedEnumOption {
-  value: OfficePresence!
+type LocalizedNumberOfPositions implements LocalizedEnumOption {
+  value: NumberOfPositions!
   label: LocalizedString!
 }
 
@@ -405,11 +405,6 @@ type LocalizedSpecialApplicationType implements LocalizedEnumOption {
 
 type LocalizedSpecificStaffingType implements LocalizedEnumOption {
   value: SpecificStaffingType!
-  label: LocalizedString!
-}
-
-type LocalizedStaffingDuration implements LocalizedEnumOption {
-  value: StaffingDuration!
   label: LocalizedString!
 }
 
@@ -4648,10 +4643,9 @@ enum NullsOption {
   ORDER_LAST
 }
 
-enum OfficePresence {
-  ON_SITE
-  HYBRID
-  REMOTE
+enum NumberOfPositions {
+  SPECIFIED
+  UNSPECIFIED
 }
 
 enum OldEducationType {
@@ -4761,6 +4755,8 @@ enum PoolStatus {
 enum PositionDuration {
   TEMPORARY
   PERMANENT
+  INDETERMINATE
+  SPECIFIC
 }
 
 enum PriorityWeight {
@@ -4850,11 +4846,6 @@ enum SpecificStaffingType {
   ACTING
   SEASONAL
   STUDENT
-}
-
-enum StaffingDuration {
-  INDETERMINATE
-  SPECIFIC
 }
 
 enum SupervisoryStatus {
