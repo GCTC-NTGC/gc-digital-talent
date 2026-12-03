@@ -91,6 +91,11 @@ const messages = defineMessages({
     id: "e4ffK/",
     description: "Label for a process about us",
   },
+  additionalInformation: {
+    defaultMessage: "Additional information about this opportunity",
+    id: "jMeCzL",
+    description: "Label for a process additional information",
+  },
   screeningQuestions: {
     defaultMessage: "Screening questions",
     id: "p8+wKq",
