@@ -96,21 +96,21 @@ const SkillPickerForm = ({
           )}
         </p>
         {selectedSkills.length > 0 && (
-          <ul>
+          <dl>
             {selectedSkills.map((skill) => (
-              <li
+              <div
                 key={skill.id}
                 className="border-b border-gray-200 p-6 last:border-b-0 odd:bg-gray-100/30 dark:border-gray-700 dark:odd:bg-gray-600 dark:even:bg-gray-600/80"
               >
-                <p className="mb-1 font-bold">
+                <dt className="mb-1 font-bold">
                   {skill.name?.localized ?? notAvailable}
-                </p>
-                <p className="text-sm">
+                </dt>
+                <dd className="text-sm">
                   {skill.description?.localized ?? notAvailable}
-                </p>
-              </li>
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         )}
         <Dialog.Footer>
           <Button type="submit" color="primary">
