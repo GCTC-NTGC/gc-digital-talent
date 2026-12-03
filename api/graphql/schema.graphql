@@ -1155,7 +1155,7 @@ type TalentRequest {
     @rename(attribute: "position_type")
   reason: LocalizedTalentRequestReason
   community: Community @belongsTo
-  user: User @belongsTo
+  user: UserPublicProfile @belongsTo
   initialResultCount: Int @rename(attribute: "initial_result_count")
   talentRequestStatus: LocalizedTalentRequestStatus @rename(attribute: "status")
   inProgressDetails: LocalizedTalentRequestInProgressDetail
