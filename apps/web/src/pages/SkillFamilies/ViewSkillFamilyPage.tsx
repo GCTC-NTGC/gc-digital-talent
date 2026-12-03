@@ -5,8 +5,8 @@ import { useQuery } from "urql";
 import { ROLE_NAME } from "@gc-digital-talent/auth";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
-import { sortAlphaBy } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import {
   Pending,
   NotFound,
@@ -38,37 +38,53 @@ export const ViewSkillFamily_Fragment = graphql(/* GraphQL */ `
     name {
       en
       fr
+      localized
     }
     description {
       en
       fr
     }
-    skills {
-      id
-      key
-      name {
-        en
-        fr
-      }
+  }
+`);
+
+// query skills separately - adding a skills property to SkillFamily opens a circular relationship that can be exploited
+export const ViewSkillFamilySkills_Fragment = graphql(/* GraphQL */ `
+  fragment ViewSkillFamilySkill on Skill {
+    id
+    key
+    name {
+      localized
     }
   }
 `);
 
 interface ViewSkillFamilyProps {
-  query: FragmentType<typeof ViewSkillFamily_Fragment>;
+  skillFamilyQuery: FragmentType<typeof ViewSkillFamily_Fragment>;
+  skillsQuery: FragmentType<typeof ViewSkillFamilySkills_Fragment>[];
 }
 
-export const ViewSkillFamily = ({ query }: ViewSkillFamilyProps) => {
+export const ViewSkillFamily = ({
+  skillFamilyQuery,
+  skillsQuery,
+}: ViewSkillFamilyProps) => {
   const intl = useIntl();
   const paths = useRoutes();
-  const skillFamily = getFragment(ViewSkillFamily_Fragment, query);
+  const skillFamily = getFragment(ViewSkillFamily_Fragment, skillFamilyQuery);
+  const skills = getFragment(ViewSkillFamilySkills_Fragment, skillsQuery);
 
-  const pageTitle = getLocalizedName(skillFamily.name, intl);
+  const pageTitle =
+    skillFamily.name?.localized ??
+    intl.formatMessage(commonMessages.notAvailable);
   const subTitle = intl.formatMessage(messages.skillFamilyInfo);
 
   const skillObjectsLocalized: { id: string; name: string }[] | undefined =
-    skillFamily.skills?.map((skill) => {
-      return { id: skill.id, name: getLocalizedName(skill.name, intl) };
+    skills?.map((skill) => {
+      return {
+        id: skill.id,
+        name:
+          skill.name.localized ??
+          intl.formatMessage(commonMessages.notAvailable),
+      };
     });
   const skillObjectsLocalizedSorted = skillObjectsLocalized
     ? skillObjectsLocalized.sort(sortAlphaBy((skill) => skill.name))
@@ -191,6 +207,9 @@ const ViewSkillFamily_Query = graphql(/* GraphQL */ `
     skillFamily(id: $id) {
       ...ViewSkillFamily
     }
+    skills(familyIds: [$id]) {
+      ...ViewSkillFamilySkill
+    }
   }
 `);
 
@@ -204,8 +223,11 @@ const ViewSkillFamilyPage = () => {
 
   return (
     <Pending fetching={fetching} error={error}>
-      {data?.skillFamily ? (
-        <ViewSkillFamily query={data.skillFamily} />
+      {data?.skillFamily && data.skills ? (
+        <ViewSkillFamily
+          skillFamilyQuery={data.skillFamily}
+          skillsQuery={unpackMaybes(data.skills)}
+        />
       ) : (
         <NotFound headingMessage={intl.formatMessage(commonMessages.notFound)}>
           <p>

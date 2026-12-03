@@ -24,7 +24,6 @@ import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
   errorMessages,
   commonMessages,
-  getLocalizedName,
   formMessages,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
@@ -54,12 +53,19 @@ interface FormValues {
   skills: string[];
 }
 
-export const UpdateSkillFamilySkill_Fragment = graphql(/* GraphQL */ `
-  fragment UpdateSkillFamilySkill on Skill {
+export const UpdateSkillFamilySkillPicker_Fragment = graphql(/* GraphQL */ `
+  fragment UpdateSkillFamilySkillPicker on Skill {
     id
     name {
       localized
     }
+  }
+`);
+
+// query skills separately - adding a skills property to SkillFamily opens a circular relationship that can be exploited
+export const UpdateSkillFamilySkillIdOnly_Fragment = graphql(/* GraphQL */ `
+  fragment UpdateSkillFamilySkillIdOnly on Skill {
+    id
   }
 `);
 
@@ -70,25 +76,11 @@ export const UpdateSkillFamily_Fragment = graphql(/* GraphQL */ `
     name {
       en
       fr
+      localized
     }
     description {
       en
       fr
-    }
-    skills {
-      id
-      key
-      category {
-        value
-        label {
-          en
-          fr
-        }
-      }
-      name {
-        en
-        fr
-      }
     }
   }
 `);
@@ -108,22 +100,33 @@ const UpdateSkillFamily_Mutation = graphql(/* GraphQL */ `
 
 interface UpdateSkillFamilyProps {
   skillFamilyQuery: FragmentType<typeof UpdateSkillFamily_Fragment>;
-  skillsQuery: FragmentType<typeof UpdateSkillFamilySkill_Fragment>[];
+  allSkillsQuery: FragmentType<typeof UpdateSkillFamilySkillPicker_Fragment>[];
+  skillsAlreadyInFamilyQuery: FragmentType<
+    typeof UpdateSkillFamilySkillIdOnly_Fragment
+  >[];
 }
 
 export const UpdateSkillFamily = ({
   skillFamilyQuery,
-  skillsQuery,
+  allSkillsQuery,
+  skillsAlreadyInFamilyQuery,
 }: UpdateSkillFamilyProps) => {
   const intl = useIntl();
   const navigate = useNavigate();
   const paths = useRoutes();
   const skillFamily = getFragment(UpdateSkillFamily_Fragment, skillFamilyQuery);
-  const skills = getFragment(UpdateSkillFamilySkill_Fragment, skillsQuery);
+  const allSkills = getFragment(
+    UpdateSkillFamilySkillPicker_Fragment,
+    allSkillsQuery,
+  );
+  const skillsAlreadyInFamily = getFragment(
+    UpdateSkillFamilySkillIdOnly_Fragment,
+    skillsAlreadyInFamilyQuery,
+  );
 
   const dataToFormValues = (data: UpdateSkillFamilyFragment): FormValues => ({
     ...data,
-    skills: unpackIds(data?.skills),
+    skills: unpackIds(skillsAlreadyInFamily),
   });
 
   const formValuesToSubmitData = (
@@ -161,7 +164,9 @@ export const UpdateSkillFamily = ({
         url: paths.skillFamilyTable(),
       },
       {
-        label: getLocalizedName(skillFamily.name, intl),
+        label:
+          skillFamily.name?.localized ??
+          intl.formatMessage(commonMessages.notAvailable),
         url: paths.skillFamilyView(skillFamily.id),
       },
       {
@@ -218,7 +223,7 @@ export const UpdateSkillFamily = ({
       .catch(handleError);
   };
 
-  const skillOptions = [...skills]
+  const skillOptions = [...allSkills]
     .sort(sortAlphaBy((skill) => skill.name?.localized))
     .map(({ id, name }) => ({
       value: id,
@@ -331,8 +336,12 @@ interface RouteParams extends Record<string, string> {
 
 const UpdateSkillFamilyData_Query = graphql(/* GraphQL */ `
   query SkillFamilySkillsData($id: UUID!) {
-    skills {
-      ...UpdateSkillFamilySkill
+    allSkills: skills {
+      ...UpdateSkillFamilySkillPicker
+    }
+
+    skillsAlreadyInFamily: skills(familyIds: [$id]) {
+      ...UpdateSkillFamilySkillIdOnly
     }
 
     skillFamily(id: $id) {
@@ -354,7 +363,8 @@ const UpdateSkillFamilyPage = () => {
       {data?.skillFamily ? (
         <UpdateSkillFamily
           skillFamilyQuery={data.skillFamily}
-          skillsQuery={unpackMaybes(data.skills)}
+          allSkillsQuery={unpackMaybes(data.allSkills)}
+          skillsAlreadyInFamilyQuery={unpackMaybes(data.skillsAlreadyInFamily)}
         />
       ) : (
         <NotFound headingMessage={intl.formatMessage(commonMessages.notFound)}>
