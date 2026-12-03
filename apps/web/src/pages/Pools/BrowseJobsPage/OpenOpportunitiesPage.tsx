@@ -24,9 +24,6 @@ import OpportunityResults from "./components/OpportunityResults/OpportunityResul
 import ResultsBar from "./components/ResultsBar/ResultsBar";
 import useBrowseJobsSearchParams from "./useBrowseJobsSearchParams";
 
-// features in progress
-const featureManageAlertButtons = true;
-
 const PAGE_SIZE = 20;
 
 const OpenOpportunitiesPage_Query = graphql(/* GraphQL */ `
@@ -139,10 +136,7 @@ export const OpenOpportunitiesPage = () => {
       <Pending fetching={fetching} error={error}>
         {data ? (
           <div className="flex flex-col gap-6 xs:flex-row">
-            <FilterBar
-              featureManageAlertButtons={featureManageAlertButtons}
-              optionsFragment={data}
-            />
+            <FilterBar optionsFragment={data} />
             <div className="flex w-full flex-col">
               <ResultsBar
                 fetching={fetching}
