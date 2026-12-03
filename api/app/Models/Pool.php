@@ -108,6 +108,7 @@ class Pool extends Model
         'position_duration' => 'array',
         'indeterminate_staffing_type' => 'array',
         'specific_staffing_type' => 'array',
+        'additional_information' => LocalizedString::class,
     ];
 
     /**
