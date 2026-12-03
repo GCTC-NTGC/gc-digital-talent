@@ -795,6 +795,7 @@ type Department implements HasRoleAssignments {
   isCentralAgency: Boolean @rename(attribute: "is_central_agency")
   isScience: Boolean @rename(attribute: "is_science")
   isRegulatory: Boolean @rename(attribute: "is_regulatory")
+  areaOfSelection: LocalizedString @rename(attribute: "area_of_selection")
   pools: [Pool]
     @hasMany(scopes: ["authorizedToView"])
     @canResolved(ability: "view")
@@ -2512,6 +2513,7 @@ input CreateDepartmentInput {
   isCentralAgency: Boolean! @rename(attribute: "is_central_agency")
   isScience: Boolean! @rename(attribute: "is_science")
   isRegulatory: Boolean! @rename(attribute: "is_regulatory")
+  areaOfSelection: LocalizedStringInput! @rename(attribute: "area_of_selection")
 }
 
 input UpdateDepartmentInput {
@@ -2524,6 +2526,7 @@ input UpdateDepartmentInput {
   isCentralAgency: Boolean @rename(attribute: "is_central_agency")
   isScience: Boolean @rename(attribute: "is_science")
   isRegulatory: Boolean @rename(attribute: "is_regulatory")
+  areaOfSelection: LocalizedStringInput @rename(attribute: "area_of_selection")
 }
 
 input DepartmentBelongsTo {
