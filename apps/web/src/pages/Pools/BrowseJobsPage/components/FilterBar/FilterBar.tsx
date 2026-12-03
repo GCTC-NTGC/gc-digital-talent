@@ -7,6 +7,7 @@ import { FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { twMerge } from "tailwind-merge";
 
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import { Input } from "@gc-digital-talent/forms";
 import {
   getFragment,
@@ -85,17 +86,12 @@ interface SearchByKeywordForm {
 }
 
 interface FilterBarProps extends ComponentPropsWithoutRef<"div"> {
-  featureManageAlertButtons: boolean;
   optionsFragment: FragmentType<typeof Options_Fragment>;
 }
 
-const FilterBar = ({
-  featureManageAlertButtons,
-  optionsFragment,
-  className,
-  ...rest
-}: FilterBarProps) => {
+const FilterBar = ({ optionsFragment, className, ...rest }: FilterBarProps) => {
   const intl = useIntl();
+  const featureFlags = useFeatureFlags();
   const options = getFragment(Options_Fragment, optionsFragment);
 
   const poolAreaOfSelectionLabels = new Map(
@@ -321,7 +317,7 @@ const FilterBar = ({
             <FilterChips filters={advancedFilters} />
           </div>
         </div>
-        {featureManageAlertButtons ? (
+        {featureFlags.jobAlerts2 ? (
           <>
             <Card.Separator className="my-6" />
             <Button mode="inline" icon={BellAlertIcon}>
@@ -334,7 +330,7 @@ const FilterBar = ({
           </>
         ) : null}
       </Card>
-      {featureManageAlertButtons ? (
+      {featureFlags.jobAlerts2 ? (
         <Card space="md">
           <Button mode="inline" icon={Cog8ToothIcon} counter={1}>
             {intl.formatMessage({

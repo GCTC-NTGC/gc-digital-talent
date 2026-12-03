@@ -44,6 +44,7 @@ export const getFeatureFlags = () => ({
   disableClMigration: checkFeatureFlag("FEATURE_DISABLE_CL_MIGRATION"),
   careerExperience: checkFeatureFlag("FEATURE_CAREER_EXPERIENCE"),
   jobAlerts: checkFeatureFlag("FEATURE_JOB_ALERTS"),
+  jobAlerts2: checkFeatureFlag("FEATURE_JOB_ALERTS_2"),
   jobPosterPolicyCompliance: checkFeatureFlag(
     "FEATURE_JOB_POSTER_POLICY_COMPLIANCE",
   ),
