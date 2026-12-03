@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Notifications\Concerns;
+namespace App\Traits;
 
 use App\Enums\NotificationFamily;
 use App\Models\User;
