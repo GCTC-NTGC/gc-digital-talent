@@ -73,7 +73,7 @@
   },
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
-    "@formatjs/cli": "^6.18.2",
+    "@formatjs/cli": "^6.23.1",
     "@gc-digital-talent/fake-data": "workspace:*",
     "@gc-digital-talent/helpers": "workspace:*",
     "@gc-digital-talent/storybook-helpers": "workspace:*",
