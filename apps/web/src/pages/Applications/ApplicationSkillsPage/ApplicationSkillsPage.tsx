@@ -212,8 +212,8 @@ export const ApplicationSkills = ({
         {intl.formatMessage(
           {
             defaultMessage:
-              "Now let's link your experiences to the skills that are critical for this role. This is the most important step in the application process. To add or change an experience in your career timeline, go back to <careerTimelineLink>Review your career timeline</careerTimelineLink>.",
-            id: "6EzUZV",
+              "Now let's link your experiences to the skills that are critical for this role. This is the most important step in the application process. To add or change an experience, save your work and <careerTimelineLink>go back to the Career experience step</careerTimelineLink>.",
+            id: "HV76mw",
             description:
               "Lead in paragraph for adding experiences to a users skills",
           },
@@ -238,8 +238,8 @@ export const ApplicationSkills = ({
           <p>
             {intl.formatMessage({
               defaultMessage:
-                "Please ensure that you provide <strong>at least 1 career timeline experience</strong> for each required skill, along with a concise description of why that experience highlights your abilities in that skill.",
-              id: "N5qMql",
+                "Please ensure that you provide <strong>at least 1 career experience</strong> for each required skill, along with a concise description of why that experience highlights your abilities in that skill.",
+              id: "9TSIW3",
               description: "Instructions on requiring information for skills",
             })}
           </p>

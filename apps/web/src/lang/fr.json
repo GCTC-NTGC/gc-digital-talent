@@ -2062,10 +2062,6 @@
     "defaultMessage": "Bulletin d'information",
     "description": "Card title, newsletter"
   },
-  "6EzUZV": {
-    "defaultMessage": "Faisons maintenant le lien entre vos expériences et les compétences essentielles pour ce poste. Il s’agit de l’étape la plus importante du processus de candidature. Pour ajouter ou modifier une expérience dans votre parcours professionnel, revenez à la section <careerTimelineLink>Passez en revue votre parcours professionnel</careerTimelineLink>.",
-    "description": "Lead in paragraph for adding experiences to a users skills"
-  },
   "6Fbigo": {
     "defaultMessage": "Erreur : impossible de mettre à jour les notes",
     "description": "Error message when updating notes fails"
@@ -6290,10 +6286,6 @@
   "N5NC2F": {
     "defaultMessage": "Ce perfectionnement professionnel ne sera plus présenté aux personnes qui rejoignent votre collectivité",
     "description": "First list item in warning message before removing a professionalization"
-  },
-  "N5qMql": {
-    "defaultMessage": "Veillez à fournir <strong>au moins une expérience de parcours professionnel</strong> pour chaque compétence requise, ainsi qu’une description concise des raisons pour lesquelles cette expérience met en évidence vos capacités dans cette compétence.",
-    "description": "Instructions on requiring information for skills"
   },
   "N5swJ7": {
     "defaultMessage": "Nominateur ou nominatrice",
