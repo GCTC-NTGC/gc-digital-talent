@@ -1255,7 +1255,7 @@ type Pool implements HasRoleAssignments {
   selectionScope: LocalizedSelectionScope
   areaOfSelectionScope: LocalizedAreaOfSelectionScope
   areaOfSelectionExclusionReason: LocalizedAreaOfSelectionExclusionReason
-  areOfSelectionCriteria: LocalizedAreaOfSelectionCriteria
+  areaOfSelectionCriteria: LocalizedAreaOfSelectionCriteria
   includesSlidingArea: Boolean
   customAreaOfSelection: LocalizedString
   positionDuration: [LocalizedPositionDuration!]
@@ -1268,7 +1268,7 @@ type Pool implements HasRoleAssignments {
   numberOfPositions: Int
   exceedsLocationLimit: Boolean
   territoryAgreements: [LocalizedTerritoryAgreements!]
-  officePresence: [LocalizedFlexibleWorkLocation!]
+  officePresence: [LocalizedOfficePresence!]
   locations: [Location!]
   mainOffice: [Location!]
   archives(type: JobPosterArchiveType): [JobPosterArchive!]
@@ -3199,7 +3199,7 @@ input UpdateProcessAreaOfSelectionInput {
   selectionScope: SelectionScope
   areaOfSelectionScope: AreaOfSelectionScope
   areaOfSelectionExclusionReason: AreaOfSelectionExclusionReason
-  areOfSelectionCriteria: AreaOfSelectionCriteria
+  areaOfSelectionCriteria: AreaOfSelectionCriteria
   includesSlidingArea: Boolean
   customAreaOfSelection: LocalizedStringInput
   positionDuration: [PositionDuration!]
@@ -3215,7 +3215,7 @@ input UpdateProcessCoreRequirementsInput {
   numberOfPositions: Int
   exceedsLocationLimit: Boolean
   territoryAgreements: [TerritoryAgreements]
-  officePresence: [FlexibleWorkLocation!]
+  officePresence: [OfficePresence!]
   locations: LocationBelongsToManyWithPivot
 }
 

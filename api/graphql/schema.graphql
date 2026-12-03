@@ -573,7 +573,7 @@ type Pool implements HasRoleAssignments {
   exceedsLocationLimit: Boolean @rename(attribute: "exceeds_location_limit")
   territoryAgreements: [LocalizedTerritoryAgreements!]
     @rename(attribute: "territory_agreements")
-  officePresence: [LocalizedFlexibleWorkLocation!]
+  officePresence: [LocalizedOfficePresence!]
     @rename(attribute: "office_presence")
   locations: [Location!] @belongsToMany
   mainOffice: [Location!] @belongsToMany
@@ -3230,7 +3230,7 @@ input UpdateProcessCoreRequirementsInput @validator {
   exceedsLocationLimit: Boolean @rename(attribute: "exceeds_location_limit")
   territoryAgreements: [TerritoryAgreements]
     @rename(attribute: "territory_agreements")
-  officePresence: [FlexibleWorkLocation!] @rename(attribute: "office_presence")
+  officePresence: [OfficePresence!] @rename(attribute: "office_presence")
   locations: LocationBelongsToManyWithPivot
 }
 
