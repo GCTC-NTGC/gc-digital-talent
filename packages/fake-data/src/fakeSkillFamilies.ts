@@ -10,7 +10,13 @@ import toLocalizedString from "./fakeLocalizedString";
 import staticSkillFamilies from "./skillFamilies.json" with { type: "json" };
 
 export const getStaticSkillFamilies = (): SkillFamily[] =>
-  staticSkillFamilies.data.skillFamilies as SkillFamily[];
+  staticSkillFamilies.data.skillFamilies.map((family) => ({
+    __typename: "SkillFamily" as const,
+    id: family.id,
+    key: family.key,
+    name: toLocalizedString(family.name),
+    description: toLocalizedString(family.description),
+  }));
 
 const generateSkillFamily = (
   skills: Skill[],

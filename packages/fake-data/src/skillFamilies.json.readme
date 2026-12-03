@@ -5,13 +5,6 @@ query SkillFamilies {
     key
     name { en fr }
     description { en fr }
-    skills {
-      id
-      key
-      name { en fr }
-      description { en fr }
-      keywords { en fr }
-    }
   }
 }
 
