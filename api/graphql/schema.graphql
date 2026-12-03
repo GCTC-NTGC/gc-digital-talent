@@ -4243,6 +4243,9 @@ type Mutation {
     enabledInAppNotifications: [NotificationFamily]
     enabledWorkEmailNotifications: [NotificationFamily]
   ): User @guard @validator
+  # Unauthenticated: the signature from an unsubscribe link authorizes it. Returns only a Boolean so no user data is exposed.
+  unsubscribeFromAllEmailNotifications(userId: UUID!, signature: String!): Boolean
+    @throttle(name: "graphql")
 
   # Job alert mutations
   createJobAlert(jobAlert: CreateJobAlertInput! @spread): JobAlert
