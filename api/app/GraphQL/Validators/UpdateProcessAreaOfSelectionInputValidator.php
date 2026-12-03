@@ -23,8 +23,10 @@ class UpdateProcessAreaOfSelectionInputValidator extends Validator
     {
         $exception = AreaOfSelectionScope::EXCEPTION->name;
         $custom = AreaOfSelectionScope::CUSTOM->name;
-        $indeterminate = PositionDuration::INDETERMINATE->name;
-        $specific = PositionDuration::SPECIFIC->name;
+
+        $positionDuration = $this->arg('positionDuration') ?? [];
+        $isPermanent = in_array(PositionDuration::PERMANENT->name, $positionDuration);
+        $isTemporary = in_array(PositionDuration::TEMPORARY->name, $positionDuration);
 
         return [
             'selectionScope' => [
@@ -36,15 +38,18 @@ class UpdateProcessAreaOfSelectionInputValidator extends Validator
                 Rule::in(array_column(AreaOfSelectionScope::cases(), 'name')),
             ],
             'areaOfSelectionExclusionReason' => [
+                'nullable',
                 'required_if:areaOfSelectionScope,'.$exception,
                 Rule::in(array_column(AreaOfSelectionExclusionReason::cases(), 'name')),
             ],
             'areOfSelectionCriteria' => [
+                'nullable',
                 'required_if:areaOfSelectionScope,'.$exception.','.$custom,
                 Rule::in(array_column(AreaOfSelectionCriteria::cases(), 'name')),
             ],
-            'includesSlidingArea' => ['boolean'],
+            'includesSlidingArea' => ['nullable', 'boolean'],
             'customAreaOfSelection' => [
+                'nullable',
                 'required_if:areaOfSelectionScope,'.$exception.','.$custom,
                 'array',
             ],
@@ -52,23 +57,39 @@ class UpdateProcessAreaOfSelectionInputValidator extends Validator
             'customAreaOfSelection.fr' => ['required_with:customAreaOfSelection.en', 'string', 'nullable'],
             'positionDuration' => [
                 'required',
+                'array',
+            ],
+            'positionDuration.*' => [
+                'distinct',
                 Rule::in(array_column(PositionDuration::cases(), 'name')),
             ],
             'indeterminateType' => [
-                'required_if:positionDuration,'.$indeterminate,
+                'nullable',
+                Rule::requiredIf($isPermanent),
+                'array',
+            ],
+            'indeterminateType.*' => [
+                'distinct',
                 Rule::in(array_column(IndeterminateType::cases(), 'name')),
             ],
             'specificStaffingType' => [
-                'required_if:positionDuration,'.$specific,
+                'nullable',
+                Rule::requiredIf($isTemporary),
+                'array',
+            ],
+            'specificStaffingType.*' => [
+                'distinct',
                 Rule::in(array_column(SpecificStaffingType::cases(), 'name')),
             ],
             'employmentLengthYears' => [
-                'required_if:positionDuration,'.$specific,
+                'nullable',
+                Rule::requiredIf($isTemporary),
                 'integer',
                 'min:0',
             ],
             'employmentLengthMonths' => [
-                'required_if:positionDuration,'.$specific,
+                'nullable',
+                Rule::requiredIf($isTemporary),
                 'integer',
                 'between:0,12',
             ],
