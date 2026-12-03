@@ -6,11 +6,15 @@ use App\Builders\PoolBuilder;
 use App\Casts\LocalizedString;
 use App\Enums\ActivityEvent;
 use App\Enums\ActivityLog;
+use App\Enums\AreaOfSelectionScope;
 use App\Enums\AssessmentStepType;
 use App\Enums\JobPosterArchiveType;
 use App\Enums\PoolLanguage;
 use App\Enums\PoolSkillType;
 use App\Enums\PoolStatus;
+use App\Enums\PositionDuration;
+use App\Enums\ProcessIntent;
+use App\Enums\ProvinceOrTerritory;
 use App\Enums\SkillCategory;
 use App\GraphQL\Validators\AssessmentPlanIsCompleteValidator;
 use App\Observers\PoolObserver;
@@ -163,6 +167,24 @@ class Pool extends Model
             'special_note',
             'about_us',
             'what_to_expect_admission',
+            'additional_information',
+        ],
+    ];
+
+    /** Only required while the job poster policy compliance feature is on */
+    protected $policyComplianceRequirements = [
+        'fields' => [
+            'selection_scope',
+            'area_of_selection_scope',
+            'position_duration',
+            'process_intent',
+            'office_presence',
+        ],
+
+        'booleans' => [],
+
+        'bilingual' => [
+            'custom_area_of_selection',
         ],
     ];
 
@@ -603,12 +625,35 @@ class Pool extends Model
             && $this->hasCompleteBilingualFields()
             && $this->hasEssentialSkills()
             && $this->hasPoolSkillLevels()
-            && $this->hasRequiredLocation();
+            && $this->hasRequiredLocation()
+            && $this->hasAreaOfSelectionDetails()
+            && $this->hasStaffingTypeDetails()
+            && $this->hasNumberOfPositions()
+            && $this->hasTerritoryAgreements()
+            && $this->hasRequiredMainOffice();
+    }
+
+    /**
+     * Get the fields of one completeness group
+     *
+     * Delete this method and merge $policyComplianceRequirements into
+     * $completenessRequirements once the feature is on everywhere.
+     */
+    protected function completenessGroup(string $group): array
+    {
+        if (! config('feature.job_poster_policy_compliance')) {
+            return $this->completenessRequirements[$group];
+        }
+
+        return array_merge(
+            $this->completenessRequirements[$group],
+            $this->policyComplianceRequirements[$group]
+        );
     }
 
     protected function hasAllRequiredFields(): bool
     {
-        foreach ($this->completenessRequirements['fields'] as $field) {
+        foreach ($this->completenessGroup('fields') as $field) {
             if (blank($this->{$field})) {
                 return false;
             }
@@ -619,7 +664,7 @@ class Pool extends Model
 
     protected function hasAllRequiredBooleans(): bool
     {
-        foreach ($this->completenessRequirements['booleans'] as $field) {
+        foreach ($this->completenessGroup('booleans') as $field) {
             if (! array_key_exists($field, $this->attributes)) {
                 return false;
             }
@@ -630,7 +675,7 @@ class Pool extends Model
 
     protected function hasCompleteBilingualFields(): bool
     {
-        foreach ($this->completenessRequirements['bilingual'] as $field) {
+        foreach ($this->completenessGroup('bilingual') as $field) {
             $value = $this->{$field};
 
             if (! is_array($value)) {
@@ -663,6 +708,72 @@ class Pool extends Model
     protected function hasRequiredLocation(): bool
     {
         return $this->is_remote || filled($this->advertisement_location);
+    }
+
+    protected function hasAreaOfSelectionDetails(): bool
+    {
+        $scope = $this->area_of_selection_scope;
+
+        if (! in_array($scope, [AreaOfSelectionScope::EXCEPTION->name, AreaOfSelectionScope::CUSTOM->name])) {
+            return true;
+        }
+
+        if ($scope === AreaOfSelectionScope::EXCEPTION->name && blank($this->area_of_selection_exclusion_reason)) {
+            return false;
+        }
+
+        return filled($this->area_of_selection_criteria)
+            && filled($this->custom_area_of_selection['en'] ?? null)
+            && filled($this->custom_area_of_selection['fr'] ?? null);
+    }
+
+    protected function hasStaffingTypeDetails(): bool
+    {
+        $positionDuration = $this->position_duration ?? [];
+
+        if (
+            in_array(PositionDuration::PERMANENT->name, $positionDuration)
+            && blank($this->indeterminate_staffing_type)
+        ) {
+            return false;
+        }
+
+        if (! in_array(PositionDuration::TEMPORARY->name, $positionDuration)) {
+            return true;
+        }
+
+        return filled($this->specific_staffing_type)
+            && filled($this->employment_length_years)
+            && filled($this->employment_length_months);
+    }
+
+    protected function hasNumberOfPositions(): bool
+    {
+        return $this->process_intent !== ProcessIntent::SPECIFIC_POSITIONS->name
+            || filled($this->number_of_positions);
+    }
+
+    protected function hasTerritoryAgreements(): bool
+    {
+        $hasTerritoryLocation = $this->locations->contains(
+            fn ($location) => in_array($location->province_territory, ProvinceOrTerritory::territoryAgreements())
+        );
+
+        return ! $hasTerritoryLocation || filled($this->territory_agreements);
+    }
+
+    protected function hasRequiredMainOffice(): bool
+    {
+        $intentsRequiringMainOffice = [
+            ProcessIntent::SPECIFIC_POSITIONS->name,
+            ProcessIntent::ANTICIPATORY->name,
+        ];
+
+        if (! in_array($this->process_intent, $intentsRequiringMainOffice)) {
+            return true;
+        }
+
+        return $this->mainOffice->isNotEmpty();
     }
 
     protected function hasArchive(JobPosterArchiveType $type): bool
