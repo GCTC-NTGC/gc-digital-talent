@@ -66,6 +66,7 @@ export type SectionKey =
   | "yourImpact"
   | "workTasks"
   | "aboutUs"
+  | "additionalInformation"
   | "commonQuestions"
   | "whatToExpect"
   | "whatToExpectAdmission"
