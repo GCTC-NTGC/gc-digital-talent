@@ -2,19 +2,18 @@
 
 namespace App\GraphQL\BatchLoaders;
 
-use App\Models\TalentRequestTrackedUser;
 use App\Models\User;
 use GraphQL\Deferred;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Batches per-source match lookups for a page of tracked users into one query per source.
- * All tracked users passed to one instance must belong to the same talent request.
+ * Batches per-source match lookups for a page of users into one query per source.
+ * All users passed to one instance must share the same filters.
  */
 final class MatchingSourcesBatchLoader
 {
-    /** @var array<string, true> keyed by the tracked user's user_id */
+    /** @var array<string, true> keyed by user id */
     protected array $userIds = [];
 
     /** @var array<string, Collection<int, Model>> keyed by user_id */
@@ -33,9 +32,8 @@ final class MatchingSourcesBatchLoader
         protected string $matchMethod = 'whereMatchesTalentRequest',
     ) {}
 
-    public function load(TalentRequestTrackedUser $trackedUser): Deferred
+    public function load(string $userId): Deferred
     {
-        $userId = $trackedUser->user_id;
         $this->userIds[$userId] = true;
 
         return new Deferred(function () use ($userId) {
