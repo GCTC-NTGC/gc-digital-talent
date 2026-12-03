@@ -3,8 +3,8 @@ import { FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useQuery } from "urql";
 
-import type { SkillPickerDialogQuery } from "@gc-digital-talent/graphql";
-import { graphql } from "@gc-digital-talent/graphql";
+import type { FragmentType } from "@gc-digital-talent/graphql";
+import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
 import { Button, Dialog, Pending } from "@gc-digital-talent/ui";
@@ -12,22 +12,26 @@ import { Button, Dialog, Pending } from "@gc-digital-talent/ui";
 import SkillBrowser from "~/components/SkillBrowser/SkillBrowser";
 import talentRequestMessages from "~/messages/talentRequestMessages";
 
-const SkillPickerDialog_Query = graphql(/* GraphQL */ `
-  query SkillPickerDialog {
-    skills {
-      id
-      name {
-        localized
-      }
-      description {
-        localized
-      }
-      ...SkillBrowser
+const SkillPickerForm_Fragment = graphql(/* GraphQL */ `
+  fragment SkillPickerForm on Skill {
+    id
+    name {
+      localized
     }
+    description {
+      localized
+    }
+    ...SkillBrowser
   }
 `);
 
-type SkillPickerSkill = NonNullable<SkillPickerDialogQuery["skills"][number]>;
+const SkillPickerDialog_Query = graphql(/* GraphQL */ `
+  query SkillPickerDialog {
+    skills {
+      ...SkillPickerForm
+    }
+  }
+`);
 
 export type SkillNames = Record<string, string>;
 
@@ -36,17 +40,18 @@ interface DialogFormValues {
 }
 
 interface SkillPickerFormProps {
-  skills: SkillPickerSkill[];
+  query: FragmentType<typeof SkillPickerForm_Fragment>[];
   initialSkills: string[];
   onSave: (ids: string[], names: SkillNames) => void;
 }
 
 const SkillPickerForm = ({
-  skills,
+  query,
   initialSkills,
   onSave,
 }: SkillPickerFormProps) => {
   const intl = useIntl();
+  const skills = getFragment(SkillPickerForm_Fragment, query);
   const notAvailable = intl.formatMessage(commonMessages.notAvailable);
   const methods = useForm<DialogFormValues>({
     defaultValues: { skills: initialSkills },
@@ -158,7 +163,7 @@ const SkillPickerDialog = ({
         <Dialog.Body>
           <Pending fetching={fetching} error={error} inline>
             <SkillPickerForm
-              skills={skills}
+              query={skills}
               initialSkills={selectedSkills}
               onSave={handleSave}
             />
