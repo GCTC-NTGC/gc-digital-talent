@@ -70,7 +70,7 @@ class TalentRequestPolicy
      */
     public function create(?User $user)
     {
-        return $user->isAbleTo('create-any-talentRequest');
+        return $user?->isAbleTo('create-any-talentRequest');
     }
 
     /**
