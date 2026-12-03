@@ -65,13 +65,12 @@ class TalentRequestPolicy
 
     /**
      * Determine whether the user can create models.
-     * Note: This action is possible for everyone, including anonymous users
      *
      * @return Response|bool
      */
     public function create(?User $user)
     {
-        return true;
+        return $user->isAbleTo('create-any-talentRequest');
     }
 
     /**
