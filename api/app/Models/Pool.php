@@ -63,6 +63,16 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property ?string $area_of_selection
  * @property array $selection_limitations
  * @property bool $is_remote
+ * @property ?string $area_of_selection_scope
+ * @property ?string $area_of_selection_criteria
+ * @property ?string $area_of_selection_exclusion_reason
+ * @property ?array $indeterminate_staffing_type
+ * @property ?array $specific_staffing_type
+ * @property ?int $employment_length_years
+ * @property ?int $employment_length_months
+ * @property ?int $number_of_positions
+ * @property ?array $territory_agreements
+ * @property ?string $process_intent
  * @property \Illuminate\Support\Carbon $created_at
  * @property ?\Illuminate\Support\Carbon $updated_at
  * @property ?\Illuminate\Support\Carbon $closing_date
