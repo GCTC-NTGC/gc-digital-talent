@@ -3,8 +3,8 @@
 namespace Tests\Feature;
 
 use App\Enums\ErrorCode;
-use App\Enums\FlexibleWorkLocation;
 use App\Enums\NumberOfPositions;
+use App\Enums\OfficePresence;
 use App\Enums\ProcessIntent;
 use App\Enums\ProvinceOrTerritory;
 use App\Enums\TerritoryAgreements;
@@ -74,7 +74,7 @@ class PoolCoreRequirementsTest extends TestCase
     {
         return array_merge([
             'processIntent' => ProcessIntent::POOL_CANDIDATES->name,
-            'officePresence' => [FlexibleWorkLocation::HYBRID->name],
+            'officePresence' => [OfficePresence::HYBRID->name],
         ], $overrides);
     }
 
@@ -98,8 +98,8 @@ class PoolCoreRequirementsTest extends TestCase
             'exceedsLocationLimit' => true,
             'territoryAgreements' => [TerritoryAgreements::NUNAVUT->name],
             'officePresence' => [
-                FlexibleWorkLocation::ONSITE->name,
-                FlexibleWorkLocation::HYBRID->name,
+                OfficePresence::ON_SITE->name,
+                OfficePresence::HYBRID->name,
             ],
             'locations' => [
                 'sync' => [['id' => $mainOffice->id, 'isMainOffice' => true]],
@@ -116,8 +116,8 @@ class PoolCoreRequirementsTest extends TestCase
                         'exceedsLocationLimit' => true,
                         'territoryAgreements' => [['value' => TerritoryAgreements::NUNAVUT->name]],
                         'officePresence' => [
-                            ['value' => FlexibleWorkLocation::ONSITE->name],
-                            ['value' => FlexibleWorkLocation::HYBRID->name],
+                            ['value' => OfficePresence::ON_SITE->name],
+                            ['value' => OfficePresence::HYBRID->name],
                         ],
                         'locations' => [['id' => $mainOffice->id]],
                         'mainOffice' => [['id' => $mainOffice->id]],
