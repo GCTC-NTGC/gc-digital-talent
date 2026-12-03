@@ -2,8 +2,8 @@
 
 namespace App\GraphQL\Validators;
 
-use App\Enums\FlexibleWorkLocation;
 use App\Enums\NumberOfPositions;
+use App\Enums\OfficePresence;
 use App\Enums\ProcessIntent;
 use App\Enums\ProvinceOrTerritory;
 use App\Enums\TerritoryAgreements;
@@ -64,7 +64,7 @@ class UpdateProcessCoreRequirementsInputValidator extends Validator
             ],
             'officePresence.*' => [
                 'distinct',
-                Rule::in(array_column(FlexibleWorkLocation::cases(), 'name')),
+                Rule::in(array_column(OfficePresence::cases(), 'name')),
             ],
             'locations.sync' => [
                 'nullable',
