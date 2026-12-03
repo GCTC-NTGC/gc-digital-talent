@@ -24,7 +24,7 @@
   },
   "devDependencies": {
     "@gc-digital-talent/vitest-helpers": "workspace:*",
-    "@types/lodash": "^4.17.27",
+    "@types/lodash": "^4.17.28",
     "@types/react": "^19.3.0",
     "tsconfig": "workspace:*",
     "vitest": "^5.0.5"
