@@ -1,7 +1,7 @@
+import AcademicCapIcon from "@heroicons/react/24/outline/AcademicCapIcon";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
-import AcademicCapIcon from "@heroicons/react/24/outline/AcademicCapIcon";
 
 import { allModes } from "@gc-digital-talent/storybook-helpers";
 
