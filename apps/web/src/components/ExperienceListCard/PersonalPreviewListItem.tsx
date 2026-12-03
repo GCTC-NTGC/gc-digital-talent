@@ -33,6 +33,8 @@ const PersonalPreviewListItem = ({
   listLength,
   editPath,
   showEdit,
+  headingAs,
+  renderAction,
 }: ExperienceItemProps<
   FragmentType<typeof PersonalExperienceItem_Fragment>
 >) => {
@@ -68,20 +70,25 @@ const PersonalPreviewListItem = ({
         },
       ]}
       action={
-        <PersonalExperienceDialog
-          experienceQuery={experience}
-          trigger={
-            <PreviewList.Button
-              label={intl.formatMessage(experienceMessages.showDetails, {
-                experienceName: title,
-              })}
-            />
-          }
-          editPath={editPath}
-          showEdit={showEdit}
-        />
+        renderAction ? (
+          renderAction(title)
+        ) : (
+          <PersonalExperienceDialog
+            experienceQuery={experience}
+            trigger={
+              <PreviewList.Button
+                label={intl.formatMessage(experienceMessages.showDetails, {
+                  experienceName: title,
+                })}
+              />
+            }
+            editPath={editPath}
+            showEdit={showEdit}
+          />
+        )
       }
       mode="experience"
+      headingAs={headingAs}
       index={index}
       groupLength={listLength}
     >
