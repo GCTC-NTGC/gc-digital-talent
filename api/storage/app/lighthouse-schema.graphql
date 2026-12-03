@@ -512,7 +512,7 @@ type Query {
   skillFamily(id: UUID!): SkillFamily
   skillFamilies: [SkillFamily]!
   skill(id: UUID!): Skill
-  skills(families: [String!]): [Skill]!
+  skills(familyKeys: [String!], familyIds: [UUID!]): [Skill]!
   community(id: UUID!): Community
   communities: [Community]!
   roles: [Role]!
@@ -1714,7 +1714,6 @@ type SkillFamily {
   key: KeyString!
   name: LocalizedString
   description: LocalizedString
-  skills: [Skill!]
 }
 
 type Skill {

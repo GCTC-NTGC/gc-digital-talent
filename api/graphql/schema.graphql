@@ -1232,7 +1232,6 @@ type SkillFamily {
   key: KeyString!
   name: LocalizedString
   description: LocalizedString
-  skills: [Skill!] @belongsToMany
 }
 
 type Skill {
@@ -1927,7 +1926,7 @@ type Query {
   skillFamily(id: UUID! @eq): SkillFamily @find @canModel(ability: "view")
   skillFamilies: [SkillFamily]! @all @canModel(ability: "viewAny")
   skill(id: UUID! @eq): Skill @find @canModel(ability: "view")
-  skills(families: [String!] @scope): [Skill]!
+  skills(familyKeys: [String!] @scope, familyIds: [UUID!] @scope): [Skill]!
     @all
     @canModel(ability: "viewAny")
   community(id: UUID! @eq): Community @find @canQuery(ability: "view")

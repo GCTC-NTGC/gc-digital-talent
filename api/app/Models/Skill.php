@@ -87,14 +87,25 @@ class Skill extends Model
         return $query->where('category', '=', SkillCategory::BEHAVIOURAL->name);
     }
 
-    public function scopeFamilies(Builder $query, ?array $keys): Builder
+    public function scopeFamilyKeys(Builder $query, ?array $keys): Builder
     {
         if (! $keys) {
             return $query;
         }
 
         return $query->whereHas('families', function (Builder $query) use ($keys) {
-            $query->whereIn('key', $keys);
+            $query->whereIn($query->qualifyColumn('key'), $keys);
+        });
+    }
+
+    public function scopeFamilyIds(Builder $query, ?array $ids): Builder
+    {
+        if (! $ids) {
+            return $query;
+        }
+
+        return $query->whereHas('families', function (Builder $query) use ($ids) {
+            $query->whereIn($query->qualifyColumn('id'), $ids);
         });
     }
 }

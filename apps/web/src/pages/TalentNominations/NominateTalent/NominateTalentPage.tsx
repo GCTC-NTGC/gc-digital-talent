@@ -88,7 +88,7 @@ const NominateTalent_Query = graphql(/* GraphQL */ `
     ...NominatorFieldOptions
     ...DetailsFieldsOptions
     # klc = Leadership - Executive behaviours
-    skills(families: ["klc"]) {
+    skills(familyKeys: ["klc"]) {
       ...NominateTalentSkill
     }
   }
