@@ -3221,8 +3221,7 @@ input UpdateProcessCoreRequirementsInput @validator {
   exceedsLocationLimit: Boolean @rename(attribute: "exceeds_location_limit")
   territoryAgreements: [TerritoryAgreements]
     @rename(attribute: "territory_agreements")
-  officePresence: [FlexibleWorkLocation!]
-    @rename(attribute: "office_presence")
+  officePresence: [FlexibleWorkLocation!] @rename(attribute: "office_presence")
   locations: LocationBelongsToManyWithPivot
 }
 
