@@ -1155,7 +1155,7 @@ type TalentRequest {
     @rename(attribute: "position_type")
   reason: LocalizedTalentRequestReason
   community: Community @belongsTo
-  user: User @belongsTo
+  user: UserPublicProfile @belongsTo
   initialResultCount: Int @rename(attribute: "initial_result_count")
   talentRequestStatus: LocalizedTalentRequestStatus @rename(attribute: "status")
   inProgressDetails: LocalizedTalentRequestInProgressDetail
@@ -1648,9 +1648,13 @@ type TalentRequestResult {
   sources: [LocalizedTalentRequestSource!]!
     @method(name: "talentRequestSources")
   matchingQualifiedInPoolSources: [PoolCandidate!]
+    @field(resolver: "MatchingSources")
   matchingAtLevelSources: [CommunityInterest!]
+    @field(resolver: "MatchingSources")
   matchingAdvancementSources: [TalentNominationGroup!]
+    @field(resolver: "MatchingSources")
   matchingLateralMovementSources: [TalentNominationGroup!]
+    @field(resolver: "MatchingSources")
   skillCount: Int @rename(attribute: "skill_count")
   referralSummary: TalentRequestReferralSummary!
     # user-wide aggregate; root is the User model

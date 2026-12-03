@@ -124,7 +124,7 @@ const OpportunitySearch = ({
       {data ? (
         <div className="flex flex-col gap-6 xs:flex-row">
           <FilterBar
-            featureManageAlertButtons={showAlertButtons}
+            showAlertButtons={showAlertButtons}
             optionsFragment={data}
           />
           <div className="flex w-full flex-col">

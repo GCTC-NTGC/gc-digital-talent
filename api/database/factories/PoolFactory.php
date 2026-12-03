@@ -10,6 +10,7 @@ use App\Enums\PoolLanguage;
 use App\Enums\PoolOpportunityLength;
 use App\Enums\PoolSelectionLimitation;
 use App\Enums\PoolSkillType;
+use App\Enums\ProvinceOrTerritory;
 use App\Enums\SecurityStatus;
 use App\Enums\SkillCategory;
 use App\Enums\SkillLevel;
@@ -18,6 +19,7 @@ use App\Models\Community;
 use App\Models\Department;
 use App\Models\GeneralQuestion;
 use App\Models\JobPosterArchive;
+use App\Models\Location;
 use App\Models\Pool;
 use App\Models\ScreeningQuestion;
 use App\Models\Skill;
@@ -217,6 +219,38 @@ class PoolFactory extends BaseFactory
                     $pool->addProcessOperators($userId);
                 }
             }
+        });
+    }
+
+    /**
+     * Attach locations to the pool.
+     *
+     * @param  int  $count  How many locations to attach (default: 1)
+     * @param  bool  $hasMainOffice  Mark the first location as the main office (default: true)
+     * @param  bool  $hasLandAgreement  Place the last location in Yukon or Nunavut (default: false)
+     * @return static
+     */
+    public function withLocations(int $count = 1, bool $hasMainOffice = true, bool $hasLandAgreement = false): self
+    {
+        return $this->afterCreating(function (Pool $pool) use ($count, $hasMainOffice, $hasLandAgreement) {
+            $states = array_fill(0, $count, []);
+
+            if ($hasLandAgreement) {
+                $states[$count - 1] = [
+                    'province_territory' => $this->faker->randomElement([
+                        ProvinceOrTerritory::YUKON->name,
+                        ProvinceOrTerritory::NUNAVUT->name,
+                    ]),
+                ];
+            }
+
+            $locations = Location::factory()->count($count)->sequence(...$states)->create();
+
+            $pool->locations()->attach($locations->mapWithKeys(
+                fn (Location $location, int $index) => [
+                    $location->id => ['is_main_office' => $hasMainOffice && $index === 0],
+                ]
+            ));
         });
     }
 

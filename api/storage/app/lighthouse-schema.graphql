@@ -1659,7 +1659,7 @@ type TalentRequest {
   positionType: LocalizedTalentRequestPositionType
   reason: LocalizedTalentRequestReason
   community: Community
-  user: User
+  user: UserPublicProfile
   initialResultCount: Int
   talentRequestStatus: LocalizedTalentRequestStatus
   inProgressDetails: LocalizedTalentRequestInProgressDetail

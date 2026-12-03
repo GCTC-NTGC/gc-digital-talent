@@ -9,9 +9,6 @@ import browseJobsMessages from "./browseJobsMessages";
 import OpportunitySearch from "./components/OpportunitySearch/OpportunitySearch";
 import OpenJobsPageDeprecated from "./OpenJobsPageDeprecated";
 
-// features in progress
-const featureManageAlertButtons = true;
-
 const resultMessageWithNoFilters = defineMessage({
   defaultMessage: `{resultCount, plural,
                         =0 {0 open opportunities}
@@ -66,7 +63,7 @@ export const OpenOpportunitiesPage = () => {
       </p>
       <OpportunitySearch
         poolStatus={PoolStatus.Published}
-        showAlertButtons={featureManageAlertButtons}
+        showAlertButtons
         resultMessageWithNoFilters={resultMessageWithNoFilters}
         emptyMessage={emptyMessage}
         deadlineOrder={SortOrder.Asc}
