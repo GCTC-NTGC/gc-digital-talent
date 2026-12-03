@@ -35,7 +35,7 @@ class PoolAreaOfSelectionTest extends TestCase
                 selectionScope { value }
                 areaOfSelectionScope { value }
                 areaOfSelectionExclusionReason { value }
-                areOfSelectionCriteria { value }
+                areaOfSelectionCriteria { value }
                 includesSlidingArea
                 customAreaOfSelection { en fr }
                 positionDuration { value }
@@ -93,7 +93,7 @@ class PoolAreaOfSelectionTest extends TestCase
             'selectionScope' => SelectionScope::INTERNAL->name,
             'areaOfSelectionScope' => AreaOfSelectionScope::EXCEPTION->name,
             'areaOfSelectionExclusionReason' => AreaOfSelectionExclusionReason::SEASONAL->name,
-            'areOfSelectionCriteria' => AreaOfSelectionCriteria::GEOGRAPHIC->name,
+            'areaOfSelectionCriteria' => AreaOfSelectionCriteria::GEOGRAPHIC->name,
             'includesSlidingArea' => true,
             'customAreaOfSelection' => ['en' => 'Area en', 'fr' => 'Area fr'],
             'positionDuration' => [
@@ -116,7 +116,7 @@ class PoolAreaOfSelectionTest extends TestCase
                         'selectionScope' => ['value' => SelectionScope::INTERNAL->name],
                         'areaOfSelectionScope' => ['value' => AreaOfSelectionScope::EXCEPTION->name],
                         'areaOfSelectionExclusionReason' => ['value' => AreaOfSelectionExclusionReason::SEASONAL->name],
-                        'areOfSelectionCriteria' => ['value' => AreaOfSelectionCriteria::GEOGRAPHIC->name],
+                        'areaOfSelectionCriteria' => ['value' => AreaOfSelectionCriteria::GEOGRAPHIC->name],
                         'includesSlidingArea' => true,
                         'customAreaOfSelection' => ['en' => 'Area en', 'fr' => 'Area fr'],
                         'positionDuration' => [
@@ -163,21 +163,21 @@ class PoolAreaOfSelectionTest extends TestCase
                 fn () => ['areaOfSelectionScope' => AreaOfSelectionScope::EXCEPTION->name],
                 [
                     'pool.areaOfSelectionExclusionReason',
-                    'pool.areOfSelectionCriteria',
+                    'pool.areaOfSelectionCriteria',
                     'pool.customAreaOfSelection',
                 ],
             ],
             'criteria and custom area missing for custom scope' => [
                 fn () => ['areaOfSelectionScope' => AreaOfSelectionScope::CUSTOM->name],
                 [
-                    'pool.areOfSelectionCriteria',
+                    'pool.areaOfSelectionCriteria',
                     'pool.customAreaOfSelection',
                 ],
             ],
             'english custom area missing' => [
                 fn () => [
                     'areaOfSelectionScope' => AreaOfSelectionScope::CUSTOM->name,
-                    'areOfSelectionCriteria' => AreaOfSelectionCriteria::GEOGRAPHIC->name,
+                    'areaOfSelectionCriteria' => AreaOfSelectionCriteria::GEOGRAPHIC->name,
                     'customAreaOfSelection' => ['fr' => 'Area fr'],
                 ],
                 ['pool.customAreaOfSelection.en'],
@@ -185,7 +185,7 @@ class PoolAreaOfSelectionTest extends TestCase
             'french custom area missing' => [
                 fn () => [
                     'areaOfSelectionScope' => AreaOfSelectionScope::CUSTOM->name,
-                    'areOfSelectionCriteria' => AreaOfSelectionCriteria::GEOGRAPHIC->name,
+                    'areaOfSelectionCriteria' => AreaOfSelectionCriteria::GEOGRAPHIC->name,
                     'customAreaOfSelection' => ['en' => 'Area en'],
                 ],
                 ['pool.customAreaOfSelection.fr'],
@@ -259,7 +259,7 @@ class PoolAreaOfSelectionTest extends TestCase
             'custom scope with a custom area of selection' => [
                 fn () => [
                     'areaOfSelectionScope' => AreaOfSelectionScope::CUSTOM->name,
-                    'areOfSelectionCriteria' => AreaOfSelectionCriteria::ORGANIZATIONAL->name,
+                    'areaOfSelectionCriteria' => AreaOfSelectionCriteria::ORGANIZATIONAL->name,
                     'customAreaOfSelection' => ['en' => 'Area en', 'fr' => 'Area fr'],
                     'includesSlidingArea' => true,
                 ],

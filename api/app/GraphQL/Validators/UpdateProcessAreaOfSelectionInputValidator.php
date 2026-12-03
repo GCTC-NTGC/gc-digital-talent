@@ -42,7 +42,7 @@ class UpdateProcessAreaOfSelectionInputValidator extends Validator
                 'required_if:areaOfSelectionScope,'.$exception,
                 Rule::in(array_column(AreaOfSelectionExclusionReason::cases(), 'name')),
             ],
-            'areOfSelectionCriteria' => [
+            'areaOfSelectionCriteria' => [
                 'nullable',
                 'required_if:areaOfSelectionScope,'.$exception.','.$custom,
                 Rule::in(array_column(AreaOfSelectionCriteria::cases(), 'name')),
