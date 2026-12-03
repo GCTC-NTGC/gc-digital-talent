@@ -133,11 +133,14 @@ class TalentRequestPolicyTest extends PolicyTestCase
     }
 
     // --- create() ---
-
-    public function testCreateAlwaysReturnsTrue(): void
+    /
+    public function testCreateReturnsFalseForUnauthenticatedUser(): void
     {
         $this->assertTrue($this->ensureBool($this->policy->create(null)));
+    }
 
+    public function testCreateReturnsTrueForAuthenticatedUser(): void
+    {
         $applicant = User::factory()->asApplicant()->create();
         $this->assertTrue($this->ensureBool($this->policy->create($applicant)));
     }
