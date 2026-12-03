@@ -25,7 +25,6 @@ import {
   ThrowNotFound,
 } from "@gc-digital-talent/ui";
 
-import SkillTree from "~/components/SkillTree/SkillTree";
 import useRoutes from "~/hooks/useRoutes";
 import applicationMessages from "~/messages/applicationMessages";
 import poolCandidateMessages from "~/messages/poolCandidateMessages";
@@ -39,6 +38,7 @@ import DeleteApplicationDialog from "../components/DeleteApplicationDialog/Delet
 import useApplication from "../useApplication";
 import useUpdateApplicationMutation from "../useUpdateApplicationMutation";
 import SkillDescriptionAccordion from "./components/SkillDescriptionAccordion";
+import SkillExperiencesCard from "./components/SkillExperiencesCard/SkillExperiencesCard";
 
 const careerTimelineLink = (children: ReactNode, href: string) => (
   <Link href={href}>{children}</Link>
@@ -79,7 +79,7 @@ export const getPageInfo: GetPageNavInfo = ({
 
 export const ApplicationSkillsExperience_Fragment = graphql(/** GraphQL */ `
   fragment ApplicationSkillsExperience on Experience {
-    ...SkillTreeExperience
+    ...SkillExperiencesCardExperience
     id
     skills {
       id
@@ -245,13 +245,12 @@ export const ApplicationSkills = ({
           </p>
           {categorizedEssentialSkills[SkillCategory.Technical]?.map(
             (requiredTechnicalSkill) => (
-              <SkillTree
+              <SkillExperiencesCard
                 key={requiredTechnicalSkill.id}
                 skill={requiredTechnicalSkill}
                 experiencesQuery={experiences}
                 showDisclaimer
-                hideEdit={applicationWasSubmitted}
-                hideConnectButton={applicationWasSubmitted}
+                readOnly={applicationWasSubmitted}
               />
             ),
           )}
@@ -269,12 +268,11 @@ export const ApplicationSkills = ({
           <p>{optionalDisclaimer}</p>
           {categorizedOptionalSkills[SkillCategory.Technical]?.map(
             (optionalTechnicalSkill) => (
-              <SkillTree
+              <SkillExperiencesCard
                 key={optionalTechnicalSkill.id}
                 skill={optionalTechnicalSkill}
                 experiencesQuery={unpackMaybes(experiences)}
-                hideEdit={applicationWasSubmitted}
-                hideConnectButton={applicationWasSubmitted}
+                readOnly={applicationWasSubmitted}
               />
             ),
           )}
