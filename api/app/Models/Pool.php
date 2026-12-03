@@ -102,6 +102,12 @@ class Pool extends Model
         'archived_at' => 'datetime',
         'selection_limitations' => 'array',
         'is_hidden' => 'boolean',
+        'custom_area_of_selection' => LocalizedString::class,
+        'office_presence' => 'array',
+        'territory_agreements' => 'array',
+        'position_duration' => 'array',
+        'indeterminate_staffing_type' => 'array',
+        'specific_staffing_type' => 'array',
     ];
 
     /**
