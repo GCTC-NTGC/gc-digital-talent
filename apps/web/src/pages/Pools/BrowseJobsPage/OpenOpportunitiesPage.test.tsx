@@ -3,12 +3,13 @@ import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { Provider as GraphqlProvider } from "urql";
 import { fromValue } from "wonka";
 
+import { FeatureFlagProvider, getFeatureFlags } from "@gc-digital-talent/env";
 import { fakePools } from "@gc-digital-talent/fake-data";
 import {
   PoolStatus,
   PublishedPoolsSearchOrderByColumn,
   SortOrder,
-  type OpenOpportunitiesPageQueryVariables,
+  type OpportunitySearchQueryVariables,
 } from "@gc-digital-talent/graphql";
 import { toast } from "@gc-digital-talent/toast";
 import {
@@ -45,7 +46,7 @@ function renderPage({
   moreResults = [],
 }: RenderPageArgs) {
   const executeQuery = vi.fn(
-    (_request: { variables: OpenOpportunitiesPageQueryVariables }) =>
+    (_request: { variables: OpportunitySearchQueryVariables }) =>
       fromValue({
         data: { publishedPoolsSearch: { ...firstPage, totalCount } },
       }),
@@ -55,9 +56,11 @@ function renderPage({
   }));
 
   const view = renderWithProviders(
-    <GraphqlProvider value={{ executeQuery, query }}>
-      <OpenOpportunities />
-    </GraphqlProvider>,
+    <FeatureFlagProvider flags={{ ...getFeatureFlags(), jobAlerts: true }}>
+      <GraphqlProvider value={{ executeQuery, query }}>
+        <OpenOpportunities />
+      </GraphqlProvider>
+    </FeatureFlagProvider>,
   );
 
   // variables of the page's latest query
