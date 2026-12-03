@@ -1395,7 +1395,7 @@ type Department implements HasRoleAssignments {
   isCentralAgency: Boolean
   isScience: Boolean
   isRegulatory: Boolean
-  areaOfSelection: LocalizedString
+  areaOfSelection: LocalizedString!
   pools: [Pool]
   archivedAt: DateTime
 }

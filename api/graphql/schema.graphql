@@ -795,7 +795,7 @@ type Department implements HasRoleAssignments {
   isCentralAgency: Boolean @rename(attribute: "is_central_agency")
   isScience: Boolean @rename(attribute: "is_science")
   isRegulatory: Boolean @rename(attribute: "is_regulatory")
-  areaOfSelection: LocalizedString @rename(attribute: "area_of_selection")
+  areaOfSelection: LocalizedString! @rename(attribute: "area_of_selection")
   pools: [Pool]
     @hasMany(scopes: ["authorizedToView"])
     @canResolved(ability: "view")
