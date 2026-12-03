@@ -47,7 +47,6 @@ export const ViewSkillFamily_Fragment = graphql(/* GraphQL */ `
   }
 `);
 
-// query skills separately - adding a skills property to SkillFamily opens a circular relationship that can be exploited
 export const ViewSkillFamilySkills_Fragment = graphql(/* GraphQL */ `
   fragment ViewSkillFamilySkill on Skill {
     id

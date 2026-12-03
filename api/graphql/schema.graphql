@@ -1232,6 +1232,7 @@ type SkillFamily {
   key: KeyString!
   name: LocalizedString
   description: LocalizedString
+  # skills field removed to avoid circular querying
 }
 
 type Skill {
