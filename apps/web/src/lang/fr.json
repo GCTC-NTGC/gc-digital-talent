@@ -3778,6 +3778,10 @@
     "defaultMessage": "{count, plural, one {# évaluation} other {# évaluations}}",
     "description": "Number of assessments for a skill"
   },
+  "DFXiaS": {
+    "defaultMessage": "{resultCount, plural, =0 {0 possibilité d'emploi fermée} one {# possibilité d'emploi fermée} other {# possibilités d'emploi fermées} }",
+    "description": "Number of closed job opportunities found"
+  },
   "DJL4F5": {
     "defaultMessage": "Vous n'avez pas encore ajouté de compétences constituant un atout.",
     "description": "Null message title for asset skills table."
@@ -9627,6 +9631,10 @@
   "ay8mcT": {
     "defaultMessage": "En présentant votre demande tôt, les gestionnaires d’embauche peuvent également examiner votre demande plus rapidement. L’équipe pourra commencer à évaluer votre demande dès que vous la soumettez, même si la date limite n’est pas encore passée.",
     "description": "Text explaining the benefits of applying early"
+  },
+  "azUmah": {
+    "defaultMessage": "Aucune possibilité d'emploi fermée ne correspond à vos critères de recherche.",
+    "description": "Null state for closed opportunity search"
   },
   "b09U1u": {
     "defaultMessage": "À la fin de leurs 24 mois, les apprentis auront des attestations et des compétences en demande, ainsi que la confiance nécessaire pour contribuer à la main-d’œuvre numérique du Canada, tant à l’intérieur qu’à l’extérieur de la fonction publique fédérale.",

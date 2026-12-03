@@ -54,6 +54,7 @@ const meta = {
   component: OpenOpportunities,
   decorators: [MockGraphqlDecorator],
   parameters: {
+    featureFlags: { jobAlerts: true },
     apiResponsesConfig: {
       latency: {
         min: 0,
@@ -71,7 +72,7 @@ export const Default: Story = {
   parameters: {
     chromatic: { viewports: CHROMATIC_VIEWPORTS },
     apiResponses: {
-      OpenOpportunitiesPage: {
+      OpportunitySearch: {
         data: {
           ...filterOptions,
           publishedPoolsSearch: {
@@ -101,7 +102,7 @@ export const NoResultsWithFilters: Story = {
       initialEntries: [`/en/jobs?${activeFilters.toString()}`],
     },
     apiResponses: {
-      OpenOpportunitiesPage: {
+      OpportunitySearch: {
         data: {
           ...filterOptions,
           publishedPoolsSearch: {
