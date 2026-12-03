@@ -6,6 +6,8 @@ on:
     paths:
       - .github/workflows/*lint*.yml
       - .oxlintrc.json
+      - package.json
+      - pnpm-lock.yaml
       - apps/**
       - packages/**
       - api/**
