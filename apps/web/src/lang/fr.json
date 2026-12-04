@@ -1030,10 +1030,6 @@
     "defaultMessage": "Deux années d'études secondaires",
     "description": "Title for the secondary school requirements"
   },
-  "248YQT": {
-    "defaultMessage": "Pas encore prêt à partir? Retournez à la page d'accueil, découvrez de nouvelles possibilités, ou apprenez-en plus sur certaines recherches derrière cette plateforme.",
-    "description": "Description of the links presented on the logged out page."
-  },
   "24NbNI": {
     "defaultMessage": "Masquer les renseignements sur la meilleure façon de décrire votre expérience de la compétence",
     "description": "Button text to close accordion describing skill experience"
@@ -4426,10 +4422,6 @@
     "defaultMessage": "Ajouter un drapeau",
     "description": "Label for adding a flag"
   },
-  "FtlwFY": {
-    "defaultMessage": "Voir les bassins ouverts",
-    "description": "Link text to view all open pools"
-  },
   "Ftq+3Y": {
     "defaultMessage": "Utilisateur",
     "description": "Label for a specific user"
@@ -4845,10 +4837,6 @@
     "defaultMessage": "Le sujet a été mis à jour avec succès!",
     "description": "Success message when updating a users subject"
   },
-  "Hgd/PL": {
-    "defaultMessage": "Retour à l'accueil",
-    "description": "Link text to return to the home page"
-  },
   "HhL+EB": {
     "defaultMessage": "Une nomination pour un transfert latéral exige que le nominateur ou la nominatrice recommande un ou plusieurs types d'expérience pour le nominé ou la nominée.",
     "description": "Trigger subtitle for lateral movement"
@@ -5159,10 +5147,6 @@
   "IgniT6": {
     "defaultMessage": "Justification",
     "description": "Link text for rationale step of a talent nomination"
-  },
-  "Igrveg": {
-    "defaultMessage": "Liens rapides",
-    "description": "Title displayed for helpful links on logged out page."
   },
   "IgzSRR": {
     "defaultMessage": "Mots-clés",
@@ -5783,10 +5767,6 @@
   "L9Tc5u": {
     "defaultMessage": "Le processus annuel de gestion des talents des cadres permet aux ministères et organismes d'échanger des renseignements sur les aspirations professionnelles et le potentiel de leurs cadres des finances. Il garantit ainsi que les talents appropriés sont prêts à occuper des postes de direction au fur et à mesure qu'ils deviennent disponibles.",
     "description": "Card description, for process"
-  },
-  "L9mWLV": {
-    "defaultMessage": "Rapport sur le Nuage de talents",
-    "description": "Link text to read the report on talent cloud"
   },
   "L9xXMG": {
     "defaultMessage": "Erreur : impossible de mettre à jour le statut de la demande de talents.",

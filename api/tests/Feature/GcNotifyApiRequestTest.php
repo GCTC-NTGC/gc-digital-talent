@@ -19,12 +19,11 @@ class GcNotifyApiRequestTest extends TestCase
     {
         $message = new GcNotifyEmailMessage(
             templateId: '1',
-            emailAddress: config('notify.smokeTest.emailAddress'),
             messageVariables: [
                 'body' => 'test',
             ]);
 
-        $job = Mockery::mock(GcNotifyApiRequest::class, [$message])
+        $job = Mockery::mock(GcNotifyApiRequest::class, [$message, config('notify.smokeTest.emailAddress')])
             ->makePartial()
             ->withFakeQueueInteractions(); // method exists, but the mock confuses intelephense
 

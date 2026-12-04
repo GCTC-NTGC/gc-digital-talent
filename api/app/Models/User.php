@@ -100,9 +100,11 @@ use Staudenmeir\EloquentHasManyDeep\HasRelationships;
  * @property ?string $preferred_language_for_exam
  * @property ?array $enabled_email_notifications
  * @property ?array $enabled_in_app_notifications
+ * @property ?array $enabled_work_email_notifications
  * @property Notification $unreadNotifications
  * @property Collection<Notification> $notifications
  * @property ?bool $is_verified_gov_employee
+ * @property ?bool $has_a_verified_work_email_address
  * @property ?WorkExperience $latest_current_government_work_experience
  * @property ?WorkExperience $current_substantive_experiences
  * @property ?Carbon $last_sign_in_at
@@ -141,6 +143,7 @@ class User extends Model implements Authenticatable, HasLocalePreference, Laratr
         'position_duration' => 'array',
         'indigenous_communities' => 'array',
         'enabled_email_notifications' => 'array',
+        'enabled_work_email_notifications' => 'array',
         'enabled_in_app_notifications' => 'array',
         'preferred_lang' => LanguageCode::class,
         'preferred_language_for_interview' => LanguageCode::class,
@@ -892,10 +895,22 @@ class User extends Model implements Authenticatable, HasLocalePreference, Laratr
 
     /**
      * Is the work email address currently considered verified?
+     * Just checks if the "verified at" timestamp is populated.
+     * Example use: showing a "verified" checkmark beside the work email address.
      */
     public function getIsWorkEmailVerifiedAttribute()
     {
         return ! is_null($this->work_email_verified_at);
+    }
+
+    /**
+     * Is the work email address populated and verified?
+     * Checks if a work email is set and the "verified at" timestamp is populated.
+     * Example use: as a validation rule before sending a message or submitting an application.
+     */
+    public function getHasAVerifiedWorkEmailAddressAttribute()
+    {
+        return ! empty($this->work_email) && ! is_null($this->work_email_verified_at);
     }
 
     /*
