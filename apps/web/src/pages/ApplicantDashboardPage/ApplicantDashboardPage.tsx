@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useIntl } from "react-intl";
-import { useLocation } from "react-router";
+import { useLoaderData, useLocation } from "react-router";
 import type { OperationContext } from "urql";
 import { useQuery } from "urql";
 
@@ -42,6 +42,7 @@ import ApplicantDashboardProvider from "./ApplicantDashboardProvider";
 import ApplicationsProcessesTaskCard from "./components/ApplicationsProcessesTaskCard";
 import CareerDevelopmentTaskCard from "./components/CareerDevelopmentTaskCard";
 import TalentManagementTaskCard from "./components/TalentManagementTaskCard";
+import { getUrl } from "./components/utils";
 import { ACCORDION_ID } from "./constants";
 
 export const ApplicantDashboardPage_Fragment = graphql(/* GraphQL */ `
@@ -200,6 +201,12 @@ interface DashboardPageProps {
   canMigrateMyAccount: boolean;
 }
 
+export const clientLoader = async () => {
+  return await getUrl().catch((err: Error) => {
+    return Promise.reject(err);
+  });
+};
+
 export const DashboardPage = ({
   applicantDashboardQuery,
   canMigrateMyAccount,
@@ -207,6 +214,7 @@ export const DashboardPage = ({
   const intl = useIntl();
   const paths = useRoutes();
   const featureFlags = useFeatureFlags();
+  const pscQuestionnaireUrl = useLoaderData<typeof clientLoader>();
 
   const crumbs = useBreadcrumbs({
     crumbs: [
@@ -507,6 +515,26 @@ export const DashboardPage = ({
                   description: "Card title for a 'resources' card",
                 })}
               >
+                {pscQuestionnaireUrl ? (
+                  <ResourceBlock.SingleLinkItem
+                    as="h3"
+                    title={intl.formatMessage({
+                      defaultMessage:
+                        "Public Service Commission Diversity Questionnaire",
+                      id: "RAaMg/",
+                      description:
+                        "Link for the 'Public Service Commission Diversity Questionnaire' card",
+                    })}
+                    href={pscQuestionnaireUrl}
+                    description={intl.formatMessage({
+                      defaultMessage:
+                        "Your information helps us understand applicant representation and identify barriers in the hiring process. Participation is voluntary and confidential.",
+                      id: "ckJv2h",
+                      description:
+                        "the 'Public Service Commission Diversity Questionnaire' tool description",
+                    })}
+                  />
+                ) : null}
                 <ResourceBlock.SingleLinkItem
                   as="h3"
                   title={intl.formatMessage({
