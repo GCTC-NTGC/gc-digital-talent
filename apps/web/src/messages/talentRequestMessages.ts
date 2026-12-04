@@ -1,172 +1,172 @@
-import { defineMessage, type PrimitiveType } from "react-intl";
+import { defineMessages } from "react-intl";
 
-const messages = {
-  supervisoryPositionYes: defineMessage({
+const messages = defineMessages({
+  supervisoryPositionYes: {
     defaultMessage: "Yes, this is a supervisory position",
     id: "mrMxsI",
     description:
       "Checkbox selection that confirms a job opportunity will have supervising duties. ",
-  }),
-  supervisoryPositionNo: defineMessage({
+  },
+  supervisoryPositionNo: {
     defaultMessage: "No, this will not be a supervisory position",
     id: "nYEPMG",
     description:
       "Checkbox selection that confirms a job opportunity will not have supervising duties. ",
-  }),
-  additionalComments: defineMessage({
+  },
+  additionalComments: {
     defaultMessage: "Additional comments",
     id: "GF8FPy",
     description: "Title for the additional comments block for a search request",
-  }),
-  employmentDuration: defineMessage({
+  },
+  employmentDuration: {
     defaultMessage: "Employment duration",
     description: "Title for Employment duration section",
     id: "Muh/+P",
-  }),
-  conditionsOfEmployment: defineMessage({
+  },
+  conditionsOfEmployment: {
     defaultMessage: "Conditions of employment",
     id: "bKvvaI",
     description: "Legend for the Conditions of Employment filter checklist",
-  }),
-  requestPurpose: defineMessage({
+  },
+  requestPurpose: {
     defaultMessage: "Request purpose",
     id: "eWVgyx",
     description: "Talent request - request purpose title",
-  }),
-  classification: defineMessage({
+  },
+  classification: {
     defaultMessage: "Classification",
     id: "YmWKlv",
     description: "Label for a process' classification",
-  }),
-  jobTitle: defineMessage({
+  },
+  jobTitle: {
     defaultMessage: "Job title",
     id: "HBuWZ0",
     description: "Title for job title for a position",
-  }),
-  workStream: defineMessage({
+  },
+  workStream: {
     defaultMessage: "Work stream",
     id: "UKw7sB",
     description: "Label displayed on the pool form stream/job title field.",
-  }),
-  languageProfile: defineMessage({
+  },
+  languageProfile: {
     defaultMessage: "Language profile",
     id: "Ji2C9w",
     description: "Title of the Language Information link section",
-  }),
-  workingLanguageAbility: defineMessage({
+  },
+  workingLanguageAbility: {
     defaultMessage: "Working language ability",
     id: "FmkNkA",
     description: "Title of the talent request language criteria",
-  }),
-  supervisoryStatus: defineMessage({
+  },
+  supervisoryStatus: {
     defaultMessage: "Supervisory status",
     id: "uR9G1H",
     description: "Talent request - supervisory status title",
-  }),
-  educationRequirement: defineMessage({
+  },
+  educationRequirement: {
     defaultMessage: "Education requirement",
     id: "LyUTqa",
     description: "Education requirement title",
-  }),
-  equityGroups: defineMessage({
+  },
+  equityGroups: {
     defaultMessage: "Employment equity groups",
     id: "m3qn9l",
     description: "Legend for the employment equity checklist",
-  }),
-  workLocation: defineMessage({
+  },
+  workLocation: {
     defaultMessage: "Flexible work location options",
     id: "j8R/Mg",
     description:
       "Title for flexible work location options section on summary of filters section",
-  }),
-  stream: defineMessage({
+  },
+  stream: {
     defaultMessage: "Work stream",
     id: "EJV1DF",
     description: "Label for a process work stream",
-  }),
-  community: defineMessage({
+  },
+  community: {
     defaultMessage: "Community",
     id: "LOjdrP",
     description: "Title for community",
-  }),
-  hrAdvisorEmail: defineMessage({
+  },
+  hrAdvisorEmail: {
     defaultMessage: "HR advisor email",
     id: "VrLfLw",
     description: "Input label asking for the HR advisor's email address.",
-  }),
-  followUpDate: defineMessage({
+  },
+  followUpDate: {
     defaultMessage: "Follow-up date",
     id: "5wS5V8",
     description: "Label for the follow-up date field",
-  }),
-  candidateTracking: defineMessage({
+  },
+  candidateTracking: {
     defaultMessage: "Candidate tracking",
     id: "4uFJb+",
     description: "Title for tracking candidates within a talent request",
-  }),
-  onSiteLocations: defineMessage({
+  },
+  onSiteLocations: {
     defaultMessage: "On-site locations",
     id: "ngoGPH",
     description: "Label for the talent requests on-site location criteria",
-  }),
-  trackedUsersNullTitle: defineMessage({
+  },
+  trackedUsersNullTitle: {
     defaultMessage: "You are not tracking any candidates yet",
     id: "uQqsKm",
     description:
       "Title displayed when there are no tracked users for a talent request",
-  }),
-  trackedUsersNullDescription: defineMessage({
+  },
+  trackedUsersNullDescription: {
     defaultMessage:
       "Use the ‘<italic>Find matching candidates</italic>’ table to start tracking possible matching candidates to this request.",
     id: "nmXd3e",
     description:
       "Help message displayed when there are no tracked users for a talent request",
-  }),
-  requestedSkills: defineMessage({
+  },
+  requestedSkills: {
     defaultMessage: "Requested skills",
     id: "aNhUkJ",
     description:
       "Header for the number of user skills matching requested skills",
-  }),
-  markAs: defineMessage<{ status: PrimitiveType }>({
+  },
+  markAs: {
     defaultMessage: "Mark as {status}",
     id: "BYi3Ah",
     description:
       "Label for the change status action in the talent request tracked users table",
-  }),
-  markAllAs: defineMessage<{ status: PrimitiveType }>({
+  },
+  markAllAs: {
     defaultMessage: "Mark all as {status}",
     id: "LG/8JQ",
     description:
       "Label for the bulk change status action affecting every tracked user in the talent request tracked users inbox",
-  }),
-  referred: defineMessage({
+  },
+  referred: {
     defaultMessage: "Referred",
     id: "ZAHz5C",
     description: "Status for referred candidates",
-  }),
-  updateSuccess: defineMessage({
+  },
+  updateSuccess: {
     defaultMessage: "Tracked users updated successfully.",
     id: "p6y+4U",
     description:
       "Toast shown when a tracked-user bulk status change succeeds in the inbox",
-  }),
-  updateError: defineMessage({
+  },
+  updateError: {
     defaultMessage: "Error: failed to update tracked users.",
     id: "Us+OYQ",
     description:
       "Toast shown when a tracked-user bulk status change fails in the inbox",
-  }),
-  sourceOfTalent: defineMessage({
+  },
+  sourceOfTalent: {
     defaultMessage: "Source of talent",
     id: "qy4Ohw",
     description: "Heading for the source of the matching user.",
-  }),
-  talentSource: defineMessage({
+  },
+  talentSource: {
     defaultMessage: "Talent source",
     id: "5bRS8b",
     description: "Label for the talent source(s) selected on a talent request.",
-  }),
-};
+  },
+});
 
 export default messages;

@@ -1,4 +1,4 @@
-import type { TypedMessageDescriptor } from "react-intl";
+import type { MessageDescriptor } from "react-intl";
 import { defineMessage, defineMessages } from "react-intl";
 
 import {
@@ -33,11 +33,11 @@ const enumNotFound = defineMessage({
  * @param key
  * @param errorMessage
  */
-function getOrDisplayError(
-  object: Record<string, TypedMessageDescriptor>,
+function getOrDisplayError<T>(
+  object: Record<string, T>,
   key: string | number,
   msg: string,
-): TypedMessageDescriptor {
+): T | MessageDescriptor {
   if (!hasKey(object, key)) {
     defaultLogger.error(msg);
     return enumNotFound;
@@ -70,7 +70,7 @@ const employmentEquityGroups = defineMessages({
 
 export const getEmploymentEquityGroup = (
   equityGroup: keyof typeof employmentEquityGroups,
-): TypedMessageDescriptor =>
+): MessageDescriptor =>
   getOrDisplayError(
     employmentEquityGroups,
     equityGroup,
@@ -104,7 +104,7 @@ const employmentEquityStatements = defineMessages({
 
 export const getEmploymentEquityStatement = (
   equityStatement: keyof typeof employmentEquityStatements,
-): TypedMessageDescriptor =>
+): MessageDescriptor =>
   getOrDisplayError(
     employmentEquityStatements,
     equityStatement,
@@ -127,7 +127,7 @@ const citizenshipStatusesProfile = defineMessages({
 
 export const getCitizenshipStatusesProfile = (
   citizenshipId: string | number,
-): TypedMessageDescriptor =>
+): MessageDescriptor =>
   getOrDisplayError(
     citizenshipStatusesProfile,
     citizenshipId,
@@ -149,55 +149,55 @@ const citizenshipStatusesProfileView = defineMessages({
 
 export const getCitizenshipStatusesProfileView = (
   citizenshipId: string | number,
-): TypedMessageDescriptor =>
+): MessageDescriptor =>
   getOrDisplayError(
     citizenshipStatusesProfileView,
     citizenshipId,
     `Invalid Language '${citizenshipId}'`,
   );
 
-const armedForcesStatusesProfile = {
-  [ArmedForcesStatus.Veteran]: defineMessage({
+const armedForcesStatusesProfile = defineMessages({
+  [ArmedForcesStatus.Veteran]: {
     defaultMessage:
       "I am a <strong>veteran</strong> of the Canadian Armed Forces",
     id: "y9kdtr",
     description: "declare self to be a CAF veteran",
-  }),
-  [ArmedForcesStatus.Member]: defineMessage({
+  },
+  [ArmedForcesStatus.Member]: {
     defaultMessage:
       "I am an <strong>active member</strong> of the Canadian Armed Forces",
     id: "oeAqAM",
     description: "declare self to be a CAF member",
-  }),
-  [ArmedForcesStatus.NonCaf]: defineMessage({
+  },
+  [ArmedForcesStatus.NonCaf]: {
     defaultMessage: "I am not a member of the Canadian Armed Forces",
     id: "w6i1rO",
     description: "declare self to not be in the CAF",
-  }),
-};
+  },
+});
 
-const armedForcesStatusesProfileNoBold = {
-  [ArmedForcesStatus.Veteran]: defineMessage({
+const armedForcesStatusesProfileNoBold = defineMessages({
+  [ArmedForcesStatus.Veteran]: {
     defaultMessage: "Veteran of the Canadian Armed Forces",
     id: "0RVc/y",
     description: "declare self to be a CAF veteran without bolding",
-  }),
-  [ArmedForcesStatus.Member]: defineMessage({
+  },
+  [ArmedForcesStatus.Member]: {
     defaultMessage: "Active member of the Canadian Armed Forces",
     id: "L864l0",
     description: "declare self to be a CAF member without bolding",
-  }),
-  [ArmedForcesStatus.NonCaf]: defineMessage({
+  },
+  [ArmedForcesStatus.NonCaf]: {
     defaultMessage: "Not a member of the Canadian Armed Forces",
     id: "V4n55A",
     description: "declare self to not be in the CAF without bolding",
-  }),
-};
+  },
+});
 
 export const getArmedForcesStatusesProfile = (
   armedForcesId: string | number,
   bold = true,
-): TypedMessageDescriptor =>
+): MessageDescriptor =>
   getOrDisplayError(
     bold ? armedForcesStatusesProfile : armedForcesStatusesProfileNoBold,
     armedForcesId,
@@ -206,49 +206,49 @@ export const getArmedForcesStatusesProfile = (
 
 const educationRequirementOptions = (classificationGroup?: string) =>
   classificationGroup === "EX"
-    ? {
-        [EducationRequirementOption.AppliedWork]: defineMessage({
+    ? defineMessages({
+        [EducationRequirementOption.AppliedWork]: {
           defaultMessage: "Applied work experience",
           description: "Title for the applied work experience requirements",
           id: "dwYJOo",
-        }),
-        [EducationRequirementOption.Education]: defineMessage({
+        },
+        [EducationRequirementOption.Education]: {
           defaultMessage: "Graduation with degree",
           id: "aTHtqQ",
           description:
             "Option for education requirement, graduation with degree",
-        }),
-        [EducationRequirementOption.ProfessionalDesignation]: defineMessage({
+        },
+        [EducationRequirementOption.ProfessionalDesignation]: {
           defaultMessage: "Professional designation",
           id: "TblXEE",
           description:
             "Option for education requirement, professional designation",
-        }),
-      }
-    : {
-        [EducationRequirementOption.AppliedWork]: defineMessage({
+        },
+      })
+    : defineMessages({
+        [EducationRequirementOption.AppliedWork]: {
           defaultMessage: "Applied work experience",
           description: "Title for the applied work experience requirements",
           id: "dwYJOo",
-        }),
-        [EducationRequirementOption.Education]: defineMessage({
+        },
+        [EducationRequirementOption.Education]: {
           defaultMessage: "2-year post-secondary",
           description:
             "Option for education requirement, 2-year post-secondary",
           id: "TiIkSF",
-        }),
-        [EducationRequirementOption.ProfessionalDesignation]: defineMessage({
+        },
+        [EducationRequirementOption.ProfessionalDesignation]: {
           defaultMessage: "Professional designation",
           id: "TblXEE",
           description:
             "Option for education requirement, professional designation",
-        }),
-      };
+        },
+      });
 
 export const getEducationRequirementOption = (
   educationRequirementOptionId: string,
   classificationGroup?: string,
-): TypedMessageDescriptor =>
+): MessageDescriptor =>
   getOrDisplayError(
     educationRequirementOptions(classificationGroup),
     educationRequirementOptionId,
@@ -264,37 +264,37 @@ type ObjectValues<T> = T[keyof T];
 
 export type TEmploymentDuration = ObjectValues<typeof EmploymentDuration>;
 
-const employmentDurationShort = {
-  [EmploymentDuration.Term]: defineMessage({
+const employmentDurationShort = defineMessages({
+  [EmploymentDuration.Term]: {
     defaultMessage: "Term",
     id: "jwPlv1",
     description:
       "Duration of a non-permanent length (short-form for limited space)",
-  }),
-  [EmploymentDuration.Indeterminate]: defineMessage({
+  },
+  [EmploymentDuration.Indeterminate]: {
     defaultMessage: "Indeterminate",
     id: "FqsPMv",
     description: "Duration that is permanent (short-form for limited space)",
-  }),
-};
+  },
+});
 
-const employmentDurationLong = {
-  [EmploymentDuration.Term]: defineMessage({
+const employmentDurationLong = defineMessages({
+  [EmploymentDuration.Term]: {
     defaultMessage: "Term duration (short term or long term)",
     id: "AyaZQZ",
     description: "Duration of a non-permanent length",
-  }),
-  [EmploymentDuration.Indeterminate]: defineMessage({
+  },
+  [EmploymentDuration.Indeterminate]: {
     defaultMessage: "Indeterminate duration (permanent)",
     id: "rYodJu",
     description: "Duration that is permanent",
-  }),
-};
+  },
+});
 
 export const getEmploymentDuration = (
   employmentDurationId: string | number,
   format: "long" | "short" = "long",
-): TypedMessageDescriptor => {
+): MessageDescriptor => {
   const messageDictionary = {
     long: employmentDurationLong,
     short: employmentDurationShort,
@@ -358,100 +358,100 @@ const workRegionsDetailed = defineMessages({
 
 export const getWorkRegionsDetailed = (
   workRegionId: string | number,
-): TypedMessageDescriptor =>
+): MessageDescriptor =>
   getOrDisplayError(
     workRegionsDetailed,
     workRegionId,
     `Invalid Work Region '${workRegionId}'`,
   );
 
-const operationalRequirementLabelFirstPerson = {
-  [OperationalRequirement.OvertimeOccasional]: defineMessage({
+const operationalRequirementLabelFirstPerson = defineMessages({
+  [OperationalRequirement.OvertimeOccasional]: {
     defaultMessage:
       "I am willing to work <strong>occasional overtime</strong>.",
     id: "PKkPSW",
     description:
       "The operational requirement described as occasional overtime.",
-  }),
-  [OperationalRequirement.OvertimeRegular]: defineMessage({
+  },
+  [OperationalRequirement.OvertimeRegular]: {
     defaultMessage: "I am willing to work <strong>regular overtime</strong>.",
     id: "nVodgK",
     description: "The operational requirement described as regular overtime.",
-  }),
-  [OperationalRequirement.ShiftWork]: defineMessage({
+  },
+  [OperationalRequirement.ShiftWork]: {
     defaultMessage:
       "I am willing to work a job with <strong>shift-work</strong>.",
     id: "quCf/v",
     description: "The operational requirement described as shift work.",
-  }),
-  [OperationalRequirement.OnCall]: defineMessage({
+  },
+  [OperationalRequirement.OnCall]: {
     defaultMessage:
       "I am willing to work a job that has <strong>24/7 on-call shifts</strong>.",
     id: "vpTBA0",
     description: "The operational requirement described as 24/7 on-call.",
-  }),
-  [OperationalRequirement.Travel]: defineMessage({
+  },
+  [OperationalRequirement.Travel]: {
     defaultMessage:
       "I am willing to work a job that <strong>requires travel</strong>.",
     id: "j47/Ct",
     description: "The operational requirement described as travel as required.",
-  }),
-  [OperationalRequirement.TransportEquipment]: defineMessage({
+  },
+  [OperationalRequirement.TransportEquipment]: {
     defaultMessage:
       "I am willing to work a job that requires me to <strong>transport, lift and set down equipment weighing up to 20kg</strong>.",
     id: "Y2w/me",
     description:
       "The operational requirement described as transport equipment up to 20kg.",
-  }),
-  [OperationalRequirement.DriversLicense]: defineMessage({
+  },
+  [OperationalRequirement.DriversLicense]: {
     defaultMessage:
       "I am willing to work a job that requires me to <strong>have a valid driver's license</strong> or personal mobility to the degree normally associated with the possession of a valid driver's license.",
     id: "iC7Wsq",
     description: "The operational requirement described as driver's license.",
-  }),
-};
+  },
+});
 
-const operationalRequirementLabelFirstPersonNoBold = {
-  [OperationalRequirement.OvertimeOccasional]: defineMessage({
+const operationalRequirementLabelFirstPersonNoBold = defineMessages({
+  [OperationalRequirement.OvertimeOccasional]: {
     defaultMessage: "I am willing to work occasional overtime.",
     id: "2Tm9BE",
     description:
       "The operational requirement described as occasional overtime.",
-  }),
-  [OperationalRequirement.OvertimeRegular]: defineMessage({
+  },
+  [OperationalRequirement.OvertimeRegular]: {
     defaultMessage: "I am willing to work regular overtime.",
     id: "QP+Skh",
     description: "The operational requirement described as regular overtime.",
-  }),
-  [OperationalRequirement.ShiftWork]: defineMessage({
+  },
+  [OperationalRequirement.ShiftWork]: {
     defaultMessage: "I am willing to work a job with shift-work.",
     id: "P+e8z7",
     description: "The operational requirement described as shift work.",
-  }),
-  [OperationalRequirement.OnCall]: defineMessage({
+  },
+  [OperationalRequirement.OnCall]: {
     defaultMessage: "I am willing to work a job that has 24/7 on-call shifts.",
     id: "l2XtbB",
     description: "The operational requirement described as 24/7 on-call.",
-  }),
-  [OperationalRequirement.Travel]: defineMessage({
+  },
+  [OperationalRequirement.Travel]: {
     defaultMessage: "I am willing to work a job that requires me to travel.",
     id: "U3QEUu",
     description: "The operational requirement described as travel as required.",
-  }),
-  [OperationalRequirement.TransportEquipment]: defineMessage({
+  },
+  [OperationalRequirement.TransportEquipment]: {
     defaultMessage:
       "I am willing to work a job that requires me to transport, lift and set down equipment weighing up to 20kg.",
     id: "MAeNit",
     description:
       "The operational requirement described as transport equipment up to 20kg.",
-  }),
-  [OperationalRequirement.DriversLicense]: defineMessage({
+  },
+  [OperationalRequirement.DriversLicense]: {
     defaultMessage:
       "I am willing to work a job that requires me to have a valid driver's license or personal mobility to the degree normally associated with the possession of a valid driver's license.",
     id: "uu2OuP",
     description: "The operational requirement described as driver's license.",
-  }),
-};
+  },
+});
 
 export const OperationalRequirements = [
   OperationalRequirement.OvertimeOccasional,
@@ -472,56 +472,56 @@ export const GenericJobTitlesSorted = [
   GenericJobTitleKey.ManagerIt04,
 ];
 
-const operationalRequirementLabelFull = {
-  [OperationalRequirement.ShiftWork]: defineMessage({
+const operationalRequirementLabelFull = defineMessages({
+  [OperationalRequirement.ShiftWork]: {
     defaultMessage: "Availability, willingness and ability to work shift-work",
     id: "X+DDtG",
     description: "The operational requirement described as shift work.",
-  }),
-  [OperationalRequirement.OnCall]: defineMessage({
+  },
+  [OperationalRequirement.OnCall]: {
     defaultMessage:
       "Availability, willingness and ability to work 24/7 on-call status",
     id: "4XgOuf",
     description: "The operational requirement described as 24/7 on-call.",
-  }),
-  [OperationalRequirement.Travel]: defineMessage({
+  },
+  [OperationalRequirement.Travel]: {
     defaultMessage:
       "Availability, willingness and ability to travel as required",
     id: "DyrwXU",
     description: "The operational requirement described as travel as required.",
-  }),
-  [OperationalRequirement.TransportEquipment]: defineMessage({
+  },
+  [OperationalRequirement.TransportEquipment]: {
     defaultMessage:
       "Availability, willingness and ability to transport, lift and set down equipment weighing up to 20kg",
     id: "xSCksA",
     description:
       "The operational requirement described as transport equipment up to 20kg",
-  }),
-  [OperationalRequirement.DriversLicense]: defineMessage({
+  },
+  [OperationalRequirement.DriversLicense]: {
     defaultMessage:
       "Must possess a valid driver's license or personal mobility to the degree normally associated with possession of a valid driver's license",
     id: "q2m/4E",
     description: "The operational requirement described as driver's license.",
-  }),
-  [OperationalRequirement.OvertimeRegular]: defineMessage({
+  },
+  [OperationalRequirement.OvertimeRegular]: {
     defaultMessage:
       "Availability, willingness and ability to work overtime (regularly)",
     id: "W2CzAY",
     description: "The operational requirement described as regular overtime.",
-  }),
-  [OperationalRequirement.OvertimeOccasional]: defineMessage({
+  },
+  [OperationalRequirement.OvertimeOccasional]: {
     defaultMessage:
       "Availability, willingness and ability to work overtime (occasionally)",
     id: "8RX9iJ",
     description:
       "The operational requirement described as occasional overtime.",
-  }),
-};
+  },
+});
 
 export const getOperationalRequirement = (
   operationalRequirementId: string | number,
   format: "firstPerson" | "firstPersonNoBold" | "full" = "full",
-): TypedMessageDescriptor => {
+): MessageDescriptor => {
   const messageDictionary = {
     firstPerson: operationalRequirementLabelFirstPerson,
     firstPersonNoBold: operationalRequirementLabelFirstPersonNoBold,
@@ -560,7 +560,7 @@ const govEmployeeType = defineMessages({
 
 export const getGovEmployeeType = (
   govEmployeeTypeId: string | number,
-): TypedMessageDescriptor =>
+): MessageDescriptor =>
   getOrDisplayError(
     govEmployeeType,
     govEmployeeTypeId,
@@ -612,7 +612,7 @@ const abbreviations = defineMessages({
 
 export const getAbbreviations = (
   abbreviation: keyof typeof abbreviations,
-): TypedMessageDescriptor =>
+): MessageDescriptor =>
   getOrDisplayError(
     abbreviations,
     abbreviation,
@@ -722,7 +722,7 @@ const behaviouralSkillLevelDefinitions = defineMessages({
 export const getSkillLevelName = (
   skillLevel: string | SkillLevel,
   skillCategory: SkillCategory,
-): TypedMessageDescriptor => {
+): MessageDescriptor => {
   if (skillCategory === SkillCategory.Technical) {
     return getOrDisplayError(
       technicalSkillLevelNames,
@@ -741,7 +741,7 @@ export const getSkillLevelName = (
 export const getSkillLevelDefinition = (
   skillLevel: string | SkillLevel,
   skillCategory: SkillCategory,
-): TypedMessageDescriptor => {
+): MessageDescriptor => {
   if (skillCategory === SkillCategory.Technical) {
     return getOrDisplayError(
       technicalSkillLevelDefinitions,
@@ -760,7 +760,7 @@ export const getSkillLevelDefinition = (
 export const getSkillLevelMessages = (
   skillLevel: string | SkillLevel,
   skillCategory: SkillCategory,
-): { name: TypedMessageDescriptor; definition: TypedMessageDescriptor } => {
+): { name: MessageDescriptor; definition: MessageDescriptor } => {
   return {
     name: getSkillLevelName(skillLevel, skillCategory),
     definition: getSkillLevelDefinition(skillLevel, skillCategory),
@@ -799,7 +799,7 @@ const mentorshipStatusLabels = defineMessages({
 
 export const getMentorshipStatus = (
   mentorshipStatusId: string | number,
-): TypedMessageDescriptor => {
+): MessageDescriptor => {
   return getOrDisplayError(
     mentorshipStatusLabels,
     mentorshipStatusId,
@@ -807,36 +807,36 @@ export const getMentorshipStatus = (
   );
 };
 
-const mentorshipInterestLabels = {
-  [Mentorship.Mentee]: defineMessage({
+const mentorshipInterestLabels = defineMessages({
+  [Mentorship.Mentee]: {
     defaultMessage: "I'm interested in having someone mentor me.",
     id: "OLs1UJ",
     description: "The mentorship interest described as mentee.",
-  }),
-  [Mentorship.Mentor]: defineMessage({
+  },
+  [Mentorship.Mentor]: {
     defaultMessage: "I'm interested in being a mentor.",
     id: "by5WLz",
     description: "The mentorship interest described as mentor.",
-  }),
-};
+  },
+});
 
-const mentorshipInterestFalseLabels = {
-  [Mentorship.Mentee]: defineMessage({
+const mentorshipInterestFalseLabels = defineMessages({
+  [Mentorship.Mentee]: {
     defaultMessage: "I'm not interested in having someone mentor me.",
     id: "P7AWrP",
     description: "The mentorship interest described as mentee.",
-  }),
-  [Mentorship.Mentor]: defineMessage({
+  },
+  [Mentorship.Mentor]: {
     defaultMessage: "I'm not interested in being a mentor.",
     id: "QUnymn",
     description: "The mentorship interest described as mentor.",
-  }),
-};
+  },
+});
 
 export const getMentorshipInterest = (
   mentorshipInterestId: string | number,
   type?: boolean,
-): TypedMessageDescriptor => {
+): MessageDescriptor => {
   return getOrDisplayError(
     type || type === undefined
       ? mentorshipInterestLabels
@@ -880,7 +880,7 @@ const execCoachingStatusLabels = defineMessages({
 
 export const getExecCoachingStatus = (
   execCoachingId: string | number,
-): TypedMessageDescriptor => {
+): MessageDescriptor => {
   return getOrDisplayError(
     execCoachingStatusLabels,
     execCoachingId,
@@ -888,40 +888,40 @@ export const getExecCoachingStatus = (
   );
 };
 
-const execCoachingInterestLabels = {
-  [ExecCoachingStatus.LEARNING]: defineMessage({
+const execCoachingInterestLabels = defineMessages({
+  [ExecCoachingStatus.LEARNING]: {
     defaultMessage: "I'm interested in receiving executive coaching.",
     id: "tHeY7N",
     description:
       "The executive coaching interest status described as learning.",
-  }),
-  [ExecCoachingStatus.COACHING]: defineMessage({
+  },
+  [ExecCoachingStatus.COACHING]: {
     defaultMessage: "I'm interested in coaching another employee.",
     id: "3I0zLF",
     description:
       "The executive coaching interest status described as coaching.",
-  }),
-};
+  },
+});
 
-const execCoachingInterestFalseLabels = {
-  [ExecCoachingStatus.LEARNING]: defineMessage({
+const execCoachingInterestFalseLabels = defineMessages({
+  [ExecCoachingStatus.LEARNING]: {
     defaultMessage: "I'm not interested in receiving executive coaching.",
     id: "APggfy",
     description:
       "The executive coaching interest status described as learning.",
-  }),
-  [ExecCoachingStatus.COACHING]: defineMessage({
+  },
+  [ExecCoachingStatus.COACHING]: {
     defaultMessage: "I'm not interested in coaching another employee.",
     id: "0pIr++",
     description:
       "The executive coaching interest status described as coaching.",
-  }),
-};
+  },
+});
 
 export const getExecCoachingInterest = (
   execCoachingInterestId: string | number,
   type?: boolean,
-): TypedMessageDescriptor => {
+): MessageDescriptor => {
   return getOrDisplayError(
     type || type === undefined
       ? execCoachingInterestLabels
@@ -978,7 +978,7 @@ const talentNominationLateralMovementOptionDescriptions = defineMessages({
 
 export const getTalentNominationLateralMovementOption = (
   talentNominationLateralMovementOptionId: string | number,
-): TypedMessageDescriptor => {
+): MessageDescriptor => {
   return getOrDisplayError(
     talentNominationLateralMovementOptionDescriptions,
     talentNominationLateralMovementOptionId,
@@ -986,58 +986,58 @@ export const getTalentNominationLateralMovementOption = (
   );
 };
 
-const learningOpportunitiesInterestLabels = {
-  [LearningOpportunitiesInterest.Interchange]: defineMessage({
+const learningOpportunitiesInterestLabels = defineMessages({
+  [LearningOpportunitiesInterest.Interchange]: {
     defaultMessage: "I'm interested in interchange opportunities.",
     id: "3PQs15",
     description: "Interest label for interchange opportunities.",
-  }),
-  [LearningOpportunitiesInterest.AcademicProgram]: defineMessage({
+  },
+  [LearningOpportunitiesInterest.AcademicProgram]: {
     defaultMessage: "I'm interested in participating in an academic program.",
     id: "dKY52V",
     description: "Interest label for academic programs.",
-  }),
-  [LearningOpportunitiesInterest.PeerNetworking]: defineMessage({
+  },
+  [LearningOpportunitiesInterest.PeerNetworking]: {
     defaultMessage: "I'm interested in peer networking opportunities.",
     id: "a+twlj",
     description: "Interest label for peer networking.",
-  }),
-  [LearningOpportunitiesInterest.ProfessionalAccreditation]: defineMessage({
+  },
+  [LearningOpportunitiesInterest.ProfessionalAccreditation]: {
     defaultMessage: "I'm interested in pursuing professional accreditation.",
     id: "vYi9m5",
     description: "Interest label for professional accreditation.",
-  }),
-};
+  },
+});
 
-const learningOpportunitiesInterestFalseLabels = {
-  [LearningOpportunitiesInterest.Interchange]: defineMessage({
+const learningOpportunitiesInterestFalseLabels = defineMessages({
+  [LearningOpportunitiesInterest.Interchange]: {
     defaultMessage: "I'm not interested in interchange opportunities.",
     id: "nEyBtD",
     description: "Not interested label for interchange opportunities.",
-  }),
-  [LearningOpportunitiesInterest.AcademicProgram]: defineMessage({
+  },
+  [LearningOpportunitiesInterest.AcademicProgram]: {
     defaultMessage:
       "I'm not interested in participating in an academic program.",
     id: "6bpSqk",
     description: "Not interested label for academic programs.",
-  }),
-  [LearningOpportunitiesInterest.PeerNetworking]: defineMessage({
+  },
+  [LearningOpportunitiesInterest.PeerNetworking]: {
     defaultMessage: "I'm not interested in peer networking opportunities.",
     id: "jPxgBV",
     description: "Not interested label for peer networking.",
-  }),
-  [LearningOpportunitiesInterest.ProfessionalAccreditation]: defineMessage({
+  },
+  [LearningOpportunitiesInterest.ProfessionalAccreditation]: {
     defaultMessage:
       "I'm not interested in pursuing professional accreditation.",
     id: "oxhIEK",
     description: "Not interested label for professional accreditation.",
-  }),
-};
+  },
+});
 
 export const getLearningOpportunitiesInterest = (
   messageKey: string,
   iconValue?: boolean,
-): TypedMessageDescriptor => {
+): MessageDescriptor => {
   if (!(messageKey in learningOpportunitiesInterestLabels)) {
     throw new Error(`Invalid learning opportunity interest '${messageKey}'`);
   }

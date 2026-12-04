@@ -1,10 +1,5 @@
 import { Fragment, useId } from "react";
-import {
-  defineMessage,
-  useIntl,
-  type MessageDescriptor,
-  type TypedMessageDescriptor,
-} from "react-intl";
+import { defineMessage, useIntl, type MessageDescriptor } from "react-intl";
 import { twMerge } from "tailwind-merge";
 
 import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
@@ -41,7 +36,7 @@ const sortByLabels: Record<SortBy, MessageDescriptor> = {
   deadline: commonMessages.deadline,
 };
 
-const resultMessageWithSomeFilters = defineMessage<{ resultCount: number }>({
+const resultMessageWithSomeFilters = defineMessage({
   defaultMessage: `{resultCount, plural,
                         =0 {0 matching opportunities}
                         one {# matching opportunity}
@@ -53,7 +48,7 @@ const resultMessageWithSomeFilters = defineMessage<{ resultCount: number }>({
 interface ResultsBarProps extends CardProps {
   fetching: boolean;
   resultCount: number;
-  resultMessageWithNoFilters: TypedMessageDescriptor<{ resultCount: number }>;
+  resultMessageWithNoFilters: MessageDescriptor;
 }
 
 const ResultsBar = ({
