@@ -35,6 +35,7 @@ const CommunityPreviewListItem = ({
   showEdit,
   headingAs,
   renderAction,
+  details,
 }: ExperienceItemProps<
   FragmentType<typeof CommunityExperienceItem_Fragment>
 >) => {
@@ -89,6 +90,7 @@ const CommunityPreviewListItem = ({
       }
       mode="experience"
       headingAs={headingAs}
+      details={details}
       index={index}
       groupLength={listLength}
     >

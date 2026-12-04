@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useIntl } from "react-intl";
 
 import type { SkillExperiencesCardExperienceFragment } from "@gc-digital-talent/graphql";
@@ -24,6 +25,7 @@ interface SkillExperiencePreviewItemProps {
   skill: SkillExperiencesCardSkill;
   headingAs: HeadingRank;
   readOnly: boolean;
+  details?: ReactNode;
 }
 
 const SkillExperiencePreviewItem = ({
@@ -31,6 +33,7 @@ const SkillExperiencePreviewItem = ({
   skill,
   headingAs,
   readOnly,
+  details,
 }: SkillExperiencePreviewItemProps) => {
   const intl = useIntl();
 
@@ -38,6 +41,7 @@ const SkillExperiencePreviewItem = ({
     index: 0,
     listLength: 1,
     headingAs,
+    details,
     showEdit: false,
     renderAction: readOnly
       ? undefined

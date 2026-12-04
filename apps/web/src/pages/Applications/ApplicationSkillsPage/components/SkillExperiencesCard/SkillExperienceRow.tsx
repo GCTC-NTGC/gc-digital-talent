@@ -26,7 +26,7 @@ const SkillExperienceRow = ({
   readOnly,
 }: SkillExperienceRowProps) => {
   const intl = useIntl();
-  const details = experience.skills?.find(
+  const justification = experience.skills?.find(
     (experienceSkill) => experienceSkill.id === skill.id,
   )?.experienceSkillRecord?.details;
 
@@ -38,27 +38,30 @@ const SkillExperienceRow = ({
           skill={skill}
           headingAs={headingAs}
           readOnly={readOnly}
+          details={
+            justification && (
+              <>
+                <Heading
+                  rank={incrementHeadingRank(headingAs)}
+                  className="mt-0 mb-1.5 text-base font-bold lg:text-base"
+                >
+                  {intl.formatMessage(
+                    {
+                      defaultMessage:
+                        'How you applied "{skillName}" in this experience',
+                      id: "J8Nltm",
+                      description:
+                        "Heading for a single skill on an experience.",
+                    },
+                    { skillName: getLocalizedName(skill.name, intl) },
+                  )}
+                </Heading>
+                <p>{justification}</p>
+              </>
+            )
+          }
         />
       </PreviewList.Root>
-      {details && (
-        <div className="mt-6 pl-7">
-          <Heading
-            rank={incrementHeadingRank(headingAs)}
-            className="mt-0 mb-1.5 text-base font-bold lg:text-base"
-          >
-            {intl.formatMessage(
-              {
-                defaultMessage:
-                  'How you applied "{skillName}" in this experience',
-                id: "J8Nltm",
-                description: "Heading for a single skill on an experience.",
-              },
-              { skillName: getLocalizedName(skill.name, intl) },
-            )}
-          </Heading>
-          <p>{details}</p>
-        </div>
-      )}
     </div>
   );
 };

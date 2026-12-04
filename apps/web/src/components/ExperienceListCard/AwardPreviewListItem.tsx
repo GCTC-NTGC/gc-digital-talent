@@ -91,6 +91,7 @@ const AwardPreviewListItem = ({
   showEdit,
   headingAs,
   renderAction,
+  details,
 }: ExperienceItemProps<FragmentType<typeof AwardExperienceItem_Fragment>>) => {
   const intl = useIntl();
   const experience = getFragment(AwardExperienceItem_Fragment, experienceQuery);
@@ -140,6 +141,7 @@ const AwardPreviewListItem = ({
       }
       mode="experience"
       headingAs={headingAs}
+      details={details}
       index={index}
       groupLength={listLength}
     >

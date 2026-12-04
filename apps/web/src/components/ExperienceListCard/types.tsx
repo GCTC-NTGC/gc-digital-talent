@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 
 import type { HeadingRank } from "@gc-digital-talent/ui";
 
@@ -10,4 +10,5 @@ export interface ExperienceItemProps<E> {
   showEdit?: boolean;
   headingAs?: HeadingRank;
   renderAction?: (title: string) => ReactElement;
+  details?: ReactNode;
 }

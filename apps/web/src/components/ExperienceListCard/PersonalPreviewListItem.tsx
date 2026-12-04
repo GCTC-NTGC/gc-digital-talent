@@ -35,6 +35,7 @@ const PersonalPreviewListItem = ({
   showEdit,
   headingAs,
   renderAction,
+  details,
 }: ExperienceItemProps<
   FragmentType<typeof PersonalExperienceItem_Fragment>
 >) => {
@@ -89,6 +90,7 @@ const PersonalPreviewListItem = ({
       }
       mode="experience"
       headingAs={headingAs}
+      details={details}
       index={index}
       groupLength={listLength}
     >
