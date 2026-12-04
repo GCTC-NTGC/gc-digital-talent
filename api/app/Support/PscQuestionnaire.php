@@ -56,7 +56,7 @@ class PscQuestionnaire
         if ($response->created()) {
             $body = [
                 'campaign_token' => $response->json('token'),
-                'external_application_id' => Auth::guard('api')->id(),
+                'external_applicant_id' => Auth::guard('api')->id(),
                 'lang' => $locale,
                 'return_url' => config('oauth.post_login_redirect'),
             ];
