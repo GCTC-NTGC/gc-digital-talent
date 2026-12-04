@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Exceptions\ApiKeyNotFoundException;
 use App\Exceptions\ExternalServiceException;
 use App\Http\Requests\StoreSupportTicketRequest;
-use App\Models\User;
 use App\Support\Freshdesk;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -46,7 +45,7 @@ class SupportController extends Controller
                 try {
                     Freshdesk::createContact([
                         'name' => $request->input('name'),
-                        'email' => $request->email('email'),
+                        'email' => $request->input('email'),
                         'language' => $requestedLanguage,
                     ]);
                 } catch (Throwable $error) {
