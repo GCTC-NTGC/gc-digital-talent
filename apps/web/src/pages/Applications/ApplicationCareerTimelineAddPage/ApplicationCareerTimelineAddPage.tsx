@@ -80,7 +80,7 @@ const ApplicationCareerTimelineAdd = ({
 
   return (
     <>
-      <Heading size="h3" className="mt-0 font-normal">
+      <Heading rank="h2" size="h3" className="mt-0 font-normal">
         {pageInfo.title}
       </Heading>
       <p className="my-6">

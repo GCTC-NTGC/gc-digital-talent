@@ -92,7 +92,7 @@ export const Component = () => {
           })}
         </ScrollToLink>
 
-        <Heading color="primary" icon={FolderOpenIcon} className="font-normal">
+        <Heading rank="h2" color="primary" icon={FolderOpenIcon}>
           {intl.formatMessage({
             defaultMessage: "Purpose of the skills library",
             id: "vc9lfk",
@@ -153,9 +153,10 @@ export const Component = () => {
         </Accordion.Root>
 
         <Heading
+          rank="h2"
           color="primary"
           icon={WrenchScrewdriverIcon}
-          className="font-normal"
+
           id="platform-skills"
         >
           {intl.formatMessage({
@@ -218,7 +219,7 @@ export const Component = () => {
         </p>
 
         <div className="mb-3 flex flex-col flex-wrap items-baseline gap-x-6 gap-y-3 sm:flex-row sm:justify-between">
-          <Heading className="mb-0 font-normal">
+          <Heading rank="h2" className="mb-0">
             {intl.formatMessage({
               defaultMessage: "Defining and organizing skills",
               id: "YIszvd",
@@ -319,7 +320,7 @@ export const Component = () => {
           </Accordion.Item>
         </Accordion.Root>
 
-        <Heading className="font-normal" id="skills-library">
+        <Heading rank="h2" id="skills-library">
           {formattedPageTitle}
         </Heading>
 

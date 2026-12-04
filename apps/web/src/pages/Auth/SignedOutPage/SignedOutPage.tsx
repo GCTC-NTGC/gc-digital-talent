@@ -187,7 +187,7 @@ export const Component = () => {
       <Hero title={pageTitle} crumbs={crumbs} />
       <Container size="sm" className="my-18">
         {alert}
-        <Heading size="h3" className="mt-18 mb-6 font-normal">
+        <Heading rank="h2" size="h3" className="mt-18 mb-6 font-normal">
           {intl.formatMessage({
             defaultMessage: "Quick Links",
             id: "Igrveg",

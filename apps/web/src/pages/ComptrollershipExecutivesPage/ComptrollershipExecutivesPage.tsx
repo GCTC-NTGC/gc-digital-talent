@@ -92,11 +92,11 @@ export const Component = () => {
       />
       <Container className="my-18">
         <Heading
+          rank="h2"
           icon={UserCircleIcon}
-          size="h2"
           color="secondary"
           center
-          className="mt-0 mb-9 font-normal xs:justify-start xs:text-left"
+          className="mt-0 mb-9 xs:justify-start xs:text-left"
         >
           {intl.formatMessage({
             defaultMessage: "Who is this for?",
@@ -212,11 +212,11 @@ export const Component = () => {
           </li>
         </Ul>
         <Heading
+          rank="h2"
           icon={ArrowTrendingUpIcon}
-          size="h2"
           color="primary"
           center
-          className="mt-18 mb-9 font-normal xs:justify-start xs:text-left"
+          className="mt-18 mb-9 xs:justify-start xs:text-left"
         >
           {intl.formatMessage({
             defaultMessage: "Manage your career",
@@ -252,11 +252,11 @@ export const Component = () => {
         </div>
         <div className="flex flex-col gap-9">
           <Heading
+            rank="h2"
             icon={UserGroupIcon}
-            size="h2"
             color="secondary"
             center
-            className="mt-18 mb-0 font-normal xs:justify-start xs:text-left"
+            className="mt-18 mb-0 xs:justify-start xs:text-left"
           >
             {intl.formatMessage({
               defaultMessage:
@@ -318,10 +318,10 @@ export const Component = () => {
         </div>
         <div className="flex flex-col gap-9">
           <Heading
+            rank="h2"
             icon={BookOpenIcon}
-            size="h2"
             color="primary"
-            className="mt-18 mb-0 font-normal"
+            className="mt-18 mb-0"
           >
             {intl.formatMessage({
               defaultMessage: "The Financial Management Community",
@@ -495,10 +495,10 @@ export const Component = () => {
         </div>
         <div className="flex flex-col gap-9">
           <Heading
+            rank="h2"
             icon={BriefcaseIcon}
-            size="h2"
             color="secondary"
-            className="mt-18 mb-0 font-normal"
+            className="mt-18 mb-0"
           >
             {intl.formatMessage({
               defaultMessage: "The Procurement Community",

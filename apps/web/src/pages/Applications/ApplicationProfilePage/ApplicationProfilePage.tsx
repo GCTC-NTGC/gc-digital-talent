@@ -98,7 +98,7 @@ export const ApplicationProfile = ({ application }: ApplicationPageProps) => {
 
   return (
     <ProfileFormProvider>
-      <Heading size="h3" className="mt-0 mb-6 font-normal">
+      <Heading rank="h2" size="h3" className="mt-0 mb-6 font-normal">
         {pageInfo.title}
       </Heading>
       <p>
