@@ -270,112 +270,115 @@ const JobCard = ({ poolQuery, headingRank = "h3" }: JobCardProps) => {
           />
         </div>
       </div>
-      <div className="relative mx-4 flex flex-col items-start justify-between gap-4 @min-[40rem]:flex-row @min-[40rem]:items-center">
-        <div className="flex flex-col gap-3">
-          <Heading
-            rank={headingRank}
-            size="h5"
-            className="mt-0 mb-2 pl-0 font-bold dark:text-gray-100"
+      <div className="relative mx-4">
+        <Heading
+          rank={headingRank}
+          size="h5"
+          className="mt-0 mb-5 pl-0 font-bold dark:text-gray-100"
+        >
+          {getShortPoolTitleHtml(intl, {
+            workStream: pool.workStream,
+            name: pool.name,
+            classification: pool.classification,
+          })}
+        </Heading>
+        <div className="flex flex-col items-start justify-between gap-4 @min-[40rem]:flex-row @min-[40rem]:items-center">
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 font-normal text-gray-700 dark:text-gray-100">
+              <IconLabel label={department} icon={BuildingOfficeIcon} />
+              <IconLabel label={location} icon={MapPinIcon} />
+              <IconLabel
+                label={
+                  salaryRange ?? intl.formatMessage(commonMessages.notAvailable)
+                }
+                icon={CurrencyDollarIcon}
+              />
+              <IconLabel
+                label={languageLabel.get(languageRequirement)}
+                icon={ChatBubbleLeftRightIcon}
+              />
+            </div>
+            <p className={closeDate({ deadlineNear })}>
+              {poolIsClosed
+                ? intl.formatMessage(
+                    {
+                      defaultMessage: "Applications closed on {closingDate}",
+                      id: "D8mu6E",
+                      description:
+                        "Message informing user applications won't be accepted after closing date",
+                    },
+                    {
+                      closingDate: deadline,
+                    },
+                  )
+                : intl.formatMessage(
+                    {
+                      defaultMessage: "Apply on or before {closingDate}",
+                      id: "LjYzkS",
+                      description:
+                        "Message to apply to the pool before deadline",
+                    },
+                    {
+                      closingDate: deadline,
+                    },
+                  )}
+            </p>
+          </div>
+          <Link
+            className="shrink-0 justify-self-end after:absolute after:inset-0 after:content-[''] @min-[40rem]:self-end"
+            color="primary"
+            mode="solid"
+            href={paths.jobPoster(pool.id)}
           >
-            {getShortPoolTitleHtml(intl, {
-              workStream: pool.workStream,
-              name: pool.name,
-              classification: pool.classification,
-            })}
-          </Heading>
-          <div className="flex flex-col gap-3 font-normal text-gray-700 dark:text-gray-100">
-            <IconLabel label={department} icon={BuildingOfficeIcon} />
-            <IconLabel label={location} icon={MapPinIcon} />
-            <IconLabel
-              label={
-                salaryRange ?? intl.formatMessage(commonMessages.notAvailable)
-              }
-              icon={CurrencyDollarIcon}
-            />
-            <IconLabel
-              label={languageLabel.get(languageRequirement)}
-              icon={ChatBubbleLeftRightIcon}
+            {poolIsClosed ? (
+              <>
+                <span aria-hidden="true">
+                  {intl.formatMessage({
+                    id: "rZ9ljW",
+                    defaultMessage: "View job ad",
+                    description: "Label on link to closed job ad",
+                  })}
+                </span>
+                <span className="sr-only">
+                  {intl.formatMessage(
+                    {
+                      id: "D0Yslc",
+                      defaultMessage: "View job ad {name}",
+                      description: "Message on link that say to apply to a job",
+                    },
+                    { name: getShortPoolTitleLabel(intl, pool) },
+                  )}
+                </span>
+              </>
+            ) : (
+              <>
+                <span aria-hidden="true">
+                  {intl.formatMessage({
+                    id: "OjI368",
+                    defaultMessage: "Apply now",
+                    description: "Label on link to apply to a job",
+                  })}
+                </span>
+                <span className="sr-only">
+                  {intl.formatMessage(
+                    {
+                      id: "5s1vaA",
+                      defaultMessage: "Apply to ({name})",
+                      description: "Message on link that say to apply to a job",
+                    },
+                    { name: getShortPoolTitleLabel(intl, pool) },
+                  )}
+                </span>
+              </>
+            )}
+          </Link>
+          <div className="@min-[40rem]:hidden">
+            <PostedOnDate
+              publishedAt={pool.publishedAt}
+              applicantsCount={pool.applicantsCount}
+              className="flex-col items-start @sm:flex-row @sm:items-center"
             />
           </div>
-          <p className={closeDate({ deadlineNear })}>
-            {poolIsClosed
-              ? intl.formatMessage(
-                  {
-                    defaultMessage: "Applications closed on {closingDate}",
-                    id: "D8mu6E",
-                    description:
-                      "Message informing user applications won't be accepted after closing date",
-                  },
-                  {
-                    closingDate: deadline,
-                  },
-                )
-              : intl.formatMessage(
-                  {
-                    defaultMessage: "Apply on or before {closingDate}",
-                    id: "LjYzkS",
-                    description: "Message to apply to the pool before deadline",
-                  },
-                  {
-                    closingDate: deadline,
-                  },
-                )}
-          </p>
-        </div>
-        <Link
-          className="shrink-0 justify-self-end after:absolute after:inset-0 after:content-[''] @min-[40rem]:self-end"
-          color="primary"
-          mode="solid"
-          href={paths.jobPoster(pool.id)}
-        >
-          {poolIsClosed ? (
-            <>
-              <span aria-hidden="true">
-                {intl.formatMessage({
-                  id: "rZ9ljW",
-                  defaultMessage: "View job ad",
-                  description: "Label on link to closed job ad",
-                })}
-              </span>
-              <span className="sr-only">
-                {intl.formatMessage(
-                  {
-                    id: "D0Yslc",
-                    defaultMessage: "View job ad {name}",
-                    description: "Message on link that say to apply to a job",
-                  },
-                  { name: getShortPoolTitleLabel(intl, pool) },
-                )}
-              </span>
-            </>
-          ) : (
-            <>
-              <span aria-hidden="true">
-                {intl.formatMessage({
-                  id: "OjI368",
-                  defaultMessage: "Apply now",
-                  description: "Label on link to apply to a job",
-                })}
-              </span>
-              <span className="sr-only">
-                {intl.formatMessage(
-                  {
-                    id: "5s1vaA",
-                    defaultMessage: "Apply to ({name})",
-                    description: "Message on link that say to apply to a job",
-                  },
-                  { name: getShortPoolTitleLabel(intl, pool) },
-                )}
-              </span>
-            </>
-          )}
-        </Link>
-        <div className="@min-[40rem]:hidden">
-          <PostedOnDate
-            publishedAt={pool.publishedAt}
-            applicantsCount={pool.applicantsCount}
-            className="flex-col items-start @sm:flex-row @sm:items-center"
-          />
         </div>
       </div>
     </Card>
