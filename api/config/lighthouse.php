@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 use App\GraphQL\Handlers\LoggingErrorHandler;
+use App\Redis\ManagedIdentityPhpRedisConnector;
 use GraphQL\Error\DebugFlag;
 use GraphQL\Validator\Rules\DisableIntrospection;
 use GraphQL\Validator\Rules\QueryComplexity;
@@ -363,8 +364,11 @@ return [
          * Indicates how long a subscription can be active before it's automatically removed from storage.
          * Setting this to `null` means the subscriptions are stored forever. This may cause
          * stale subscriptions to linger indefinitely in case cleanup fails for any reason.
+         *
+         * 7 days: the TTL isn't refreshed while a tab stays open, so a tab open longer than this
+         * stops getting subscription updates (e.g. toasts) until it's reloaded.
          */
-        'storage_ttl' => env('LIGHTHOUSE_SUBSCRIPTION_STORAGE_TTL', null),
+        'storage_ttl' => env('LIGHTHOUSE_SUBSCRIPTION_STORAGE_TTL', 604800),
 
         /*
          * Default subscription broadcaster.
@@ -385,7 +389,8 @@ return [
             ],
             'echo' => [
                 'driver' => 'echo',
-                'connection' => env('LIGHTHOUSE_SUBSCRIPTION_REDIS_CONNECTION', 'default'),
+                // Azure Managed Redis (managed identity login) uses the OSS clustering policy, so it needs the cluster-aware connection
+                'connection' => env('LIGHTHOUSE_SUBSCRIPTION_REDIS_CONNECTION', env('REDIS_CLIENT') === ManagedIdentityPhpRedisConnector::CLIENT ? 'clustered' : 'default'),
                 'routes' => SubscriptionRouter::class.'@echoRoutes',
             ],
             'reverb' => [

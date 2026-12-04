@@ -143,6 +143,21 @@ return [
             'database' => env('REDIS_CACHE_DB', '1'),
         ],
 
+        /*
+         * Azure Managed Redis with the OSS clustering policy answers MOVED for keys on other shards and rejects
+         * multi-key commands across slots, which a plain client reports as `false` without an error.
+         * Lighthouse subscription storage uses this cluster-aware connection on Azure (REDIS_CLIENT=phpredis_managed_identity).
+         */
+        'clusters' => [
+            'clustered' => [
+                [
+                    'url' => env('REDIS_URL'),
+                    'host' => env('REDIS_HOST', '127.0.0.1'),
+                    'port' => env('REDIS_PORT', '6379'),
+                ],
+            ],
+        ],
+
     ],
 
 ];
