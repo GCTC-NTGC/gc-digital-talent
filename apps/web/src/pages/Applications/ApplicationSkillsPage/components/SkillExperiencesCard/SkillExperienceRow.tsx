@@ -41,7 +41,7 @@ const SkillExperienceRow = ({
         />
       </PreviewList.Root>
       {details && (
-        <div className="mt-6 pl-[--spacing(6.9)]">
+        <div className="mt-6 pl-7">
           <Heading
             rank={incrementHeadingRank(headingAs)}
             className="mt-0 mb-1.5 text-base font-bold lg:text-base"
