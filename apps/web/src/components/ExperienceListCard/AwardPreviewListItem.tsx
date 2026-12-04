@@ -89,6 +89,9 @@ const AwardPreviewListItem = ({
   listLength,
   editPath,
   showEdit,
+  headingAs,
+  renderAction,
+  details,
 }: ExperienceItemProps<FragmentType<typeof AwardExperienceItem_Fragment>>) => {
   const intl = useIntl();
   const experience = getFragment(AwardExperienceItem_Fragment, experienceQuery);
@@ -119,20 +122,26 @@ const AwardPreviewListItem = ({
         },
       ]}
       action={
-        <AwardExperienceDialog
-          experienceQuery={experience}
-          trigger={
-            <PreviewList.Button
-              label={intl.formatMessage(experienceMessages.showDetails, {
-                experienceName: title,
-              })}
-            />
-          }
-          editPath={editPath}
-          showEdit={showEdit}
-        />
+        renderAction ? (
+          renderAction(title)
+        ) : (
+          <AwardExperienceDialog
+            experienceQuery={experience}
+            trigger={
+              <PreviewList.Button
+                label={intl.formatMessage(experienceMessages.showDetails, {
+                  experienceName: title,
+                })}
+              />
+            }
+            editPath={editPath}
+            showEdit={showEdit}
+          />
+        )
       }
       mode="experience"
+      headingAs={headingAs}
+      details={details}
       index={index}
       groupLength={listLength}
     >
