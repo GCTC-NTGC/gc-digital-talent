@@ -3244,6 +3244,8 @@ input UpdatePublishedPoolInput @validator {
   whatToExpectAdmission: LocalizedStringInput
     @rename(attribute: "what_to_expect_admission")
   aboutUs: LocalizedStringInput @rename(attribute: "about_us")
+  additionalInformation: LocalizedStringInput
+    @rename(attribute: "additional_information")
   contactEmail: String @rename(attribute: "contact_email")
 }
 
