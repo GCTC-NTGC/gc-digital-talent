@@ -58,7 +58,7 @@ class PscQuestionnaire
                 'campaign_token' => $response->json('token'),
                 'external_application_id' => Auth::guard('api')->id(),
                 'lang' => $locale,
-                'return_url' => '', // TODO: decide on a URL to send user back to.
+                'return_url' => config('oauth.post_login_redirect'),
             ];
             $sessionResponse = Http::withToken(self::getApiToken())->post(self::getApiEndpoint().'/api/admin/launch-sessions', $body);
             return $sessionResponse->json("state");
