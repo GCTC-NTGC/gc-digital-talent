@@ -15,13 +15,15 @@ class ValidationRulesProvider extends CacheableValidationRulesProvider
     {
         $rules = parent::validationRules();
 
-        // Only check public (/graphql) requests. Admin pages need these loops (e.g. PoolCandidateSnapshot)
-        // background jobs such as subscription broadcasts re-run queries that were already checked.
+        // Only check public (/graphql) requests. Admin requests come from staff, and some admin pages
+        // need these query shapes (e.g. PoolCandidateSnapshot). Background jobs such as subscription
+        // broadcasts re-run queries that were already checked.
         $isProtectedRequest = Request::instance()->attributes->get('isProtectedRequest');
         $isNotRoutedRequest = is_null(Route::current());
 
         if (! $isProtectedRequest && ! $isNotRoutedRequest) {
             $rules[NoListCycles::class] = new NoListCycles();
+            $rules[MaxFieldAliases::class] = new MaxFieldAliases();
         }
 
         return $rules;
