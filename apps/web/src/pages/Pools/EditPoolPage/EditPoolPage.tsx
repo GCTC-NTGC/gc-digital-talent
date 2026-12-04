@@ -53,7 +53,9 @@ import { hasEmptyRequiredFields as yourImpactError } from "~/validators/process/
 import type { ContextType } from "../PoolLayout";
 import type { AboutUsSubmitData } from "./components/AboutUsSection/AboutUsSection";
 import AboutUsSection from "./components/AboutUsSection/AboutUsSection";
-import AdditionalInformation from "./components/AdditionalInformation/AdditionalInformation";
+import AdditionalInformation, {
+  type AdditionalInformationData,
+} from "./components/AdditionalInformation/AdditionalInformation";
 import AssetSkillsSection from "./components/AssetSkillsSection";
 import ClosingDateSection, {
   type ClosingDateSubmitData,
@@ -243,6 +245,7 @@ export type PoolSubmitData =
   | WhatToExpectAdmissionSubmitData
   | SpecialNoteSubmitData
   | AboutUsSubmitData
+  | AdditionalInformationData
   | GeneralQuestionsSubmitData
   | ContactEmailSubmitData;
 
@@ -681,6 +684,8 @@ export const EditPoolForm = ({
                       <AdditionalInformation
                         poolQuery={pool}
                         sectionMetadata={sectionMetadata.additionalInformation}
+                        onSave={onSave}
+                        onUpdatePublished={onUpdatePublished}
                       />
                     )}
                     <ContactEmailSection
