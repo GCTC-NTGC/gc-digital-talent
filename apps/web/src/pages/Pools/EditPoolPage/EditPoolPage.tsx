@@ -385,6 +385,7 @@ export const EditPoolForm = ({
       status: specialNoteIsNull({ specialNote: pool.specialNote })
         ? "optional"
         : "success",
+      inList: !jobPosterPolicyCompliance,
     },
     educationRequirements: {
       id: "education-requirements",
@@ -600,14 +601,16 @@ export const EditPoolForm = ({
                   onSave={onSave}
                 />
               </TableOfContents.Section>
-              <TableOfContents.Section id={sectionMetadata.specialNote.id}>
-                <SpecialNoteSection
-                  poolQuery={pool}
-                  sectionMetadata={sectionMetadata.specialNote}
-                  onSave={onSave}
-                  onUpdatePublished={onUpdatePublished}
-                />
-              </TableOfContents.Section>
+              {!jobPosterPolicyCompliance && (
+                <TableOfContents.Section id={sectionMetadata.specialNote.id}>
+                  <SpecialNoteSection
+                    poolQuery={pool}
+                    sectionMetadata={sectionMetadata.specialNote}
+                    onSave={onSave}
+                    onUpdatePublished={onUpdatePublished}
+                  />
+                </TableOfContents.Section>
+              )}
               <TableOfContents.Section
                 id={sectionMetadata.educationRequirements.id}
               >
