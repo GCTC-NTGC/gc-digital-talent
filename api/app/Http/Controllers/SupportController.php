@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Exceptions\ApiKeyNotFoundException;
 use App\Exceptions\ExternalServiceException;
 use App\Http\Requests\StoreSupportTicketRequest;
+use App\Models\User;
 use App\Support\Freshdesk;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -17,14 +19,17 @@ class SupportController extends Controller
     {
         // what language does the user want to use?
         $requestedLanguage = $request->header('Accept-Language');
+        /** @var User | null */
+        $authUser = Auth::guard('api')->user();
+        $email = $authUser->email ?? $request->input('email');
 
         // if they requested a language, ensure the Freshdesk contact is correctly set
         if (! empty($requestedLanguage)) {
             try {
                 // what is the current language of the contact?
-                $currentContactAttributes = Freshdesk::findContactByEmail($request->input('email'));
+                $currentContactAttributes = Freshdesk::findContactByEmail($email);
             } catch (Throwable $e) {
-                Log::warning('Failed to get contact by email ('.$request->input('email').'): '.$e->getMessage());
+                Log::warning('Failed to get contact by email ('.$email.'): '.$e->getMessage());
             }
             $currentContactId = $currentContactAttributes['id'] ?? null;
             $currentLanguage = $currentContactAttributes['language'] ?? null;
@@ -44,7 +49,7 @@ class SupportController extends Controller
                 try {
                     Freshdesk::createContact([
                         'name' => $request->input('name'),
-                        'email' => $request->input('email'),
+                        'email' => $email,
                         'language' => $requestedLanguage,
                     ]);
                 } catch (Throwable $error) {
@@ -64,7 +69,7 @@ class SupportController extends Controller
         $parameters = [
             'description' => $request->input('description'),
             'subject' => $request->input('subject'),
-            'email' => $request->input('email'),
+            'email' => $request->input('email'), // Prefer submitted email over auth email
             'name' => $request->input('name'),
             'priority' => 1, // Required by Freshdesk API. Priority of the ticket. The default value is 1.
             'status' => 2, // Required by Freshdesk API. Status of the ticket. The default value is 2.
@@ -87,8 +92,8 @@ class SupportController extends Controller
         if ($request->cookie('ai_session')) {
             $parameters['custom_fields']['cf_application_insights_session_id'] = (string) $request->cookie('ai_session');
         }
-        if ($request->input('user_id')) {
-            $parameters['unique_external_id'] = (string) $request->input('user_id');
+        if ($userId = Auth::guard('api')->id()) {
+            $parameters['unique_external_id'] = (string) $userId;
         }
 
         try {
