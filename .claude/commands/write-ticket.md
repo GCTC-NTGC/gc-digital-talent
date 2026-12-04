@@ -17,6 +17,19 @@ Issue templates live in the repo at `.github/ISSUE_TEMPLATE/`. Read the relevant
 
 When referring to people by name, use their role or team instead (e.g. "the product owner" not "Gray").
 
+### Attribution
+
+End every issue body with this line, after a blank line, so the team can see the ticket was written by Claude and which model wrote it:
+
+```markdown
+🤖 Written by Claude <model> with [Claude Code](https://claude.com/claude-code)
+```
+
+- Replace `<model>` with the exact name of the model you are running as (e.g. `Opus 5.5`). Don't guess or reuse a version from another ticket.
+- Include the line in the draft you present for review, so it's visible before the issue is created.
+- Use only this line. Don't add a separate "Generated with Claude Code" line.
+- When editing an existing issue, leave its attribution as it is unless asked.
+
 ---
 
 ## Ticket Writing Guidelines

@@ -16,14 +16,14 @@
     "@gc-digital-talent/i18n": "workspace:*",
     "@gc-digital-talent/ui": "workspace:*",
     "@heroicons/react": "^2.2.0",
-    "react-intl": "^10.1.26",
+    "react-intl": "^12.2.2",
     "react-toastify": "^11.2.0",
     "tailwind-merge": "^3.7.1",
     "tailwind-variants": "^3.3.1"
   },
   "devDependencies": {
     "@gc-digital-talent/storybook-helpers": "workspace:*",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "react": "^19.3.1",
     "tsconfig": "workspace:*",
     "typescript": "^6.0.3"
