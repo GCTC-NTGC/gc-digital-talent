@@ -42,12 +42,17 @@ export async function submitTicket(
   logger: Logger,
   locale: Locales,
 ): Promise<boolean> {
+  const accessToken = localStorage.getItem(ACCESS_TOKEN);
   const response = await fetch(API_SUPPORT_ENDPOINT, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "Accept-Language": locale,
-      Authorization: `Bearer ${localStorage.getItem(ACCESS_TOKEN)}`,
+      ...(accessToken
+        ? {
+            Authorization: `Bearer ${localStorage.getItem(ACCESS_TOKEN)}`,
+          }
+        : {}),
     },
     body: JSON.stringify(values),
   });
