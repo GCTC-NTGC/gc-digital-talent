@@ -1,5 +1,10 @@
 import { Fragment, useId } from "react";
-import { defineMessage, useIntl, type MessageDescriptor } from "react-intl";
+import {
+  defineMessage,
+  useIntl,
+  type MessageDescriptor,
+  type TypedMessageDescriptor,
+} from "react-intl";
 import { twMerge } from "tailwind-merge";
 
 import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
@@ -48,7 +53,7 @@ const resultMessageWithSomeFilters = defineMessage<{ resultCount: number }>({
 interface ResultsBarProps extends CardProps {
   fetching: boolean;
   resultCount: number;
-  resultMessageWithNoFilters: MessageDescriptor;
+  resultMessageWithNoFilters: TypedMessageDescriptor<{ resultCount: number }>;
 }
 
 const ResultsBar = ({
