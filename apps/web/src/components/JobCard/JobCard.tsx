@@ -127,7 +127,7 @@ const PostedOnDate = ({
   const notAvailable = intl.formatMessage(commonMessages.notAvailable);
   return (
     <div className={postedOnDate({ class: className })}>
-      <p>
+      <p className="whitespace-nowrap">
         {intl.formatMessage(
           {
             defaultMessage: "Posted on {publishedDate}",
@@ -146,12 +146,12 @@ const PostedOnDate = ({
         )}
       </p>
       <span
-        className="hidden text-gray-500 xxs:inline-block dark:text-gray-200"
+        className="hidden text-gray-500 @sm:inline-block dark:text-gray-200"
         aria-hidden
       >
         {UNICODE_CHAR.BULLET}
       </span>
-      <p>
+      <p className="whitespace-nowrap">
         {intl.formatMessage(
           {
             defaultMessage: "{applicantsCount} applications",
@@ -251,10 +251,10 @@ const JobCard = ({ poolQuery, headingRank = "h3" }: JobCardProps) => {
     : notAvailable;
 
   return (
-    <Card className="relative mt-1.5 pb-10">
-      <div className="mr-6 mb-6 flex items-start justify-between">
+    <Card className="@container relative mt-1.5 pb-10">
+      <div className="mr-6 mb-6 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         {pool.areaOfSelection && (
-          <div className="-ml-8 flex flex-col gap-1.5 sm:flex-row sm:gap-0">
+          <div className="-ml-8 flex flex-col gap-1.5 @min-[60rem]:flex-row @min-[60rem]:gap-0">
             <AreaOfSelectionFlag
               areaOfSelection={pool.areaOfSelection?.value}
               selectionLimitations={unpackMaybes(pool.selectionLimitations).map(
@@ -263,14 +263,14 @@ const JobCard = ({ poolQuery, headingRank = "h3" }: JobCardProps) => {
             />
           </div>
         )}
-        <div className="hidden xs:block">
+        <div className="ml-auto hidden @min-[40rem]:block">
           <PostedOnDate
             publishedAt={pool.publishedAt}
             applicantsCount={pool.applicantsCount}
           />
         </div>
       </div>
-      <div className="relative mx-4 flex flex-col items-start justify-between gap-4 xs:flex-row xs:items-center">
+      <div className="relative mx-4 flex flex-col items-start justify-between gap-4 @min-[40rem]:flex-row @min-[40rem]:items-center">
         <div className="flex flex-col gap-3">
           <Heading
             rank={headingRank}
@@ -323,7 +323,7 @@ const JobCard = ({ poolQuery, headingRank = "h3" }: JobCardProps) => {
           </p>
         </div>
         <Link
-          className="shrink-0 justify-self-end after:absolute after:inset-0 after:content-[''] xs:self-end"
+          className="shrink-0 justify-self-end after:absolute after:inset-0 after:content-[''] @min-[40rem]:self-end"
           color="primary"
           mode="solid"
           href={paths.jobPoster(pool.id)}
@@ -370,11 +370,11 @@ const JobCard = ({ poolQuery, headingRank = "h3" }: JobCardProps) => {
             </>
           )}
         </Link>
-        <div className="xs:hidden">
+        <div className="@min-[40rem]:hidden">
           <PostedOnDate
             publishedAt={pool.publishedAt}
             applicantsCount={pool.applicantsCount}
-            className="flex-col items-start xxs:flex-row xxs:items-center"
+            className="flex-col items-start @sm:flex-row @sm:items-center"
           />
         </div>
       </div>
