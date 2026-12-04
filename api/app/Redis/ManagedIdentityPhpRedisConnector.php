@@ -25,4 +25,31 @@ class ManagedIdentityPhpRedisConnector extends PhpRedisConnector
         // with no retries a dropped connection surfaces as "Connection lost" and Laravel rebuilds it through here
         return parent::createClient(array_merge($config, ['max_retries' => 0], $this->credentials->get()));
     }
+
+    /* Also runs when Laravel rebuilds a dropped cluster connection, so a reconnect picks up a fresh token. */
+    protected function createRedisClusterInstance(array $servers, array $options)
+    {
+        return parent::createRedisClusterInstance($servers, $this->clusterOptions($servers, $options));
+    }
+
+    /**
+     * Cluster options with the managed identity login and TLS checked against the cache's host name.
+     *
+     * @param  string[]  $servers  seed nodes, e.g. tls://name.canadacentral.redis.azure.net:10000
+     */
+    public function clusterOptions(array $servers, array $options): array
+    {
+        $seed = (string) ($servers[0] ?? '');
+        foreach ($servers as $server) {
+            if (! preg_match('#^(tls|ssl)://#', (string) $server)) {
+                throw new InvalidArgumentException(ManagedIdentityCredentials::TLS_REQUIRED);
+            }
+        }
+
+        // other shards are reached by IP (from MOVED replies), so their certificate is checked against the cache's host name instead
+        $context = $options['context'] ?? [];
+        $context['ssl']['peer_name'] ??= parse_url($seed, PHP_URL_HOST);
+
+        return array_merge($options, $this->credentials->get(), ['context' => $context]);
+    }
 }

@@ -107,6 +107,63 @@ class RedisManagedIdentityTest extends TestCase
         $this->assertSame('tls', $parsed['scheme']);
     }
 
+    /* The OSS cluster connection logs in with the managed identity and checks every shard's certificate against the cache's host name. */
+    public function testClusterOptionsAddLoginAndPeerName(): void
+    {
+        $token = $this->jwt(['oid' => '0a8dace4-2b4d-44fc-919a-6ec7b281c580']);
+
+        $options = (new ManagedIdentityPhpRedisConnector($this->credentialsFor($token)))
+            ->clusterOptions(['tls://redis-dev-talent.canadacentral.redis.azure.net:10000'], ['prefix' => '{dev}_']);
+
+        $this->assertSame('0a8dace4-2b4d-44fc-919a-6ec7b281c580', $options['username']);
+        $this->assertSame($token, $options['password']);
+        $this->assertSame('{dev}_', $options['prefix']);
+        $this->assertSame('redis-dev-talent.canadacentral.redis.azure.net', $options['context']['ssl']['peer_name']);
+    }
+
+    public function testClusteredConnectionWithoutTlsFailsWithClearMessage(): void
+    {
+        config([
+            'database.redis.client' => ManagedIdentityPhpRedisConnector::CLIENT,
+            'database.redis.clusters.clustered.0.url' => 'redis://redis-dev-talent.canadacentral.redis.azure.net:10000',
+        ]);
+        $this->app->forgetInstance('redis');
+
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('REDIS_URL must start with rediss://');
+
+        app('redis')->connection('clustered');
+    }
+
+    public function testClusteredConnectionSeedUsesTls(): void
+    {
+        config(['database.redis.clusters.clustered.0.url' => 'rediss://redis-dev-talent.canadacentral.redis.azure.net:10000']);
+        $this->app->forgetInstance('redis');
+
+        $parsed = (new ReflectionMethod(RedisManager::class, 'parseConnectionConfiguration'))
+            ->invoke(app('redis'), config('database.redis.clusters.clustered.0'));
+        $seed = (new ReflectionMethod(ManagedIdentityPhpRedisConnector::class, 'buildClusterConnectionString'))
+            ->invoke(new ManagedIdentityPhpRedisConnector($this->credentialsFor($this->jwt(['oid' => 'x']))), $parsed);
+
+        $this->assertSame('tls://redis-dev-talent.canadacentral.redis.azure.net:10000', $seed);
+    }
+
+    /* Lighthouse only switches to the cluster connection on Azure; local docker Redis isn't clustered. */
+    public function testLighthouseUsesClusteredConnectionWithManagedIdentity(): void
+    {
+        $connection = fn () => (require config_path('lighthouse.php'))['subscriptions']['broadcasters']['echo']['connection'];
+
+        putenv('REDIS_CLIENT');
+        $this->assertSame('default', $connection());
+
+        putenv('REDIS_CLIENT='.ManagedIdentityPhpRedisConnector::CLIENT);
+        try {
+            $this->assertSame('clustered', $connection());
+        } finally {
+            putenv('REDIS_CLIENT');
+        }
+    }
+
     public function testReverbRejectsUrlWithoutTls(): void
     {
         $credentials = Mockery::mock(ManagedIdentityCredentials::class);
