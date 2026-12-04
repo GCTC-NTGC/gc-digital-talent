@@ -363,8 +363,11 @@ return [
          * Indicates how long a subscription can be active before it's automatically removed from storage.
          * Setting this to `null` means the subscriptions are stored forever. This may cause
          * stale subscriptions to linger indefinitely in case cleanup fails for any reason.
+         *
+         * 7 days: the TTL isn't refreshed while a tab stays open, so a tab open longer than this
+         * stops getting subscription updates (e.g. toasts) until it's reloaded.
          */
-        'storage_ttl' => env('LIGHTHOUSE_SUBSCRIPTION_STORAGE_TTL', 86400),
+        'storage_ttl' => env('LIGHTHOUSE_SUBSCRIPTION_STORAGE_TTL', 604800),
 
         /*
          * Default subscription broadcaster.

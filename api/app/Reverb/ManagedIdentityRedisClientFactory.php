@@ -9,6 +9,7 @@ use InvalidArgumentException;
 use Laravel\Reverb\Servers\Reverb\Publishing\RedisClientFactory;
 use React\EventLoop\LoopInterface;
 use React\Promise\PromiseInterface;
+use RuntimeException;
 use Throwable;
 
 use function React\Promise\reject;
@@ -26,11 +27,15 @@ class ManagedIdentityRedisClientFactory extends RedisClientFactory
     /* Reconnect this long before the token expires. Shorter than the token cache margin, so the reconnect gets a new token. */
     public const RELOGIN_MARGIN_SECONDS = 240;
 
+    /* Connections closed unexpectedly and not reconnected yet, so the next connect is logged as a reconnect. */
+    protected int $unexpectedCloses = 0;
+
     public function __construct(protected ManagedIdentityCredentials $credentials) {}
 
     /* Reverb calls this on every connect and reconnect, so a reconnect picks up a fresh token. */
     public function make(LoopInterface $loop, string $redisUrl): PromiseInterface
     {
+        // rediss:// (double s) is Redis over TLS, Reverb passes the URL in this form when REDIS_URL uses TLS
         if (! str_starts_with($redisUrl, 'rediss://')) {
             Log::error('Reverb can\'t connect to Redis: '.ManagedIdentityCredentials::TLS_REQUIRED);
 
@@ -43,7 +48,8 @@ class ManagedIdentityRedisClientFactory extends RedisClientFactory
             Log::error('Reverb can\'t get a managed identity token for Redis: '.$e->getMessage());
 
             // rejecting lets Reverb retry, instead of the exception stopping the event loop
-            return reject($e);
+            // (wrapped because Reverb's failure handler only accepts an Exception, not an Error)
+            return reject(new RuntimeException($e->getMessage(), 0, $e));
         }
 
         // clue/redis-react only sends AUTH <password>, Entra needs AUTH <username> <password>
@@ -52,8 +58,7 @@ class ManagedIdentityRedisClientFactory extends RedisClientFactory
         return parent::make($loop, $redisUrl)->then(
             fn (Client $client) => $client->auth($credentials['username'], $credentials['password'])->then( // @phpstan-ignore method.notFound
                 function () use ($loop, $client, $credentials) {
-                    Log::info('Reverb connected to Redis.');
-                    $this->keepAlive($loop, $client, $credentials['password']);
+                    $this->onConnected($loop, $client, $credentials['password']);
 
                     return $client;
                 },
@@ -68,6 +73,19 @@ class ManagedIdentityRedisClientFactory extends RedisClientFactory
                 throw $e;
             },
         );
+    }
+
+    /* Log the connection and keep it alive. A reconnect after an unexpected close is a warning, so Azure shows it next to the close. */
+    public function onConnected(LoopInterface $loop, Client $client, string $token): void
+    {
+        if ($this->unexpectedCloses > 0) {
+            $this->unexpectedCloses--;
+            Log::warning('Reverb reconnected to Redis.');
+        } else {
+            Log::info('Reverb connected to Redis.');
+        }
+
+        $this->keepAlive($loop, $client, $token);
     }
 
     /*
@@ -91,6 +109,10 @@ class ManagedIdentityRedisClientFactory extends RedisClientFactory
 
         $expiresAt = $this->tokenExpiry($token);
         if ($expiresAt !== null) {
+            if ($expiresAt - time() <= self::RELOGIN_MARGIN_SECONDS + self::PING_SECONDS) {
+                Log::warning('Reverb\'s Redis token expires in under 5 minutes, reconnecting again in '.self::PING_SECONDS.' seconds.');
+            }
+
             $timers[] = $loop->addTimer(
                 max(self::PING_SECONDS, $expiresAt - time() - self::RELOGIN_MARGIN_SECONDS),
                 function () use ($client, &$closingForNewToken) {
@@ -107,6 +129,7 @@ class ManagedIdentityRedisClientFactory extends RedisClientFactory
             }
 
             if (! $closingForNewToken) {
+                $this->unexpectedCloses++;
                 Log::warning('Reverb\'s Redis connection closed, reconnecting.');
             }
         });

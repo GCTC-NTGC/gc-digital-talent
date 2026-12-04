@@ -20,6 +20,7 @@ use React\EventLoop\TimerInterface;
 use ReflectionMethod;
 use RuntimeException;
 use Tests\TestCase;
+use TypeError;
 
 use function React\Promise\reject;
 
@@ -138,6 +139,25 @@ class RedisManagedIdentityTest extends TestCase
         $this->assertSame('credentials reached', $error?->getMessage());
     }
 
+    /* Reverb's failure handler only accepts an Exception, so an Error must not reach it as is. */
+    public function testReverbWrapsTokenErrorsInException(): void
+    {
+        Log::spy();
+        $credentials = Mockery::mock(ManagedIdentityCredentials::class);
+        $credentials->shouldReceive('get')->once()->andThrow(new TypeError('bad token response'));
+
+        $error = null;
+        (new ManagedIdentityRedisClientFactory($credentials))
+            ->make(Loop::get(), 'rediss://redis-dev-talent.canadacentral.redis.azure.net:10000')
+            ->catch(function ($e) use (&$error) {
+                $error = $e;
+            });
+
+        $this->assertInstanceOf(RuntimeException::class, $error);
+        $this->assertSame('bad token response', $error->getMessage());
+        $this->assertInstanceOf(TypeError::class, $error->getPrevious());
+    }
+
     /* A loop that records timers instead of running them. */
     protected function fakeLoop(array &$periodic, array &$timers, int &$cancelled): LoopInterface
     {
@@ -219,6 +239,65 @@ class RedisManagedIdentityTest extends TestCase
         $closeHandler();
 
         Log::shouldHaveReceived('warning')->withArgs(fn ($message) => str_contains($message, 'connection closed'))->once();
+    }
+
+    /* Azure only keeps warnings, so a reconnect after an unexpected close is a warning, but the first connect isn't. */
+    public function testReverbLogsReconnectAfterUnexpectedClose(): void
+    {
+        Log::spy();
+        $periodic = $timers = [];
+        $cancelled = 0;
+        $closeHandler = null;
+        $client = Mockery::mock(Client::class);
+        $client->shouldReceive('on')->with('close', Mockery::capture($closeHandler));
+        $loop = $this->fakeLoop($periodic, $timers, $cancelled);
+        $factory = new ManagedIdentityRedisClientFactory(Mockery::mock(ManagedIdentityCredentials::class));
+        $token = $this->jwt(['exp' => time() + 3600]);
+
+        $factory->onConnected($loop, $client, $token);
+        Log::shouldNotHaveReceived('warning');
+
+        $closeHandler();
+        $factory->onConnected($loop, $client, $token);
+
+        Log::shouldHaveReceived('warning')->withArgs(fn ($message) => str_contains($message, 'reconnected'))->once();
+    }
+
+    public function testReverbDoesNotLogReconnectAfterTokenRefresh(): void
+    {
+        Log::spy();
+        $periodic = $timers = [];
+        $cancelled = 0;
+        $closeHandler = null;
+        $client = Mockery::mock(Client::class);
+        $client->shouldReceive('on')->with('close', Mockery::capture($closeHandler));
+        $client->shouldReceive('close');
+        $loop = $this->fakeLoop($periodic, $timers, $cancelled);
+        $factory = new ManagedIdentityRedisClientFactory(Mockery::mock(ManagedIdentityCredentials::class));
+        $token = $this->jwt(['exp' => time() + 3600]);
+
+        $factory->onConnected($loop, $client, $token);
+        $timers[0][1]();
+        $closeHandler();
+        $factory->onConnected($loop, $client, $token);
+
+        Log::shouldNotHaveReceived('warning');
+    }
+
+    /* A token close to expiry makes Reverb reconnect every minute, so it's worth a warning. */
+    public function testReverbWarnsWhenTokenIsAboutToExpire(): void
+    {
+        Log::spy();
+        $periodic = $timers = [];
+        $cancelled = 0;
+        $client = Mockery::mock(Client::class);
+        $client->shouldReceive('on');
+
+        (new ManagedIdentityRedisClientFactory(Mockery::mock(ManagedIdentityCredentials::class)))
+            ->keepAlive($this->fakeLoop($periodic, $timers, $cancelled), $client, $this->jwt(['exp' => time() + 200]));
+
+        $this->assertSame(ManagedIdentityRedisClientFactory::PING_SECONDS, $timers[0][0]);
+        Log::shouldHaveReceived('warning')->withArgs(fn ($message) => str_contains($message, 'expires in under 5 minutes'))->once();
     }
 
     protected function redisConnector(): object
