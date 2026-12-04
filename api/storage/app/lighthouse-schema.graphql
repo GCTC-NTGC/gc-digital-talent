@@ -1395,6 +1395,7 @@ type Department implements HasRoleAssignments {
   isCentralAgency: Boolean
   isScience: Boolean
   isRegulatory: Boolean
+  areaOfSelection: LocalizedString!
   pools: [Pool]
   archivedAt: DateTime
 }
@@ -2564,6 +2565,7 @@ input CreateDepartmentInput {
   isCentralAgency: Boolean!
   isScience: Boolean!
   isRegulatory: Boolean!
+  areaOfSelection: LocalizedStringInput!
 }
 
 input UpdateDepartmentInput {
@@ -2575,6 +2577,7 @@ input UpdateDepartmentInput {
   isCentralAgency: Boolean
   isScience: Boolean
   isRegulatory: Boolean
+  areaOfSelection: LocalizedStringInput
 }
 
 input DepartmentBelongsTo {
