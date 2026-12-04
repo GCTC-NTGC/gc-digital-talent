@@ -138,10 +138,11 @@ class TalentNominationReceivedTest extends TestCase
             ]);
 
         $notification = new TalentNominationReceivedSubmitter($talentNomination);
-        $message = $notification->toGcNotifyEmail(TalentNominationReceivedTest::makeGovEmployee('recipient', 'en'));
+        $recipient = TalentNominationReceivedTest::makeGovEmployee('recipient', 'en');
+        $message = $notification->toGcNotifyEmail($recipient);
 
         assertEquals(config('notify.templates.nomination_received_submitter_en'), $message->templateId);
-        assertEquals('recipient@gc.ca', $message->emailAddress);
+        assertEquals(['recipient@gc.ca'], $notification->toGcNotifyEmailAddresses($recipient));
         assertEquals([
             'recipient name' => 'recipient_first_name recipient_last_name',
             'submitter name' => 'submitter_first_name submitter_last_name',
@@ -169,10 +170,11 @@ class TalentNominationReceivedTest extends TestCase
                 'nominate_for_development_programs' => true,
             ]);
         $notification = new TalentNominationReceivedSubmitter($talentNomination);
-        $message = $notification->toGcNotifyEmail(TalentNominationReceivedTest::makeGovEmployee('recipient', 'fr'));
+        $recipient = TalentNominationReceivedTest::makeGovEmployee('recipient', 'fr');
+        $message = $notification->toGcNotifyEmail($recipient);
 
         assertEquals(config('notify.templates.nomination_received_submitter_fr'), $message->templateId);
-        assertEquals('recipient@gc.ca', $message->emailAddress);
+        assertEquals(['recipient@gc.ca'], $notification->toGcNotifyEmailAddresses($recipient));
         assertEquals([
             'recipient name' => 'recipient_first_name recipient_last_name',
             'submitter name' => 'submitter_first_name submitter_last_name',
@@ -196,7 +198,8 @@ class TalentNominationReceivedTest extends TestCase
             ]);
 
         $notification = new TalentNominationReceivedSubmitter($talentNomination);
-        $message = $notification->toGcNotifyEmail(TalentNominationReceivedTest::makeGovEmployee('recipient'));
+        $recipient = TalentNominationReceivedTest::makeGovEmployee('recipient');
+        $message = $notification->toGcNotifyEmail($recipient);
 
         assertEquals($message->messageVariables['nominator name'], 'fallback_nominator');
     }
@@ -218,10 +221,11 @@ class TalentNominationReceivedTest extends TestCase
             ]);
 
         $notification = new TalentNominationReceivedNominator($talentNomination);
-        $message = $notification->toGcNotifyEmail(TalentNominationReceivedTest::makeGovEmployee('recipient', 'en'));
+        $recipient = TalentNominationReceivedTest::makeGovEmployee('recipient', 'en');
+        $message = $notification->toGcNotifyEmail($recipient);
 
         assertEquals(config('notify.templates.nomination_received_nominator_en'), $message->templateId);
-        assertEquals('recipient@gc.ca', $message->emailAddress);
+        assertEquals(['recipient@gc.ca'], $notification->toGcNotifyEmailAddresses($recipient));
         assertEquals([
             'recipient name' => 'recipient_first_name recipient_last_name',
             'submitter name' => 'submitter_first_name submitter_last_name',
@@ -249,10 +253,11 @@ class TalentNominationReceivedTest extends TestCase
                 'nominate_for_development_programs' => true,
             ]);
         $notification = new TalentNominationReceivedNominator($talentNomination);
-        $message = $notification->toGcNotifyEmail(TalentNominationReceivedTest::makeGovEmployee('recipient', 'fr'));
+        $recipient = TalentNominationReceivedTest::makeGovEmployee('recipient', 'fr');
+        $message = $notification->toGcNotifyEmail($recipient);
 
         assertEquals(config('notify.templates.nomination_received_nominator_fr'), $message->templateId);
-        assertEquals('recipient@gc.ca', $message->emailAddress);
+        assertEquals(['recipient@gc.ca'], $notification->toGcNotifyEmailAddresses($recipient));
         assertEquals([
             'recipient name' => 'recipient_first_name recipient_last_name',
             'submitter name' => 'submitter_first_name submitter_last_name',
@@ -281,10 +286,11 @@ class TalentNominationReceivedTest extends TestCase
             ]);
 
         $notification = (new TalentNominationReceivedNominator($talentNomination))->locale('en-fr');
-        $message = $notification->toGcNotifyEmail(TalentNominationReceivedTest::makeGovEmployee('recipient'));
+        $recipient = TalentNominationReceivedTest::makeGovEmployee('recipient');
+        $message = $notification->toGcNotifyEmail($recipient);
 
         assertEquals(config('notify.templates.nomination_received_nominator_enfr'), $message->templateId);
-        assertEquals('recipient@gc.ca', $message->emailAddress);
+        assertEquals(['recipient@gc.ca'], $notification->toGcNotifyEmailAddresses($recipient));
         assertEquals([
             'recipient name' => 'recipient_first_name recipient_last_name',
             'submitter name' => 'submitter_first_name submitter_last_name',
@@ -310,7 +316,8 @@ class TalentNominationReceivedTest extends TestCase
             ]);
 
         $notification = new TalentNominationReceivedNominator($talentNomination);
-        $message = $notification->toGcNotifyEmail(TalentNominationReceivedTest::makeGovEmployee('recipient'));
+        $recipient = TalentNominationReceivedTest::makeGovEmployee('recipient');
+        $message = $notification->toGcNotifyEmail($recipient);
 
         assertEquals($message->messageVariables['nominator name'], 'fallback_nominator');
     }

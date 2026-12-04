@@ -43,13 +43,22 @@ class Test extends Notification implements CanBeSentViaGcNotifyEmail
     }
 
     /**
+     * Get the email addresses to send the GC Notify message to.
+     *
+     * @return array<int, string>
+     */
+    public function toGcNotifyEmailAddresses(User $notifiable): array
+    {
+        return [$notifiable->email];
+    }
+
+    /**
      * Get the GC Notify representation of the notification.
      */
     public function toGcNotifyEmail(User $notifiable): GcNotifyEmailMessage
     {
         $message = new GcNotifyEmailMessage(
             config('notify.templates.test_email'),
-            $notifiable->email,
             [
                 'name' => $this->name,
             ]

@@ -10,6 +10,11 @@ use Illuminate\Contracts\Console\PromptsForMissingInput;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
+/**
+ * Sends a notification to users specified by specific email addresses, notification families, or all users.
+ * Limitation: this only works with contact email addresses. It does not search or send to work emails.
+ * The --notificationFamily option matches only enabled_email_notifications, not enabled_work_email_notifications.
+ */
 class SendNotificationsAdHocEmail extends Command implements PromptsForMissingInput
 {
     /**
