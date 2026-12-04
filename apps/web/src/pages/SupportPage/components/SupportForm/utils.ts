@@ -1,3 +1,4 @@
+import { ACCESS_TOKEN } from "@gc-digital-talent/auth";
 import type { Locales } from "@gc-digital-talent/i18n";
 import type { Logger } from "@gc-digital-talent/logger";
 
@@ -23,7 +24,6 @@ class InvalidEmailError extends Error {
 }
 
 export interface FormValues {
-  user_id: string;
   name: string;
   email: string;
   description: string;
@@ -47,6 +47,7 @@ export async function submitTicket(
     headers: {
       "Content-Type": "application/json",
       "Accept-Language": locale,
+      Authorization: `Bearer ${localStorage.getItem(ACCESS_TOKEN)}`,
     },
     body: JSON.stringify(values),
   });

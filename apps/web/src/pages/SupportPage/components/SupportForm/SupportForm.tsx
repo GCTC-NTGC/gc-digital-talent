@@ -125,7 +125,6 @@ const SupportForm = ({
     defaultValues: {
       subject: defaultSubject(params.get("subject")),
       description: params.get("description") ?? "",
-      user_id: currentUser?.id ?? "",
       name: currentUser
         ? getFullNameLabel(currentUser.firstName, currentUser.lastName, intl)
         : "",
