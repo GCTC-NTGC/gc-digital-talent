@@ -895,6 +895,8 @@ class User extends Model implements Authenticatable, HasLocalePreference, Laratr
 
     /**
      * Is the work email address currently considered verified?
+     * Just checks if the "verified at" timestamp is populated.
+     * Example use: showing a "verified" checkmark beside the work email address.
      */
     public function getIsWorkEmailVerifiedAttribute()
     {
@@ -903,6 +905,8 @@ class User extends Model implements Authenticatable, HasLocalePreference, Laratr
 
     /**
      * Is the work email address populated and verified?
+     * Checks if a work email is set and the "verified at" timestamp is populated.
+     * Example use: as a validation rule before sending a message or submitting an application.
      */
     public function getHasAVerifiedWorkEmailAddressAttribute()
     {
