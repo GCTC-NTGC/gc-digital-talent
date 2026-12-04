@@ -9,7 +9,7 @@ import browseJobsMessages from "./browseJobsMessages";
 import ClosedJobsPageDeprecated from "./ClosedJobsPageDeprecated";
 import OpportunitySearch from "./components/OpportunitySearch/OpportunitySearch";
 
-const resultMessageWithNoFilters = defineMessage({
+const resultMessageWithNoFilters = defineMessage<{ resultCount: number }>({
   defaultMessage: `{resultCount, plural,
                         =0 {0 closed opportunities}
                         one {# closed opportunity}
