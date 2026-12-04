@@ -22,6 +22,7 @@ import {
   PoolPublishedRange,
   LanguageAbility,
   SalaryRange,
+  ProcessIntent,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 
@@ -141,6 +142,11 @@ export const ENUM_SORT_ORDER = {
     PriorityWeight.CitizenOrPermanentResident,
     PriorityWeight.Other,
   ],
+  PROCESS_INTENT: [
+    ProcessIntent.SpecificPositions,
+    ProcessIntent.PoolCandidates,
+    ProcessIntent.Anticipatory,
+  ],
   REMOVAL_REASON: [
     CandidateRemovalReason.RequestedToBeWithdrawn,
     CandidateRemovalReason.NotResponsive,
@@ -154,6 +160,11 @@ export const ENUM_SORT_ORDER = {
     SalaryRange.Between_80000_99999,
     SalaryRange.Between_100000_119999,
     SalaryRange.Over_120000,
+  ],
+  SECURITY_STATUS: [
+    SecurityStatus.Reliability,
+    SecurityStatus.Secret,
+    SecurityStatus.TopSecret,
   ],
   SCREENING_STAGE: [
     ScreeningStage.NewApplication,

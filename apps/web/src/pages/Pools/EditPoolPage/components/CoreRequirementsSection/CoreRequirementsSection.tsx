@@ -4,13 +4,8 @@ import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useQuery } from "urql";
 
-import {
-  Input,
-  RadioGroup,
-  Select,
-  Submit,
-  localizedEnumToOptions,
-} from "@gc-digital-talent/forms";
+import { useFeatureFlags } from "@gc-digital-talent/env";
+import { Input, RadioGroup, Select, Submit } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { PoolStatus, graphql, getFragment } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
@@ -20,6 +15,7 @@ import {
   ENUM_SORT_ORDER,
   sortLocalizedEnumOptions,
   narrowEnumType,
+  errorMessages,
 } from "@gc-digital-talent/i18n";
 import { Button, ToggleSection } from "@gc-digital-talent/ui";
 
@@ -47,37 +43,120 @@ const EditPoolCoreRequirements_Fragment = graphql(/* GraphQL */ `
     id
     status {
       value
+    }
+    processIntent {
+      value
       label {
+        localized
+      }
+    }
+    knownNumberOfPositions {
+      value
+      label {
+        localized
+      }
+    }
+    numberOfPositions
+    exceedsLocationLimit
+    mainOffice {
+      name {
         en
         fr
+        localized
+      }
+      provinceTerritory {
+        value
+        label {
+          localized
+        }
+      }
+    }
+    locations {
+      name {
+        en
+        fr
+        localized
+      }
+      provinceTerritory {
+        value
+        label {
+          localized
+        }
+      }
+    }
+    territoryAgreements {
+      value
+      label {
+        localized
+      }
+    }
+    officePresence {
+      value
+      label {
+        localized
       }
     }
     language {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     securityClearance {
       value
       label {
-        en
-        fr
+        localized
       }
     }
+
+    # Deprecated fields
     isRemote
     location {
       en
       fr
+      localized
     }
   }
 `);
 
 const CoreRequirementOptions_Query = graphql(/* GraphQL */ `
   query CoreRequirementOptions {
+    knownNumberOfPositions: localizedEnumOptions(
+      enumName: "NumberOfPositions"
+    ) {
+      ... on LocalizedNumberOfPositions {
+        value
+        label {
+          localized
+        }
+      }
+    }
     languages: localizedEnumOptions(enumName: "PoolLanguage") {
       ... on LocalizedPoolLanguage {
+        value
+        label {
+          localized
+        }
+      }
+    }
+    officePresences: localizedEnumOptions(enumName: "OfficePresence") {
+      ... on LocalizedOfficePresence {
+        value
+        label {
+          localized
+        }
+      }
+    }
+    processIntents: localizedEnumOptions(enumName: "ProcessIntent") {
+      ... on LocalizedProcessIntent {
+        value
+        label {
+          localized
+        }
+      }
+    }
+    provinceTerritories: localizedEnumOptions(enumName: "ProvinceOrTerritory") {
+      ... on LocalizedProvinceOrTerritory {
         value
         label {
           localized
@@ -106,6 +185,7 @@ const CoreRequirementsSection = ({
   onSave,
 }: CoreRequirementsSectionProps) => {
   const intl = useIntl();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const [{ data }] = useQuery({ query: CoreRequirementOptions_Query });
   const pool = getFragment(EditPoolCoreRequirements_Fragment, poolQuery);
   const isNull = hasAllEmptyFields(pool);
@@ -148,6 +228,8 @@ const CoreRequirementsSection = ({
   // disabled unless status is draft
   const formDisabled = pool.status?.value !== PoolStatus.Draft;
 
+  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
+
   const subtitle = intl.formatMessage({
     defaultMessage:
       "This section covers requirements such as remote work, on-site locations, language, and security.",
@@ -184,89 +266,115 @@ const CoreRequirementsSection = ({
           <FormProvider {...methods}>
             <form onSubmit={handleSubmit(handleSave)}>
               <div className="mb-6 flex flex-col gap-y-6">
-                <RadioGroup
-                  idPrefix="locationOption"
-                  legend={intl.formatMessage(processMessages.location)}
-                  name="locationOption"
-                  id="locationOption"
-                  items={[
-                    {
-                      value: LocationOption.RemoteOptional,
-                      label: intl.formatMessage({
-                        defaultMessage: "Remote optional (Recommended)",
-                        id: "jphtnM",
-                        description:
-                          "Label displayed for 'remote optional' option",
-                      }),
-                    },
-                    {
-                      value: LocationOption.SpecificLocation,
-                      label: intl.formatMessage({
-                        defaultMessage: "Specific location (Specify below)",
-                        id: "j3m2Ca",
-                        description:
-                          "Label displayed for 'specific location' option",
-                      }),
-                    },
-                  ]}
-                  disabled={formDisabled}
-                />
-                {locationOption === LocationOption.SpecificLocation ? (
+                {jobPosterPolicyCompliance ? (
                   <>
-                    <Input
-                      id="specificLocationEn"
-                      name="specificLocationEn"
-                      type="text"
-                      label={intl.formatMessage({
-                        defaultMessage: "Specific location",
-                        id: "nCfeIa",
-                        description:
-                          "Label for a pool advertisement specific location",
-                      })}
-                      appendLanguageToLabel={"en"}
-                      disabled={formDisabled}
-                      maxLength={1023}
+                    <RadioGroup
+                      idPrefix="processIntent"
+                      name="processIntent"
+                      id="processIntent"
+                      legend={intl.formatMessage(processMessages.processIntent)}
                       rules={{
-                        validate: () => {
-                          if (
-                            watchSpecificLocationFr &&
-                            isEmpty(watchSpecificLocationEn)
-                          ) {
-                            return false;
-                          }
-
-                          return true;
-                        },
+                        required: intl.formatMessage(errorMessages.required),
                       }}
-                    />
-                    <Input
-                      id="specificLocationFr"
-                      name="specificLocationFr"
-                      type="text"
-                      label={intl.formatMessage({
-                        defaultMessage: "Specific location",
-                        id: "nCfeIa",
-                        description:
-                          "Label for a pool advertisement specific location",
-                      })}
-                      appendLanguageToLabel={"fr"}
-                      disabled={formDisabled}
-                      maxLength={1023}
-                      rules={{
-                        validate: () => {
-                          if (
-                            watchSpecificLocationEn &&
-                            isEmpty(watchSpecificLocationFr)
-                          ) {
-                            return false;
-                          }
-
-                          return true;
-                        },
-                      }}
+                      items={sortLocalizedEnumOptions(
+                        ENUM_SORT_ORDER.PROCESS_INTENT,
+                        narrowEnumType(
+                          unpackMaybes(data?.processIntents),
+                          "ProcessIntent",
+                        ),
+                      ).map((processIntent) => ({
+                        value: processIntent.value,
+                        label: processIntent.label?.localized ?? notAvailable,
+                      }))}
                     />
                   </>
-                ) : undefined}
+                ) : (
+                  <>
+                    <RadioGroup
+                      idPrefix="locationOption"
+                      legend={intl.formatMessage(processMessages.location)}
+                      name="locationOption"
+                      id="locationOption"
+                      items={[
+                        {
+                          value: LocationOption.RemoteOptional,
+                          label: intl.formatMessage({
+                            defaultMessage: "Remote optional (Recommended)",
+                            id: "jphtnM",
+                            description:
+                              "Label displayed for 'remote optional' option",
+                          }),
+                        },
+                        {
+                          value: LocationOption.SpecificLocation,
+                          label: intl.formatMessage({
+                            defaultMessage: "Specific location (Specify below)",
+                            id: "j3m2Ca",
+                            description:
+                              "Label displayed for 'specific location' option",
+                          }),
+                        },
+                      ]}
+                      disabled={formDisabled}
+                    />
+                    {locationOption === LocationOption.SpecificLocation ? (
+                      <>
+                        <Input
+                          id="specificLocationEn"
+                          name="specificLocationEn"
+                          type="text"
+                          label={intl.formatMessage({
+                            defaultMessage: "Specific location",
+                            id: "nCfeIa",
+                            description:
+                              "Label for a pool advertisement specific location",
+                          })}
+                          appendLanguageToLabel={"en"}
+                          disabled={formDisabled}
+                          maxLength={1023}
+                          rules={{
+                            validate: () => {
+                              if (
+                                watchSpecificLocationFr &&
+                                isEmpty(watchSpecificLocationEn)
+                              ) {
+                                return false;
+                              }
+
+                              return true;
+                            },
+                          }}
+                        />
+                        <Input
+                          id="specificLocationFr"
+                          name="specificLocationFr"
+                          type="text"
+                          label={intl.formatMessage({
+                            defaultMessage: "Specific location",
+                            id: "nCfeIa",
+                            description:
+                              "Label for a pool advertisement specific location",
+                          })}
+                          appendLanguageToLabel={"fr"}
+                          disabled={formDisabled}
+                          maxLength={1023}
+                          rules={{
+                            validate: () => {
+                              if (
+                                watchSpecificLocationEn &&
+                                isEmpty(watchSpecificLocationFr)
+                              ) {
+                                return false;
+                              }
+
+                              return true;
+                            },
+                          }}
+                        />
+                      </>
+                    ) : undefined}
+                  </>
+                )}
                 <div className="grid gap-6 sm:grid-cols-2">
                   <Select
                     id="languageRequirement"
@@ -279,16 +387,16 @@ const CoreRequirementsSection = ({
                       id: "7pCluO",
                       description: "Placeholder for language requirement field",
                     })}
-                    options={localizedEnumToOptions(
-                      sortLocalizedEnumOptions(
-                        ENUM_SORT_ORDER.POOL_LANGUAGE,
-                        narrowEnumType(
-                          unpackMaybes(data?.languages),
-                          "PoolLanguage",
-                        ),
+                    options={sortLocalizedEnumOptions(
+                      ENUM_SORT_ORDER.POOL_LANGUAGE,
+                      narrowEnumType(
+                        unpackMaybes(data?.languages),
+                        "PoolLanguage",
                       ),
-                      intl,
-                    )}
+                    ).map((language) => ({
+                      value: language.value,
+                      label: language.label?.localized ?? notAvailable,
+                    }))}
                     disabled={formDisabled}
                     className="w-full"
                   />
@@ -303,16 +411,16 @@ const CoreRequirementsSection = ({
                       id: "PVo1xK",
                       description: "Placeholder for security requirement field",
                     })}
-                    options={localizedEnumToOptions(
-                      sortLocalizedEnumOptions(
-                        ENUM_SORT_ORDER.SECURITY_STATUS,
-                        narrowEnumType(
-                          unpackMaybes(data?.securityStatuses),
-                          "SecurityStatus",
-                        ),
+                    options={sortLocalizedEnumOptions(
+                      ENUM_SORT_ORDER.SECURITY_STATUS,
+                      narrowEnumType(
+                        unpackMaybes(data?.securityStatuses),
+                        "SecurityStatus",
                       ),
-                      intl,
-                    )}
+                    ).map((securityStatus) => ({
+                      value: securityStatus.value,
+                      label: securityStatus.label?.localized ?? notAvailable,
+                    }))}
                     disabled={formDisabled}
                     className="w-full"
                   />
