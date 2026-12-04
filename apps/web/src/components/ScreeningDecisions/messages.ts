@@ -1,62 +1,51 @@
-import { defineMessage, type PrimitiveType } from "react-intl";
+import { defineMessages } from "react-intl";
 
-const screeningDialogMessages = {
-  customTitle: defineMessage<{
-    customTitle: PrimitiveType;
-    title: PrimitiveType;
-    skillName: PrimitiveType;
-  }>({
+const screeningDialogMessages = defineMessages({
+  customTitle: {
     defaultMessage: "{customTitle} ({title}) assessment - {skillName}",
     id: "B0OL/n",
     description: "Header for application screening decision dialog.",
-  }),
-  title: defineMessage<{ title: PrimitiveType; skillName: PrimitiveType }>({
+  },
+  title: {
     defaultMessage: "{title} assessment - {skillName}",
     id: "WAcWqh",
     description: "Header for application screening decision dialog.",
-  }),
-  reviewAndRecord: defineMessage<{
-    candidateName: PrimitiveType;
-    skillName: PrimitiveType;
-  }>({
+  },
+  reviewAndRecord: {
     defaultMessage: `Review and record {candidateName}'s results on "{skillName}"`,
     id: "cnoxKB",
     description:
       "Subtitle for education requirement screening decision dialog.",
-  }),
-  reviewRecordSkillLevel: defineMessage<{
-    candidateName: PrimitiveType;
-    skillName: PrimitiveType;
-    skillLevel: PrimitiveType;
-  }>({
+  },
+  reviewRecordSkillLevel: {
     defaultMessage: `Review and record {candidateName}'s results on "{skillName}" at the "{skillLevel}" level.`,
     id: "e1mxkv",
     description:
       "Subtitle for education requirement screening decision dialog.",
-  }),
-  educationTitle: defineMessage({
+  },
+  educationTitle: {
     defaultMessage: "Assess the candidate's education requirement",
     id: "wCzVDg",
     description: "Header for education requirement screening decision dialog.",
-  }),
-  educationSubtitle: defineMessage<{ candidateName: PrimitiveType }>({
+  },
+  educationSubtitle: {
     defaultMessage:
       "Review and assess {candidateName}'s evidence against the required education or equivalent experience.",
     id: "74Npts",
     description:
       "Subtitle for education requirement screening decision dialog.",
-  }),
-  appScreeningTitle: defineMessage<{ skillName: PrimitiveType }>({
+  },
+  appScreeningTitle: {
     defaultMessage: "Application screening - {skillName}",
     id: "gGwbvj",
     description: "Header for application screening decision dialog.",
-  }),
-  screeningQuestionsTitle: defineMessage<{ skillName: PrimitiveType }>({
+  },
+  screeningQuestionsTitle: {
     defaultMessage:
       "Screening questions (At the time of application) - {skillName}",
     id: "LF9xdK",
     description: "Header for application screening decision dialog.",
-  }),
-};
+  },
+});
 
 export default screeningDialogMessages;
