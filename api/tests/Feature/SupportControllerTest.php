@@ -145,7 +145,7 @@ class SupportControllerTest extends TestCase
     {
         return [
             'anonymous_uses_submitted_email' => [false, 'jane@example.com'],
-            'authenticated_uses_account_email' => [true, self::AUTHENTICATED_EMAIL],
+            'authenticated_uses_submitted_email' => [true, 'jane@example.com'],
         ];
     }
 }

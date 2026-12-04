@@ -19,17 +19,14 @@ class SupportController extends Controller
     {
         // what language does the user want to use?
         $requestedLanguage = $request->header('Accept-Language');
-        /** @var User | null */
-        $authUser = Auth::guard('api')->user();
-        $email = $authUser->email ?? $request->input('email');
 
         // if they requested a language, ensure the Freshdesk contact is correctly set
         if (! empty($requestedLanguage)) {
             try {
                 // what is the current language of the contact?
-                $currentContactAttributes = Freshdesk::findContactByEmail($email);
+                $currentContactAttributes = Freshdesk::findContactByEmail($request->input('email'));
             } catch (Throwable $e) {
-                Log::warning('Failed to get contact by email ('.$email.'): '.$e->getMessage());
+                Log::warning('Failed to get contact by email ('.$request->input('email').'): '.$e->getMessage());
             }
             $currentContactId = $currentContactAttributes['id'] ?? null;
             $currentLanguage = $currentContactAttributes['language'] ?? null;
@@ -49,7 +46,7 @@ class SupportController extends Controller
                 try {
                     Freshdesk::createContact([
                         'name' => $request->input('name'),
-                        'email' => $email,
+                        'email' => $request->email('email'),
                         'language' => $requestedLanguage,
                     ]);
                 } catch (Throwable $error) {
