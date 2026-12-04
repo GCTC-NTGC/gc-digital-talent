@@ -6,6 +6,7 @@ import type {
   UpdatePublishedPoolInput,
   EditPoolWhatToExpectAdmissionFragment,
   EditPoolAboutUsFragment,
+  EditPoolAdditionalInformationFragment,
   EditPoolClosingDateFragment,
   EditPoolCoreRequirementsFragment,
   EditPoolEducationRequirementsFragment,
@@ -23,6 +24,7 @@ import type { EditPoolSectionMetadata } from "~/types/pool";
 
 type PoolDisplayFragments =
   | EditPoolAboutUsFragment
+  | EditPoolAdditionalInformationFragment
   | EditPoolClosingDateFragment
   | EditPoolCoreRequirementsFragment
   | EditPoolEducationRequirementsFragment
