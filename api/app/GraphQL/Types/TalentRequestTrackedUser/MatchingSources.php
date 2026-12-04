@@ -29,6 +29,6 @@ final class MatchingSources
             fn () => new MatchingSourcesBatchLoader($info->fieldName, $filters, $source->matchMethod()),
         );
 
-        return $loader->load($trackedUser);
+        return $loader->load($trackedUser->user_id);
     }
 }

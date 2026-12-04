@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             CommunitySeeder::class,
             WorkStreamSeeder::class,
             DevelopmentProgramSeeder::class,
+            LocationSeeder::class,
             JobPosterTemplateSeeder::class,
 
             // convenient test data
