@@ -512,7 +512,7 @@ type Query {
   skillFamily(id: UUID!): SkillFamily
   skillFamilies: [SkillFamily]!
   skill(id: UUID!): Skill
-  skills(families: [String!]): [Skill]!
+  skills(families: [String!], ids: [UUID!]): [Skill]!
   community(id: UUID!): Community
   communities: [Community]!
   roles: [Role]!

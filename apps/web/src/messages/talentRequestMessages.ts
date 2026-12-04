@@ -167,6 +167,18 @@ const messages = defineMessages({
     id: "5bRS8b",
     description: "Label for the talent source(s) selected on a talent request.",
   },
+  addOrRemoveSkills: {
+    defaultMessage: "Add or remove skills",
+    id: "+5Bi5p",
+    description:
+      "Button and dialog title to add or remove skills in the talent search form",
+  },
+  skillsNote: {
+    defaultMessage:
+      "<strong>Note:</strong> Results will include any candidate that matches <strong>1 or more</strong> of the selected skills",
+    id: "kLGIuJ",
+    description: "Context for skills selection filter in search form.",
+  },
 });
 
 export default messages;
