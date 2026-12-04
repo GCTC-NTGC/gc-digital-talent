@@ -153,6 +153,11 @@ const messages = defineMessages({
     id: "VBRI29",
     description: "Title for Hidden process",
   },
+  processIntent: {
+    defaultMessage: "Process intent",
+    id: "7Iz0DP",
+    description: "Label for the intent of a process",
+  },
 });
 
 export default messages;
