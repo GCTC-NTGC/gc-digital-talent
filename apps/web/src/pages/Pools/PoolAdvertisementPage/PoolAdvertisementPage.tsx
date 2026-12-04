@@ -14,6 +14,7 @@ import { useQuery } from "urql";
 
 import { useAuthorization } from "@gc-digital-talent/auth";
 import { parseDateTimeUtc } from "@gc-digital-talent/date-helpers";
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import { RichTextRenderer, htmlToRichTextJSON } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
@@ -208,6 +209,10 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
       en
       fr
     }
+    additionalInformation {
+      en
+      fr
+    }
     poolSkills {
       id
       type {
@@ -289,6 +294,7 @@ export const PoolPoster = ({
   const locale = getLocale(intl);
   const paths = useRoutes();
   const logger = getLogger();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const notAvailable = intl.formatMessage(commonMessages.notAvailable);
   const [moreInfoValue, setMoreInfoValue] = useState<string[]>([]);
   const [skillsValue, setSkillsValue] = useState<string[]>([]);
@@ -319,7 +325,10 @@ export const PoolPoster = ({
     : getLocalizedName(pool.location, intl);
 
   const showAboutUs = !!pool.aboutUs?.[locale];
-  const showSpecialNote = !!pool.specialNote?.[locale];
+  const showAdditionalInformation =
+    jobPosterPolicyCompliance && !!pool.additionalInformation?.[locale];
+  const showSpecialNote =
+    !jobPosterPolicyCompliance && !!pool.specialNote?.[locale];
   const showWhatToExpect = !!pool.whatToExpect?.[locale];
   const showWhatToExpectAdmission = !!pool.whatToExpectAdmission?.[locale];
 
@@ -913,6 +922,18 @@ export const PoolPoster = ({
                   <RichTextRenderer
                     node={htmlToRichTextJSON(
                       getLocalizedName(pool.aboutUs, intl),
+                    )}
+                  />
+                </>
+              )}
+              {showAdditionalInformation && (
+                <>
+                  <Heading rank="h3" size="h4" className="mb-6 font-bold">
+                    {intl.formatMessage(processMessages.additionalInformation)}
+                  </Heading>
+                  <RichTextRenderer
+                    node={htmlToRichTextJSON(
+                      getLocalizedName(pool.additionalInformation, intl),
                     )}
                   />
                 </>

@@ -83,3 +83,19 @@ ExpiredPool.args = {
     EditPool_Fragment,
   ),
 };
+
+export const JobPosterPolicyCompliance = TemplateEditPoolForm.bind({});
+JobPosterPolicyCompliance.args = {
+  poolQuery: makeFragmentData(
+    {
+      ...pool,
+      closingDate: FAR_FUTURE_DATE,
+      publishedAt: null,
+      status: toLocalizedEnum(PoolStatus.Draft, "LocalizedPoolStatus"),
+    },
+    EditPool_Fragment,
+  ),
+};
+JobPosterPolicyCompliance.parameters = {
+  featureFlags: { jobPosterPolicyCompliance: true },
+};

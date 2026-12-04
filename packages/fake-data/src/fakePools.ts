@@ -163,6 +163,7 @@ const generatePool = (
     closingReason: faker.lorem.sentence(),
     contactEmail: faker.internet.email(),
     aboutUs: toLocalizedString(faker.lorem.paragraphs()),
+    additionalInformation: toLocalizedString(faker.lorem.paragraphs()),
     specialNote: toLocalizedString(faker.lorem.paragraphs()),
     whatToExpect: toLocalizedString(faker.lorem.paragraphs()),
     whatToExpectAdmission: toLocalizedString(faker.lorem.paragraphs()),
