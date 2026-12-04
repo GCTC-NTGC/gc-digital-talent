@@ -405,7 +405,7 @@ class Pool extends Model
     /** @returns HasMany<JobPosterArchive, $this> */
     public function jobPosterArchives(): HasMany
     {
-        return $this->hasMany(JobPosterArchive::class);
+        return $this->hasMany(JobPosterArchive::class)->latest();
     }
 
     /* accessor to obtain Status, depends on two variables regarding published and expiry */
