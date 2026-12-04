@@ -17,6 +17,10 @@ import ToggleForm from "~/components/ToggleForm/ToggleForm";
 import useCanUserEditPool from "~/hooks/useCanUserEditPool";
 import useToggleSectionInfo from "~/hooks/useToggleSectionInfo";
 import processMessages from "~/messages/processMessages";
+import {
+  hasAllEmptyFields,
+  hasOneEmptyField,
+} from "~/validators/process/additionalInformation";
 
 import type { PublishedEditableSectionProps, SectionProps } from "../../types";
 import ActionWrapper from "../ActionWrapper";
@@ -24,6 +28,7 @@ import { useEditPoolContext } from "../EditPoolContext";
 import UpdatePublishedProcessDialog, {
   type FormValues as UpdateFormValues,
 } from "../UpdatePublishedProcessDialog/UpdatePublishedProcessDialog";
+import Display from "./Display";
 
 const EditPoolAdditionalInformation_Fragment = graphql(/* GraphQL */ `
   fragment EditPoolAdditionalInformation on Pool {
@@ -35,6 +40,10 @@ const EditPoolAdditionalInformation_Fragment = graphql(/* GraphQL */ `
         en
         fr
       }
+    }
+    additionalInformation {
+      en
+      fr
     }
   }
 `);
@@ -68,12 +77,12 @@ const AdditionalInformation = ({
 }: AdditionalInformationProps): JSX.Element => {
   const intl = useIntl();
   const pool = getFragment(EditPoolAdditionalInformation_Fragment, poolQuery);
-  const isNull = true;
+  const isNull = hasAllEmptyFields(pool);
   const canEdit = useCanUserEditPool(pool.status?.value);
   const { isSubmitting } = useEditPoolContext();
   const { isEditing, setIsEditing, icon } = useToggleSectionInfo({
     isNull,
-    emptyRequired: false, // Not a required field
+    emptyRequired: hasOneEmptyField(pool), // Not a required field
     fallbackIcon: NewspaperIcon,
     optional: true,
   });
@@ -149,7 +158,11 @@ const AdditionalInformation = ({
       <p>{subtitle}</p>
       <ToggleSection.Content>
         <ToggleSection.InitialContent>
-          <ToggleForm.NullDisplay optional />
+          {isNull ? (
+            <ToggleForm.NullDisplay optional />
+          ) : (
+            <Display pool={pool} />
+          )}
         </ToggleSection.InitialContent>
         <ToggleSection.OpenContent>
           <FormProvider {...methods}>
