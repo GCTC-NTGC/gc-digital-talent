@@ -1,17 +1,23 @@
 import { useIntl } from "react-intl";
 import { tv } from "tailwind-variants";
 
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import type { EditPoolCoreRequirementsFragment } from "@gc-digital-talent/graphql";
+import { ProcessIntent } from "@gc-digital-talent/graphql";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
   commonMessages,
   getLocale,
   getLocalizedName,
 } from "@gc-digital-talent/i18n";
+import { Ul } from "@gc-digital-talent/ui";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
 import processMessages from "~/messages/processMessages";
 
 import type { DisplayProps } from "../../types";
+import { getLocationName } from "./LocationInput";
+import { hasConditionalRequirements, isNumberOfPositionsKnown } from "./utils";
 
 const grid = tv({
   base: "grid gap-6 xs:grid-cols-2",
@@ -23,9 +29,11 @@ const grid = tv({
   },
 });
 
-const Display = ({
+/**
+ * @deprecated Remove with FEATURE_JOB_POSTER_POLICY_COMPLIANCE
+ **/
+const DeprecatedDisplay = ({
   pool,
-  subtitle,
 }: DisplayProps<EditPoolCoreRequirementsFragment>) => {
   const intl = useIntl();
   const locale = getLocale(intl);
@@ -36,7 +44,6 @@ const Display = ({
 
   return (
     <>
-      {subtitle && <p className="mb-6">{subtitle}</p>}
       <div className={grid({ four: !!location?.[locale] })}>
         <ToggleForm.FieldDisplay
           hasError={!language}
@@ -76,6 +83,169 @@ const Display = ({
           </>
         )}
       </div>
+    </>
+  );
+};
+
+const PolicyCompliantDisplay = ({
+  pool,
+}: DisplayProps<EditPoolCoreRequirementsFragment>) => {
+  const intl = useIntl();
+  const notProvided = intl.formatMessage(commonMessages.notProvided);
+  const {
+    processIntent,
+    knownNumberOfPositions,
+    numberOfPositions,
+    exceedsLocationLimit,
+    mainOffice,
+    locations,
+    landClaimAgreements,
+    officePresence,
+    language,
+    securityClearance,
+  } = pool;
+
+  const isConditional = hasConditionalRequirements(processIntent?.value);
+  const numberOfPositionsIsKnown = isNumberOfPositionsKnown(
+    processIntent?.value,
+    knownNumberOfPositions?.value,
+  );
+  const otherLocations = unpackMaybes(locations).filter(
+    (location) => location.id !== mainOffice?.id,
+  );
+
+  return (
+    <div className="grid gap-6 xs:grid-cols-2 sm:grid-cols-3">
+      <ToggleForm.FieldDisplay
+        hasError={!processIntent}
+        label={intl.formatMessage(processMessages.processIntent)}
+      >
+        {processIntent?.label?.localized ?? notProvided}
+      </ToggleForm.FieldDisplay>
+
+      {processIntent?.value === ProcessIntent.Anticipatory && (
+        <ToggleForm.FieldDisplay
+          hasError={!knownNumberOfPositions}
+          label={intl.formatMessage(processMessages.knownNumberOfPositions)}
+        >
+          {knownNumberOfPositions?.label?.localized ?? notProvided}
+        </ToggleForm.FieldDisplay>
+      )}
+
+      {numberOfPositionsIsKnown && (
+        <ToggleForm.FieldDisplay
+          hasError={!numberOfPositions}
+          label={intl.formatMessage(processMessages.numberOfPositions)}
+        >
+          {numberOfPositions ?? notProvided}
+        </ToggleForm.FieldDisplay>
+      )}
+
+      <ToggleForm.FieldDisplay
+        hasError={!language}
+        label={intl.formatMessage(processMessages.languageRequirement)}
+      >
+        {language?.label?.localized ?? notProvided}
+      </ToggleForm.FieldDisplay>
+
+      <ToggleForm.FieldDisplay
+        hasError={!securityClearance}
+        label={intl.formatMessage(processMessages.securityRequirement)}
+      >
+        {securityClearance?.label?.localized ?? notProvided}
+      </ToggleForm.FieldDisplay>
+
+      {isConditional && (
+        <>
+          <ToggleForm.FieldDisplay
+            hasError={!mainOffice}
+            label={intl.formatMessage(processMessages.mainOffice)}
+          >
+            {getLocationName(
+              mainOffice?.name?.localized,
+              mainOffice?.provinceTerritory?.label.localized,
+            ) ?? notProvided}
+          </ToggleForm.FieldDisplay>
+
+          <ToggleForm.FieldDisplay
+            className="xs:col-span-2 sm:col-span-3"
+            label={intl.formatMessage(processMessages.additionalLocations)}
+          >
+            {exceedsLocationLimit ? (
+              intl.formatMessage(processMessages.exceedsLocationLimit)
+            ) : otherLocations.length ? (
+              <Ul space="sm">
+                {otherLocations.map((location) => (
+                  <li key={location.id}>
+                    {getLocationName(
+                      location.name?.localized,
+                      location.provinceTerritory?.label.localized,
+                    )}
+                  </li>
+                ))}
+              </Ul>
+            ) : (
+              notProvided
+            )}
+          </ToggleForm.FieldDisplay>
+
+          <ToggleForm.FieldDisplay
+            className="xs:col-span-2 sm:col-span-3"
+            label={intl.formatMessage({
+              defaultMessage: "Land claim agreements",
+              id: "Ybn6+Q",
+              description:
+                "Label for the land claim agreements a process is subject to",
+            })}
+          >
+            {landClaimAgreements?.length ? (
+              <Ul space="sm">
+                {landClaimAgreements.map((landClaimAgreement) => (
+                  <li key={landClaimAgreement.value}>
+                    {landClaimAgreement.label?.localized}
+                  </li>
+                ))}
+              </Ul>
+            ) : (
+              notProvided
+            )}
+          </ToggleForm.FieldDisplay>
+
+          <ToggleForm.FieldDisplay
+            className="xs:col-span-2 sm:col-span-3"
+            hasError={!officePresence?.length}
+            label={intl.formatMessage(processMessages.officePresence)}
+          >
+            {officePresence?.length ? (
+              <Ul space="sm">
+                {officePresence.map((presence) => (
+                  <li key={presence.value}>{presence.label?.localized}</li>
+                ))}
+              </Ul>
+            ) : (
+              notProvided
+            )}
+          </ToggleForm.FieldDisplay>
+        </>
+      )}
+    </div>
+  );
+};
+
+const Display = ({
+  pool,
+  subtitle,
+}: DisplayProps<EditPoolCoreRequirementsFragment>) => {
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
+
+  return (
+    <>
+      {subtitle && <p className="mb-6">{subtitle}</p>}
+      {jobPosterPolicyCompliance ? (
+        <PolicyCompliantDisplay pool={pool} />
+      ) : (
+        <DeprecatedDisplay pool={pool} />
+      )}
     </>
   );
 };
