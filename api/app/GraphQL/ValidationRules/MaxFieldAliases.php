@@ -62,7 +62,7 @@ class MaxFieldAliases extends ValidationRule
             $maxAliases = self::MAX_ALIASES_BY_FIELD[$fieldName] ?? self::MAX_ALIASES;
             if (count($resultKeys) > $maxAliases) {
                 $context->reportError(new Error(
-                    "Field \"{$fieldName}\" cannot be requested under more than {$maxAliases} aliases.",
+                    "Field \"{$fieldName}\" cannot be requested more than {$maxAliases} times.",
                     $fieldsByResultKey[$resultKeys[0]],
                 ));
             }

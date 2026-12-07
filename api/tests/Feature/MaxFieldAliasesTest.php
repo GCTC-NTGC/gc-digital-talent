@@ -22,23 +22,23 @@ class MaxFieldAliasesTest extends TestCase
         return [
             'top-level list' => [
                 '{ a: skills { id } b: skills { id } c: skills { id } d: skills { id } }',
-                'Field "skills" cannot be requested under more than 3 aliases.',
+                'Field "skills" cannot be requested more than 3 times.',
             ],
             'nested scalar' => [
                 '{ skills { a: id b: id c: id d: id } }',
-                'Field "id" cannot be requested under more than 3 aliases.',
+                'Field "id" cannot be requested more than 3 times.',
             ],
             'split across repeated parents' => [
                 '{ skills { a: id b: id } skills { c: id d: id } }',
-                'Field "id" cannot be requested under more than 3 aliases.',
+                'Field "id" cannot be requested more than 3 times.',
             ],
             'split across fragments' => [
                 '{ ...A ...B } fragment A on Query { a: skills { id } b: skills { id } } fragment B on Query { c: skills { id } d: skills { id } }',
-                'Field "skills" cannot be requested under more than 3 aliases.',
+                'Field "skills" cannot be requested more than 3 times.',
             ],
             'enum label lookups' => [
                 '{ '.self::enumLookups(51).' }',
-                'Field "localizedEnumOptions" cannot be requested under more than 50 aliases.',
+                'Field "localizedEnumOptions" cannot be requested more than 50 times.',
             ],
         ];
     }
