@@ -26,13 +26,11 @@ import {
 
 import processMessages from "~/messages/processMessages";
 
-import ProvinceOrTerritoryInput from "./ProvinceOrTerritoryInput";
+import LocationInput from "./LocationInput";
 import { officePresenceDescriptions, type FormValues } from "./utils";
 
 const ConditionalCoreRequirementsOptions_Fragment = graphql(/* GraphQL */ `
   fragment ConditionalCoreRequirementsOptions on Query {
-    ...ProvinceOrTerritoryInput
-
     knownNumberOfPositions: localizedEnumOptions(
       enumName: "NumberOfPositions"
     ) {
@@ -69,7 +67,7 @@ const ConditionalCoreRequirements = ({
   const { watch } = useFormContext<FormValues>();
   const intent = watch("processIntent");
 
-  if (intent === ProcessIntent.PoolCandidates) {
+  if (!intent || intent === ProcessIntent.PoolCandidates) {
     return null;
   }
 
@@ -78,6 +76,8 @@ const ConditionalCoreRequirements = ({
     intent === ProcessIntent.SpecificPositions ||
     (intent === ProcessIntent.Anticipatory &&
       knownNumber === NumberOfPositions.Specified);
+
+  const exceedsLocationLimit = watch("exceedsLocationLimit");
 
   const notAvailable = intl.formatMessage(commonMessages.notAvailable);
 
@@ -118,45 +118,53 @@ const ConditionalCoreRequirements = ({
       )}
 
       <Field.Fieldset>
-        <Field.Legend>
+        <Field.Legend className="mb-3 text-lg font-bold">
           {intl.formatMessage(processMessages.mainOffice)}
         </Field.Legend>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <ProvinceOrTerritoryInput
-            query={options}
-            id="mainOffice.provinceOrTerritory"
-            name="mainOffice.provinceOrTerritory"
-          />
-          <Input
-            id="numberOfPositions"
-            name="numberOfPositions"
-            type="number"
-            label={intl.formatMessage(processMessages.numberOfPositions)}
-            rules={{
-              required: intl.formatMessage(errorMessages.required),
-            }}
-          />
-        </div>
+        <LocationInput
+          id="mainOffice"
+          label={intl.formatMessage(processMessages.city)}
+        />
       </Field.Fieldset>
 
-      <Field.BoundingBox>
-        <SwitchInput
-          id="exceedsLocationLimit"
-          name="exceedsLocationLimit"
-          aria-describedby="exceedsLocationLimitDesc"
-          label={intl.formatMessage(processMessages.exceedsLocationLimit)}
+      <Field.Fieldset>
+        <Field.Legend className="mb-3 text-lg font-bold">
+          {intl.formatMessage(processMessages.additionalLocations)}
+        </Field.Legend>
+        <Field.BoundingBox>
+          <SwitchInput
+            id="exceedsLocationLimit"
+            name="exceedsLocationLimit"
+            aria-describedby="exceedsLocationLimitDesc"
+            color="secondary"
+            label={intl.formatMessage(processMessages.exceedsLocationLimit)}
+          />
+        </Field.BoundingBox>
+        <Field.Descriptions
+          ids={{ context: "exceedsLocationLimitDesc", error: "" }}
+          context={intl.formatMessage({
+            defaultMessage:
+              "Various locations: For processes hiring for specific positions and listing various locations, this indicates that there are multiple opportunities in different locations across Canada.",
+            id: "R0Kqpr",
+            description:
+              "Description for field indicating a process exceeds the location limit",
+          })}
         />
-      </Field.BoundingBox>
-      <Field.Descriptions
-        ids={{ context: "exceedsLocationLimitDesc", error: "" }}
-        context={intl.formatMessage({
-          defaultMessage:
-            "Various locations: For processes hiring for specific positions and listing various locations, this indicates that there are multiple opportunities in different locations across Canada.",
-          id: "R0Kqpr",
-          description:
-            "Description for field indicating a process exceeds the location limit",
-        })}
-      />
+
+        {!exceedsLocationLimit && (
+          <div className="mt-3">
+            <LocationInput
+              id="locations"
+              label={intl.formatMessage({
+                defaultMessage: "Other office locations",
+                id: "0dcWLk",
+                description: "Label for other process office locations",
+              })}
+              isMulti
+            />
+          </div>
+        )}
+      </Field.Fieldset>
 
       <Checklist
         idPrefix="officePresence"

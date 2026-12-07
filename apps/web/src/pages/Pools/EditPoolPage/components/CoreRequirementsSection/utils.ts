@@ -3,10 +3,10 @@ import { defineMessage, type MessageDescriptor } from "react-intl";
 import {
   OfficePresence,
   type LocalizedString,
+  type LocalizedStringInput,
   type NumberOfPositions,
   type PoolLanguage,
   type ProcessIntent,
-  type ProvinceOrTerritory,
   type SecurityStatus,
   type TerritoryAgreements,
   type UpdatePoolInput,
@@ -26,11 +26,6 @@ const getLocationOption = (isRemote: boolean | null | undefined) => {
   return LocationOption.SpecificLocation;
 };
 
-interface ProcessLocation {
-  name?: string;
-  provinceOrTerritory?: ProvinceOrTerritory;
-}
-
 export interface FormValues {
   languageRequirement?: PoolLanguage;
   securityRequirement?: SecurityStatus;
@@ -40,8 +35,8 @@ export interface FormValues {
   exceedsLocationLimit?: boolean;
   territoryAgreements?: TerritoryAgreements[];
   officePresence?: OfficePresence[];
-  mainOffice?: ProcessLocation;
-  locations?: ProcessLocation[];
+  mainOffice?: string;
+  locations?: string[];
 
   // Deprecated fields
   locationOption: LocationOption;
