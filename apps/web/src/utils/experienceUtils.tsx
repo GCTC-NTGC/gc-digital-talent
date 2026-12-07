@@ -1474,6 +1474,7 @@ export interface ExperienceDate extends SimpleAnyExperience {
   endDate?: string | null;
   prospectiveEndDate?: string | null;
   status?: LocalizedEnumValue<EducationStatus> | null;
+  educationType?: Partial<GenericLocalizedEnum<EducationType>> | string | null;
   govEmploymentType?: LocalizedEnumValue<GovEmployeeType> | null;
   govPositionType?: LocalizedEnumValue<GovPositionType> | null;
 }
@@ -1539,14 +1540,25 @@ export const getExperienceDate = (
       });
     }
 
+    const educationType =
+      typeof experience.educationType === "string"
+        ? experience.educationType
+        : experience.educationType?.value;
+    const endDateOptional =
+      educationType === EducationType.LicenseAccreditation ||
+      educationType === EducationType.ProfessionalCertification;
+
     if (experience.status?.value === EducationStatus.InProgress) {
-      return experience.prospectiveEndDate
-        ? `${getDateRange({ startDate, endDate: experience.prospectiveEndDate, intl })} (${getExperienceFormLabels(intl, "education").expectedEndDate})`
+      if (experience.prospectiveEndDate) {
+        return `${getDateRange({ startDate, endDate: experience.prospectiveEndDate, intl })} (${getExperienceFormLabels(intl, "education").expectedEndDate})`;
+      }
+      return endDateOptional
+        ? formattedDate(startDate, intl)
         : intl.formatMessage(experienceMessages.dateRangeMissingEndDate, {
             startDate,
           });
     } else {
-      return endDate
+      return endDate || endDateOptional
         ? getDateRange({ startDate, endDate, intl })
         : intl.formatMessage(experienceMessages.dateRangeMissingEndDate, {
             startDate,
