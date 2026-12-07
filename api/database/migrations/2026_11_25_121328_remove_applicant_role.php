@@ -31,6 +31,8 @@ return new class() extends Migration
 
     /**
      * Reverse the migrations.
+     *
+     * NOTE: No down, if it returns, RolePermissionSeeder should re-add it
      */
     public function down(): void {}
 };
