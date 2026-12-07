@@ -16,29 +16,29 @@ const ribbon = tv({
   variants: {
     publicColor: {
       first: {
-        base: "z-2",
+        base: "z-2 -ml-6",
         label: "bg-primary-100 text-primary-700",
       },
       second: {
-        base: "z-1 @min-[60rem]:-ml-6",
+        base: "z-1 -ml-6",
         label: "bg-primary-200 text-primary-700",
       },
       third: {
-        base: "z-0 @min-[60rem]:-ml-6",
+        base: "z-0 -ml-6",
         label: "bg-primary-300 text-primary-700",
       },
     },
     employeeColor: {
       first: {
-        base: "z-2",
+        base: "z-2 -ml-6",
         label: "bg-secondary-100 text-secondary-700",
       },
       second: {
-        base: "z-1 @min-[60rem]:-ml-6",
+        base: "z-1 -ml-6",
         label: "bg-secondary-200 text-secondary-700",
       },
       third: {
-        base: "z-0 @min-[60rem]:-ml-6",
+        base: "z-0 -ml-6",
         label: "bg-secondary-300 text-secondary-700",
       },
     },

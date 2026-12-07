@@ -254,7 +254,7 @@ const JobCard = ({ poolQuery, headingRank = "h3" }: JobCardProps) => {
     <Card className="@container relative mt-1.5 pb-10">
       <div className="mr-6 mb-6 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         {pool.areaOfSelection && (
-          <div className="-ml-8 flex flex-col gap-1.5 @min-[60rem]:flex-row @min-[60rem]:gap-0">
+          <div className="-ml-8 flex flex-wrap gap-y-1.5 pl-6">
             <AreaOfSelectionFlag
               areaOfSelection={pool.areaOfSelection?.value}
               selectionLimitations={unpackMaybes(pool.selectionLimitations).map(
