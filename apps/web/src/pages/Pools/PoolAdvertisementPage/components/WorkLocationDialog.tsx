@@ -1,8 +1,8 @@
-import { useIntl } from "react-intl";
 import InformationCircleIcon from "@heroicons/react/24/solid/InformationCircleIcon";
+import { useIntl } from "react-intl";
 
-import { Button, Dialog, IconButton, Ul } from "@gc-digital-talent/ui";
 import { commonMessages } from "@gc-digital-talent/i18n";
+import { Button, Dialog, IconButton, Ul } from "@gc-digital-talent/ui";
 
 interface WorkLocationDialogProps {
   workLocation: string;
@@ -75,8 +75,8 @@ const WorkLocationDialog = ({ workLocation }: WorkLocationDialogProps) => {
               <li>
                 {intl.formatMessage({
                   defaultMessage:
-                    "<strong>Hybrid positions</strong> require in-office presence for 3 or more days per week, with the remainder allowing you to work from the location of your choice.",
-                  id: "1d2BaE",
+                    "<strong>Hybrid positions</strong> require in-office presence for 4 or more days per week, with the remainder allowing you to work from the location of your choice.",
+                  id: "PXSLET",
                   description: "Definition for 'hybrid positions'",
                 })}
               </li>

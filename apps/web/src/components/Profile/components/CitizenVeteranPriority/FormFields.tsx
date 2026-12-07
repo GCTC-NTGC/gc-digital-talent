@@ -1,9 +1,8 @@
-import { useIntl } from "react-intl";
-import { useFormContext } from "react-hook-form";
 import type { ReactNode } from "react";
 import { useEffect } from "react";
+import { useFormContext } from "react-hook-form";
+import { useIntl } from "react-intl";
 
-import { Link, Notice } from "@gc-digital-talent/ui";
 import type { FieldLabels } from "@gc-digital-talent/forms";
 import { Input, RadioGroup } from "@gc-digital-talent/forms";
 import {
@@ -12,6 +11,7 @@ import {
   getCitizenshipStatusesProfile,
   getLocale,
 } from "@gc-digital-talent/i18n";
+import { Link, Notice } from "@gc-digital-talent/ui";
 
 import useDirtyFields from "../../hooks/useDirtyFields";
 import type { FormValues } from "./types";
@@ -109,8 +109,8 @@ const FormFields = ({ labels }: FormFieldsProps) => {
             value: "no",
             label: intl.formatMessage({
               defaultMessage:
-                "<strong>No</strong>, I do not have a priority entitlement.",
-              id: "09ijOa",
+                "<strong>No</strong>, I don't have a priority entitlement",
+              id: "ixQu7+",
               description:
                 "Label displayed for does not have priority entitlement option",
             }),
@@ -119,8 +119,8 @@ const FormFields = ({ labels }: FormFieldsProps) => {
             value: "yes",
             label: intl.formatMessage({
               defaultMessage:
-                "<strong>Yes</strong>, I do have a priority entitlement.",
-              id: "Xmtw0V",
+                "<strong>Yes</strong>, I have a priority entitlement",
+              id: "33tIFz",
               description:
                 "Label displayed does have priority entitlement option",
             }),

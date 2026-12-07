@@ -1,7 +1,7 @@
 import { DecoratorHelpers } from "@storybook/addon-themes";
-import type { DecoratorFunction, Renderer } from "storybook/internal/types";
 import type { ReactNode } from "react";
 import { useEffect, useMemo } from "react";
+import type { DecoratorFunction, Renderer } from "storybook/internal/types";
 
 import type { Theme, ThemeKey } from "@gc-digital-talent/theme";
 import { ThemeProvider, useTheme } from "@gc-digital-talent/theme";
@@ -52,7 +52,7 @@ const withThemeFromTailwind = ({
     const selectedTheme = pluckThemeFromContext(context);
 
     const selected =
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+      // oxlint-disable-next-line typescript/no-unsafe-member-access
       (context?.parameters?.themes?.themeOverride as string) ||
       selectedTheme ||
       defaultTheme;

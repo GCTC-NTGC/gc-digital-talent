@@ -1,10 +1,10 @@
-import { useIntl } from "react-intl";
 import InformationCircleIcon from "@heroicons/react/24/solid/InformationCircleIcon";
 import type { ReactNode } from "react";
+import { useIntl } from "react-intl";
 
+import { formatDate, TZ_VANCOUVER } from "@gc-digital-talent/date-helpers";
 import type { LinkProps } from "@gc-digital-talent/ui";
 import { Button, Dialog, IconButton, Link } from "@gc-digital-talent/ui";
-import { formatDate, TZ_VANCOUVER } from "@gc-digital-talent/date-helpers";
 
 import useRoutes from "~/hooks/useRoutes";
 
@@ -31,7 +31,7 @@ const DeadlineDialog = ({ deadline }: DeadlineDialogProps) => {
   const intl = useIntl();
   const routes = useRoutes();
   // https://stackoverflow.com/a/34602679
-  const localTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const localTimeZone = new Intl.DateTimeFormat().resolvedOptions().timeZone;
 
   return (
     <Dialog.Root>

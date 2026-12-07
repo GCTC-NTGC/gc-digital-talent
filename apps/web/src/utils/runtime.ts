@@ -1,4 +1,4 @@
-// eslint-disable-next-line no-underscore-dangle
+// oxlint-disable-next-line no-underscore-dangle
 declare const __RUNTIME_VARS__: Record<string, string>;
 
 const RUNTIME_VARS = [
@@ -12,6 +12,9 @@ const RUNTIME_VARS = [
   "NOTIFICATION_POLLING_INTERVAL",
   "FEATURE_AUTH_IN_APP_MIGRATION",
   "FEATURE_CAREER_EXPERIENCE",
+  "FEATURE_JOB_ALERTS",
+  "FEATURE_JOB_ALERTS_2",
+  "FEATURE_JOB_POSTER_POLICY_COMPLIANCE",
 ] as const;
 
 export const getRuntimeConfig = () => {

@@ -183,7 +183,7 @@ class CommunityInterestTest extends TestCase
      */
     public function testApplicantCanCreateOwnCommunityInterestWithDevelopmentPrograms()
     {
-        $developmentProgram = DevelopmentProgram::factory()->create();
+        $developmentProgram = DevelopmentProgram::factory()->withCommunity($this->communityId)->create();
         $educationExperience = EducationExperience::factory()->create(['user_id' => $this->applicant->id]);
 
         $this->actingAs($this->applicant, 'api')
@@ -570,6 +570,33 @@ class CommunityInterestTest extends TestCase
         )->assertJsonFragment(['total' => 0]);
     }
 
+    // test general search on the community talent table
+    public function testCommunityInterestsGeneralSearch(): void
+    {
+        // made-up names so random factory data can't match the searches
+        $interestFor = fn (string $first, string $last) => CommunityInterest::factory()->create([
+            'user_id' => User::factory()->withGovEmployeeProfile()->asApplicant()
+                ->create(['first_name' => $first, 'last_name' => $last])->id,
+            'community_id' => $this->communityId,
+            'consent_to_share_profile' => true,
+        ])->id;
+        $zebulon = $interestFor('Zebulonqx', 'Smith');
+        $quincy = $interestFor('Quincyqx', 'Jones');
+        $xavier = $interestFor('Xavierqx', 'Kiwifruit');
+
+        $search = fn (string $term) => $this->actingAs($this->communityAdmin, 'api')
+            ->graphQL($this->paginatedCommunityInterestsQuery, ['where' => ['generalSearch' => $term]])
+            ->json('data.communityInterestsPaginated.data.*.id');
+
+        $this->assertSame([$zebulon], $search('zebulonqx'));
+        // partial words match too
+        $this->assertSame([$zebulon], $search('zebul'));
+        $this->assertEqualsCanonicalizing([$zebulon, $quincy], $search('zebulonqx or quincyqx'));
+        // only the exact-word search keeps Xavier: "Kiwifruit" starts with "kiwi", so the partial-word search excludes it
+        $this->assertSame([$xavier], $search('xavierqx -kiwi'));
+        $this->assertSame([], $search('nomatchqx'));
+    }
+
     // test scopeAuthorizedToView for community recruiter/coordinator
     // scope acts on community and job/training interest
     public function testCommunityInterestsPaginatedAuthorizedToView(): void
@@ -702,7 +729,7 @@ class CommunityInterestTest extends TestCase
      */
     public function testApplicantCanUpdateLinkedExperience(): void
     {
-        $developmentProgram = DevelopmentProgram::factory()->create();
+        $developmentProgram = DevelopmentProgram::factory()->withCommunity($this->communityId)->create();
         $originalExperience = EducationExperience::factory()->create(['user_id' => $this->applicant->id]);
         $newExperience = EducationExperience::factory()->create(['user_id' => $this->applicant->id]);
 
@@ -749,7 +776,7 @@ class CommunityInterestTest extends TestCase
      */
     public function testApplicantCanUnlinkExperience(): void
     {
-        $developmentProgram = DevelopmentProgram::factory()->create();
+        $developmentProgram = DevelopmentProgram::factory()->withCommunity($this->communityId)->create();
         $experience = EducationExperience::factory()->create(['user_id' => $this->applicant->id]);
 
         $communityInterest = CommunityInterest::factory()->create([
@@ -795,7 +822,7 @@ class CommunityInterestTest extends TestCase
      */
     public function testCompletedStatusWithNullCompletionDateIsValid(): void
     {
-        $developmentProgram = DevelopmentProgram::factory()->create();
+        $developmentProgram = DevelopmentProgram::factory()->withCommunity($this->communityId)->create();
 
         $this->actingAs($this->applicant, 'api')
             ->graphQL($this->createMutation, [
@@ -822,6 +849,72 @@ class CommunityInterestTest extends TestCase
             'user_id' => $this->applicant->id,
             'participation_status' => DevelopmentProgramParticipationStatus::COMPLETED->name,
             'completion_date' => null,
+        ]);
+    }
+
+    public function testCreateRejectsDevelopmentProgramNotInCommunity(): void
+    {
+        $otherCommunity = Community::factory()->create();
+        $developmentProgram = DevelopmentProgram::factory()->withCommunity($otherCommunity->id)->create();
+
+        $this->actingAs($this->applicant, 'api')
+            ->graphQL($this->createMutation, [
+                'communityInterestWithDevelopmentPrograms' => [
+                    'userId' => $this->applicant->id,
+                    'communityInterest' => [
+                        'communityId' => $this->communityId,
+                        ...$this->input,
+                        'consentToShareProfile' => true,
+                    ],
+                    'developmentPrograms' => [
+                        [
+                            'developmentProgramId' => $developmentProgram->id,
+                            'participationStatus' => DevelopmentProgramParticipationStatus::INTERESTED->name,
+                        ],
+                    ],
+                ],
+            ])
+            ->assertGraphQLValidationError(
+                'communityInterestWithDevelopmentPrograms.developmentPrograms.0.developmentProgramId',
+                ErrorCode::DEVELOPMENT_PROGRAM_NOT_VALID_FOR_COMMUNITY->name
+            );
+
+        $this->assertDatabaseMissing('development_program_user', [
+            'development_program_id' => $developmentProgram->id,
+        ]);
+    }
+
+    public function testUpdateRejectsDevelopmentProgramNotInCommunity(): void
+    {
+        $otherCommunity = Community::factory()->create();
+        $developmentProgram = DevelopmentProgram::factory()->withCommunity($otherCommunity->id)->create();
+
+        $communityInterest = CommunityInterest::factory()->create([
+            'user_id' => $this->applicant->id,
+            'community_id' => $this->communityId,
+            'consent_to_share_profile' => true,
+        ]);
+
+        $this->actingAs($this->applicant, 'api')
+            ->graphQL($this->updateMutation, [
+                'communityInterestWithDevelopmentPrograms' => [
+                    'id' => $communityInterest->id,
+                    'communityInterest' => ['consentToShareProfile' => true],
+                    'developmentPrograms' => [
+                        [
+                            'developmentProgramId' => $developmentProgram->id,
+                            'participationStatus' => DevelopmentProgramParticipationStatus::INTERESTED->name,
+                        ],
+                    ],
+                ],
+            ])
+            ->assertGraphQLValidationError(
+                'communityInterestWithDevelopmentPrograms.developmentPrograms.0.developmentProgramId',
+                ErrorCode::DEVELOPMENT_PROGRAM_NOT_VALID_FOR_COMMUNITY->name
+            );
+
+        $this->assertDatabaseMissing('development_program_user', [
+            'development_program_id' => $developmentProgram->id,
         ]);
     }
 

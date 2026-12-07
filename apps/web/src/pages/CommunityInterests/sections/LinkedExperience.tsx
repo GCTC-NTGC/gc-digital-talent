@@ -1,8 +1,8 @@
+import PencilSquareIcon from "@heroicons/react/20/solid/PencilSquareIcon";
+import XMarkIcon from "@heroicons/react/20/solid/XMarkIcon";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { useIntl } from "react-intl";
-import XMarkIcon from "@heroicons/react/20/solid/XMarkIcon";
-import PencilSquareIcon from "@heroicons/react/20/solid/PencilSquareIcon";
 
 import {
   DropdownMenu,
@@ -12,6 +12,8 @@ import {
   UNICODE_CHAR,
   type HeadingRank,
 } from "@gc-digital-talent/ui";
+
+import experienceMessages from "~/messages/experienceMessages";
 
 interface LinkedExperienceProps {
   title: string;
@@ -78,15 +80,9 @@ const LinkedExperience = ({
               experienceType,
               dateRange,
               skillCount !== undefined
-                ? intl.formatMessage(
-                    {
-                      defaultMessage:
-                        "{count, plural, one {# skill} other {# skills}}",
-                      id: "EQI4l2",
-                      description: "Number of skills on an experience",
-                    },
-                    { count: skillCount },
-                  )
+                ? intl.formatMessage(experienceMessages.skillCount, {
+                    count: skillCount,
+                  })
                 : undefined,
             ]
               .filter(Boolean)

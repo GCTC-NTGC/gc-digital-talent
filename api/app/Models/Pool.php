@@ -296,6 +296,21 @@ class Pool extends Model
         return $this->hasMany(AssessmentStep::class)->orderBy('sort_order', 'asc');
     }
 
+    /** @return BelongsToMany<Location, $this, LocationPool> */
+    public function locations(): BelongsToMany
+    {
+        return $this->belongsToMany(Location::class)
+            ->using(LocationPool::class)
+            ->withPivot(['id', 'is_main_office'])
+            ->withTimestamps();
+    }
+
+    /** @return BelongsToMany<Location, $this, LocationPool> */
+    public function mainOffice(): BelongsToMany
+    {
+        return $this->locations()->wherePivot('is_main_office', true);
+    }
+
     public function aggregateActivities($root, array $args = [])
     {
         return Activity::whereIsAggregatePoolActivity($args, $root);
@@ -556,6 +571,7 @@ class Pool extends Model
     {
         $this->disableCustomLogging(function ($pool) {
             $pool->update(['published_at' => Carbon::now()]);
+            $pool->storeArchive(JobPosterArchiveType::PUBLISHED);
         });
 
         $this->logActivity(ActivityEvent::PUBLISHED);
@@ -639,6 +655,11 @@ class Pool extends Model
     protected function hasRequiredLocation(): bool
     {
         return $this->is_remote || filled($this->advertisement_location);
+    }
+
+    protected function hasArchive(JobPosterArchiveType $type): bool
+    {
+        return $this->jobPosterArchives()->where('type', $type->name)->exists();
     }
 
     /**

@@ -8,28 +8,24 @@
     ".": "./src/index.tsx"
   },
   "scripts": {
-    "prettier": "prettier --check .",
-    "prettier:fix": "prettier --write .",
-    "lint": "eslint",
-    "lint:fix": "eslint --fix",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest"
   },
   "dependencies": {
     "@gc-digital-talent/graphql": "workspace:*",
-    "graphql": "^16.14.2",
+    "graphql": "^17.1.0",
     "lodash": "^4.18.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "urql": "^5.0.4"
   },
   "devDependencies": {
-    "@gc-digital-talent/eslint-config": "workspace:*",
     "@gc-digital-talent/vitest-helpers": "workspace:*",
-    "@types/lodash": "^4.17.27",
-    "@types/react": "^19.3.0",
-    "eslint": "^9.20.1",
+    "@types/lodash": "^4.17.28",
+    "@types/react": "^19.3.3",
     "tsconfig": "workspace:*",
     "vitest": "^5.0.5"
   }

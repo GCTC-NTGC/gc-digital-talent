@@ -1,5 +1,7 @@
-import { useIntl } from "react-intl";
+import ExclamationCircleIcon from "@heroicons/react/16/solid/ExclamationCircleIcon";
 import { format } from "date-fns/format";
+import { isPast } from "date-fns/isPast";
+import { useIntl } from "react-intl";
 
 import {
   DATE_FORMAT_LOCALIZED,
@@ -8,9 +10,9 @@ import {
   formatDate,
   parseDateTimeUtc,
 } from "@gc-digital-talent/date-helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
 import type { CandidateInterest } from "@gc-digital-talent/graphql";
 import { CandidateStatus } from "@gc-digital-talent/graphql";
+import { commonMessages } from "@gc-digital-talent/i18n";
 
 import { deadlineToApply } from "~/utils/poolCandidate";
 
@@ -74,6 +76,7 @@ export const ApplicationDate = ({
       ? format(applicationCutOffDate, DATETIME_FORMAT_STRING)
       : null;
     const deadlineClose = deadlineToApply(formattedCutoff, status);
+    const expired = isPast(applicationCutOffDate ?? "");
 
     return (
       <span
@@ -81,6 +84,16 @@ export const ApplicationDate = ({
           deadlineClose ? "text-error-600 dark:text-error-100" : undefined
         }
       >
+        {expired && (
+          <ExclamationCircleIcon
+            // The svg needs role="img" to expose its aria-label name
+            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
+            role="img"
+            aria-hidden="false"
+            aria-label={intl.formatMessage(commonMessages.warning)}
+            className="mr-1.5 inline-block size-4.5 align-text-bottom text-error dark:text-error-200"
+          />
+        )}
         {intl.formatMessage({
           defaultMessage: "Deadline",
           id: "nIAA4Q",
@@ -95,6 +108,16 @@ export const ApplicationDate = ({
               timeZone: TZ_VANCOUVER,
             })
           : nullMessage}
+        {expired && (
+          <>
+            {" "}
+            {intl.formatMessage({
+              defaultMessage: "(Expired)",
+              id: "dl0HbD",
+              description: "Label for draft applications after deadline",
+            })}
+          </>
+        )}
       </span>
     );
   }

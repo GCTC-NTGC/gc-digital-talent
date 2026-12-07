@@ -11,12 +11,12 @@
 
 @if ($pool->what_to_expect)
     <h3>@lang('job_poster.more_information.label_expect_after')</h3>
-    {{ $pool->what_to_expect }}
+    @richtext($pool->what_to_expect)
 @endif
 
 @if ($pool->what_to_expect_admission)
     <h3>@lang('job_poster.more_information.label_expect_successful')</h3>
-    {{ $pool->what_to_expect_admission }}
+    @richtext($pool->what_to_expect_admission)
 @endif
 
 <h3>@lang('job_poster.more_information.label_experience_technical_issues')</h3>

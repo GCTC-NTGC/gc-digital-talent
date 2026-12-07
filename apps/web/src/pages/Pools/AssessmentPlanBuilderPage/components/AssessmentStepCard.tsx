@@ -1,5 +1,11 @@
 import { useIntl } from "react-intl";
 
+import type { FragmentType } from "@gc-digital-talent/graphql";
+import {
+  AssessmentStepType,
+  getFragment,
+  graphql,
+} from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
   appendLanguageName,
@@ -14,12 +20,6 @@ import {
   Notice,
   useCardRepeaterContext,
 } from "@gc-digital-talent/ui";
-import type { FragmentType } from "@gc-digital-talent/graphql";
-import {
-  AssessmentStepType,
-  getFragment,
-  graphql,
-} from "@gc-digital-talent/graphql";
 
 import processMessages from "~/messages/processMessages";
 
@@ -141,8 +141,13 @@ const AssessmentStepCard = ({
           }}
           trigger={
             <CardRepeater.Edit
-              label={intl.formatMessage(formMessages.repeaterEdit, {
+              label={intl.formatMessage(formMessages.repeaterCardEdit, {
                 index: index + 1,
+                title: assessmentStepDisplayName(
+                  assessmentStep.title?.localized,
+                  assessmentStep.type?.label?.localized,
+                  intl,
+                ),
               })}
             />
           }
@@ -155,6 +160,14 @@ const AssessmentStepCard = ({
             assessmentStep.type?.label?.localized,
             intl,
           )}
+          label={intl.formatMessage(formMessages.repeaterDelete, {
+            index: index + 1,
+            title: assessmentStepDisplayName(
+              assessmentStep.title?.localized,
+              assessmentStep.type?.label?.localized,
+              intl,
+            ),
+          })}
           onRemove={() => handleRemove(index)}
         />
       }

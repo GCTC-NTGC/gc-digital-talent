@@ -8,21 +8,17 @@
     ".": "./src/index.tsx"
   },
   "scripts": {
-    "prettier": "prettier --check .",
-    "prettier:fix": "prettier --write .",
-    "lint": "eslint",
-    "lint:fix": "eslint --fix",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "tsc": "tsc --project tsconfig.json"
   },
   "dependencies": {
     "@gc-digital-talent/env": "workspace:*",
     "@microsoft/applicationinsights-react-js": "^19.4.2",
-    "@microsoft/applicationinsights-web": "^3.4.5"
+    "@microsoft/applicationinsights-web": "^3.4.6"
   },
   "devDependencies": {
-    "@gc-digital-talent/eslint-config": "workspace:*",
-    "@types/react": "^19.3.0",
-    "eslint": "^9.20.1",
+    "@types/react": "^19.3.3",
     "react": "^19.3.1",
     "tsconfig": "workspace:*",
     "typescript": "^6.0.3"

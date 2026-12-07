@@ -11,6 +11,7 @@ import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
 import { commonMessages } from "@gc-digital-talent/i18n";
 import { Ul } from "@gc-digital-talent/ui";
 
+import BoolCheckIcon from "~/components/BoolCheckIcon/BoolCheckIcon";
 import FieldDisplay from "~/components/FieldDisplay/FieldDisplay";
 import { getExamValidityOptions, getLabels } from "~/utils/languageUtils";
 import { getEvaluatedLanguageLevels } from "~/utils/userUtils";
@@ -215,9 +216,9 @@ const LanguageProfileV1 = ({ snapshot }: LanguageProfileV1Props) => {
                   <FieldDisplay
                     label={labels.secondLanguageExamCompletedBoundingBoxLabel}
                   >
-                    {secondLanguageExamCompleted
-                      ? labels.secondLanguageExamCompletedLabel
-                      : notProvided}
+                    <BoolCheckIcon value={true}>
+                      {labels.secondLanguageExamCompletedLabel}
+                    </BoolCheckIcon>
                   </FieldDisplay>
                   <FieldDisplay label={labels.secondLanguageExamValidityLabel}>
                     {examValidity}

@@ -6,16 +6,25 @@
  * For utilities general to the PoolCandidate object, or specific to the Admin side, see ./poolCandidates.ts
  */
 
-import type { StepType } from "@gc-digital-talent/ui";
 import type {
   ApplicationStep,
   Application_PoolCandidateFragment,
 } from "@gc-digital-talent/graphql";
+import type { StepType } from "@gc-digital-talent/ui";
 
 import type {
   ApplicationBrowserState,
   ApplicationStepInfo,
 } from "~/types/applicationStep";
+
+/**
+ * Step number of the career timeline step in the application.
+ *
+ * Welcome, profile and career timeline are always the first three steps
+ * (see getApplicationSteps in pages/Applications/utils.ts).
+ * Used outside the application, where its steps aren't available.
+ */
+export const CAREER_TIMELINE_STEP_ORDINAL = 3;
 
 // Filter the prerequisite list by steps present in this application and then figure out if any are missing from the submitted steps
 const missingPrerequisitesFromThisApplication = (

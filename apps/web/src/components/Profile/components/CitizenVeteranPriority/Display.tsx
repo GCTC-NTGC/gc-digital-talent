@@ -1,17 +1,17 @@
 import { useIntl } from "react-intl";
 
+import type { FragmentType } from "@gc-digital-talent/graphql";
+import { getFragment, graphql } from "@gc-digital-talent/graphql";
+import { empty } from "@gc-digital-talent/helpers";
 import {
   commonMessages,
   getArmedForcesStatusesProfile,
-  getCitizenshipStatusesProfile,
+  getCitizenshipStatusesProfileView,
 } from "@gc-digital-talent/i18n";
-import { empty } from "@gc-digital-talent/helpers";
-import type { FragmentType } from "@gc-digital-talent/graphql";
-import { getFragment, graphql } from "@gc-digital-talent/graphql";
 
-import profileMessages from "~/messages/profileMessages";
 import FieldDisplay from "~/components/FieldDisplay/FieldDisplay";
 import governmentMessages from "~/messages/governmentMessages";
+import profileMessages from "~/messages/profileMessages";
 
 const CitizenVeteranPriorityDisplay_Fragment = graphql(/** GraphQL */ `
   fragment CitizenVeteranPriorityDisplay on User {
@@ -68,7 +68,9 @@ const Display = ({ query }: DisplayProps) => {
         className="xs:col-span-2 sm:col-span-3"
       >
         {citizenship?.value
-          ? intl.formatMessage(getCitizenshipStatusesProfile(citizenship.value))
+          ? intl.formatMessage(
+              getCitizenshipStatusesProfileView(citizenship.value),
+            )
           : notProvided}
       </FieldDisplay>
 
@@ -93,9 +95,10 @@ const Display = ({ query }: DisplayProps) => {
       {hasPriorityEntitlement && (
         <FieldDisplay
           label={intl.formatMessage({
-            defaultMessage: "Priority number",
-            id: "hRzk4m",
-            description: "Priority number label",
+            defaultMessage:
+              "Priority number provided by the Public Service Commission of Canada",
+            id: "5G+j56",
+            description: "Label for priority number input",
           })}
         >
           {priorityNumber ?? notProvided}

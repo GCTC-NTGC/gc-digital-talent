@@ -1,3 +1,4 @@
+import { PAST_DATE } from "@gc-digital-talent/date-helpers";
 import type { Skill, User } from "@gc-digital-talent/graphql/schema-types";
 import {
   ArmedForcesStatus,
@@ -8,18 +9,17 @@ import {
   SkillCategory,
   WorkRegion,
 } from "@gc-digital-talent/graphql/schema-types";
-import { PAST_DATE } from "@gc-digital-talent/date-helpers";
 
 import { test, expect } from "~/fixtures";
+import ApplicationPage from "~/fixtures/ApplicationPage";
 import { loginBySub } from "~/utils/auth";
-import { createUserWithRoles, deleteUser, me } from "~/utils/user";
+import { getClassifications } from "~/utils/classification";
 import type { GraphQLContext } from "~/utils/graphql";
 import graphql from "~/utils/graphql";
-import { createAndPublishPool, retirePublishedPool } from "~/utils/pools";
-import ApplicationPage from "~/fixtures/ApplicationPage";
-import { getSkills } from "~/utils/skills";
 import { generateUniqueTestId } from "~/utils/id";
-import { getClassifications } from "~/utils/classification";
+import { createAndPublishPool, retirePublishedPool } from "~/utils/pools";
+import { getSkills } from "~/utils/skills";
+import { createUserWithRoles, deleteUser, me } from "~/utils/user";
 
 test.describe("Application", () => {
   let uniqueTestId: string;
@@ -158,10 +158,9 @@ test.describe("Application", () => {
     ).toBeDisabled();
 
     // Quit trying to skip and continue step three honestly
+    await application.page.getByRole("button", { name: /timeline/i }).click();
     await expect(
-      application.page.getByText(
-        /you don’t have any career timeline experiences yet./i,
-      ),
+      application.page.getByText(/you haven't added any experience yet./i),
     ).toBeVisible();
     await application.saveAndContinue();
     // Expect error when no experiences added
@@ -173,7 +172,10 @@ test.describe("Application", () => {
 
     // Add an experience
     await application.page
-      .getByRole("link", { name: /add a new experience/i })
+      .getByRole("button", { name: /add an experience/i })
+      .click();
+    await application.page
+      .getByRole("link", { name: /add education or a certificate/i })
       .click();
     await application.addExperience();
     await expect(
@@ -337,10 +339,9 @@ test.describe("Application", () => {
       await expect(
         application.page.getByText(/Your career timeline currently includes:/i),
       ).toBeHidden();
+      await application.page.getByRole("button", { name: /timeline/i }).click();
       await expect(
-        application.page.getByText(
-          /you don’t have any career timeline experiences yet./i,
-        ),
+        application.page.getByText(/you haven't added any experience yet./i),
       ).toBeVisible();
       await application.saveAndContinue();
       // Expect error when no experiences added
@@ -352,7 +353,10 @@ test.describe("Application", () => {
 
       // Add an experience
       await application.page
-        .getByRole("link", { name: /add a new experience/i })
+        .getByRole("button", { name: /add an experience/i })
+        .click();
+      await application.page
+        .getByRole("link", { name: /add education or a certificate/i })
         .click();
       await application.addExperience();
       await expect(

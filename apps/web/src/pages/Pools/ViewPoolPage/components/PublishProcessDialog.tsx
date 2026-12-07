@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { useIntl } from "react-intl";
 
-import { Dialog, Button, Ul } from "@gc-digital-talent/ui";
 import {
   parseDateTimeUtc,
   relativeClosingDate,
   TZ_VANCOUVER,
 } from "@gc-digital-talent/date-helpers";
 import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
+import { Dialog, Button, Ul } from "@gc-digital-talent/ui";
 
 import type { ProcessDialogProps } from "./types";
 
@@ -90,10 +90,10 @@ const PublishProcessDialog = ({
             <li>
               <strong>
                 {intl.formatMessage({
-                  defaultMessage: "Closing Date",
-                  id: "K+roYh",
+                  defaultMessage: "Closing date",
+                  id: "p4CGX2",
                   description:
-                    "Closing Date field label for publish pool dialog",
+                    "Closing date field label for publish pool dialog",
                 })}
                 {intl.formatMessage(commonMessages.dividingColon)}
               </strong>
@@ -104,10 +104,10 @@ const PublishProcessDialog = ({
                 <li>
                   <strong>
                     {intl.formatMessage({
-                      defaultMessage: "Closing Date (Pacific time zone)",
-                      id: "hGlM9B",
+                      defaultMessage: "Closing date (Pacific time zone)",
+                      id: "L2Hilv",
                       description:
-                        "Closing Date field label for publish pool dialog in the Pacific time zone",
+                        "Closing date field label for publish pool dialog in the Pacific time zone",
                     })}
                     {intl.formatMessage(commonMessages.dividingColon)}
                   </strong>

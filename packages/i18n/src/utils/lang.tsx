@@ -1,10 +1,9 @@
-import type { IntlShape } from "react-intl";
 import type { ReactNode } from "react";
+import type { IntlShape } from "react-intl";
 
 import { commonMessages } from "../messages";
 import type { Locales } from "../types";
 
-// style should be the same as gray in packages/i18n/src/components/richTextElements.tsx.
 const Gray = ({ children }: { children: ReactNode }) => (
   <span className="text-gray-500 dark:text-gray-200">{children}</span>
 );
@@ -31,7 +30,7 @@ export const appendLanguageName = ({
       </>
     );
   }
-  // eslint-disable-next-line @typescript-eslint/no-base-to-string, @typescript-eslint/restrict-template-expressions
+  // oxlint-disable-next-line typescript/no-base-to-string, typescript/restrict-template-expressions
   return `${label} ${labels[lang]}`;
 };
 
@@ -58,6 +57,6 @@ export const appendShortenedLanguageName = ({
     }),
   };
 
-  // eslint-disable-next-line @typescript-eslint/no-base-to-string, @typescript-eslint/restrict-template-expressions
+  // oxlint-disable-next-line typescript/no-base-to-string, typescript/restrict-template-expressions
   return `${label} ${labels[lang]}`;
 };

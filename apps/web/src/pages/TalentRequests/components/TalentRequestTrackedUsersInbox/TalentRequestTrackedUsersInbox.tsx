@@ -1,29 +1,26 @@
-import { useRef, useState, type ChangeEvent } from "react";
-import { useIntl } from "react-intl";
-import { useQuery, type OperationContext } from "urql";
-import { FormProvider, useForm } from "react-hook-form";
-import { tv } from "tailwind-variants";
-import EllipsisHorizontalIcon from "@heroicons/react/24/outline/EllipsisHorizontalIcon";
-import ArrowDownTrayIcon from "@heroicons/react/24/outline/ArrowDownTrayIcon";
-import ChevronDownIcon from "@heroicons/react/24/outline/ChevronDownIcon";
-import BookmarkSquareIcon from "@heroicons/react/24/outline/BookmarkSquareIcon";
 import ArchiveBoxIcon from "@heroicons/react/24/outline/ArchiveBoxIcon";
+import ArrowDownTrayIcon from "@heroicons/react/24/outline/ArrowDownTrayIcon";
+import BookmarkSquareIcon from "@heroicons/react/24/outline/BookmarkSquareIcon";
+import ChevronDownIcon from "@heroicons/react/24/outline/ChevronDownIcon";
+import EllipsisHorizontalIcon from "@heroicons/react/24/outline/EllipsisHorizontalIcon";
 import NoSymbolIcon from "@heroicons/react/24/outline/NoSymbolIcon";
+import { useRef, useState, type ChangeEvent } from "react";
+import { FormProvider, useForm } from "react-hook-form";
+import { useIntl } from "react-intl";
+import { tv } from "tailwind-variants";
+import { useQuery, type OperationContext } from "urql";
 
+import { CheckButton, Input, Select } from "@gc-digital-talent/forms";
 import {
   graphql,
   type TalentRequestTrackedUserFilterInput,
   TalentRequestTrackedUserStatus,
 } from "@gc-digital-talent/graphql";
-import { CheckButton, Input, Select } from "@gc-digital-talent/forms";
 import {
-  Button,
-  DropdownMenu,
-  IconButton,
-  Loading,
-  Notice,
-  Tooltip,
-} from "@gc-digital-talent/ui";
+  notEmpty,
+  unpackMaybes,
+  uniqueItems,
+} from "@gc-digital-talent/helpers";
 import {
   commonMessages,
   ENUM_SORT_ORDER,
@@ -32,24 +29,28 @@ import {
   uiMessages,
 } from "@gc-digital-talent/i18n";
 import {
-  notEmpty,
-  unpackMaybes,
-  uniqueItems,
-} from "@gc-digital-talent/helpers";
+  Button,
+  DropdownMenu,
+  IconButton,
+  Loading,
+  Notice,
+  Toolbar,
+  Tooltip,
+} from "@gc-digital-talent/ui";
 
-import adminMessages from "~/messages/adminMessages";
-import talentRequestMessages from "~/messages/talentRequestMessages";
-import tableMessages from "~/components/Table/tableMessages";
 import Pagination from "~/components/Pagination";
+import tableMessages from "~/components/Table/tableMessages";
 import useSelectedRows from "~/hooks/useSelectedRows";
 import useUserDownloads from "~/hooks/useUserDownloads";
+import adminMessages from "~/messages/adminMessages";
+import talentRequestMessages from "~/messages/talentRequestMessages";
 
 import type { TalentRequestReferralDialogOptions } from "../TalentRequestReferralDialogs/ReferralFormFields";
-import Inbox from "./Inbox";
-import TrackedUserListItem from "./TrackedUserListItem";
-import ReferTrackedUsersDialog from "./dialogs/ReferTrackedUsersDialog";
 import NotReferTrackedUsersDialog from "./dialogs/NotReferTrackedUsersDialog";
 import NotSelectTrackedUsersDialog from "./dialogs/NotSelectTrackedUsersDialog";
+import ReferTrackedUsersDialog from "./dialogs/ReferTrackedUsersDialog";
+import Inbox from "./Inbox";
+import TrackedUserListItem from "./TrackedUserListItem";
 
 const TalentRequestTrackedUsersInbox_Query = graphql(/* GraphQL */ `
   query TalentRequestTrackedUsersInbox(
@@ -244,7 +245,7 @@ const TalentRequestTrackedUsersInbox = ({
 
   return (
     <div className="-mx-6 -mt-3 -mb-6">
-      <Inbox.Toolbar>
+      <Inbox.Filters>
         <FormProvider {...methods}>
           <Input
             type="search"
@@ -267,15 +268,19 @@ const TalentRequestTrackedUsersInbox = ({
             options={statusOptions}
           />
         </FormProvider>
-      </Inbox.Toolbar>
+      </Inbox.Filters>
 
       <Inbox.Actions>
-        <CheckButton
-          ref={selectAllRef}
-          checked={allSelected}
-          indeterminate={hasSelection && !allSelected}
-          onToggle={() => handleToggleAll(!allSelected)}
-          label={intl.formatMessage(tableMessages.selectAll)}
+        <Toolbar.Button
+          render={
+            <CheckButton
+              ref={selectAllRef}
+              checked={allSelected}
+              indeterminate={hasSelection && !allSelected}
+              onToggle={() => handleToggleAll(!allSelected)}
+              label={intl.formatMessage(tableMessages.selectAll)}
+            />
+          }
         />
         <span className={selectionCounter({ hasSelection })}>
           <span aria-hidden>{selectedRows.length}</span>
@@ -298,15 +303,22 @@ const TalentRequestTrackedUsersInbox = ({
               <Tooltip.Root>
                 <Tooltip.Trigger
                   render={
-                    <IconButton
-                      color="black"
-                      icon={BookmarkSquareIcon}
-                      label={intl.formatMessage(talentRequestMessages.markAs, {
-                        status: intl.formatMessage(
-                          talentRequestMessages.referred,
-                        ),
-                      })}
-                      onClick={() => handleOpenDialog("refer")}
+                    <Toolbar.Button
+                      render={
+                        <IconButton
+                          color="black"
+                          icon={BookmarkSquareIcon}
+                          label={intl.formatMessage(
+                            talentRequestMessages.markAs,
+                            {
+                              status: intl.formatMessage(
+                                talentRequestMessages.referred,
+                              ),
+                            },
+                          )}
+                          onClick={() => handleOpenDialog("refer")}
+                        />
+                      }
                     />
                   }
                 />
@@ -319,13 +331,22 @@ const TalentRequestTrackedUsersInbox = ({
               <Tooltip.Root>
                 <Tooltip.Trigger
                   render={
-                    <IconButton
-                      color="black"
-                      icon={ArchiveBoxIcon}
-                      label={intl.formatMessage(talentRequestMessages.markAs, {
-                        status: intl.formatMessage(commonMessages.notReferred),
-                      })}
-                      onClick={() => handleOpenDialog("notRefer")}
+                    <Toolbar.Button
+                      render={
+                        <IconButton
+                          color="black"
+                          icon={ArchiveBoxIcon}
+                          label={intl.formatMessage(
+                            talentRequestMessages.markAs,
+                            {
+                              status: intl.formatMessage(
+                                commonMessages.notReferred,
+                              ),
+                            },
+                          )}
+                          onClick={() => handleOpenDialog("notRefer")}
+                        />
+                      }
                     />
                   }
                 />
@@ -338,13 +359,22 @@ const TalentRequestTrackedUsersInbox = ({
               <Tooltip.Root>
                 <Tooltip.Trigger
                   render={
-                    <IconButton
-                      color="black"
-                      icon={NoSymbolIcon}
-                      label={intl.formatMessage(talentRequestMessages.markAs, {
-                        status: intl.formatMessage(commonMessages.notSelected),
-                      })}
-                      onClick={() => handleOpenDialog("notSelect")}
+                    <Toolbar.Button
+                      render={
+                        <IconButton
+                          color="black"
+                          icon={NoSymbolIcon}
+                          label={intl.formatMessage(
+                            talentRequestMessages.markAs,
+                            {
+                              status: intl.formatMessage(
+                                commonMessages.notSelected,
+                              ),
+                            },
+                          )}
+                          onClick={() => handleOpenDialog("notSelect")}
+                        />
+                      }
                     />
                   }
                 />
@@ -358,16 +388,20 @@ const TalentRequestTrackedUsersInbox = ({
             <DropdownMenu.Root>
               <DropdownMenu.Trigger
                 render={
-                  <Button
-                    mode="inline"
-                    color="black"
-                    icon={ArrowDownTrayIcon}
-                    utilityIcon={ChevronDownIcon}
-                  >
-                    <span className="sr-only">
-                      {intl.formatMessage(commonMessages.download)}
-                    </span>
-                  </Button>
+                  <Toolbar.Button
+                    render={
+                      <Button
+                        mode="inline"
+                        color="black"
+                        icon={ArrowDownTrayIcon}
+                        utilityIcon={ChevronDownIcon}
+                      >
+                        <span className="sr-only">
+                          {intl.formatMessage(commonMessages.download)}
+                        </span>
+                      </Button>
+                    }
+                  />
                 }
               />
               <DropdownMenu.Popup positionerProps={{ align: "start" }}>
@@ -405,10 +439,14 @@ const TalentRequestTrackedUsersInbox = ({
           <DropdownMenu.Root>
             <DropdownMenu.Trigger
               render={
-                <IconButton
-                  color="black"
-                  icon={EllipsisHorizontalIcon}
-                  label={intl.formatMessage(tableMessages.actions)}
+                <Toolbar.Button
+                  render={
+                    <IconButton
+                      color="black"
+                      icon={EllipsisHorizontalIcon}
+                      label={intl.formatMessage(tableMessages.actions)}
+                    />
+                  }
                 />
               }
             />

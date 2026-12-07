@@ -11,30 +11,25 @@
     "e2e:playwright:firefox": "pnpm exec playwright test --project=firefox",
     "e2e:playwright:webkit": "pnpm exec playwright test --project=webkit",
     "e2e:playwright:report": "pnpm exec playwright show-report",
-    "lint": "eslint",
-    "lint:fix": "eslint ./ --fix",
-    "prettier": "prettier --check .",
-    "prettier:fix": "prettier --write .",
+    "lint": "oxlint",
+    "lint:fix": "oxlint ./ --fix",
     "tsc": "tsc --project tsconfig.json"
   },
   "devDependencies": {
     "@gc-digital-talent/date-helpers": "workspace:*",
     "@gc-digital-talent/env": "workspace:*",
-    "@gc-digital-talent/eslint-config": "workspace:*",
     "@gc-digital-talent/graphql": "workspace:*",
-    "@playwright/test": "^1.64.0",
-    "@types/node": "^26.6.5",
-    "axe-core": "^4.14.0",
-    "dotenv": "^18.0.8",
-    "eslint": "^9.20.1",
-    "eslint-plugin-playwright": "^2.12.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "axe-core": "^4.14.1",
+    "dotenv": "^18.0.10",
+    "eslint-plugin-playwright": "^2.12.2",
     "exceljs": "^4.4.0",
     "mammoth": "^1.13.0",
-    "monocart-coverage-reports": "^2.13.2",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.71.2"
+    "monocart-coverage-reports": "^3.3.0",
+    "typescript": "^6.0.3"
   },
   "dependencies": {
-    "@axe-core/playwright": "^4.14.0"
+    "@axe-core/playwright": "^4.14.1"
   }
 }

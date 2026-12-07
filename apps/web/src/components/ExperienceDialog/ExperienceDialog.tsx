@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { useIntl } from "react-intl";
 
-import { Button, Dialog, Link, Separator } from "@gc-digital-talent/ui";
-import { commonMessages } from "@gc-digital-talent/i18n";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
+import { commonMessages } from "@gc-digital-talent/i18n";
+import { Button, Dialog, Link, Separator } from "@gc-digital-talent/ui";
 
 import { useExperienceInfo } from "~/utils/experienceUtils";
 
@@ -96,6 +96,7 @@ export const ExperienceDialog_Fragment = graphql(/* GraphQL */ `
 export interface ExperienceDialogBaseProps {
   trigger: ReactNode;
   editPath?: string;
+  showEdit?: boolean;
   userSkills?: UserSkillLevel[];
   defaultOpen?: boolean;
   open?: boolean;
@@ -111,6 +112,7 @@ const ExperienceDialog = ({
   experienceQuery,
   trigger,
   editPath: editPathProp,
+  showEdit = true,
   userSkills,
   defaultOpen,
   open,
@@ -149,7 +151,7 @@ const ExperienceDialog = ({
             headingRank="h3"
           />
           <Dialog.Footer>
-            {editHref && (
+            {showEdit && editHref && (
               <Link href={editHref} mode="solid" color="primary">
                 {intl.formatMessage({
                   defaultMessage: "Edit experience",

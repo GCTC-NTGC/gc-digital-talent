@@ -1,44 +1,47 @@
+import BuildingOffice2Icon from "@heroicons/react/24/outline/BuildingOffice2Icon";
+import debounce from "lodash/debounce";
+import { useState, useEffect, useMemo } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useNavigate } from "react-router";
 import { useQuery } from "urql";
-import { useState, useEffect } from "react";
 
-import {
-  Container,
-  Heading,
-  Loading,
-  Pending,
-  Separator,
-} from "@gc-digital-talent/ui";
-import { unpackMaybes } from "@gc-digital-talent/helpers";
 import type {
   ApplicantFilterInput,
   FragmentType,
 } from "@gc-digital-talent/graphql";
 import { graphql, TalentRequestSource } from "@gc-digital-talent/graphql";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
 import { commonMessages } from "@gc-digital-talent/i18n";
+import {
+  Container,
+  Heading,
+  Loading,
+  Notice,
+  Pending,
+  Separator,
+} from "@gc-digital-talent/ui";
 
+import type { SkillBrowser_Fragment } from "~/components/SkillBrowser/SkillBrowser";
+import useRoutes from "~/hooks/useRoutes";
 import type {
   FormValues,
   TalentRequestClassification,
   TalentRequestWorkStream,
 } from "~/types/talentRequestForm";
-import useRoutes from "~/hooks/useRoutes";
-import type { SkillBrowser_Fragment } from "~/components/SkillBrowser/SkillBrowser";
 
-import { formValuesToData } from "../utils";
 import {
   useCandidateCount,
   useInitialFilters,
   useTalentRequestState,
 } from "../hooks";
-import FormFields from "./FormFields";
-import EstimatedCandidates from "./EstimatedCandidates";
-import SearchFilterAdvice from "./SearchFilterAdvice";
-import NoResults from "./NoResults";
-import SearchResultCard from "./SearchResultCard";
+import { formValuesToData } from "../utils";
 import CommunityResultCard from "./CommunityResultCard";
+import EstimatedCandidates from "./EstimatedCandidates";
+import FormFields from "./FormFields";
+import NoResults from "./NoResults";
+import SearchFilterAdvice from "./SearchFilterAdvice";
+import SearchResultCard from "./SearchResultCard";
 
 const defaultRequestState = {
   applicantFilter: {},
@@ -96,8 +99,9 @@ export const SearchForm = ({
   const [applicantFilter, setApplicantFilter] = useState<ApplicantFilterInput>(
     initialFiltersAdjusted,
   );
+  const [filterPending, setFilterPending] = useState(false);
 
-  const { fetching, candidateCount, results, communities } =
+  const { fetching, hasFilters, candidateCount, results, communities } =
     useCandidateCount(applicantFilter);
 
   const methods = useForm<FormValues>({
@@ -106,6 +110,15 @@ export const SearchForm = ({
     reValidateMode: "onBlur",
   });
   const { watch } = methods;
+
+  const setFilterDebounced = useMemo(
+    () =>
+      debounce((newFilters: ApplicantFilterInput) => {
+        setApplicantFilter(newFilters);
+        setFilterPending(false);
+      }, 300),
+    [],
+  );
 
   useEffect(() => {
     const subscription = watch((newValues, { name }) => {
@@ -117,11 +130,15 @@ export const SearchForm = ({
         newValues as FormValues,
         classifications,
       );
-      setApplicantFilter(newFilters);
+      setFilterPending(true);
+      setFilterDebounced(newFilters);
     });
 
     return () => subscription.unsubscribe();
-  }, [classifications, watch]);
+  }, [classifications, watch, setFilterDebounced]);
+
+  // Filters are pending during a debounce, fetching once the query actually gets sent
+  const updatePending = fetching || filterPending;
 
   // An empty selection means "all sources" on the backend (TalentRequestSource::selected()),
   // so show both breakdown lines until the user narrows it down to one.
@@ -134,6 +151,14 @@ export const SearchForm = ({
   const showAtLevel =
     !hasTalentSourceSelection ||
     !!applicantFilter?.talentSources?.includes(TalentRequestSource.AtLevel);
+  const showAdvancement =
+    !hasTalentSourceSelection ||
+    !!applicantFilter?.talentSources?.includes(TalentRequestSource.Advancement);
+  const showLateralMovement =
+    !hasTalentSourceSelection ||
+    !!applicantFilter?.talentSources?.includes(
+      TalentRequestSource.LateralMovement,
+    );
 
   const selectedWorkStream = workStreams.find(
     (workStream) =>
@@ -181,7 +206,13 @@ export const SearchForm = ({
         <form onSubmit={methods.handleSubmit(handleSubmit)}>
           <div className="grid gap-12 xs:grid-cols-[1fr_22rem]">
             <div>
-              <Heading rank="h2" size="h3" className="mb-6 font-normal">
+              <Heading
+                rank="h2"
+                size="h3"
+                icon={BuildingOffice2Icon}
+                color="secondary"
+                className="mt-0 mb-6 font-normal"
+              >
                 {intl.formatMessage({
                   defaultMessage: "About this tool",
                   id: "pS/eg+",
@@ -216,12 +247,12 @@ export const SearchForm = ({
             <div className="hidden sm:block">
               <EstimatedCandidates
                 candidateCount={candidateCount}
-                updatePending={fetching}
+                updatePending={updatePending}
               />
             </div>
           </div>
           <Separator />
-          {fetching ? (
+          {updatePending ? (
             <Loading inline />
           ) : (
             <>
@@ -234,7 +265,21 @@ export const SearchForm = ({
                 }) + intl.formatMessage(commonMessages.dividingColon)}
               </Heading>
               <SearchFilterAdvice filters={applicantFilter} />
-              {communities.length || results?.length ? (
+              {!hasFilters ? (
+                <Notice.Root color="warning" className="mt-2">
+                  <Notice.Content>
+                    <p>
+                      {intl.formatMessage({
+                        defaultMessage:
+                          "Use the filters to get an estimated number of candidates matching your criteria.",
+                        id: "SRlyiJ",
+                        description:
+                          "Message shown in the results section of the search page before any filters are added",
+                      })}
+                    </p>
+                  </Notice.Content>
+                </Notice.Root>
+              ) : communities.length || results?.length ? (
                 <>
                   {communities.length ? (
                     <div className="flex flex-col gap-y-6">
@@ -243,6 +288,8 @@ export const SearchForm = ({
                           community,
                           qualifiedInPoolCount,
                           atLevelCount,
+                          advancementCount,
+                          lateralMovementCount,
                           count: communityCount,
                         }) => (
                           <CommunityResultCard
@@ -251,9 +298,13 @@ export const SearchForm = ({
                             workStreamName={selectedWorkStreamName}
                             qualifiedInPoolCount={qualifiedInPoolCount}
                             atLevelCount={atLevelCount}
+                            advancementCount={advancementCount}
+                            lateralMovementCount={lateralMovementCount}
                             count={communityCount}
                             showQualifiedInPool={showQualifiedInPool}
                             showAtLevel={showAtLevel}
+                            showAdvancement={showAdvancement}
+                            showLateralMovement={showLateralMovement}
                           />
                         ),
                       )}

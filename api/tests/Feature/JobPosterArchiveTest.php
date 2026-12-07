@@ -2,11 +2,16 @@
 
 namespace Tests\Feature;
 
+use App\Console\Commands\ArchiveClosedJobPosters;
 use App\Enums\JobPosterArchiveType;
+use App\Models\Community;
+use App\Models\JobPosterArchive;
 use App\Models\Pool;
 use App\Models\User;
 use Database\Seeders\RolePermissionSeeder;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Artisan;
 use Nuwave\Lighthouse\Testing\MakesGraphQLRequests;
 use Nuwave\Lighthouse\Testing\RefreshesSchemaCache;
 use Tests\TestCase;
@@ -42,7 +47,17 @@ class JobPosterArchiveTest extends TestCase
 
         $this->user = User::factory()->asApplicant()->create();
 
-        $this->pool = Pool::factory()->closed()->create();
+        $this->pool = Pool::factory()->closed()->create([
+            'your_impact' => ['en' => '<p>Impact</p>', 'fr' => '<p>Impact</p>'],
+            'key_tasks' => ['en' => '<p>Tasks</p>', 'fr' => '<p>Tasks</p>'],
+            'about_us' => [
+                'en' => '<p>About<br><a href="https://example.com">link</a></p><ul><li>Item</li></ul><hr><dl><dt>Term</dt><dd>Details</dd></dl>',
+                'fr' => '<p>About<br><a href="https://example.com">link</a></p><ul><li>Item</li></ul><hr><dl><dt>Term</dt><dd>Details</dd></dl>',
+            ],
+            'what_to_expect' => ['en' => '<p>Expect</p>', 'fr' => '<p>Expect</p>'],
+            'what_to_expect_admission' => ['en' => '<p>Admission</p>', 'fr' => '<p>Admission</p>'],
+            'special_note' => ['en' => '<p>Note</p><script>alert(1)</script>', 'fr' => '<p>Note</p><script>alert(1)</script>'],
+        ]);
     }
 
     public function testRetrieveAllArchives()
@@ -91,5 +106,125 @@ class JobPosterArchiveTest extends TestCase
                 'type' => JobPosterArchiveType::CLOSED->name,
                 'html' => $expected,
             ]);
+    }
+
+    public function testPublishStoresPublishedArchive()
+    {
+        $community = Community::factory()->create();
+
+        $pool = Pool::factory()
+            ->draft()
+            ->for($community)
+            ->withPoolSkills()
+            ->withAssessmentSteps()
+            ->create(['closing_date' => config('constants.far_future_datetime')]);
+
+        $communityAdmin = User::factory()
+            ->asCommunityAdmin($community->id)
+            ->create(['sub' => 'community-admin@test.com']);
+
+        $this->actingAs($communityAdmin, 'api')
+            ->graphQL(<<<'GRAPHQL'
+                mutation PublishPool($id: ID!) {
+                    publishPool(id: $id) {
+                        id
+                    }
+                }
+            GRAPHQL,
+                ['id' => $pool->id])
+            ->assertJson([
+                'data' => [
+                    'publishPool' => ['id' => $pool->id],
+                ],
+            ]);
+
+        $archive = $pool->jobPosterArchives()->sole();
+        $published = Pool::with(JobPosterArchive::$generationEagerLoads)->find($pool->id);
+
+        $this->assertEquals(JobPosterArchiveType::PUBLISHED->name, $archive->type);
+        $this->assertEquals($published->toJobPosterHtml('en'), $archive->html['en']);
+        $this->assertEquals($published->toJobPosterHtml('fr'), $archive->html['fr']);
+    }
+
+    public function testRichTextFieldsRenderAsHtml()
+    {
+        $html = $this->pool->jobPosterArchives()
+            ->where('type', JobPosterArchiveType::CLOSED->name)
+            ->sole()
+            ->html['en'];
+
+        $this->assertStringNotContainsString('&lt;p&gt;', $html);
+        $this->assertStringContainsString('<p>Impact</p>', $html);
+        $this->assertStringContainsString('<p>Tasks</p>', $html);
+        $this->assertStringContainsString('<a href="https://example.com">link</a>', $html);
+        $this->assertStringContainsString('<ul><li>Item</li></ul>', $html);
+        $this->assertStringContainsString('<dl><dt>Term</dt><dd>Details</dd></dl>', $html);
+        $this->assertStringContainsString('<br', $html);
+        $this->assertStringContainsString('<hr', $html);
+        $this->assertStringContainsString('<p>Expect</p>', $html);
+        $this->assertStringContainsString('<p>Admission</p>', $html);
+        $this->assertStringContainsString('<p>Note</p>', $html);
+        $this->assertStringNotContainsString('<script>', $html);
+        $this->assertStringNotContainsString('alert(1)', $html);
+    }
+
+    public function testCommandIsScheduledDailyAtFour()
+    {
+        $events = collect(app(Schedule::class)->events())
+            ->filter(fn ($event) => str_contains($event->command ?? '', 'app:archive-closed-job-posters'));
+
+        $this->assertEquals(1, $events->count());
+        $this->assertEquals('30 3 * * *', $events->first()->expression);
+        $this->assertEquals('America/Toronto', (string) $events->first()->timezone);
+    }
+
+    public function testCommandStoresArchiveForClosedPool()
+    {
+        $pool = Pool::factory()->published()->create();
+        $pool->update(['closing_date' => now()->subDay()]);
+
+        Artisan::call(ArchiveClosedJobPosters::class);
+
+        $archive = $pool->jobPosterArchives()
+            ->where('type', JobPosterArchiveType::CLOSED->name)
+            ->sole();
+
+        $this->assertEquals($pool->toJobPosterHtml('en'), $archive->html['en']);
+        $this->assertEquals($pool->toJobPosterHtml('fr'), $archive->html['fr']);
+    }
+
+    public function testCommandDoesNotStoreSecondArchiveForClosedPool()
+    {
+        $existingId = $this->pool->jobPosterArchives()
+            ->where('type', JobPosterArchiveType::CLOSED->name)
+            ->sole()
+            ->id;
+
+        Artisan::call(ArchiveClosedJobPosters::class);
+
+        $this->assertEquals($existingId, $this->pool->jobPosterArchives()
+            ->where('type', JobPosterArchiveType::CLOSED->name)
+            ->sole()
+            ->id);
+    }
+
+    public function testCommandDoesNotStoreArchiveForOpenPool()
+    {
+        $pool = Pool::factory()->published()->create();
+
+        Artisan::call(ArchiveClosedJobPosters::class);
+
+        $this->assertEquals(0, $pool->jobPosterArchives()
+            ->where('type', JobPosterArchiveType::CLOSED->name)
+            ->count());
+    }
+
+    public function testCommandDoesNotStoreArchiveForDraftPool()
+    {
+        $pool = Pool::factory()->draft()->withPoolSkills()->create();
+
+        Artisan::call(ArchiveClosedJobPosters::class);
+
+        $this->assertEquals(0, $pool->jobPosterArchives()->count());
     }
 }
