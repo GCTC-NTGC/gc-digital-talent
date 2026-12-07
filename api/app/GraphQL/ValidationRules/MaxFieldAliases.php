@@ -20,8 +20,8 @@ class MaxFieldAliases extends ValidationRule
     // The app needs 3: pool skills, essential skills and asset skills under one pool.
     public const MAX_ALIASES = 3;
 
-    // Enum label lookups: no database work, and some pages request over a dozen at once.
-    public const UNLIMITED_FIELDS = ['localizedEnumOptions', 'localizedEnumStrings'];
+    // Enum label lookups: no database work, and one page requests 13 at once.
+    public const MAX_ALIASES_BY_FIELD = ['localizedEnumOptions' => 50, 'localizedEnumStrings' => 50];
 
     /**
      * Groups of fields already checked, so a fragment used many times is only checked once.
@@ -63,9 +63,10 @@ class MaxFieldAliases extends ValidationRule
         }
 
         foreach ($resultKeysByField as $fieldName => $resultKeys) {
-            if (count($resultKeys) > self::MAX_ALIASES && ! in_array($fieldName, self::UNLIMITED_FIELDS, true)) {
+            $maxAliases = self::MAX_ALIASES_BY_FIELD[$fieldName] ?? self::MAX_ALIASES;
+            if (count($resultKeys) > $maxAliases) {
                 $context->reportError(new Error(
-                    "Field \"{$fieldName}\" cannot be requested under more than ".self::MAX_ALIASES.' aliases.',
+                    "Field \"{$fieldName}\" cannot be requested under more than {$maxAliases} aliases.",
                     $fieldsByResultKey[$resultKeys[0]],
                 ));
             }

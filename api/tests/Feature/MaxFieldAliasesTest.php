@@ -36,7 +36,19 @@ class MaxFieldAliasesTest extends TestCase
                 '{ ...A ...B } fragment A on Query { a: skills { id } b: skills { id } } fragment B on Query { c: skills { id } d: skills { id } }',
                 'Field "skills" cannot be requested under more than 3 aliases.',
             ],
+            'enum label lookups' => [
+                '{ '.self::enumLookups(51).' }',
+                'Field "localizedEnumOptions" cannot be requested under more than 50 aliases.',
+            ],
         ];
+    }
+
+    private static function enumLookups(int $count): string
+    {
+        return implode(' ', array_map(
+            fn (int $i) => "e{$i}: localizedEnumOptions(enumName: \"Language\") { label { en } }",
+            range(1, $count),
+        ));
     }
 
     #[DataProvider('tooManyAliasesProvider')]
@@ -47,14 +59,9 @@ class MaxFieldAliasesTest extends TestCase
 
     public static function allowedAliasesProvider(): array
     {
-        $enumLookups = implode(' ', array_map(
-            fn (int $i) => "e{$i}: localizedEnumOptions(enumName: \"Language\") { label { en } }",
-            range(1, 14),
-        ));
-
         return [
             'three aliases' => ['{ a: skills { id } b: skills { id } c: skills { id } }'],
-            'enum label lookups' => ["{ {$enumLookups} }"],
+            'enum label lookups' => ['{ '.self::enumLookups(14).' }'],
         ];
     }
 
