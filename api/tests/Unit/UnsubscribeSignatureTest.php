@@ -48,7 +48,7 @@ class UnsubscribeSignatureTest extends TestCase
         $signature = UnsubscribeSignature::sign(self::USER_ID);
 
         $this->assertNotSame(hash('sha256', self::USER_ID), $signature);
-        $this->assertNotSame(hash('sha256', 'unsubscribe-all|'.self::USER_ID), $signature);
+        $this->assertNotSame(hash('sha256', 'unsubscribe|'.self::USER_ID), $signature);
     }
 
     public function testChangingAppKeyInvalidatesSignature()

@@ -23,7 +23,7 @@ class GenerateUnsubscribeLink extends Command
      *
      * @var string
      */
-    protected $description = 'Generate a link that unsubscribes a user from all email notifications without signing in';
+    protected $description = 'Generate a link that lets a user choose email notifications to unsubscribe from without signing in';
 
     /**
      * Execute the console command.

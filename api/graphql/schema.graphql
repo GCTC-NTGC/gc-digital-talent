@@ -302,6 +302,12 @@ type EmployeeProfile {
   userPublicProfile: UserPublicProfile
 }
 
+# What an unsubscribe link may see: only the contact email address and its enabled notification families, never the rest of the user.
+type EmailNotificationSubscriptions {
+  email: Email
+  enabledEmailNotifications: [NotificationFamily!]!
+}
+
 interface Notification {
   id: ID!
   readAt: DateTime @rename(attribute: "read_at")
@@ -2054,6 +2060,12 @@ type Query {
     )
 
   canMigrateMyAccount: Boolean! @guard
+
+  # Unauthenticated: the signature from an unsubscribe link authorizes it.
+  emailNotificationSubscriptions(
+    userId: UUID!
+    signature: String!
+  ): EmailNotificationSubscriptions @throttle(name: "graphql")
 }
 
 input ClassificationBelongsTo {
@@ -4243,9 +4255,12 @@ type Mutation {
     enabledInAppNotifications: [NotificationFamily]
     enabledWorkEmailNotifications: [NotificationFamily]
   ): User @guard @validator
-  # Unauthenticated: the signature from an unsubscribe link authorizes it. Returns only a Boolean so no user data is exposed.
-  unsubscribeFromAllEmailNotifications(userId: UUID!, signature: String!): Boolean
-    @throttle(name: "graphql")
+  # Unauthenticated: the signature from an unsubscribe link authorizes it. Can only turn families off, never on.
+  unsubscribeFromEmailNotifications(
+    userId: UUID!
+    signature: String!
+    families: [NotificationFamily!]!
+  ): EmailNotificationSubscriptions @throttle(name: "graphql")
 
   # Job alert mutations
   createJobAlert(jobAlert: CreateJobAlertInput! @spread): JobAlert
