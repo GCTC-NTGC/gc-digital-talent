@@ -1936,6 +1936,9 @@ type Query {
     @find
     @canModel(ability: "view")
   developmentPrograms: [DevelopmentProgram]! @all @canModel(ability: "viewAny")
+  locations(whereGeneralSearch: String @scope): [Location!]
+    @all
+    @canModel(ability: "viewAny")
   jobPosterTemplate(id: UUID! @eq): JobPosterTemplate
     @find
     @canFind(ability: "view", find: "id")
