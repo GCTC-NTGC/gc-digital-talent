@@ -147,7 +147,21 @@ const ConditionalCoreRequirements = ({
   ]);
 
   if (!isConditional) {
-    return null;
+    return (
+      <Notice.Root small>
+        <Notice.Content>
+          <p>
+            {intl.formatMessage({
+              defaultMessage:
+                "Various locations: For pool processes, the location of work will be decided by the organization seeking to make a hire from the pool.",
+              id: "V1Lg2k",
+              description:
+                "Note about locations for a process with the intent of creating a pool of candidates",
+            })}
+          </p>
+        </Notice.Content>
+      </Notice.Root>
+    );
   }
 
   const notAvailable = intl.formatMessage(commonMessages.notAvailable);
