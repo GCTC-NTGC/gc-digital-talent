@@ -1568,7 +1568,7 @@ class PoolTest extends TestCase
         $original = Pool::factory()
             ->draft()
             ->withPoolSkills(3, 3)
-            ->create();
+            ->create(['closing_reason' => 'Closed early']);
 
         $response = $this->actingAs($this->communityRecruiter, 'api')
             ->graphQL(
@@ -1604,6 +1604,34 @@ class PoolTest extends TestCase
         $duplicatedSkills = array_map([$this, 'filterSkillKeys'], $duplicated->poolSkills->toArray());
 
         $this->assertEqualsCanonicalizing($originalSkills, $duplicatedSkills);
+
+        $this->assertNull($duplicated->closing_reason);
+    }
+
+    public function testWasClosedEarlyAccessor()
+    {
+        $publishedWithReason = Pool::factory()->published()->create([
+            'closing_date' => config('constants.far_future_datetime'),
+            'closing_reason' => 'Closed early',
+        ]);
+        $draftWithReason = Pool::factory()->draft()->create([
+            'closing_reason' => 'Closed early',
+        ]);
+        $closedWithReason = Pool::factory()->closed()->create([
+            'closing_reason' => 'Closed early',
+        ]);
+        $archivedWithReason = Pool::factory()->archived()->create([
+            'closing_reason' => 'Closed early',
+        ]);
+        $closedWithoutReason = Pool::factory()->closed()->create([
+            'closing_reason' => null,
+        ]);
+
+        $this->assertFalse($publishedWithReason->was_closed_early);
+        $this->assertFalse($draftWithReason->was_closed_early);
+        $this->assertTrue($closedWithReason->was_closed_early);
+        $this->assertTrue($archivedWithReason->was_closed_early);
+        $this->assertFalse($closedWithoutReason->was_closed_early);
     }
 
     private function filterSkillKeys(array $poolSkill)
