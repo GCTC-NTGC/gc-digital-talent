@@ -19,9 +19,9 @@ class ValidationRulesProvider extends CacheableValidationRulesProvider
         // need these query shapes (e.g. PoolCandidateSnapshot). Background jobs such as subscription
         // broadcasts re-run queries that were already checked.
         $isProtectedRequest = Request::instance()->attributes->get('isProtectedRequest');
-        $isNotRoutedRequest = is_null(Route::current());
+        $isRoutedRequest = Route::current() !== null;
 
-        if (! $isProtectedRequest && ! $isNotRoutedRequest) {
+        if (! $isProtectedRequest && $isRoutedRequest) {
             $rules[NoListCycles::class] = new NoListCycles();
             $rules[MaxFieldAliases::class] = new MaxFieldAliases();
         }
