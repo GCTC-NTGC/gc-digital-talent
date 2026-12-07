@@ -181,8 +181,18 @@ const messages = defineMessages({
   },
   mainOffice: {
     defaultMessage: "Main office location",
-    id: "oMqI4L",
-    description: "Label for the main offices location",
+    id: "iBPn6Y",
+    description: "Label for the main office location",
+  },
+  additionalLocations: {
+    defaultMessage: "Additional office locations",
+    id: "/HH5dW",
+    description: "Label for the additional office locations",
+  },
+  city: {
+    defaultMessage: "City",
+    id: "35K7H5",
+    description: "Label for the city name of a location",
   },
 });
 
