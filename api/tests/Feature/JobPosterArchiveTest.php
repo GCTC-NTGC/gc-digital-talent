@@ -47,7 +47,17 @@ class JobPosterArchiveTest extends TestCase
 
         $this->user = User::factory()->create();
 
-        $this->pool = Pool::factory()->closed()->create();
+        $this->pool = Pool::factory()->closed()->create([
+            'your_impact' => ['en' => '<p>Impact</p>', 'fr' => '<p>Impact</p>'],
+            'key_tasks' => ['en' => '<p>Tasks</p>', 'fr' => '<p>Tasks</p>'],
+            'about_us' => [
+                'en' => '<p>About<br><a href="https://example.com">link</a></p><ul><li>Item</li></ul><hr><dl><dt>Term</dt><dd>Details</dd></dl>',
+                'fr' => '<p>About<br><a href="https://example.com">link</a></p><ul><li>Item</li></ul><hr><dl><dt>Term</dt><dd>Details</dd></dl>',
+            ],
+            'what_to_expect' => ['en' => '<p>Expect</p>', 'fr' => '<p>Expect</p>'],
+            'what_to_expect_admission' => ['en' => '<p>Admission</p>', 'fr' => '<p>Admission</p>'],
+            'special_note' => ['en' => '<p>Note</p><script>alert(1)</script>', 'fr' => '<p>Note</p><script>alert(1)</script>'],
+        ]);
     }
 
     public function testRetrieveAllArchives()
@@ -134,6 +144,28 @@ class JobPosterArchiveTest extends TestCase
         $this->assertEquals(JobPosterArchiveType::PUBLISHED->name, $archive->type);
         $this->assertEquals($published->toJobPosterHtml('en'), $archive->html['en']);
         $this->assertEquals($published->toJobPosterHtml('fr'), $archive->html['fr']);
+    }
+
+    public function testRichTextFieldsRenderAsHtml()
+    {
+        $html = $this->pool->jobPosterArchives()
+            ->where('type', JobPosterArchiveType::CLOSED->name)
+            ->sole()
+            ->html['en'];
+
+        $this->assertStringNotContainsString('&lt;p&gt;', $html);
+        $this->assertStringContainsString('<p>Impact</p>', $html);
+        $this->assertStringContainsString('<p>Tasks</p>', $html);
+        $this->assertStringContainsString('<a href="https://example.com">link</a>', $html);
+        $this->assertStringContainsString('<ul><li>Item</li></ul>', $html);
+        $this->assertStringContainsString('<dl><dt>Term</dt><dd>Details</dd></dl>', $html);
+        $this->assertStringContainsString('<br', $html);
+        $this->assertStringContainsString('<hr', $html);
+        $this->assertStringContainsString('<p>Expect</p>', $html);
+        $this->assertStringContainsString('<p>Admission</p>', $html);
+        $this->assertStringContainsString('<p>Note</p>', $html);
+        $this->assertStringNotContainsString('<script>', $html);
+        $this->assertStringNotContainsString('alert(1)', $html);
     }
 
     public function testCommandIsScheduledDailyAtFour()

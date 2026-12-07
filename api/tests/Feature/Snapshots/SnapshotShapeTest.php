@@ -82,6 +82,7 @@ class SnapshotShapeTest extends TestCase
             'priorityWeight',
             'enabledEmailNotifications',
             'enabledInAppNotifications',
+            'enabledWorkEmailNotifications',
             'emailVerifiedAt',
             'workEmailVerifiedAt',
             'lastSignInAt',
