@@ -87,7 +87,7 @@ const EditPoolCoreRequirements_Fragment = graphql(/* GraphQL */ `
         }
       }
     }
-    territoryAgreements {
+    landClaimAgreements {
       value
       label {
         localized

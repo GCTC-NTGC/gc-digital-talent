@@ -7,7 +7,7 @@ import {
   type LocalizedString,
   type PoolLanguage,
   type SecurityStatus,
-  type TerritoryAgreements,
+  type LandClaimAgreements,
   type UpdatePoolInput,
   type UpdateProcessCoreRequirementsInput,
 } from "@gc-digital-talent/graphql";
@@ -33,7 +33,7 @@ export interface FormValues {
   knownNumberOfPositions?: NumberOfPositions;
   numberOfPositions?: number;
   exceedsLocationLimit?: boolean;
-  territoryAgreements?: TerritoryAgreements[];
+  landClaimAgreements?: LandClaimAgreements[];
   officePresence?: OfficePresence[];
   mainOffice?: string;
   locations?: string[];
