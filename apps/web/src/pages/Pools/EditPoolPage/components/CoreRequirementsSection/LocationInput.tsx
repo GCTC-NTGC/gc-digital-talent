@@ -9,7 +9,7 @@ import { unpackMaybes } from "@gc-digital-talent/helpers";
 
 import { getLandClaimAgreements, type FormValues } from "./utils";
 
-function getLocationName(
+export function getLocationName(
   city?: string | null,
   provinceTerritory?: string | null,
 ): string | null {
@@ -74,7 +74,6 @@ const LocationInput = ({
   isMulti,
   includeIds,
   excludeIds,
-  setsLandClaimAgreements,
 }: LocationInputProps) => {
   const { setValue } = useFormContext<FormValues>();
   const [query, setQuery] = useState<string>("");

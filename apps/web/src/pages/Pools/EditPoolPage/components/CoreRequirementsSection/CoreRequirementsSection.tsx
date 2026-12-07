@@ -432,7 +432,7 @@ const CoreRequirementsSection = ({
                     label={intl.formatMessage(
                       processMessages.languageRequirement,
                     )}
-                    name="languageRequirement"
+                    name="language"
                     nullSelection={intl.formatMessage({
                       defaultMessage: "Select a language requirement",
                       id: "7pCluO",
@@ -456,7 +456,7 @@ const CoreRequirementsSection = ({
                     label={intl.formatMessage(
                       processMessages.securityRequirement,
                     )}
-                    name="securityRequirement"
+                    name="securityClearance"
                     nullSelection={intl.formatMessage({
                       defaultMessage: "Select a security requirement",
                       id: "PVo1xK",
