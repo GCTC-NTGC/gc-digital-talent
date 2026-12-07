@@ -79,7 +79,7 @@ class JobAlertTest extends TestCase
         $this->seed(RolePermissionSeeder::class);
 
         $this->baseUser = User::factory()->create();
-        $this->otherApplicant = User::factory()->asApplicant()->create();
+        $this->otherApplicant = User::factory()->create();
     }
 
     private function createInput(array $filter): array
