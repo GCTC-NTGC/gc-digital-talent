@@ -150,6 +150,7 @@ return [
         'label_your_impact' => 'Your impact',
         'label_common_tasks' => 'Common tasks in this role',
         'label_about_us' => 'About us',
+        'label_additional_information' => 'Additional information about this opportunity',
     ],
     'more_information' => [
         'title' => 'More information',
