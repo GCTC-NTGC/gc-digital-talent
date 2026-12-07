@@ -16,7 +16,6 @@ import { Button, ToggleSection } from "@gc-digital-talent/ui";
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
 import useCanUserEditPool from "~/hooks/useCanUserEditPool";
 import useToggleSectionInfo from "~/hooks/useToggleSectionInfo";
-import processMessages from "~/messages/processMessages";
 import {
   hasAllEmptyFields,
   hasOneEmptyField,
@@ -170,9 +169,11 @@ const AdditionalInformation = ({
               <div className="my-6 grid gap-6 sm:grid-cols-2">
                 <RichTextInput
                   id="additionalInformationEn"
-                  label={intl.formatMessage(
-                    processMessages.additionalInformation,
-                  )}
+                  label={intl.formatMessage({
+                    defaultMessage: "Additional information",
+                    id: "mNDsLc",
+                    description: "Label for a process additional information",
+                  })}
                   appendLanguageToLabel={"en"}
                   name="additionalInformationEn"
                   wordLimit={TEXT_AREA_MAX_WORDS_EN}
@@ -180,9 +181,11 @@ const AdditionalInformation = ({
                 />
                 <RichTextInput
                   id="additionalInformationFr"
-                  label={intl.formatMessage(
-                    processMessages.additionalInformation,
-                  )}
+                  label={intl.formatMessage({
+                    defaultMessage: "Additional information",
+                    id: "mNDsLc",
+                    description: "Label for a process additional information",
+                  })}
                   appendLanguageToLabel={"fr"}
                   name="additionalInformationFr"
                   wordLimit={TEXT_AREA_MAX_WORDS_FR}
