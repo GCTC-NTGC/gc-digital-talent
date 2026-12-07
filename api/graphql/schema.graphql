@@ -302,10 +302,13 @@ type EmployeeProfile {
   userPublicProfile: UserPublicProfile
 }
 
-# What an unsubscribe link may see: only the contact email address and its enabled notification families, never the rest of the user.
+# What an unsubscribe link may see: only the email addresses and their enabled notification families, never the rest of the user.
 type EmailNotificationSubscriptions {
   email: Email
   enabledEmailNotifications: [NotificationFamily!]!
+  # Null, with no enabled families, unless the work email is verified: an unverified one receives no notifications.
+  workEmail: Email
+  enabledWorkEmailNotifications: [NotificationFamily!]!
 }
 
 interface Notification {
@@ -4277,7 +4280,8 @@ type Mutation {
   unsubscribeFromEmailNotifications(
     userId: UUID!
     signature: String!
-    families: [NotificationFamily!]!
+    emailFamilies: [NotificationFamily!]! = []
+    workEmailFamilies: [NotificationFamily!]! = []
   ): EmailNotificationSubscriptions @throttle(name: "graphql")
 
   # Job alert mutations

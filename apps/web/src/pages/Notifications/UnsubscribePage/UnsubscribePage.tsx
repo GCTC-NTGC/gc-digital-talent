@@ -26,6 +26,8 @@ const EmailNotificationSubscriptions_Query = graphql(/* GraphQL */ `
     emailNotificationSubscriptions(userId: $userId, signature: $signature) {
       email
       enabledEmailNotifications
+      workEmail
+      enabledWorkEmailNotifications
     }
   }
 `);
@@ -34,21 +36,26 @@ const UnsubscribeFromEmailNotifications_Mutation = graphql(/* GraphQL */ `
   mutation UnsubscribeFromEmailNotifications(
     $userId: UUID!
     $signature: String!
-    $families: [NotificationFamily!]!
+    $emailFamilies: [NotificationFamily!]
+    $workEmailFamilies: [NotificationFamily!]
   ) {
     unsubscribeFromEmailNotifications(
       userId: $userId
       signature: $signature
-      families: $families
+      emailFamilies: $emailFamilies
+      workEmailFamilies: $workEmailFamilies
     ) {
       email
       enabledEmailNotifications
+      workEmail
+      enabledWorkEmailNotifications
     }
   }
 `);
 
 interface FormValues {
-  families: NotificationFamily[];
+  emailFamilies: NotificationFamily[];
+  workEmailFamilies: NotificationFamily[];
 }
 
 const errorDescriptorFor = (error?: CombinedError) => {
@@ -77,7 +84,9 @@ export const Component = () => {
   );
   const [unsubscribed, setUnsubscribed] = useState(false);
 
-  const methods = useForm<FormValues>({ defaultValues: { families: [] } });
+  const methods = useForm<FormValues>({
+    defaultValues: { emailFamilies: [], workEmailFamilies: [] },
+  });
 
   const pageTitle = intl.formatMessage({
     defaultMessage: "Unsubscribe from email notifications",
@@ -89,7 +98,27 @@ export const Component = () => {
     crumbs: [{ label: pageTitle, url: paths.unsubscribe() }],
   });
 
-  const familyOptions: Partial<Record<NotificationFamily, CheckboxOption>> = {
+  const familyOptions: Record<NotificationFamily, CheckboxOption> = {
+    // Only work email can have system messages turned off; contact email always gets them.
+    [NotificationFamily.SystemMessage]: {
+      value: NotificationFamily.SystemMessage,
+      label: intl.formatMessage({
+        defaultMessage: "System messages",
+        id: "HBmwNb",
+        description: "Title for system messages checklist",
+      }),
+      contentBelow: (
+        <p className="text-sm text-gray-600 dark:text-gray-200">
+          {intl.formatMessage({
+            defaultMessage:
+              "Important messages about your account. These are always sent to your contact email.",
+            id: "3ijJoh",
+            description:
+              "Subtitle for unsubscribing a work email from system messages",
+          })}
+        </p>
+      ),
+    },
     [NotificationFamily.ApplicationUpdate]: {
       value: NotificationFamily.ApplicationUpdate,
       label: intl.formatMessage({
@@ -129,12 +158,50 @@ export const Component = () => {
   };
 
   const subscriptions = data?.emailNotificationSubscriptions;
-  const items = (subscriptions?.enabledEmailNotifications ?? [])
-    .map((family) => familyOptions[family])
-    .filter((option): option is CheckboxOption => !!option);
+  const emailItems = (subscriptions?.enabledEmailNotifications ?? [])
+    .filter((family) => family !== NotificationFamily.SystemMessage)
+    .map((family) => familyOptions[family]);
+  const workEmailItems = (
+    subscriptions?.enabledWorkEmailNotifications ?? []
+  ).map((family) => familyOptions[family]);
 
-  const handleSubmit: SubmitHandler<FormValues> = async ({ families }) => {
-    const result = await executeMutation({ userId, signature, families });
+  const checklists = [
+    {
+      name: "emailFamilies",
+      address: subscriptions?.email,
+      items: emailItems,
+    },
+    {
+      name: "workEmailFamilies",
+      address: subscriptions?.workEmail,
+      items: workEmailItems,
+    },
+  ].filter(({ address, items }) => !!address && items.length > 0);
+
+  // At least one box, across both addresses, must be checked.
+  const atLeastOneChosen = () => {
+    const { emailFamilies, workEmailFamilies } = methods.getValues();
+    return (
+      emailFamilies.length + workEmailFamilies.length > 0 ||
+      intl.formatMessage({
+        defaultMessage: "Choose at least one notification to unsubscribe from.",
+        id: "fu7JK0",
+        description:
+          "Error when the unsubscribe form is submitted with nothing chosen",
+      })
+    );
+  };
+
+  const handleSubmit: SubmitHandler<FormValues> = async ({
+    emailFamilies,
+    workEmailFamilies,
+  }) => {
+    const result = await executeMutation({
+      userId,
+      signature,
+      emailFamilies,
+      workEmailFamilies,
+    });
     if (result.data?.unsubscribeFromEmailNotifications) {
       setUnsubscribed(true);
     }
@@ -207,36 +274,45 @@ export const Component = () => {
 
     return (
       <>
-        <p className="mb-6">
-          {intl.formatMessage(
-            {
-              defaultMessage:
-                "Choose the email notifications you no longer want to receive at <strong>{email}</strong>.",
-              id: "ULwUhm",
-              description:
-                "Introduction to the form for choosing email notifications to unsubscribe from",
-            },
-            {
-              email: subscriptions.email,
-              strong: (chunks) => <strong>{chunks}</strong>,
-            },
-          )}
-        </p>
-        {items.length > 0 ? (
+        {checklists.length > 0 ? (
           <FormProvider {...methods}>
             <form onSubmit={methods.handleSubmit(handleSubmit)}>
-              <Checklist
-                idPrefix="families"
-                name="families"
-                legend={intl.formatMessage({
-                  defaultMessage: "Unsubscribe from",
-                  id: "W1Ykxa",
+              <p className="mb-6">
+                {intl.formatMessage({
+                  defaultMessage:
+                    "Choose the email notifications you no longer want to receive.",
+                  id: "HrFCQt",
                   description:
-                    "Legend for the list of email notification families to unsubscribe from",
+                    "Introduction to the form for choosing email notifications to unsubscribe from",
                 })}
-                items={items}
-                rules={{ required: intl.formatMessage(errorMessages.required) }}
-              />
+              </p>
+              <div className="flex flex-col gap-6">
+                {checklists.map(({ name, address, items }) => (
+                  <Checklist
+                    key={name}
+                    idPrefix={name}
+                    name={name}
+                    legend={intl.formatMessage(
+                      {
+                        defaultMessage: "Sent to <strong>{email}</strong>",
+                        id: "c55rz1",
+                        description:
+                          "Legend for the email notifications sent to one email address that the user can unsubscribe from",
+                      },
+                      {
+                        email: address,
+                        strong: (chunks) => <strong>{chunks}</strong>,
+                      },
+                    )}
+                    items={items}
+                    rules={{
+                      validate: atLeastOneChosen,
+                      // Re-check every list, so checking a box in one clears the error on the others.
+                      deps: checklists.map((checklist) => checklist.name),
+                    }}
+                  />
+                ))}
+              </div>
               <p className="my-6 text-sm text-gray-600 dark:text-gray-200">
                 {systemMessagesNote}
               </p>
