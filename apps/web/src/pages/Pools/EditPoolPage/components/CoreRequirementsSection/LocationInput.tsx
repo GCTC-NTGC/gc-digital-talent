@@ -1,12 +1,10 @@
 import debounce from "lodash/debounce";
 import { useMemo, useState } from "react";
-import { useIntl } from "react-intl";
 import { useQuery } from "urql";
 
 import { Combobox } from "@gc-digital-talent/forms";
 import { graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
 
 function getLocationName(
   city?: string | null,
@@ -73,16 +71,24 @@ const LocationInput = ({
   includeIds,
   excludeIds,
 }: LocationInputProps) => {
-  const intl = useIntl();
   const [query, setQuery] = useState<string>("");
   const [{ data, fetching }] = useQuery({
     query: LocationInputSearch_Query,
     variables: {
       where: query,
       first: 100,
-      includeIds: !query && includeIds ? includeIds : undefined,
-      excludeIds: excludeIds ? excludeIds : undefined,
+      excludeIds,
     },
+  });
+
+  // includeIds narrows the search, so the selected locations need their own query
+  const [{ data: selectedData }] = useQuery({
+    query: LocationInputSearch_Query,
+    variables: {
+      first: 100,
+      includeIds,
+    },
+    pause: !includeIds?.length,
   });
 
   const handleDebouncedSearch = debounce((newQuery: string) => {
@@ -90,24 +96,26 @@ const LocationInput = ({
   }, 300);
 
   const total = data?.locations.paginatorInfo?.total ?? 0;
-  const locations = unpackMaybes(data?.locations.data);
+  const locations = [
+    ...unpackMaybes(selectedData?.locations.data),
+    ...unpackMaybes(data?.locations.data),
+  ];
 
   const options = useMemo(() => {
-    return locations
-      .filter(
-        (location) =>
-          !!location.name?.localized ||
-          !!location.provinceTerritory?.label.localized,
-      )
-      .map((location) => ({
-        value: location.id,
-        label:
-          getLocationName(
-            location.name?.localized,
-            location.provinceTerritory?.label.localized,
-          ) ?? intl.formatMessage(commonMessages.notAvailable),
-      }));
-  }, [locations, intl]);
+    const unique = new Map<string, { value: string; label: string }>();
+    locations.forEach((location) => {
+      const name = getLocationName(
+        location.name?.localized,
+        location.provinceTerritory?.label.localized,
+      );
+
+      if (name) {
+        unique.set(location.id, { value: location.id, label: name });
+      }
+    });
+
+    return [...unique.values()];
+  }, [locations]);
 
   return (
     <Combobox
