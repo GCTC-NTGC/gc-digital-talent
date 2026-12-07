@@ -31,6 +31,7 @@ import useBreadcrumbs from "~/hooks/useBreadcrumbs";
 import useRoutes from "~/hooks/useRoutes";
 import messages from "~/messages/profileMessages";
 import { getFullNameHtml } from "~/utils/nameUtils";
+import { getUrl } from "~/utils/pscQuestionnaire";
 import { hasEmptyRequiredFields as careerDevelopmentHasEmptyRequiredFields } from "~/validators/employeeProfile/careerDevelopment";
 import {
   languageInformationSectionHasEmptyRequiredFields,
@@ -42,7 +43,6 @@ import ApplicantDashboardProvider from "./ApplicantDashboardProvider";
 import ApplicationsProcessesTaskCard from "./components/ApplicationsProcessesTaskCard";
 import CareerDevelopmentTaskCard from "./components/CareerDevelopmentTaskCard";
 import TalentManagementTaskCard from "./components/TalentManagementTaskCard";
-import { getUrl } from "./components/utils";
 import { ACCORDION_ID } from "./constants";
 
 export const ApplicantDashboardPage_Fragment = graphql(/* GraphQL */ `
