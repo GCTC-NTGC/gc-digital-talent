@@ -1,6 +1,5 @@
 import debounce from "lodash/debounce";
 import { useMemo, useState } from "react";
-import { useFormContext } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useQuery } from "urql";
 
@@ -8,8 +7,6 @@ import { Combobox } from "@gc-digital-talent/forms";
 import { graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import { commonMessages } from "@gc-digital-talent/i18n";
-
-import { type FormValues } from "./utils";
 
 function getLocationName(
   city?: string | null,
@@ -33,11 +30,13 @@ function getLocationName(
 const LocationInputSearch_Query = graphql(/* GraphQL */ `
   query LocationInputSearch(
     $where: String
+    $includeIds: [UUID!]
     $excludeIds: [UUID!]
     $first: Int!
   ) {
     locations(
       whereGeneralSearch: $where
+      includeIds: $includeIds
       excludeIds: $excludeIds
       first: $first
     ) {
@@ -63,19 +62,26 @@ interface LocationInputProps {
   id: string;
   label: string;
   isMulti?: boolean;
+  excludeIds?: string[];
+  includeIds?: string[];
 }
 
-const LocationInput = ({ id, label, isMulti }: LocationInputProps) => {
+const LocationInput = ({
+  id,
+  label,
+  isMulti,
+  includeIds,
+  excludeIds,
+}: LocationInputProps) => {
   const intl = useIntl();
-  const { watch } = useFormContext<FormValues>();
-  const mainOfficeId = watch("mainOffice");
   const [query, setQuery] = useState<string>("");
   const [{ data, fetching }] = useQuery({
     query: LocationInputSearch_Query,
     variables: {
       where: query,
       first: 100,
-      excludeIds: mainOfficeId && isMulti ? [mainOfficeId] : null,
+      includeIds: !query && includeIds ? includeIds : undefined,
+      excludeIds: excludeIds ? excludeIds : undefined,
     },
   });
 

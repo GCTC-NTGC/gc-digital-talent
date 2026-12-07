@@ -71,6 +71,8 @@ const ConditionalCoreRequirements = ({
     return null;
   }
 
+  const mainOfficeId = watch("mainOffice");
+  const locationIds = watch("locations");
   const knownNumber = watch("knownNumberOfPositions");
   const numberOfPositionsIsKnown =
     intent === ProcessIntent.SpecificPositions ||
@@ -123,6 +125,7 @@ const ConditionalCoreRequirements = ({
         </Field.Legend>
         <LocationInput
           id="mainOffice"
+          includeIds={mainOfficeId ? [mainOfficeId] : undefined}
           label={intl.formatMessage(processMessages.city)}
         />
       </Field.Fieldset>
@@ -160,6 +163,9 @@ const ConditionalCoreRequirements = ({
                 id: "0dcWLk",
                 description: "Label for other process office locations",
               })}
+              includeIds={
+                (locationIds?.length ?? 0) > 0 ? locationIds : undefined
+              }
               isMulti
             />
           </div>
