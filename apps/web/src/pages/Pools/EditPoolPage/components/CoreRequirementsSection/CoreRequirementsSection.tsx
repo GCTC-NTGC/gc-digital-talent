@@ -35,7 +35,7 @@ import Display from "./Display";
 import type { FormValues, CoreRequirementsSubmitData } from "./utils";
 import {
   LocationOption,
-  dataToFormValues,
+  dataToFormValuesDeprecated,
   formValuesToSubmitData,
 } from "./utils";
 
@@ -60,9 +60,8 @@ const EditPoolCoreRequirements_Fragment = graphql(/* GraphQL */ `
     numberOfPositions
     exceedsLocationLimit
     mainOffice {
+      id
       name {
-        en
-        fr
         localized
       }
       provinceTerritory {
@@ -73,9 +72,8 @@ const EditPoolCoreRequirements_Fragment = graphql(/* GraphQL */ `
       }
     }
     locations {
+      id
       name {
-        en
-        fr
         localized
       }
       provinceTerritory {
@@ -175,12 +173,28 @@ const CoreRequirementsSection = ({
   });
 
   const methods = useForm<FormValues>({
-    defaultValues: dataToFormValues(
-      pool.language?.value,
-      pool.securityClearance?.value,
-      pool.isRemote,
-      pool.location,
-    ),
+    defaultValues: jobPosterPolicyCompliance
+      ? {
+          processIntent: pool.processIntent?.value,
+          knownNumberOfPositions: pool.knownNumberOfPositions?.value,
+          numberOfPositions: pool.numberOfPositions ?? undefined,
+          mainOffice: pool.mainOffice?.id,
+          locations: unpackMaybes(pool.locations).flatMap(
+            (location) => location.id,
+          ),
+          exceedsLocationLimit: pool.exceedsLocationLimit ?? false,
+          officePresence: unpackMaybes(pool.officePresence).flatMap(
+            (presence) => presence.value,
+          ),
+          language: pool.language?.value,
+          securityClearance: pool.securityClearance?.value,
+        }
+      : dataToFormValuesDeprecated(
+          pool.language?.value,
+          pool.securityClearance?.value,
+          pool.isRemote,
+          pool.location,
+        ),
   });
   const { handleSubmit, control, watch } = methods;
   const locationOption = useWatch<FormValues>({

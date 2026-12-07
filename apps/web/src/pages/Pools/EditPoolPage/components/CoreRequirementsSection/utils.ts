@@ -3,7 +3,6 @@ import { defineMessage, type MessageDescriptor } from "react-intl";
 import {
   OfficePresence,
   type LocalizedString,
-  type LocalizedStringInput,
   type NumberOfPositions,
   type PoolLanguage,
   type ProcessIntent,
@@ -27,8 +26,8 @@ const getLocationOption = (isRemote: boolean | null | undefined) => {
 };
 
 export interface FormValues {
-  languageRequirement?: PoolLanguage;
-  securityRequirement?: SecurityStatus;
+  language?: PoolLanguage;
+  securityClearance?: SecurityStatus;
   processIntent?: ProcessIntent;
   knownNumberOfPositions?: NumberOfPositions;
   numberOfPositions?: number;
@@ -39,19 +38,22 @@ export interface FormValues {
   locations?: string[];
 
   // Deprecated fields
-  locationOption: LocationOption;
+  locationOption?: LocationOption;
   specificLocationEn?: LocalizedString["en"];
   specificLocationFr?: LocalizedString["fr"];
 }
 
-export const dataToFormValues = (
+/**
+ * @deprecated Remove with FEATURE_JOB_POSTER_POLICY_COMPLIANCE
+ **/
+export const dataToFormValuesDeprecated = (
   language: PoolLanguage | null | undefined,
   securityClearance: SecurityStatus | null | undefined,
   isRemote: boolean | null | undefined,
   location: LocalizedString | null | undefined,
 ): FormValues => ({
-  languageRequirement: language ?? undefined,
-  securityRequirement: securityClearance ?? undefined,
+  language: language ?? undefined,
+  securityClearance: securityClearance ?? undefined,
   locationOption: getLocationOption(isRemote),
   specificLocationEn: location?.en,
   specificLocationFr: location?.fr,
@@ -66,7 +68,7 @@ export const formValuesToSubmitData = (
   formValues: FormValues,
 ): CoreRequirementsSubmitData => {
   return {
-    language: formValues.languageRequirement ?? undefined, // can't be set to null, assume not updating if empty
+    language: formValues.language ?? undefined, // can't be set to null, assume not updating if empty
     location:
       formValues.locationOption !== LocationOption.RemoteOptional
         ? {
@@ -78,7 +80,7 @@ export const formValuesToSubmitData = (
             fr: null,
           },
     isRemote: formValues.locationOption === LocationOption.RemoteOptional,
-    securityClearance: formValues.securityRequirement ?? undefined, // can't be set to null, assume not updating if empty
+    securityClearance: formValues.securityClearance ?? undefined, // can't be set to null, assume not updating if empty
   };
 };
 
