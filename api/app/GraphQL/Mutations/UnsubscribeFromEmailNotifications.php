@@ -3,18 +3,19 @@
 namespace App\GraphQL\Mutations;
 
 use App\Enums\ErrorCode;
+use App\GraphQL\Queries\EmailNotificationSubscriptions;
 use App\Support\UnsubscribeSignature;
 use Illuminate\Validation\ValidationException;
 
 final class UnsubscribeFromEmailNotifications
 {
     /**
-     * Turns off the chosen email notification families for the user named in a signed unsubscribe link.
+     * Turns off the chosen contact and work email notification families for the user named in a signed unsubscribe link.
      *
      * No authentication: the signature is the authorization.
      * It can only remove families, so a leaked link can't subscribe anyone to anything.
      *
-     * @return array{email: ?string, enabledEmailNotifications: string[]}
+     * @return array{email: ?string, enabledEmailNotifications: string[], workEmail: ?string, enabledWorkEmailNotifications: string[]}
      */
     public function __invoke($_, array $args): array
     {
@@ -25,13 +26,13 @@ final class UnsubscribeFromEmailNotifications
         }
 
         $user->enabled_email_notifications = array_values(
-            array_diff($user->enabled_email_notifications ?? [], $args['families'])
+            array_diff($user->enabled_email_notifications ?? [], $args['emailFamilies'])
+        );
+        $user->enabled_work_email_notifications = array_values(
+            array_diff($user->enabled_work_email_notifications ?? [], $args['workEmailFamilies'])
         );
         $user->save();
 
-        return [
-            'email' => $user->email,
-            'enabledEmailNotifications' => $user->enabled_email_notifications,
-        ];
+        return EmailNotificationSubscriptions::forUser($user);
     }
 }
