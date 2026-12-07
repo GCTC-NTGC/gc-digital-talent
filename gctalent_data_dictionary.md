@@ -1289,7 +1289,7 @@ stateDiagram-v2
 
 ## pool_pool_candidate_filter
 
-Junction table linking legacy pool candidate filters to specific pools. Used in older search workflows to scope filters to a pool.
+Junction table linking legacy pool candidate filters to specific pools. Used in older search workflows to scope a search to specific pools.
 
 | Column | Description | Relationship | Constraints |
 |--------|-------------|--------------|-------------|
