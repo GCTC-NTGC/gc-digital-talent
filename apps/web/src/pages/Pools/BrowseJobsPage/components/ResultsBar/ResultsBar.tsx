@@ -36,16 +36,6 @@ const sortByLabels: Record<SortBy, MessageDescriptor> = {
   deadline: commonMessages.deadline,
 };
 
-const resultMessageWithNoFilters = defineMessage({
-  defaultMessage: `{resultCount, plural,
-                        =0 {0 open opportunities}
-                        one {# open opportunity}
-                        other {# open opportunities}
-                      }`,
-  id: "Efy/VY",
-  description: "Number of open job opportunities found",
-});
-
 const resultMessageWithSomeFilters = defineMessage({
   defaultMessage: `{resultCount, plural,
                         =0 {0 matching opportunities}
@@ -58,11 +48,13 @@ const resultMessageWithSomeFilters = defineMessage({
 interface ResultsBarProps extends CardProps {
   fetching: boolean;
   resultCount: number;
+  resultMessageWithNoFilters: MessageDescriptor;
 }
 
 const ResultsBar = ({
   fetching,
   resultCount,
+  resultMessageWithNoFilters,
   className,
   ...rest
 }: ResultsBarProps) => {

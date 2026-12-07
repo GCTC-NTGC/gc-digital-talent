@@ -20,7 +20,7 @@
     "lodash": "^4.18.1"
   },
   "devDependencies": {
-    "@types/lodash": "^4.17.27",
+    "@types/lodash": "^4.17.28",
     "tsconfig": "workspace:*",
     "typescript": "^6.0.3"
   }

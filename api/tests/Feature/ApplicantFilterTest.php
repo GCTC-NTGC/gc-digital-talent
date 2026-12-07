@@ -366,7 +366,7 @@ class ApplicantFilterTest extends TestCase
             'applicant_filter_id' => null,
             'email' => 'talent-request@gc.ca',
         ]);
-        $response = $this->graphQL(
+        $response = $this->actingAs($this->adminUser, 'api')->graphQL(
             /** @lang GraphQL */
             '
             mutation createSearchRequest($request: CreateTalentRequestInput!) {
@@ -528,7 +528,7 @@ class ApplicantFilterTest extends TestCase
             'community_id' => $community->id,
             'email' => 'talent-request@gc.ca',
         ]);
-        $response = $this->graphQL(
+        $response = $this->actingAs($this->adminUser, 'api')->graphQL(
             /** @lang GraphQL */
             '
             mutation createSearchRequest($request: CreateTalentRequestInput!) {

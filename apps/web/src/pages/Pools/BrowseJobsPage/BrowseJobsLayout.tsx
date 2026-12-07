@@ -18,7 +18,6 @@ import useRoutes from "~/hooks/useRoutes";
 
 import browseJobsMessages from "./browseJobsMessages";
 import ConversionFeatures from "./components/ConversionFeatures/ConversionFeatures";
-import OpenJobsPageDeprecated from "./OpenJobsPageDeprecated";
 
 const flourish = tv({
   base: "absolute z-1 w-[25vw]",
@@ -63,6 +62,10 @@ export const BrowseJobsLayout = () => {
             label: intl.formatMessage(browseJobsMessages.openOpportunities),
             url: paths.openOpportunities(),
           },
+          {
+            label: intl.formatMessage(browseJobsMessages.closedOpportunities),
+            url: paths.closedJobs(),
+          },
         ]}
       />
       <div className="relative overflow-hidden py-18">
@@ -84,7 +87,8 @@ export const BrowseJobsLayout = () => {
       <Flourish />
     </>
   ) : (
-    <OpenJobsPageDeprecated />
+    // each page shows its own deprecated version while the flag is off
+    <Outlet />
   );
 };
 

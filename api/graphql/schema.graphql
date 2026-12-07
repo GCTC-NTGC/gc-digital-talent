@@ -174,7 +174,12 @@ type User {
     @rename(attribute: "enabled_email_notifications")
   enabledInAppNotifications: [NotificationFamily]
     @rename(attribute: "enabled_in_app_notifications")
+  enabledWorkEmailNotifications: [NotificationFamily]
+    @rename(attribute: "enabled_work_email_notifications")
   offPlatformRecruitmentProcesses: [OffPlatformRecruitmentProcess!]
+
+  # Job alerts
+  jobAlerts: [JobAlert!] @hasMany
 
   # Bookmarks
   poolBookmarks: [Pool] @guard @belongsToMany(scopes: ["authorizedToView"])
@@ -1094,6 +1099,24 @@ type PoolCandidateFilter {
   pools: [Pool] @belongsToMany @canResolved(ability: "view")
 }
 
+type JobAlert {
+  id: UUID!
+  name: String!
+  isPaused: Boolean! @rename(attribute: "is_paused")
+  jobAlertFilter: JobAlertFilter! # read from JobAlert's eager-loaded $with, not @hasOne, so a deleted alert can still return it
+}
+
+# Matches PublishedPoolsSearchInput field names so a saved filter can be loaded back into the search
+type JobAlertFilter {
+  id: UUID!
+  keywordSearch: [String!] @rename(attribute: "keyword_search")
+  eligibility: [LocalizedPoolAreaOfSelection!]
+  departments: [Department!] @belongsToMany
+  classifications: [Classification!] @belongsToMany
+  languages: [LocalizedLanguageAbility!]
+  salaryRange: LocalizedSalaryRange @rename(attribute: "salary_range")
+}
+
 # ApplicantFilter only includes the fields which Talent Seekers can use to search for candidates.
 type ApplicantFilter {
   id: ID!
@@ -1134,7 +1157,7 @@ type TalentRequest {
     @rename(attribute: "position_type")
   reason: LocalizedTalentRequestReason
   community: Community @belongsTo
-  user: User @belongsTo
+  user: UserPublicProfile @belongsTo
   initialResultCount: Int @rename(attribute: "initial_result_count")
   talentRequestStatus: LocalizedTalentRequestStatus @rename(attribute: "status")
   inProgressDetails: LocalizedTalentRequestInProgressDetail
@@ -1627,9 +1650,13 @@ type TalentRequestResult {
   sources: [LocalizedTalentRequestSource!]!
     @method(name: "talentRequestSources")
   matchingQualifiedInPoolSources: [PoolCandidate!]
+    @field(resolver: "MatchingSources")
   matchingAtLevelSources: [CommunityInterest!]
+    @field(resolver: "MatchingSources")
   matchingAdvancementSources: [TalentNominationGroup!]
+    @field(resolver: "MatchingSources")
   matchingLateralMovementSources: [TalentNominationGroup!]
+    @field(resolver: "MatchingSources")
   skillCount: Int @rename(attribute: "skill_count")
   referralSummary: TalentRequestReferralSummary!
     # user-wide aggregate; root is the User model
@@ -2797,6 +2824,29 @@ input ApplicantFilterBelongsTo {
   create: CreateApplicantFilterInput!
 }
 
+input CreateJobAlertFilterInput {
+  keywordSearch: [String!] @rename(attribute: "keyword_search")
+  eligibility: [PoolAreaOfSelection!]
+  departments: DepartmentBelongsToMany
+  classifications: ClassificationBelongsToMany
+  languages: [LanguageAbility!]
+  salaryRange: SalaryRange @rename(attribute: "salary_range")
+}
+
+input JobAlertFilterHasOne {
+  create: CreateJobAlertFilterInput!
+}
+
+input CreateJobAlertInput {
+  name: String!
+  jobAlertFilter: JobAlertFilterHasOne!
+}
+
+input UpdateJobAlertInput {
+  name: String
+  isPaused: Boolean @rename(attribute: "is_paused")
+}
+
 input CreateTalentRequestInput {
   fullName: String! @rename(attribute: "full_name")
   email: Email!
@@ -3684,7 +3734,7 @@ type Mutation {
   # TalentRequest mutations
   createTalentRequest(
     talentRequest: CreateTalentRequestInput! @spread
-  ): TalentRequest @create @canModel(ability: "create") @validator
+  ): TalentRequest @create @guard @canModel(ability: "create") @validator
   updateTalentRequest(
     id: ID!
     talentRequest: UpdateTalentRequestInput! @spread
@@ -4094,7 +4144,26 @@ type Mutation {
   updateEnabledNotifications(
     enabledEmailNotifications: [NotificationFamily]
     enabledInAppNotifications: [NotificationFamily]
+    enabledWorkEmailNotifications: [NotificationFamily]
   ): User @guard @validator
+
+  # Job alert mutations
+  createJobAlert(jobAlert: CreateJobAlertInput! @spread): JobAlert
+    @create
+    @inject(context: "user.id", name: "user_id")
+    @guard
+    @canModel(ability: "create")
+    @validator
+  updateJobAlert(id: UUID!, jobAlert: UpdateJobAlertInput! @spread): JobAlert
+    @update
+    @guard
+    @canFind(ability: "update", find: "id")
+    @validator
+  deleteJobAlert(id: UUID! @whereKey): JobAlert
+    @delete
+    @guard
+    @canFind(ability: "delete", find: "id")
+
   # UserSkill mutations
   createUserSkill(
     userId: UUID! @rename(attribute: "user_id")

@@ -33,6 +33,7 @@ setup_api:
 	php api/artisan lighthouse:ide-helper
 	php api/artisan lighthouse:print-schema --write
 	touch api/storage/logs/laravel.log
+	touch api/storage/logs/jobs.log
 	docker compose exec -w "/home/site/wwwroot/api" webserver sh -c "chown -R www-data:www-data storage"
 	docker compose exec -w "/home/site/wwwroot/api" webserver sh -c "chmod -R a+r,a+w storage bootstrap/cache"
 	docker compose exec -w "/home/site/wwwroot/api" webserver sh -c "php artisan optimize:clear"
