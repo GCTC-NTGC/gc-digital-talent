@@ -5,7 +5,6 @@ import type { EditPoolAdditionalInformationFragment } from "@gc-digital-talent/g
 import { commonMessages } from "@gc-digital-talent/i18n";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
-import processMessages from "~/messages/processMessages";
 
 import type { DisplayProps } from "../../types";
 
@@ -23,7 +22,11 @@ const Display = ({
       <div className="grid gap-6 xs:grid-cols-2">
         <ToggleForm.FieldDisplay
           hasError={!additionalInformation?.en}
-          label={intl.formatMessage(processMessages.additionalInformation)}
+          label={intl.formatMessage({
+            defaultMessage: "Additional information",
+            id: "mNDsLc",
+            description: "Label for a process additional information",
+          })}
           appendLanguageToLabel={"en"}
         >
           {additionalInformation?.en ? (
@@ -36,7 +39,11 @@ const Display = ({
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           hasError={!additionalInformation?.fr}
-          label={intl.formatMessage(processMessages.additionalInformation)}
+          label={intl.formatMessage({
+            defaultMessage: "Additional information",
+            id: "mNDsLc",
+            description: "Label for a process additional information",
+          })}
           appendLanguageToLabel={"fr"}
         >
           {additionalInformation?.fr ? (
