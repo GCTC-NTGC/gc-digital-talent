@@ -146,10 +146,12 @@ const AdditionalInformation = ({
         size="h4"
         className="font-bold"
         toggle={
-          <ToggleForm.LabelledTrigger
-            disabled={!canEdit}
-            sectionTitle={sectionMetadata.title}
-          />
+          <span className="whitespace-nowrap">
+            <ToggleForm.LabelledTrigger
+              disabled={!canEdit}
+              sectionTitle={sectionMetadata.title}
+            />
+          </span>
         }
       >
         {sectionMetadata.title}
