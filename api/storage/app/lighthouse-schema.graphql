@@ -641,6 +641,7 @@ type Query {
   ): PoolCandidateAdminViewWithSkillCountPaginator!
   locations(
     excludeIds: [UUID!]
+    includeIds: [UUID!]
     whereGeneralSearch: String
 
     "Limits number of fetched items. Maximum allowed value: 1000."
@@ -2486,7 +2487,7 @@ type Pool implements HasRoleAssignments {
   landClaimAgreements: [LocalizedLandClaimAgreements!]
   officePresence: [LocalizedOfficePresence!]
   locations: [Location!]
-  mainOffice: [Location!]
+  mainOffice: Location
   archives(type: JobPosterArchiveType): [JobPosterArchive!]
   applicantsCount: Int
   isHidden: Boolean
@@ -4433,6 +4434,8 @@ input UpdateProcessCoreRequirementsInput {
   landClaimAgreements: [LandClaimAgreements]
   officePresence: [OfficePresence!]
   locations: LocationBelongsToManyWithPivot
+  language: PoolLanguage
+  securityClearance: SecurityStatus
 }
 
 input LocationBelongsToManyWithPivot {

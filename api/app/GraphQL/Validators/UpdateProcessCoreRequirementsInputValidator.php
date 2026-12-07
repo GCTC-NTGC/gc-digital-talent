@@ -4,9 +4,15 @@ namespace App\GraphQL\Validators;
 
 use App\Enums\LandClaimAgreements;
 use App\Enums\NumberOfPositions;
+use App\Enums\NumberOfPositions;
 use App\Enums\OfficePresence;
+use App\Enums\OfficePresence;
+use App\Enums\PoolLanguage;
+use App\Enums\ProcessIntent;
 use App\Enums\ProcessIntent;
 use App\Enums\ProvinceOrTerritory;
+use App\Enums\ProvinceOrTerritory;
+use App\Enums\SecurityStatus;
 use App\Models\Location;
 use App\Rules\HasMainOffice;
 use Illuminate\Validation\Rule;
@@ -79,6 +85,14 @@ class UpdateProcessCoreRequirementsInputValidator extends Validator
                 'exists:locations,id',
             ],
             'locations.sync.*.isMainOffice' => ['boolean'],
+            'language' => [
+                'nullable',
+                Rule::in(array_column(PoolLanguage::cases(), 'name')),
+            ],
+            'securityClearance' => [
+                'nullable',
+                Rule::in(array_column(SecurityStatus::cases(), 'name')),
+            ],
         ];
     }
 }
