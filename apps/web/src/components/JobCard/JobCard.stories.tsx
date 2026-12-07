@@ -233,8 +233,8 @@ const longTitle = {
   ),
 };
 
-const Cards = () => (
-  <>
+const Template: StoryFn<typeof JobCard> = () => (
+  <div className="flex flex-col gap-6">
     <JobCard {...open} />
     <JobCard {...citizen} />
     <JobCard {...employee} />
@@ -245,21 +245,7 @@ const Cards = () => (
     <JobCard {...closed} />
     <JobCard {...longTitle} />
     <JobCard {...nullCard} />
-  </>
-);
-
-const Template: StoryFn<typeof JobCard> = () => (
-  <div className="flex flex-col gap-6">
-    <Cards />
   </div>
 );
 
 export const AllCards = Template.bind({});
-
-const NarrowTemplate: StoryFn<typeof JobCard> = () => (
-  <div className="flex max-w-lg flex-col gap-6">
-    <Cards />
-  </div>
-);
-
-export const NarrowCards = NarrowTemplate.bind({});
