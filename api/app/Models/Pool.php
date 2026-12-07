@@ -639,7 +639,7 @@ class Pool extends Model
             && $this->hasAreaOfSelectionDetails()
             && $this->hasStaffingTypeDetails()
             && $this->hasNumberOfPositions()
-            && $this->hasTerritoryAgreements()
+            && $this->hasLandClaimAgreements()
             && $this->hasRequiredMainOffice();
     }
 

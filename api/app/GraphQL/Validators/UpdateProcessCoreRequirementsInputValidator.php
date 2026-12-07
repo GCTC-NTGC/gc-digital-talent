@@ -2,11 +2,11 @@
 
 namespace App\GraphQL\Validators;
 
+use App\Enums\LandClaimAgreements;
 use App\Enums\NumberOfPositions;
 use App\Enums\OfficePresence;
 use App\Enums\ProcessIntent;
 use App\Enums\ProvinceOrTerritory;
-use App\Enums\TerritoryAgreements;
 use App\Models\Location;
 use App\Rules\HasMainOffice;
 use Illuminate\Validation\Rule;
@@ -56,7 +56,7 @@ class UpdateProcessCoreRequirementsInputValidator extends Validator
             ],
             'landClaimAgreements.*' => [
                 'distinct',
-                Rule::in(array_column(TerritoryAgreements::cases(), 'name')),
+                Rule::in(array_column(LandClaimAgreements::cases(), 'name')),
             ],
             'officePresence' => [
                 'required',

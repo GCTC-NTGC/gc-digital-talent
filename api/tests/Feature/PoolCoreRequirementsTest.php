@@ -3,11 +3,11 @@
 namespace Tests\Feature;
 
 use App\Enums\ErrorCode;
+use App\Enums\LandClaimAgreements;
 use App\Enums\NumberOfPositions;
 use App\Enums\OfficePresence;
 use App\Enums\ProcessIntent;
 use App\Enums\ProvinceOrTerritory;
-use App\Enums\TerritoryAgreements;
 use App\Models\Location;
 use App\Models\Pool;
 use App\Models\User;
@@ -96,7 +96,7 @@ class PoolCoreRequirementsTest extends TestCase
             'knownNumberOfPositions' => NumberOfPositions::SPECIFIED->name,
             'numberOfPositions' => 3,
             'exceedsLocationLimit' => true,
-            'landClaimAgreements' => [TerritoryAgreements::NUNAVUT->name],
+            'landClaimAgreements' => [LandClaimAgreements::NUNAVUT->name],
             'officePresence' => [
                 OfficePresence::ON_SITE->name,
                 OfficePresence::HYBRID->name,
@@ -114,7 +114,7 @@ class PoolCoreRequirementsTest extends TestCase
                         'knownNumberOfPositions' => ['value' => NumberOfPositions::SPECIFIED->name],
                         'numberOfPositions' => 3,
                         'exceedsLocationLimit' => true,
-                        'landClaimAgreements' => [['value' => TerritoryAgreements::NUNAVUT->name]],
+                        'landClaimAgreements' => [['value' => LandClaimAgreements::NUNAVUT->name]],
                         'officePresence' => [
                             ['value' => OfficePresence::ON_SITE->name],
                             ['value' => OfficePresence::HYBRID->name],
@@ -235,8 +235,8 @@ class PoolCoreRequirementsTest extends TestCase
             'duplicate territory agreement' => [
                 fn () => [
                     'landClaimAgreements' => [
-                        TerritoryAgreements::YUKON->name,
-                        TerritoryAgreements::YUKON->name,
+                        LandClaimAgreements::YUKON->name,
+                        LandClaimAgreements::YUKON->name,
                     ],
                 ],
                 ['pool.landClaimAgreements.0', 'pool.landClaimAgreements.1'],
@@ -311,7 +311,7 @@ class PoolCoreRequirementsTest extends TestCase
             ],
             'location in Yukon with a territory agreement' => [
                 fn () => [
-                    'landClaimAgreements' => [TerritoryAgreements::YUKON->name],
+                    'landClaimAgreements' => [LandClaimAgreements::YUKON->name],
                     'locations' => [
                         'sync' => [
                             [
