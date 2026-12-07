@@ -144,9 +144,9 @@ const AdditionalInformation = ({
         color={icon.color}
         rank="h3"
         size="h4"
-        className="font-bold"
+        className="font-bold xs:whitespace-nowrap"
         toggle={
-          <span className="whitespace-nowrap">
+          <span className="whitespace-nowrap xs:-ml-2">
             <ToggleForm.LabelledTrigger
               disabled={!canEdit}
               sectionTitle={sectionMetadata.title}
