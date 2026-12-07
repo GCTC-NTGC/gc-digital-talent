@@ -82,6 +82,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property ?Community $community
  * @property ?string $contact_email
  * @property ?AssessmentStep $screening_step
+ * @property ?Location $main_office
  * @property array $display_name
  * @property ?string $formattedClosingDate
  * @property bool $is_hidden
@@ -344,10 +345,11 @@ class Pool extends Model
             ->withTimestamps();
     }
 
-    /** @return BelongsToMany<Location, $this, LocationPool> */
-    public function mainOffice(): BelongsToMany
+    public function mainOffice(): Attribute
     {
-        return $this->locations()->wherePivot('is_main_office', true);
+        return Attribute::get(function () {
+            return $this->locations->firstWhere('pivot.is_main_office', true);
+        });
     }
 
     public function aggregateActivities($root, array $args = [])
@@ -798,7 +800,7 @@ class Pool extends Model
             return true;
         }
 
-        return $this->mainOffice->isNotEmpty();
+        return filled($this->main_office);
     }
 
     protected function hasArchive(JobPosterArchiveType $type): bool
