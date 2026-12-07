@@ -23,6 +23,7 @@ import {
   narrowEnumType,
   sortLocalizedEnumOptions,
 } from "@gc-digital-talent/i18n";
+import { Notice, Ul } from "@gc-digital-talent/ui";
 
 import processMessages from "~/messages/processMessages";
 
@@ -30,6 +31,7 @@ import LocationInput from "./LocationInput";
 import {
   hasConditionalRequirements,
   isNumberOfPositionsKnown,
+  landClaimAgreementNotices,
   officePresenceDescriptions,
   type FormValues,
 } from "./utils";
@@ -54,6 +56,14 @@ const ConditionalCoreRequirementsOptions_Fragment = graphql(/* GraphQL */ `
         }
       }
     }
+    landClaimAgreements: localizedEnumOptions(enumName: "LandClaimAgreements") {
+      ... on LocalizedLandClaimAgreements {
+        value
+        label {
+          localized
+        }
+      }
+    }
   }
 `);
 
@@ -70,14 +80,21 @@ const ConditionalCoreRequirements = ({
     query,
   );
   const { watch, resetField } = useFormContext<FormValues>();
-  const [intent, knownNumber, mainOfficeId, locationIds, exceedsLocationLimit] =
-    watch([
-      "processIntent",
-      "knownNumberOfPositions",
-      "mainOffice",
-      "locations",
-      "exceedsLocationLimit",
-    ]);
+  const [
+    intent,
+    knownNumber,
+    mainOfficeId,
+    locationIds,
+    exceedsLocationLimit,
+    landClaimAgreements,
+  ] = watch([
+    "processIntent",
+    "knownNumberOfPositions",
+    "mainOffice",
+    "locations",
+    "exceedsLocationLimit",
+    "landClaimAgreements",
+  ]);
 
   const isConditional = hasConditionalRequirements(intent);
   const numberOfPositionsIsKnown = isNumberOfPositionsKnown(
@@ -100,6 +117,7 @@ const ConditionalCoreRequirements = ({
       resetDirtyField("officePresence");
       resetDirtyField("mainOffice");
       resetDirtyField("locations");
+      resetDirtyField("landClaimAgreements");
       return;
     }
 
@@ -216,6 +234,43 @@ const ConditionalCoreRequirements = ({
           </div>
         )}
       </Field.Fieldset>
+
+      {exceedsLocationLimit ? (
+        <Checklist
+          idPrefix="landClaimAgreements"
+          id="landClaimAgreements"
+          name="landClaimAgreements"
+          legend={intl.formatMessage({
+            defaultMessage: "Land claim agreements",
+            id: "Ybn6+Q",
+            description:
+              "Label for the land claim agreements a process is subject to",
+          })}
+          items={narrowEnumType(
+            unpackMaybes(options?.landClaimAgreements),
+            "LandClaimAgreements",
+          ).map((landClaimAgreement) => ({
+            value: landClaimAgreement.value,
+            label: landClaimAgreement.label?.localized ?? notAvailable,
+          }))}
+        />
+      ) : (
+        !!landClaimAgreements?.length && (
+          <Notice.Root small>
+            <Notice.Content>
+              <Ul>
+                {landClaimAgreements.map((landClaimAgreement) => (
+                  <li key={landClaimAgreement}>
+                    {intl.formatMessage(
+                      landClaimAgreementNotices[landClaimAgreement],
+                    )}
+                  </li>
+                ))}
+              </Ul>
+            </Notice.Content>
+          </Notice.Root>
+        )
+      )}
 
       <Checklist
         idPrefix="officePresence"

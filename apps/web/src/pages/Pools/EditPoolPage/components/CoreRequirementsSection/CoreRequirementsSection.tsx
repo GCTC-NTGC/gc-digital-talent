@@ -205,6 +205,9 @@ const CoreRequirementsSection = ({
             (location) => location.id,
           ),
           exceedsLocationLimit: pool.exceedsLocationLimit ?? false,
+          landClaimAgreements: unpackMaybes(pool.landClaimAgreements).flatMap(
+            (agreement) => agreement.value,
+          ),
           officePresence: unpackMaybes(pool.officePresence).flatMap(
             (presence) => presence.value,
           ),

@@ -1,13 +1,14 @@
 import { defineMessage, type MessageDescriptor } from "react-intl";
 
 import {
+  LandClaimAgreements,
   NumberOfPositions,
   OfficePresence,
   ProcessIntent,
+  ProvinceOrTerritory,
   type LocalizedString,
   type PoolLanguage,
   type SecurityStatus,
-  type LandClaimAgreements,
   type UpdatePoolInput,
   type UpdateProcessCoreRequirementsInput,
 } from "@gc-digital-talent/graphql";
@@ -100,6 +101,47 @@ export const isNumberOfPositionsKnown = (
   (processIntent === ProcessIntent.Anticipatory &&
     knownNumberOfPositions === NumberOfPositions.Specified);
 
+/**
+ * A location in Nunavut or the Yukon makes the process subject to the
+ * matching land claim agreement
+ */
+const landClaimAgreementByTerritory: Partial<
+  Record<ProvinceOrTerritory, LandClaimAgreements>
+> = {
+  [ProvinceOrTerritory.Nunavut]: LandClaimAgreements.Nunavut,
+  [ProvinceOrTerritory.Yukon]: LandClaimAgreements.Yukon,
+};
+
+export const getLandClaimAgreements = (
+  provincesTerritories: (ProvinceOrTerritory | null | undefined)[],
+): LandClaimAgreements[] =>
+  [LandClaimAgreements.Nunavut, LandClaimAgreements.Yukon].filter((agreement) =>
+    provincesTerritories.some(
+      (provinceTerritory) =>
+        !!provinceTerritory &&
+        landClaimAgreementByTerritory[provinceTerritory] === agreement,
+    ),
+  );
+
+export const landClaimAgreementNotices: Record<
+  LandClaimAgreements,
+  MessageDescriptor
+> = {
+  [LandClaimAgreements.Nunavut]: defineMessage({
+    defaultMessage:
+      "This process is subject to the Nunavut territory agreement.",
+    id: "nxfqoG",
+    description:
+      "Notice that a process is subject to the Nunavut territory agreement",
+  }),
+  [LandClaimAgreements.Yukon]: defineMessage({
+    defaultMessage: "This process is subject to the Yukon territory agreement.",
+    id: "An1rlj",
+    description:
+      "Notice that a process is subject to the Yukon territory agreement",
+  }),
+};
+
 export const formValuesToProcessCoreRequirements = (
   formValues: FormValues,
 ): UpdateProcessCoreRequirementsInput => {
@@ -108,6 +150,7 @@ export const formValuesToProcessCoreRequirements = (
     knownNumberOfPositions,
     numberOfPositions,
     exceedsLocationLimit,
+    landClaimAgreements,
     officePresence,
     mainOffice,
     locations,
@@ -122,6 +165,9 @@ export const formValuesToProcessCoreRequirements = (
     knownNumberOfPositions: knownNumberOfPositions ?? null,
     numberOfPositions: numberOfPositions ? Number(numberOfPositions) : null,
     exceedsLocationLimit: exceedsLocationLimit ?? null,
+    landClaimAgreements: hasConditionalRequirements(processIntent)
+      ? (landClaimAgreements ?? [])
+      : [],
     officePresence: officePresence ?? [],
     locations: {
       sync: [

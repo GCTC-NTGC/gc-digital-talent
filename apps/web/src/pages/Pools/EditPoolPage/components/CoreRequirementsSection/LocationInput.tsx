@@ -1,10 +1,13 @@
 import debounce from "lodash/debounce";
 import { useMemo, useState } from "react";
+import { useFormContext } from "react-hook-form";
 import { useQuery } from "urql";
 
 import { Combobox } from "@gc-digital-talent/forms";
 import { graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
+
+import { getLandClaimAgreements, type FormValues } from "./utils";
 
 function getLocationName(
   city?: string | null,
@@ -44,6 +47,7 @@ const LocationInputSearch_Query = graphql(/* GraphQL */ `
           localized
         }
         provinceTerritory {
+          value
           label {
             localized
           }
@@ -70,7 +74,9 @@ const LocationInput = ({
   isMulti,
   includeIds,
   excludeIds,
+  setsLandClaimAgreements,
 }: LocationInputProps) => {
+  const { setValue } = useFormContext<FormValues>();
   const [query, setQuery] = useState<string>("");
   const [{ data, fetching }] = useQuery({
     query: LocationInputSearch_Query,
@@ -96,10 +102,13 @@ const LocationInput = ({
   }, 300);
 
   const total = data?.locations.paginatorInfo?.total ?? 0;
-  const locations = [
-    ...unpackMaybes(selectedData?.locations.data),
-    ...unpackMaybes(data?.locations.data),
-  ];
+  const locations = useMemo(
+    () => [
+      ...unpackMaybes(selectedData?.locations.data),
+      ...unpackMaybes(data?.locations.data),
+    ],
+    [selectedData, data],
+  );
 
   const options = useMemo(() => {
     const unique = new Map<string, { value: string; label: string }>();
@@ -128,6 +137,16 @@ const LocationInput = ({
       isExternalSearch
       fetching={fetching}
       onSearch={handleDebouncedSearch}
+      onSelectedChange={(selected) =>
+        setValue(
+          "landClaimAgreements",
+          getLandClaimAgreements(
+            locations
+              .filter((location) => selected.includes(location.id))
+              .map((location) => location.provinceTerritory?.value),
+          ),
+        )
+      }
     />
   );
 };
