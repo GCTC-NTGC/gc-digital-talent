@@ -15,11 +15,13 @@ class AzureManagedIdentityService implements ManagedIdentityService
     /* Stop using a cached token this long before it expires, so new connections don't start with one about to lapse. */
     protected const EXPIRY_MARGIN_SECONDS = 300;
 
+    /* Managed identities are used to log in to other caching systems (Redis), so tokens are only cached in local files. */
+    protected const CACHE_STORE = 'file';
+
     /* Retrieves identity values (from cache or Azure services) using a managed identity. */
     protected function getIdentityValues(string $resource): array
     {
-        // never the default store: once that's Redis, getting the Redis token can't depend on Redis
-        $cache = Cache::store(config('azure.managed_identity.cache_store'));
+        $cache = Cache::store(self::CACHE_STORE);
         $cacheKey = 'azure_managed_identity_values:'.$resource;
 
         $cached = $cache->get($cacheKey);
@@ -56,7 +58,7 @@ class AzureManagedIdentityService implements ManagedIdentityService
     }
 
     /* Retrieve an access token from the identity service */
-    public function getAccessToken(string $resource = 'https://monitor.azure.com/'): string
+    public function getAccessToken(string $resource): string
     {
         $values = $this->getIdentityValues($resource);
 

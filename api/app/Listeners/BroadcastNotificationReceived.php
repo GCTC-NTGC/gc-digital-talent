@@ -3,10 +3,10 @@
 namespace App\Listeners;
 
 use App\Contracts\SubscriptionNotification;
+use App\Events\UserNotificationReceived;
 use App\Models\User;
 use Illuminate\Notifications\Events\NotificationSent;
 use Illuminate\Notifications\Notification;
-use Nuwave\Lighthouse\Execution\Utils\Subscription;
 
 class BroadcastNotificationReceived
 {
@@ -35,13 +35,10 @@ class BroadcastNotificationReceived
             return;
         }
 
-        $payload = (object) [
-            'id' => $notification->id,
-            'user_id' => $notifiable->id,
-            'type' => class_basename($notification),
-            'data' => $notification->toSubscriptionArray($notifiable),
-        ];
-
-        Subscription::broadcast('notificationReceived', $payload);
+        UserNotificationReceived::dispatch(
+            $notifiable->id,
+            $notification->id,
+            class_basename($notification),
+        );
     }
 }

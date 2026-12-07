@@ -1,7 +1,6 @@
-/* eslint-disable camelcase */
-import { vi } from "vitest";
-import type { CombinedError } from "urql";
 import isEqual from "lodash/isEqual";
+import type { CombinedError } from "urql";
+import { vi } from "vitest";
 
 import { extractErrorMessages } from "../../utils/errors";
 import { exportedForTesting } from "./ClientProvider";
@@ -67,7 +66,7 @@ describe("ClientProvider tests", () => {
           source: undefined,
           positions: undefined,
           originalError: undefined,
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          // oxlint-disable-next-line typescript/no-explicit-any
           toJSON: (): any => "test",
           [Symbol.toStringTag]: "test",
           name: "Test Error",

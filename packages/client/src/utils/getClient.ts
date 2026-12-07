@@ -1,17 +1,8 @@
+import { authExchange } from "@urql/exchange-auth";
 import type { IntlShape } from "react-intl";
 import type { Client } from "urql";
-import {
-  cacheExchange,
-  createClient,
-  fetchExchange,
-  mapExchange,
-  subscriptionExchange,
-} from "urql";
-import { authExchange } from "@urql/exchange-auth";
+import { cacheExchange, createClient, fetchExchange, mapExchange } from "urql";
 
-import { getLocale } from "@gc-digital-talent/i18n";
-import { getLogger } from "@gc-digital-talent/logger";
-import { toast } from "@gc-digital-talent/toast";
 import type {
   LogoutReason,
   AuthenticationState,
@@ -24,9 +15,13 @@ import {
   REFRESH_TOKEN,
 } from "@gc-digital-talent/auth";
 import { uniqueItems } from "@gc-digital-talent/helpers";
+import { getLocale } from "@gc-digital-talent/i18n";
+import { getLogger } from "@gc-digital-talent/logger";
+import { toast } from "@gc-digital-talent/toast";
 
-import protectedEndpointExchange from "../exchanges/protectedEndpointExchange";
 import { apiHost, apiUri } from "../constants";
+import protectedEndpointExchange from "../exchanges/protectedEndpointExchange";
+import specialErrorExchange from "../exchanges/specialErrorExchange";
 import {
   buildValidationErrorMessageNode,
   containsAuthenticationError,
@@ -34,26 +29,17 @@ import {
   extractErrorMessages,
   extractValidationMessageKeys,
 } from "./errors";
-import specialErrorExchange from "../exchanges/specialErrorExchange";
 import { isTokenProbablyExpired } from "./isTokenProbablyExpired";
-import createPusher from "./createPusher";
 
 interface GetClientArgs {
   intl: IntlShape;
   authState?: AuthenticationState;
-  // Control if we connect to the websocket server
-  withSubscriptions?: boolean;
 }
 
-export function getClient({
-  intl,
-  authState,
-  withSubscriptions = false,
-}: GetClientArgs): Client {
+export function getClient({ intl, authState }: GetClientArgs): Client {
   const locale = getLocale(intl);
   const logger = getLogger();
   const auth = authState ?? getAuthenticationState({ locale });
-  const forwardSubscription = withSubscriptions ? createPusher() : null;
 
   return createClient({
     url: `${apiHost}${apiUri}`,
@@ -110,7 +96,7 @@ export function getClient({
         },
       }),
       // NOTE: Needed to colour the function
-      // eslint-disable-next-line @typescript-eslint/require-await
+      // oxlint-disable-next-line typescript/require-await
       authExchange(async (utils) => {
         return {
           addAuthToOperation: (operation) => {
@@ -120,7 +106,6 @@ export function getClient({
                 Authorization: `Bearer ${accessToken}`,
               });
             }
-            // eslint-disable-next-line testing-library/no-debugging-utils
             logger.debug("No access token to add to operation");
             return operation;
           },
@@ -149,9 +134,6 @@ export function getClient({
           },
         };
       }),
-      ...(withSubscriptions && forwardSubscription
-        ? [subscriptionExchange({ forwardSubscription })]
-        : []),
       specialErrorExchange({ intl }),
       fetchExchange,
     ],

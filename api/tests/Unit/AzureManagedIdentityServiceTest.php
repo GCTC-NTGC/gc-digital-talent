@@ -17,9 +17,23 @@ class AzureManagedIdentityServiceTest extends TestCase
         config([
             'azure.managed_identity.endpoint' => 'http://identity.test/msi/token',
             'azure.managed_identity.header' => 'secret-header',
-            'azure.managed_identity.cache_store' => 'array',
         ]);
-        Cache::store('array')->flush();
+        $this->forgetCachedTokens();
+    }
+
+    protected function tearDown(): void
+    {
+        $this->forgetCachedTokens();
+
+        parent::tearDown();
+    }
+
+    /* Tokens are cached in the file store, so only clear this test's keys rather than flushing it. */
+    protected function forgetCachedTokens(): void
+    {
+        foreach (['https://redis.azure.com', 'https://monitor.azure.com/'] as $resource) {
+            Cache::store('file')->forget('azure_managed_identity_values:'.$resource);
+        }
     }
 
     protected function resource(Request $request): string
@@ -51,13 +65,6 @@ class AzureManagedIdentityServiceTest extends TestCase
             && $this->resource($request) === 'https://redis.azure.com');
     }
 
-    public function testDefaultsToMonitorResource(): void
-    {
-        $this->fakeIdentityEndpoint(now()->addDay()->timestamp);
-
-        $this->assertSame('token-for-https://monitor.azure.com/', (new AzureManagedIdentityService())->getAccessToken());
-    }
-
     public function testCachesTokenPerResource(): void
     {
         $this->fakeIdentityEndpoint(now()->addDay()->timestamp);
@@ -65,7 +72,7 @@ class AzureManagedIdentityServiceTest extends TestCase
 
         $service->getAccessToken('https://redis.azure.com');
         $service->getAccessToken('https://redis.azure.com');
-        $service->getAccessToken();
+        $service->getAccessToken('https://monitor.azure.com/');
 
         Http::assertSentCount(2);
     }

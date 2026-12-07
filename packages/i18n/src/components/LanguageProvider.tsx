@@ -1,6 +1,6 @@
-import { IntlProvider } from "react-intl";
 import type { ReactNode } from "react";
 import { useMemo } from "react";
+import { IntlProvider } from "react-intl";
 
 import defaultRichTextElements from "@gc-digital-talent/rich-text-elements";
 
@@ -14,7 +14,6 @@ interface LanguageProviderProps {
 }
 
 const LanguageProvider = ({ messages, children }: LanguageProviderProps) => {
-  // eslint-disable-next-line no-restricted-syntax
   const locale = useLocale();
   const compiledMessages = useMemo(
     () => combineMessages(locale, messages),

@@ -10,6 +10,8 @@ class ManagedIdentityCredentials
 {
     public const RESOURCE = 'https://redis.azure.com';
 
+    public const TLS_REQUIRED = 'Managed identity login to Redis needs TLS: REDIS_URL must start with rediss://';
+
     public function __construct(protected ManagedIdentityService $identityService) {}
 
     /**
@@ -21,11 +23,8 @@ class ManagedIdentityCredentials
 
         // the object id is the token's oid claim, so each slot's identity logs in as itself without extra config
         $payload = json_decode(base64_decode(strtr(explode('.', $token)[1] ?? '', '-_', '+/')), true);
-        $oid = is_array($payload) ? ($payload['oid'] ?? null) : null;
 
-        if (! is_string($oid) || $oid === '') {
-            throw new RuntimeException('Managed identity token for Redis has no oid claim. REDIS_USE_MANAGED_IDENTITY only works inside an Azure app service with a managed identity.');
-        }
+        $oid = $payload['oid'] ?? throw new RuntimeException('Managed identity token for Redis has no oid claim.');
 
         return ['username' => $oid, 'password' => $token];
     }

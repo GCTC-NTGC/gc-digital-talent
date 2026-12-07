@@ -1,147 +1,8 @@
-import type { SubscriptionForwarder } from "@urql/core";
-import type { Channel } from "pusher-js";
 import Pusher from "pusher-js";
-import { print } from "graphql";
 
 import { ACCESS_TOKEN } from "@gc-digital-talent/auth";
 
-import { apiHost, apiUri, reverbAppKey } from "../constants";
-
-interface LighthouseResponse {
-  data: Record<string, unknown> | null | undefined;
-  extensions?: {
-    lighthouse_subscriptions?: {
-      channel: string;
-    };
-  };
-}
-
-interface LighouseSubscriptionPayload {
-  result: object;
-  more: boolean;
-}
-
-type LighouseSubscriptionHandler = (
-  payload: LighouseSubscriptionPayload,
-) => void;
-
-function createSubscription(
-  createPusherClient: () => Pusher,
-  subscriptionUrl: string,
-): SubscriptionForwarder {
-  let pusher: Pusher | undefined;
-  let activeSubscriptions = 0;
-
-  // Create a pusher client, increment subscriptions for tracking and then connect
-  const acquirePusher = (): Pusher => {
-    pusher ??= createPusherClient();
-    activeSubscriptions += 1;
-    if (activeSubscriptions === 1) {
-      pusher.connect();
-    }
-    return pusher;
-  };
-
-  // Decrements the number of subscriptions and disconnect if it reaches 0
-  const releasePusher = (): void => {
-    activeSubscriptions -= 1;
-    if (activeSubscriptions === 0) {
-      pusher?.disconnect();
-    }
-  };
-
-  return function (_request, operation) {
-    return {
-      subscribe: ({ next, error, complete }) => {
-        const subscriptionId = String(operation.key);
-        const activePusher = acquirePusher();
-
-        let cancelled = false;
-        let channelName: string | undefined;
-        let channel: Channel | undefined;
-        let subscriptionHandler: LighouseSubscriptionHandler | undefined;
-
-        const cleanup = (): void => {
-          if (cancelled) {
-            return;
-          }
-          cancelled = true;
-
-          if (channel && subscriptionHandler && channelName) {
-            channel.unbind("lighthouse-subscription", subscriptionHandler);
-            activePusher.unsubscribe(channelName);
-          }
-
-          releasePusher();
-        };
-
-        const handleError = (err: unknown): void => {
-          error(err);
-          cleanup();
-        };
-
-        const fetchBody = JSON.stringify({
-          query: print(operation.query),
-          variables: operation.variables,
-        });
-
-        let fetchOptions = operation.context.fetchOptions;
-        if (typeof fetchOptions === "function") {
-          fetchOptions = fetchOptions();
-        } else fetchOptions ??= {};
-
-        const headers = {
-          ...fetchOptions.headers,
-          "Content-Type": "application/json",
-          "X-Subscription-ID": subscriptionId,
-        };
-
-        const mergedFetchOptions: RequestInit = {
-          method: "POST",
-          ...fetchOptions,
-          body: fetchBody,
-          headers,
-        };
-
-        const fetchFn = operation.context.fetch ?? fetch;
-
-        fetchFn(subscriptionUrl, mergedFetchOptions)
-          .then((res) => res.json())
-          .then((res: LighthouseResponse) => {
-            channelName = res?.extensions?.lighthouse_subscriptions?.channel;
-
-            if (!channelName || cancelled) {
-              cleanup();
-              return;
-            }
-
-            try {
-              channel = activePusher.subscribe(channelName);
-
-              subscriptionHandler = (payload) => {
-                if (payload.result) {
-                  next(payload.result);
-                }
-                if (!payload.more) {
-                  complete();
-                }
-              };
-
-              channel.bind("lighthouse-subscription", subscriptionHandler);
-              next(res);
-            } catch (err) {
-              handleError(err);
-            }
-          })
-          .catch(handleError);
-
-        return {
-          unsubscribe: cleanup,
-        };
-      },
-    };
-  };
-}
+import { apiHost, reverbAppKey } from "../constants";
 
 export const createPusherClient = () =>
   new Pusher(reverbAppKey, {
@@ -152,7 +13,7 @@ export const createPusherClient = () =>
     enabledTransports: ["ws", "wss"],
     channelAuthorization: {
       transport: "ajax",
-      endpoint: `${apiHost}/graphql/subscriptions/auth`,
+      endpoint: `${apiHost}/broadcasting/auth`,
       // Read from localStorage at auth-request time (not construction time),
       // so a refreshed access token is picked up on every reconnect instead
       // of freezing the token that existed when the app first mounted.
@@ -163,7 +24,64 @@ export const createPusherClient = () =>
     },
   });
 
-const createPusher = () =>
-  createSubscription(createPusherClient, `${apiHost}${apiUri}`);
+export type ChannelEventHandler = (data: unknown) => void;
+export type SubscribeToChannel = (
+  channelName: string,
+  eventName: string,
+  handler: ChannelEventHandler,
+) => () => void;
 
-export default createPusher;
+/**
+ * Shares one websocket connection between all listeners.
+ * Connects on the first listener, disconnects after the last one leaves,
+ * and only leaves a channel once nothing is listening on it.
+ */
+export const createChannelSubscriber = (
+  createClient: () => Pusher = createPusherClient,
+): SubscribeToChannel => {
+  let pusher: Pusher | undefined;
+  let activeListeners = 0;
+  const channelListeners = new Map<string, number>();
+
+  return (channelName, eventName, handler) => {
+    pusher ??= createClient();
+    const activePusher = pusher;
+
+    activeListeners += 1;
+    if (activeListeners === 1) {
+      activePusher.connect();
+    }
+
+    channelListeners.set(
+      channelName,
+      (channelListeners.get(channelName) ?? 0) + 1,
+    );
+    const channel = activePusher.subscribe(channelName);
+    channel.bind(eventName, handler);
+
+    let released = false;
+    return () => {
+      if (released) return;
+      released = true;
+
+      channel.unbind(eventName, handler);
+
+      const remaining = (channelListeners.get(channelName) ?? 1) - 1;
+      if (remaining <= 0) {
+        channelListeners.delete(channelName);
+        activePusher.unsubscribe(channelName);
+      } else {
+        channelListeners.set(channelName, remaining);
+      }
+
+      activeListeners -= 1;
+      if (activeListeners === 0) {
+        activePusher.disconnect();
+      }
+    };
+  };
+};
+
+const subscribeToChannel = createChannelSubscriber();
+
+export default subscribeToChannel;
