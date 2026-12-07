@@ -8,6 +8,7 @@ use GraphQL\Language\AST\FragmentSpreadNode;
 use GraphQL\Language\AST\InlineFragmentNode;
 use GraphQL\Language\AST\NodeKind;
 use GraphQL\Language\AST\OperationDefinitionNode;
+use GraphQL\Language\AST\SelectionNode;
 use GraphQL\Language\AST\SelectionSetNode;
 use GraphQL\Type\Definition\HasFieldsType;
 use GraphQL\Type\Definition\ListOfType;
@@ -22,24 +23,14 @@ use GraphQL\Validator\Rules\ValidationRule;
  */
 class NoListCycles extends ValidationRule
 {
-    /**
-     * Fragments already checked, so a fragment used many times is only checked once.
-     * This also stops fragments that include themselves.
-     *
-     * @var array<string, true>
-     */
-    private array $checkedFragments = [];
-
     public function getVisitor(QueryValidationContext $context): array
     {
-        $this->checkedFragments = [];
-
         // @phpstan-ignore-next-line NodeVisitor does not know about the mapping between node kind and node type
         return [
             NodeKind::OPERATION_DEFINITION => function (OperationDefinitionNode $operation) use ($context): void {
                 $rootType = $context->getSchema()->getOperationType($operation->operation);
                 if ($rootType !== null) {
-                    $this->checkSelectionSet($context, $operation->selectionSet, $rootType, []);
+                    $this->checkSelectionSet($context, $operation->selectionSet, $rootType, [], []);
                 }
             },
         ];
@@ -47,53 +38,81 @@ class NoListCycles extends ValidationRule
 
     /**
      * @param  array<string, true>  $typesOnPath  types already above this point in the query
+     * @param  array<string, true>  $checkedFragments  fragments already checked, so a fragment used many times is only checked once
+     * @return array<string, true> $checkedFragments, plus the fragments checked here
      */
     private function checkSelectionSet(
         QueryValidationContext $context,
         SelectionSetNode $selectionSet,
         Type $parentType,
         array $typesOnPath,
-    ): void {
+        array $checkedFragments,
+    ): array {
+        return array_reduce(
+            iterator_to_array($selectionSet->selections),
+            fn (array $checked, SelectionNode $selection) => $this->checkSelection($context, $selection, $parentType, $typesOnPath, $checked),
+            $checkedFragments,
+        );
+    }
+
+    /**
+     * @param  array<string, true>  $typesOnPath  types already above this point in the query
+     * @param  array<string, true>  $checkedFragments  fragments already checked
+     * @return array<string, true> $checkedFragments, plus the fragments checked here
+     */
+    private function checkSelection(
+        QueryValidationContext $context,
+        SelectionNode $selection,
+        Type $parentType,
+        array $typesOnPath,
+        array $checkedFragments,
+    ): array {
         $schema = $context->getSchema();
 
-        foreach ($selectionSet->selections as $selection) {
-            if ($selection instanceof InlineFragmentNode) {
-                $type = $selection->typeCondition !== null
-                    ? $schema->getType($selection->typeCondition->name->value)
-                    : $parentType;
-                $this->checkSelectionSet($context, $selection->selectionSet, $type ?? $parentType, $typesOnPath);
-            } elseif ($selection instanceof FragmentSpreadNode) {
-                $name = $selection->name->value;
-                $fragment = $context->getFragment($name);
-                $key = $name.':'.implode(',', array_keys($typesOnPath));
-                if ($fragment === null || isset($this->checkedFragments[$key])) {
-                    continue;
-                }
-                $this->checkedFragments[$key] = true;
-                $type = $schema->getType($fragment->typeCondition->name->value);
-                $this->checkSelectionSet($context, $fragment->selectionSet, $type ?? $parentType, $typesOnPath);
-            } elseif ($selection instanceof FieldNode && $selection->selectionSet !== null) {
-                // Skip fields we can't look up: typos (another rule reports them)
-                // and built-in fields like __schema, which can't reach any data.
-                if (! $parentType instanceof HasFieldsType || ! $parentType instanceof NamedType || ! $parentType->hasField($selection->name->value)) {
-                    continue;
-                }
+        if ($selection instanceof InlineFragmentNode) {
+            $type = $selection->typeCondition !== null
+                ? $schema->getType($selection->typeCondition->name->value)
+                : $parentType;
 
-                $fieldType = $parentType->getField($selection->name->value)->getType();
-                $namedType = Type::getNamedType($fieldType);
-                $typeName = $namedType->name();
-
-                if (Type::getNullableType($fieldType) instanceof ListOfType && isset($typesOnPath[$typeName])) {
-                    $context->reportError(new Error(
-                        "Field \"{$parentType->name()}.{$selection->name->value}\" cannot list {$typeName} again inside {$typeName}.",
-                        [$selection],
-                    ));
-
-                    continue;
-                }
-
-                $this->checkSelectionSet($context, $selection->selectionSet, $namedType, $typesOnPath + [$typeName => true]);
-            }
+            return $this->checkSelectionSet($context, $selection->selectionSet, $type ?? $parentType, $typesOnPath, $checkedFragments);
         }
+
+        if ($selection instanceof FragmentSpreadNode) {
+            $name = $selection->name->value;
+            $fragment = $context->getFragment($name);
+            // Marked checked before it is walked, which also stops fragments that include themselves.
+            $key = $name.':'.implode(',', array_keys($typesOnPath));
+            if ($fragment === null || isset($checkedFragments[$key])) {
+                return $checkedFragments;
+            }
+            $type = $schema->getType($fragment->typeCondition->name->value);
+
+            return $this->checkSelectionSet($context, $fragment->selectionSet, $type ?? $parentType, $typesOnPath, $checkedFragments + [$key => true]);
+        }
+
+        if (! $selection instanceof FieldNode || $selection->selectionSet === null) {
+            return $checkedFragments;
+        }
+
+        // Skip fields we can't look up: typos (another rule reports them)
+        // and built-in fields like __schema, which can't reach any data.
+        if (! $parentType instanceof HasFieldsType || ! $parentType instanceof NamedType || ! $parentType->hasField($selection->name->value)) {
+            return $checkedFragments;
+        }
+
+        $fieldType = $parentType->getField($selection->name->value)->getType();
+        $namedType = Type::getNamedType($fieldType);
+        $typeName = $namedType->name();
+
+        if (Type::getNullableType($fieldType) instanceof ListOfType && isset($typesOnPath[$typeName])) {
+            $context->reportError(new Error(
+                "Field \"{$parentType->name()}.{$selection->name->value}\" cannot list {$typeName} again inside {$typeName}.",
+                [$selection],
+            ));
+
+            return $checkedFragments;
+        }
+
+        return $this->checkSelectionSet($context, $selection->selectionSet, $namedType, $typesOnPath + [$typeName => true], $checkedFragments);
     }
 }

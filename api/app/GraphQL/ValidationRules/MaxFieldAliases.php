@@ -8,6 +8,7 @@ use GraphQL\Language\AST\FragmentSpreadNode;
 use GraphQL\Language\AST\InlineFragmentNode;
 use GraphQL\Language\AST\NodeKind;
 use GraphQL\Language\AST\OperationDefinitionNode;
+use GraphQL\Language\AST\SelectionNode;
 use GraphQL\Language\AST\SelectionSetNode;
 use GraphQL\Validator\QueryValidationContext;
 use GraphQL\Validator\Rules\ValidationRule;
@@ -23,21 +24,12 @@ class MaxFieldAliases extends ValidationRule
     // Enum label lookups: no database work, and one page requests 13 at once.
     public const MAX_ALIASES_BY_FIELD = ['localizedEnumOptions' => 50, 'localizedEnumStrings' => 50];
 
-    /**
-     * Groups of fields already checked, so a fragment used many times is only checked once.
-     *
-     * @var array<string, true>
-     */
-    private array $checkedGroups = [];
-
     public function getVisitor(QueryValidationContext $context): array
     {
-        $this->checkedGroups = [];
-
         // @phpstan-ignore-next-line NodeVisitor does not know about the mapping between node kind and node type
         return [
             NodeKind::OPERATION_DEFINITION => function (OperationDefinitionNode $operation) use ($context): void {
-                $this->checkSelectionSets($context, [$operation->selectionSet]);
+                $this->checkSelectionSets($context, [$operation->selectionSet], []);
             },
         ];
     }
@@ -46,12 +38,16 @@ class MaxFieldAliases extends ValidationRule
      * Checks one level of the result. Fields with the same name or alias are merged into one result, so their selections are checked together.
      *
      * @param  SelectionSetNode[]  $selectionSets
+     * @param  array<string, true>  $checkedGroups  groups of fields already checked, so a fragment used many times is only checked once
+     * @return array<string, true> $checkedGroups, plus the groups checked here
      */
-    private function checkSelectionSets(QueryValidationContext $context, array $selectionSets): void
+    private function checkSelectionSets(QueryValidationContext $context, array $selectionSets, array $checkedGroups): array
     {
+        [$allFields] = $this->collectFields($context, $selectionSets, []);
+
         /** @var array<string, FieldNode[]> $fieldsByResultKey */
         $fieldsByResultKey = [];
-        foreach ($this->collectFields($context, $selectionSets) as $field) {
+        foreach ($allFields as $field) {
             $fieldsByResultKey[($field->alias ?? $field->name)->value][] = $field;
         }
 
@@ -72,7 +68,7 @@ class MaxFieldAliases extends ValidationRule
             }
         }
 
-        foreach ($fieldsByResultKey as $fields) {
+        return array_reduce($fieldsByResultKey, function (array $checked, array $fields) use ($context): array {
             $childSets = [];
             foreach ($fields as $field) {
                 if ($field->selectionSet !== null) {
@@ -80,12 +76,12 @@ class MaxFieldAliases extends ValidationRule
                 }
             }
             $group = implode(',', array_map('spl_object_id', $fields));
-            if ($childSets === [] || isset($this->checkedGroups[$group])) {
-                continue;
+            if ($childSets === [] || isset($checked[$group])) {
+                return $checked;
             }
-            $this->checkedGroups[$group] = true;
-            $this->checkSelectionSets($context, $childSets);
-        }
+
+            return $this->checkSelectionSets($context, $childSets, $checked + [$group => true]);
+        }, $checkedGroups);
     }
 
     /**
@@ -93,29 +89,37 @@ class MaxFieldAliases extends ValidationRule
      *
      * @param  SelectionSetNode[]  $selectionSets
      * @param  array<string, true>  $expandedFragments  each fragment adds the same fields, so it is expanded once
-     * @return FieldNode[]
+     * @return array{FieldNode[], array<string, true>} the fields, and $expandedFragments plus the fragments expanded here
      */
-    private function collectFields(QueryValidationContext $context, array $selectionSets, array &$expandedFragments = []): array
+    private function collectFields(QueryValidationContext $context, array $selectionSets, array $expandedFragments): array
     {
-        $fields = [];
-        foreach ($selectionSets as $selectionSet) {
-            foreach ($selectionSet->selections as $selection) {
-                if ($selection instanceof FieldNode) {
-                    $fields[] = $selection;
-                } elseif ($selection instanceof InlineFragmentNode) {
-                    $fields = [...$fields, ...$this->collectFields($context, [$selection->selectionSet], $expandedFragments)];
-                } elseif ($selection instanceof FragmentSpreadNode) {
-                    $name = $selection->name->value;
-                    $fragment = $context->getFragment($name);
-                    if ($fragment === null || isset($expandedFragments[$name])) {
-                        continue;
-                    }
-                    $expandedFragments[$name] = true;
-                    $fields = [...$fields, ...$this->collectFields($context, [$fragment->selectionSet], $expandedFragments)];
-                }
-            }
-        }
+        $selections = array_merge(...array_map(fn (SelectionSetNode $set) => iterator_to_array($set->selections), $selectionSets));
 
-        return $fields;
+        return array_reduce($selections, function (array $collected, SelectionNode $selection) use ($context): array {
+            [$fields, $expanded] = $collected;
+
+            if ($selection instanceof FieldNode) {
+                return [[...$fields, $selection], $expanded];
+            }
+
+            if ($selection instanceof InlineFragmentNode) {
+                [$inner, $expanded] = $this->collectFields($context, [$selection->selectionSet], $expanded);
+
+                return [[...$fields, ...$inner], $expanded];
+            }
+
+            if ($selection instanceof FragmentSpreadNode) {
+                $name = $selection->name->value;
+                $fragment = $context->getFragment($name);
+                if ($fragment === null || isset($expanded[$name])) {
+                    return $collected;
+                }
+                [$inner, $expanded] = $this->collectFields($context, [$fragment->selectionSet], $expanded + [$name => true]);
+
+                return [[...$fields, ...$inner], $expanded];
+            }
+
+            return $collected;
+        }, [[], $expandedFragments]);
     }
 }
