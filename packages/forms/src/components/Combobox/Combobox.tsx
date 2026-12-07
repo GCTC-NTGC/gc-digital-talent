@@ -176,6 +176,7 @@ const Combobox = ({
           ) : (
             <Single
               onInputChange={onSearch}
+              hasSelection={hasSelection}
               onSelectedChange={(item) =>
                 setValue(name, item?.value ? String(item.value) : undefined, {
                   shouldDirty: true,

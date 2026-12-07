@@ -13,6 +13,7 @@ interface SingleProps extends BaseProps {
   onInputChange?: (value: string) => void;
   /** Initial value */
   value?: Option;
+  hasSelection?: boolean;
 }
 
 const Single = ({
@@ -24,6 +25,7 @@ const Single = ({
   value,
   onSelectedChange,
   onInputChange,
+  hasSelection = false,
   inputProps,
   total,
   fieldState,
@@ -94,10 +96,10 @@ const Single = ({
   };
 
   useEffect(() => {
-    if (!value?.value) {
+    if (!hasSelection) {
       selectItem(null);
     }
-  }, [selectItem, value?.value]);
+  }, [selectItem, hasSelection]);
 
   return (
     <>
