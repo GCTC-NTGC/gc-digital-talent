@@ -158,6 +158,32 @@ const messages = defineMessages({
     id: "7Iz0DP",
     description: "Label for the intent of a process",
   },
+  knownNumberOfPositions: {
+    defaultMessage: "Known number of positions",
+    id: "KJvErR",
+    description:
+      "Label to determine if the number of positions is a known value",
+  },
+  numberOfPositions: {
+    defaultMessage: "Number of positions",
+    id: "1qcLBi",
+    description: "Label for the number of positions for a specific process",
+  },
+  exceedsLocationLimit: {
+    defaultMessage: "There are more than 10 available office locations",
+    id: "mF07V5",
+    description: "Label for when a process exceeds the location limit",
+  },
+  officePresence: {
+    defaultMessage: "Office presence",
+    id: "no4pIL",
+    description: "Label for the expected office presence for a process",
+  },
+  mainOffice: {
+    defaultMessage: "Main office location",
+    id: "oMqI4L",
+    description: "Label for the main offices location",
+  },
 });
 
 export default messages;
