@@ -533,6 +533,7 @@ export const DashboardPage = ({
                       description:
                         "the 'Public Service Commission Diversity Questionnaire' tool description",
                     })}
+                    external
                   />
                 ) : null}
                 <ResourceBlock.SingleLinkItem
