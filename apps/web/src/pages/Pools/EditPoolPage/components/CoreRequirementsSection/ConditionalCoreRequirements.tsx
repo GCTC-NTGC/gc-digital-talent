@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useFormContext } from "react-hook-form";
 import { useIntl } from "react-intl";
 
@@ -11,7 +12,6 @@ import {
 import {
   getFragment,
   graphql,
-  NumberOfPositions,
   ProcessIntent,
   type FragmentType,
 } from "@gc-digital-talent/graphql";
@@ -27,7 +27,12 @@ import {
 import processMessages from "~/messages/processMessages";
 
 import LocationInput from "./LocationInput";
-import { officePresenceDescriptions, type FormValues } from "./utils";
+import {
+  hasConditionalRequirements,
+  isNumberOfPositionsKnown,
+  officePresenceDescriptions,
+  type FormValues,
+} from "./utils";
 
 const ConditionalCoreRequirementsOptions_Fragment = graphql(/* GraphQL */ `
   fragment ConditionalCoreRequirementsOptions on Query {
@@ -64,22 +69,62 @@ const ConditionalCoreRequirements = ({
     ConditionalCoreRequirementsOptions_Fragment,
     query,
   );
-  const { watch } = useFormContext<FormValues>();
-  const intent = watch("processIntent");
+  const { watch, resetField } = useFormContext<FormValues>();
+  const [intent, knownNumber, mainOfficeId, locationIds, exceedsLocationLimit] =
+    watch([
+      "processIntent",
+      "knownNumberOfPositions",
+      "mainOffice",
+      "locations",
+      "exceedsLocationLimit",
+    ]);
 
-  if (!intent || intent === ProcessIntent.PoolCandidates) {
+  const isConditional = hasConditionalRequirements(intent);
+  const numberOfPositionsIsKnown = isNumberOfPositionsKnown(
+    intent,
+    knownNumber,
+  );
+
+  /**
+   * Reset un-rendered fields
+   */
+  useEffect(() => {
+    const resetDirtyField = (name: keyof FormValues) => {
+      resetField(name, { keepDirty: false, defaultValue: null });
+    };
+
+    if (!isConditional) {
+      resetDirtyField("knownNumberOfPositions");
+      resetDirtyField("numberOfPositions");
+      resetDirtyField("exceedsLocationLimit");
+      resetDirtyField("officePresence");
+      resetDirtyField("mainOffice");
+      resetDirtyField("locations");
+      return;
+    }
+
+    if (intent !== ProcessIntent.Anticipatory) {
+      resetDirtyField("knownNumberOfPositions");
+    }
+
+    if (!numberOfPositionsIsKnown) {
+      resetDirtyField("numberOfPositions");
+    }
+
+    if (exceedsLocationLimit) {
+      resetDirtyField("locations");
+    }
+  }, [
+    resetField,
+    isConditional,
+    intent,
+    numberOfPositionsIsKnown,
+    exceedsLocationLimit,
+  ]);
+
+  if (!isConditional) {
     return null;
   }
-
-  const mainOfficeId = watch("mainOffice");
-  const locationIds = watch("locations");
-  const knownNumber = watch("knownNumberOfPositions");
-  const numberOfPositionsIsKnown =
-    intent === ProcessIntent.SpecificPositions ||
-    (intent === ProcessIntent.Anticipatory &&
-      knownNumber === NumberOfPositions.Specified);
-
-  const exceedsLocationLimit = watch("exceedsLocationLimit");
 
   const notAvailable = intl.formatMessage(commonMessages.notAvailable);
 

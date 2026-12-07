@@ -1,14 +1,15 @@
 import { defineMessage, type MessageDescriptor } from "react-intl";
 
 import {
+  NumberOfPositions,
   OfficePresence,
+  ProcessIntent,
   type LocalizedString,
-  type NumberOfPositions,
   type PoolLanguage,
-  type ProcessIntent,
   type SecurityStatus,
   type TerritoryAgreements,
   type UpdatePoolInput,
+  type UpdateProcessCoreRequirementsInput,
 } from "@gc-digital-talent/graphql";
 import { empty } from "@gc-digital-talent/helpers";
 
@@ -81,6 +82,55 @@ export const formValuesToSubmitData = (
           },
     isRemote: formValues.locationOption === LocationOption.RemoteOptional,
     securityClearance: formValues.securityClearance ?? undefined, // can't be set to null, assume not updating if empty
+  };
+};
+
+/**
+ * The conditional fields only appear for processes that hire into positions
+ */
+export const hasConditionalRequirements = (
+  processIntent: ProcessIntent | null | undefined,
+): boolean => !!processIntent && processIntent !== ProcessIntent.PoolCandidates;
+
+export const isNumberOfPositionsKnown = (
+  processIntent: ProcessIntent | null | undefined,
+  knownNumberOfPositions: NumberOfPositions | null | undefined,
+): boolean =>
+  processIntent === ProcessIntent.SpecificPositions ||
+  (processIntent === ProcessIntent.Anticipatory &&
+    knownNumberOfPositions === NumberOfPositions.Specified);
+
+export const formValuesToProcessCoreRequirements = (
+  formValues: FormValues,
+): UpdateProcessCoreRequirementsInput => {
+  const {
+    processIntent,
+    knownNumberOfPositions,
+    numberOfPositions,
+    exceedsLocationLimit,
+    officePresence,
+    mainOffice,
+    locations,
+    language,
+    securityClearance,
+  } = formValues;
+
+  return {
+    processIntent,
+    language: language ?? undefined, // can't be set to null, assume not updating if empty
+    securityClearance: securityClearance ?? undefined, // can't be set to null, assume not updating if empty
+    knownNumberOfPositions: knownNumberOfPositions ?? null,
+    numberOfPositions: numberOfPositions ? Number(numberOfPositions) : null,
+    exceedsLocationLimit: exceedsLocationLimit ?? null,
+    officePresence: officePresence ?? [],
+    locations: {
+      sync: [
+        ...(mainOffice ? [{ id: mainOffice, isMainOffice: true }] : []),
+        ...(locations ?? [])
+          .filter((id) => id !== mainOffice)
+          .map((id) => ({ id, isMainOffice: false })),
+      ],
+    },
   };
 };
 
