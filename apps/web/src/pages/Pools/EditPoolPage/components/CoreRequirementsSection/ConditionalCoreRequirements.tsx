@@ -136,6 +136,7 @@ const ConditionalCoreRequirements = ({
 
     if (exceedsLocationLimit) {
       resetDirtyField("locations");
+      resetDirtyField("landClaimAgreements");
     }
   }, [
     resetField,
