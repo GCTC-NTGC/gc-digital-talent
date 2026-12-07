@@ -3,6 +3,7 @@ import XCircleIcon from "@heroicons/react/20/solid/XCircleIcon";
 import type { MessageDescriptor } from "react-intl";
 import { useIntl } from "react-intl";
 
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import type { EditPoolNameFragment } from "@gc-digital-talent/graphql";
 import {
   PoolAreaOfSelection,
@@ -24,6 +25,7 @@ const Display = ({
   possibleEmployeeLimitations: SelectionLimitationDefinition[];
 }) => {
   const intl = useIntl();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const notProvided = intl.formatMessage(commonMessages.notProvided);
   const {
     areaOfSelection,
@@ -62,7 +64,7 @@ const Display = ({
         >
           {getLocalizedName(areaOfSelection?.label, intl) || notProvided}
         </ToggleForm.FieldDisplay>
-        {areaOfSelection ? (
+        {areaOfSelection && possibleEmployeeLimitations.length > 0 ? (
           <ToggleForm.FieldDisplay
             className="xs:col-span-2"
             label={intl.formatMessage(selectionLimitationLabelMessage)}
@@ -102,7 +104,8 @@ const Display = ({
             </div>
           </ToggleForm.FieldDisplay>
         ) : null}
-        {poolSelectionLimitationValues.includes(
+        {!jobPosterPolicyCompliance &&
+        poolSelectionLimitationValues.includes(
           PoolSelectionLimitation.CanadianCitizens,
         ) ? (
           <CitizensNote />

@@ -6,6 +6,7 @@ import type { MessageDescriptor } from "react-intl";
 import { defineMessage, useIntl } from "react-intl";
 import { useQuery } from "urql";
 
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import type { CheckboxOption } from "@gc-digital-talent/forms";
 import {
   Checklist,
@@ -222,6 +223,7 @@ const PoolNameSection = ({
   onSave,
 }: PoolNameSectionProps): JSX.Element => {
   const intl = useIntl();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const pool = getFragment(EditPoolName_Fragment, poolQuery);
   const [{ data }] = useQuery({
     query: PoolNameOptions_Query,
@@ -310,9 +312,9 @@ const PoolNameSection = ({
         processMessages.selectionLimitationsEmployee;
       break;
     case PoolAreaOfSelection.Public:
-      possibleEmployeeLimitations = [
-        allSelectionLimitations.CANADIAN_CITIZENS,
-      ] as const;
+      possibleEmployeeLimitations = jobPosterPolicyCompliance
+        ? []
+        : [allSelectionLimitations.CANADIAN_CITIZENS];
       selectionLimitationLabelMessage =
         processMessages.selectionLimitationsPublic;
       break;
@@ -383,7 +385,8 @@ const PoolNameSection = ({
                   />
                 </div>
 
-                {selectedAreaOfSelection ? (
+                {selectedAreaOfSelection &&
+                possibleEmployeeLimitations.length > 0 ? (
                   <div className="sm:col-span-2">
                     <Checklist
                       id="selectionLimitations"
@@ -405,7 +408,7 @@ const PoolNameSection = ({
                   </div>
                 ) : null}
 
-                {selectionLimitations &&
+                {!jobPosterPolicyCompliance &&
                   selectionLimitations?.includes(
                     PoolSelectionLimitation.CanadianCitizens,
                   ) && <CitizensNote />}
