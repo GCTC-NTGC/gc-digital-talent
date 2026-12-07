@@ -195,7 +195,8 @@ const CoreRequirementsSection = ({
   });
 
   const methods = useForm<FormValues>({
-    defaultValues: jobPosterPolicyCompliance
+    resetOptions: { keepDirtyValues: true },
+    values: jobPosterPolicyCompliance
       ? {
           processIntent: pool.processIntent?.value,
           knownNumberOfPositions: pool.knownNumberOfPositions?.value,

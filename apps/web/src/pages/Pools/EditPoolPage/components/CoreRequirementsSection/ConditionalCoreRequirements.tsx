@@ -96,6 +96,11 @@ const ConditionalCoreRequirements = ({
     "landClaimAgreements",
   ]);
 
+  const selectedLocationIds = [
+    ...(mainOfficeId ? [mainOfficeId] : []),
+    ...(locationIds ?? []),
+  ];
+
   const isConditional = hasConditionalRequirements(intent);
   const numberOfPositionsIsKnown = isNumberOfPositionsKnown(
     intent,
@@ -188,7 +193,9 @@ const ConditionalCoreRequirements = ({
         </Field.Legend>
         <LocationInput
           id="mainOffice"
-          includeIds={mainOfficeId ? [mainOfficeId] : undefined}
+          includeIds={
+            selectedLocationIds.length ? selectedLocationIds : undefined
+          }
           label={intl.formatMessage(processMessages.city)}
         />
       </Field.Fieldset>
@@ -227,7 +234,7 @@ const ConditionalCoreRequirements = ({
                 description: "Label for other process office locations",
               })}
               includeIds={
-                (locationIds?.length ?? 0) > 0 ? locationIds : undefined
+                selectedLocationIds.length ? selectedLocationIds : undefined
               }
               isMulti
             />

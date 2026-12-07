@@ -75,7 +75,7 @@ const LocationInput = ({
   includeIds,
   excludeIds,
 }: LocationInputProps) => {
-  const { setValue } = useFormContext<FormValues>();
+  const { setValue, getValues } = useFormContext<FormValues>();
   const [query, setQuery] = useState<string>("");
   const [{ data, fetching }] = useQuery({
     query: LocationInputSearch_Query,
@@ -136,16 +136,26 @@ const LocationInput = ({
       isExternalSearch
       fetching={fetching}
       onSearch={handleDebouncedSearch}
-      onSelectedChange={(selected) =>
+      onSelectedChange={() => {
+        const selected = unpackMaybes([
+          getValues("mainOffice"),
+          ...(getValues("locations") ?? []),
+        ]);
+        const selectedLocations = locations.filter((location) =>
+          selected.includes(location.id),
+        );
+
+        if (selectedLocations.length < selected.length) return;
+
         setValue(
           "landClaimAgreements",
           getLandClaimAgreements(
-            locations
-              .filter((location) => selected.includes(location.id))
-              .map((location) => location.provinceTerritory?.value),
+            selectedLocations.map(
+              (location) => location.provinceTerritory?.value,
+            ),
           ),
-        )
-      }
+        );
+      }}
     />
   );
 };
