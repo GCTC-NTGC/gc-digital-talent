@@ -22,7 +22,7 @@ enum ProvinceOrTerritory
     case NORTHWEST_TERRITORIES;
     case NUNAVUT;
 
-    public static function territoryAgreements(): array
+    public static function landClaimAgreements(): array
     {
         return [
             ProvinceOrTerritory::YUKON->name,

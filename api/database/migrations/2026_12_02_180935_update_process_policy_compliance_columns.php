@@ -16,6 +16,7 @@ return new class() extends Migration
             $table->renameColumn('area_of_selection_exception_reason', 'area_of_selection_exclusion_reason');
             $table->renameColumn('fixed_length_staffing_type', 'specific_staffing_type');
             $table->renameColumn('staffing_intent', 'process_intent');
+            $table->renameColumn('territory_agreements', 'land_claim_agreements');
             $table->jsonb('position_duration')->default(json_encode([]))->change();
         });
 
@@ -39,6 +40,7 @@ return new class() extends Migration
             $table->renameColumn('area_of_selection_exclusion_reason', 'area_of_selection_exception_reason');
             $table->renameColumn('specific_staffing_type', 'fixed_length_staffing_type');
             $table->renameColumn('process_intent', 'staffing_intent');
+            $table->renameColumn('land_claim_agreements', 'territory_agreements');
             $table->jsonb('position_duration')->default(json_encode(['en' => '', 'fr' => '']))->change();
         });
     }

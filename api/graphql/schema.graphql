@@ -571,8 +571,8 @@ type Pool implements HasRoleAssignments {
     @rename(attribute: "known_number_of_positions")
   numberOfPositions: Int @rename(attribute: "number_of_positions")
   exceedsLocationLimit: Boolean @rename(attribute: "exceeds_location_limit")
-  territoryAgreements: [LocalizedTerritoryAgreements!]
-    @rename(attribute: "territory_agreements")
+  landClaimAgreements: [LocalizedLandClaimAgreements!]
+    @rename(attribute: "land_claim_agreements")
   officePresence: [LocalizedOfficePresence!]
     @rename(attribute: "office_presence")
   locations: [Location!] @belongsToMany
@@ -3228,8 +3228,8 @@ input UpdateProcessCoreRequirementsInput @validator {
     @rename(attribute: "known_number_of_positions")
   numberOfPositions: Int @rename(attribute: "number_of_positions")
   exceedsLocationLimit: Boolean @rename(attribute: "exceeds_location_limit")
-  territoryAgreements: [TerritoryAgreements]
-    @rename(attribute: "territory_agreements")
+  landClaimAgreements: [LandClaimAgreements]
+    @rename(attribute: "land_claim_agreements")
   officePresence: [OfficePresence!] @rename(attribute: "office_presence")
   locations: LocationBelongsToManyWithPivot
 }

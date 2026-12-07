@@ -71,7 +71,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property ?int $employment_length_years
  * @property ?int $employment_length_months
  * @property ?int $number_of_positions
- * @property ?array $territory_agreements
+ * @property ?array $land_claim_agreements
  * @property ?string $process_intent
  * @property \Illuminate\Support\Carbon $created_at
  * @property ?\Illuminate\Support\Carbon $updated_at
@@ -118,7 +118,7 @@ class Pool extends Model
         'is_hidden' => 'boolean',
         'custom_area_of_selection' => LocalizedString::class,
         'office_presence' => 'array',
-        'territory_agreements' => 'array',
+        'land_claim_agreements' => 'array',
         'position_duration' => 'array',
         'indeterminate_staffing_type' => 'array',
         'specific_staffing_type' => 'array',
@@ -763,13 +763,13 @@ class Pool extends Model
             || filled($this->number_of_positions);
     }
 
-    protected function hasTerritoryAgreements(): bool
+    protected function hasLandClaimAgreements(): bool
     {
-        $hasTerritoryLocation = $this->locations->contains(
-            fn ($location) => in_array($location->province_territory, ProvinceOrTerritory::territoryAgreements())
+        $hadLandClaimAgreementLocation = $this->locations->contains(
+            fn ($location) => in_array($location->province_territory, ProvinceOrTerritory::landClaimAgreements())
         );
 
-        return ! $hasTerritoryLocation || filled($this->territory_agreements);
+        return ! $hasLandClaimAgreementLocation || filled($this->land_claim_agreements);
     }
 
     protected function hasRequiredMainOffice(): bool

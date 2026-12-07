@@ -29,8 +29,8 @@ class UpdateProcessCoreRequirementsInputValidator extends Validator
             ProcessIntent::ANTICIPATORY->name,
         ]);
 
-        $territoryAgreementsRequired = Location::whereIn('id', array_column($syncedLocations, 'id'))
-            ->whereIn('province_territory', ProvinceOrTerritory::territoryAgreements())
+        $landClaimAgreementsRequired = Location::whereIn('id', array_column($syncedLocations, 'id'))
+            ->whereIn('province_territory', ProvinceOrTerritory::landClaimAgreements())
             ->exists();
 
         return [
@@ -49,12 +49,12 @@ class UpdateProcessCoreRequirementsInputValidator extends Validator
                 'min:0',
             ],
             'exceedsLocationLimit' => ['nullable', 'boolean'],
-            'territoryAgreements' => [
+            'landClaimAgreements' => [
                 'nullable',
-                Rule::requiredIf($territoryAgreementsRequired),
+                Rule::requiredIf($landClaimAgreementsRequired),
                 'array',
             ],
-            'territoryAgreements.*' => [
+            'landClaimAgreements.*' => [
                 'distinct',
                 Rule::in(array_column(TerritoryAgreements::cases(), 'name')),
             ],
