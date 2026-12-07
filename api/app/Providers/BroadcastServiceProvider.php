@@ -15,7 +15,7 @@ class BroadcastServiceProvider extends ServiceProvider
     public function boot()
     {
         // The app authenticates with bearer tokens, not the session
-        Broadcast::routes(['middleware' => ['auth:api']]);
+        Broadcast::routes(['middleware' => ['auth:api', 'throttle:broadcasting']]);
 
         require base_path('routes/channels.php');
     }

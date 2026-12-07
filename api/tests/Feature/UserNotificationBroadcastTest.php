@@ -109,6 +109,22 @@ class UserNotificationBroadcastTest extends TestCase
             ->assertForbidden();
     }
 
+    public function testChannelAuthIsRateLimitedPerUser(): void
+    {
+        $this->useReverbBroadcaster();
+        config(['app.rate_limit' => 1]);
+        $channel = 'private-App.Models.User.'.$this->user->id;
+
+        $this->actingAs($this->user, 'api')->authorizeChannel($channel)->assertOk();
+        $this->actingAs($this->user, 'api')->authorizeChannel($channel)->assertTooManyRequests();
+
+        // another user has their own limit
+        $otherUser = User::factory()->create();
+        $this->actingAs($otherUser, 'api')
+            ->authorizeChannel('private-App.Models.User.'.$otherUser->id)
+            ->assertOk();
+    }
+
     public function testGuestCannotAuthorizeChannels(): void
     {
         $this->useReverbBroadcaster();

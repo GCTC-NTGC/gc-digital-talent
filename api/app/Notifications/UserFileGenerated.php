@@ -37,14 +37,4 @@ class UserFileGenerated extends Notification implements SubscriptionNotification
             'fileName' => $this->fileName,
         ];
     }
-
-    /**
-     * Get the array representation of the notification.
-     *
-     * @return array<string, mixed>
-     */
-    public function toSubscriptionArray(User $user): array
-    {
-        return $this->toArray($user);
-    }
 }
