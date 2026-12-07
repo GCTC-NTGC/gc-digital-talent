@@ -49,7 +49,8 @@ class GcNotifyApiRequest implements ShouldQueue
      * Create a new job instance.
      */
     public function __construct(
-        public GcNotifyEmailMessage $message
+        public GcNotifyEmailMessage $message,
+        public string $emailAddress,
     ) {}
 
     /**
@@ -59,12 +60,12 @@ class GcNotifyApiRequest implements ShouldQueue
     {
         Log::shareContext([
             'JobID' => $this->job->getJobId(),
-            'EmailAddress' => $this->message->emailAddress,
+            'EmailAddress' => $this->emailAddress,
             'TemplateID' => $this->message->templateId,
         ]);
 
         $response = Notify::sendEmail(
-            $this->message->emailAddress,
+            $this->emailAddress,
             $this->message->templateId,
             $this->message->messageVariables
         );
