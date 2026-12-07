@@ -148,22 +148,6 @@ class RedisManagedIdentityTest extends TestCase
         $this->assertSame('tls://redis-dev-talent.canadacentral.redis.azure.net:10000', $seed);
     }
 
-    /* Lighthouse only switches to the cluster connection on Azure; local docker Redis isn't clustered. */
-    public function testLighthouseUsesClusteredConnectionWithManagedIdentity(): void
-    {
-        $connection = fn () => (require config_path('lighthouse.php'))['subscriptions']['broadcasters']['echo']['connection'];
-
-        putenv('REDIS_CLIENT');
-        $this->assertSame('default', $connection());
-
-        putenv('REDIS_CLIENT='.ManagedIdentityPhpRedisConnector::CLIENT);
-        try {
-            $this->assertSame('clustered', $connection());
-        } finally {
-            putenv('REDIS_CLIENT');
-        }
-    }
-
     public function testReverbRejectsUrlWithoutTls(): void
     {
         $credentials = Mockery::mock(ManagedIdentityCredentials::class);

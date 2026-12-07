@@ -793,10 +793,6 @@ type Mutation {
   migrateMyAccount: Boolean!
 }
 
-type Subscription {
-  notificationReceived: UserNotification
-}
-
 "A date string with format `Y-m-d`, e.g. `2011-05-23`."
 scalar Date
 
@@ -3346,13 +3342,6 @@ input CreateCommunityDevelopmentProgramInput {
 input UpdateCommunityDevelopmentProgramInput {
   id: UUID!
   classifications: ClassificationBelongsToMany
-}
-
-type UserNotification {
-  id: String
-  type: NotificationType
-  userId: String
-  data: JSON
 }
 
 "Information about pagination using a fully featured paginator."

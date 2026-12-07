@@ -5,8 +5,10 @@ import { AnimatePresence, m, usePresence } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useIntl } from "react-intl";
 import type { UseQueryExecute } from "urql";
-import { useQuery, useSubscription } from "urql";
+import { useQuery } from "urql";
 
+import { useAuthorization } from "@gc-digital-talent/auth";
+import { usePrivateChannel } from "@gc-digital-talent/client";
 import { graphql, NotificationType } from "@gc-digital-talent/graphql";
 import { unpackMaybes, useIsSmallScreen } from "@gc-digital-talent/helpers";
 import { toast } from "@gc-digital-talent/toast";
@@ -165,20 +167,11 @@ const DialogPortalWithPresence = ({
   ) : null;
 };
 
+/** Payload of the backend's UserNotificationReceived broadcast */
 interface ReceivedNotification {
-  __typename?: "UserNotification";
-  id?: string | null;
-  type?: NotificationType | null;
+  id: string;
+  type: NotificationType;
 }
-
-const Notification_Subscription = graphql(/** GraphQL */ `
-  subscription Notification {
-    notificationReceived {
-      id
-      type
-    }
-  }
-`);
 
 // For the sake of the bell icon, we only care if the user has at least 1 unread notification
 // This is to query to minimal amount of data to display the badge
@@ -253,12 +246,13 @@ const NotificationDialog = ({
         },
       );
 
-  useSubscription(
-    { query: Notification_Subscription },
-    (prev, result): ReceivedNotification[] => {
-      const notification = result.notificationReceived;
-
-      if (!notification) return prev ?? [];
+  const { userAuthInfo } = useAuthorization();
+  usePrivateChannel<ReceivedNotification>(
+    userAuthInfo?.id ? `App.Models.User.${userAuthInfo.id}` : null,
+    "notification.received",
+    (notification) => {
+      // The nav renders this dialog more than once, so key toasts by notification to avoid duplicates
+      const toastOptions = { toastId: notification.id };
 
       switch (notification.type) {
         case NotificationType.UserFileGenerated:
@@ -269,6 +263,7 @@ const NotificationDialog = ({
               id: "8p8Xug",
               description: "Message displayed when file download is complete",
             }),
+            toastOptions,
           );
           break;
         case NotificationType.UserFileGenerationError:
@@ -278,6 +273,7 @@ const NotificationDialog = ({
               id: "5zL4bG",
               description: "Message displayed when file download is complete",
             }),
+            toastOptions,
           );
           break;
         default:
@@ -285,8 +281,6 @@ const NotificationDialog = ({
       }
 
       executeQuery({ requestPolicy: "network-only" });
-
-      return [...(prev ?? []), notification];
     },
   );
 

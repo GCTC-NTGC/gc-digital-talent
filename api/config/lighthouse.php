@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 use App\GraphQL\Handlers\LoggingErrorHandler;
-use App\Redis\ManagedIdentityPhpRedisConnector;
 use GraphQL\Error\DebugFlag;
 use GraphQL\Validator\Rules\DisableIntrospection;
 use GraphQL\Validator\Rules\QueryComplexity;
@@ -15,7 +14,6 @@ use Nuwave\Lighthouse\Schema\Directives\SanitizeDirective;
 use Nuwave\Lighthouse\Schema\Directives\SpreadDirective;
 use Nuwave\Lighthouse\Schema\Directives\TransformArgsDirective;
 use Nuwave\Lighthouse\Schema\Directives\TrimDirective;
-use Nuwave\Lighthouse\Subscriptions\SubscriptionRouter;
 use Nuwave\Lighthouse\Validation\ValidateDirective;
 
 return [
@@ -132,7 +130,6 @@ return [
         'models' => ['App', 'App\\Models'],
         'queries' => 'App\\GraphQL\\Queries',
         'mutations' => 'App\\GraphQL\\Mutations',
-        'subscriptions' => 'App\\GraphQL\\Subscriptions',
         'types' => 'App\\GraphQL\\Types',
         'interfaces' => 'App\\GraphQL\\Interfaces',
         'unions' => 'App\\GraphQL\\Unions',
@@ -329,83 +326,6 @@ return [
     */
 
     'shortcut_foreign_key_selection' => false,
-
-    /*
-    |--------------------------------------------------------------------------
-    | GraphQL Subscriptions
-    |--------------------------------------------------------------------------
-    |
-    | Here you can define GraphQL subscription broadcaster and storage drivers
-    | as well their required configuration options.
-    |
-    */
-
-    'subscriptions' => [
-        /*
-         * Determines if broadcasts should be queued by default.
-         */
-        'queue_broadcasts' => env('LIGHTHOUSE_QUEUE_BROADCASTS', true),
-
-        /*
-         * Determines the queue to use for broadcasting queue jobs.
-         */
-        'broadcasts_queue_name' => env('LIGHTHOUSE_BROADCASTS_QUEUE_NAME', null),
-
-        /*
-         * Default subscription storage.
-         *
-         * Any Laravel supported cache driver options are available here.
-         */
-        'storage' => env('LIGHTHOUSE_SUBSCRIPTION_STORAGE', 'file'),
-
-        /*
-         * Default subscription storage time to live in seconds.
-         *
-         * Indicates how long a subscription can be active before it's automatically removed from storage.
-         * Setting this to `null` means the subscriptions are stored forever. This may cause
-         * stale subscriptions to linger indefinitely in case cleanup fails for any reason.
-         *
-         * 7 days: the TTL isn't refreshed while a tab stays open, so a tab open longer than this
-         * stops getting subscription updates (e.g. toasts) until it's reloaded.
-         */
-        'storage_ttl' => env('LIGHTHOUSE_SUBSCRIPTION_STORAGE_TTL', 604800),
-
-        /*
-         * Default subscription broadcaster.
-         */
-        'broadcaster' => env('LIGHTHOUSE_BROADCASTER', 'reverb'),
-
-        /*
-         * Subscription broadcasting drivers with config options.
-         */
-        'broadcasters' => [
-            'log' => [
-                'driver' => 'log',
-            ],
-            'pusher' => [
-                'driver' => 'pusher',
-                'routes' => SubscriptionRouter::class.'@pusher',
-                'connection' => 'pusher',
-            ],
-            'echo' => [
-                'driver' => 'echo',
-                // Azure Managed Redis (managed identity login) uses the OSS clustering policy, so it needs the cluster-aware connection
-                'connection' => env('LIGHTHOUSE_SUBSCRIPTION_REDIS_CONNECTION', env('REDIS_CLIENT') === ManagedIdentityPhpRedisConnector::CLIENT ? 'clustered' : 'default'),
-                'routes' => SubscriptionRouter::class.'@echoRoutes',
-            ],
-            'reverb' => [
-                'driver' => 'pusher',
-                'connection' => 'reverb',
-                'routes' => SubscriptionRouter::class.'@reverb',
-            ],
-        ],
-
-        /*
-         * Should the subscriptions extension be excluded when the response has no subscription channel?
-         * This optimizes performance by sending less data, but clients must anticipate this appropriately.
-         */
-        'exclude_empty' => env('LIGHTHOUSE_SUBSCRIPTION_EXCLUDE_EMPTY', true),
-    ],
 
     /*
     |--------------------------------------------------------------------------

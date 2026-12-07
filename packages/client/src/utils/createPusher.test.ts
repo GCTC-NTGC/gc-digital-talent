@@ -1,22 +1,27 @@
-import { createRequest, makeOperation } from "@urql/core";
-import type { SubscriptionForwarder } from "@urql/core";
-import { makeFetchBody } from "@urql/core/internal";
-import { parse } from "graphql";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { Mock } from "vitest";
 
 import { ACCESS_TOKEN } from "@gc-digital-talent/auth";
 
-import createPusher, { createPusherClient } from "./createPusher";
+import { createChannelSubscriber, createPusherClient } from "./createPusher";
+
+interface MockChannel {
+  bind: Mock;
+  unbind: Mock;
+}
 
 interface MockPusher {
   capturedOptions: {
-    channelAuthorization: { headersProvider: () => Record<string, string> };
+    channelAuthorization: {
+      endpoint: string;
+      headersProvider: () => Record<string, string>;
+    };
   };
   connect: Mock;
   disconnect: Mock;
   subscribe: Mock;
   unsubscribe: Mock;
+  channels: Map<string, MockChannel>;
 }
 
 const pushers: MockPusher[] = [];
@@ -31,7 +36,15 @@ vi.mock("pusher-js", () => {
       this.capturedOptions = options;
       this.connect = vi.fn();
       this.disconnect = vi.fn();
-      this.subscribe = vi.fn(() => ({ bind: vi.fn(), unbind: vi.fn() }));
+      this.channels = new Map();
+      // Like pusher-js, subscribing twice returns the same channel
+      this.subscribe = vi.fn((name: string) => {
+        const existing = this.channels.get(name);
+        if (existing) return existing;
+        const channel = { bind: vi.fn(), unbind: vi.fn() };
+        this.channels.set(name, channel);
+        return channel;
+      });
       this.unsubscribe = vi.fn();
       pushers.push(this);
     }),
@@ -44,123 +57,111 @@ vi.mock("../constants", () => ({
   reverbAppKey: "gcdt",
 }));
 
-function currentAuthHeader(pusherInstance: {
-  capturedOptions: {
-    channelAuthorization: { headersProvider: () => Record<string, string> };
-  };
-}) {
-  return pusherInstance.capturedOptions.channelAuthorization.headersProvider()
-    .Authorization;
-}
-
-const request = createRequest(parse("subscription Test { ping }"), {});
-
-function startSubscription(
-  forwardSubscription: SubscriptionForwarder,
-  fetchMock: typeof fetch,
-) {
-  const operation = makeOperation("subscription", request, {
-    url: "http://localhost:8000/graphql",
-    requestPolicy: "network-only",
-    fetch: fetchMock,
-  });
-
-  return forwardSubscription(makeFetchBody(request), operation).subscribe({
-    next: vi.fn(),
-    error: vi.fn(),
-    complete: vi.fn(),
-  });
-}
-
-const neverResponds: typeof fetch = () =>
-  new Promise<Response>(() => undefined);
+const CHANNEL = "private-App.Models.User.abc";
+const EVENT = "notification.received";
 
 beforeEach(() => {
   localStorage.clear();
   pushers.length = 0;
 });
 
-describe("createPusher auth header freshness", () => {
+describe("createPusherClient", () => {
+  it("authorizes channels with Laravel's broadcasting endpoint", () => {
+    createPusherClient();
+
+    expect(pushers[0].capturedOptions.channelAuthorization.endpoint).toBe(
+      "http://localhost:8000/broadcasting/auth",
+    );
+  });
+
   it("uses the CURRENT localStorage access token, not the one captured at construction time", () => {
     localStorage.setItem(ACCESS_TOKEN, "token-A");
     createPusherClient();
 
-    expect(currentAuthHeader(pushers[0])).toBe("Bearer token-A");
+    const authHeader = () =>
+      pushers[0].capturedOptions.channelAuthorization.headersProvider()
+        .Authorization;
+
+    expect(authHeader()).toBe("Bearer token-A");
 
     // Simulate a token refresh completing after the Pusher client was constructed.
     localStorage.setItem(ACCESS_TOKEN, "token-B");
 
-    expect(currentAuthHeader(pushers[0])).toBe("Bearer token-B");
+    expect(authHeader()).toBe("Bearer token-B");
   });
 });
 
-describe("createPusher connection lifetime", () => {
+describe("createChannelSubscriber", () => {
   it("builds no Pusher client when nothing subscribes", () => {
-    createPusher();
+    createChannelSubscriber();
 
     expect(pushers).toHaveLength(0);
   });
 
-  it("connects once for the first subscription", () => {
-    const forwardSubscription = createPusher();
+  it("connects once and binds the handler to the event", () => {
+    const subscribe = createChannelSubscriber();
+    const handler = vi.fn();
 
-    startSubscription(forwardSubscription, neverResponds);
-    startSubscription(forwardSubscription, neverResponds);
+    subscribe(CHANNEL, EVENT, handler);
+    subscribe(CHANNEL, EVENT, vi.fn());
 
     expect(pushers).toHaveLength(1);
     expect(pushers[0].connect).toHaveBeenCalledTimes(1);
+    expect(pushers[0].channels.get(CHANNEL)?.bind).toHaveBeenCalledWith(
+      EVENT,
+      handler,
+    );
   });
 
-  it("disconnects when the last subscription ends", () => {
-    const forwardSubscription = createPusher();
-    const first = startSubscription(forwardSubscription, neverResponds);
-    const second = startSubscription(forwardSubscription, neverResponds);
+  it("keeps the channel while another listener still uses it", () => {
+    const subscribe = createChannelSubscriber();
+    const releaseFirst = subscribe(CHANNEL, EVENT, vi.fn());
+    const releaseSecond = subscribe(CHANNEL, EVENT, vi.fn());
 
-    first.unsubscribe();
+    releaseFirst();
 
+    expect(pushers[0].unsubscribe).not.toHaveBeenCalled();
     expect(pushers[0].disconnect).not.toHaveBeenCalled();
 
-    second.unsubscribe();
+    releaseSecond();
 
+    expect(pushers[0].unsubscribe).toHaveBeenCalledWith(CHANNEL);
     expect(pushers[0].disconnect).toHaveBeenCalledTimes(1);
   });
 
-  it("connects the same client again for a later subscription", () => {
-    const forwardSubscription = createPusher();
+  it("unbinds only the released handler", () => {
+    const subscribe = createChannelSubscriber();
+    const handler = vi.fn();
+    const release = subscribe(CHANNEL, EVENT, handler);
+    subscribe(CHANNEL, EVENT, vi.fn());
 
-    startSubscription(forwardSubscription, neverResponds).unsubscribe();
-    startSubscription(forwardSubscription, neverResponds);
+    release();
+
+    expect(pushers[0].channels.get(CHANNEL)?.unbind).toHaveBeenCalledWith(
+      EVENT,
+      handler,
+    );
+  });
+
+  it("ignores releasing the same listener twice", () => {
+    const subscribe = createChannelSubscriber();
+    const release = subscribe(CHANNEL, EVENT, vi.fn());
+    subscribe(CHANNEL, EVENT, vi.fn());
+
+    release();
+    release();
+
+    expect(pushers[0].unsubscribe).not.toHaveBeenCalled();
+    expect(pushers[0].disconnect).not.toHaveBeenCalled();
+  });
+
+  it("reconnects the same client for a later listener", () => {
+    const subscribe = createChannelSubscriber();
+
+    subscribe(CHANNEL, EVENT, vi.fn())();
+    subscribe(CHANNEL, EVENT, vi.fn());
 
     expect(pushers).toHaveLength(1);
     expect(pushers[0].connect).toHaveBeenCalledTimes(2);
-  });
-
-  it("subscribes to no channel when unsubscribed before the response arrives", async () => {
-    let sendResponse: (response: Response) => void = () => undefined;
-    const respondsLater: typeof fetch = () =>
-      new Promise<Response>((resolve) => {
-        sendResponse = resolve;
-      });
-
-    startSubscription(createPusher(), respondsLater).unsubscribe();
-    sendResponse(
-      Response.json({
-        data: null,
-        extensions: { lighthouse_subscriptions: { channel: "private-test" } },
-      }),
-    );
-    await new Promise((resolve) => setTimeout(resolve, 0));
-
-    expect(pushers[0].subscribe).not.toHaveBeenCalled();
-    expect(pushers[0].disconnect).toHaveBeenCalledTimes(1);
-  });
-
-  it("disconnects when the subscription request rejects", async () => {
-    const rejects: typeof fetch = () => Promise.reject(new Error("offline"));
-
-    startSubscription(createPusher(), rejects);
-    await new Promise((resolve) => setTimeout(resolve, 0));
-
-    expect(pushers[0].disconnect).toHaveBeenCalledTimes(1);
   });
 });
