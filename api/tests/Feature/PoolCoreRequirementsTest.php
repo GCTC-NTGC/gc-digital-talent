@@ -309,7 +309,7 @@ class PoolCoreRequirementsTest extends TestCase
                     ],
                 ],
             ],
-            'location in Yukon with a territory agreement' => [
+            'location in Yukon with a land claim agreement' => [
                 fn () => [
                     'landClaimAgreements' => [LandClaimAgreements::YUKON->name],
                     'locations' => [
