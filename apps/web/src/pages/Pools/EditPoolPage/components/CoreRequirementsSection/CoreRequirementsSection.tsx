@@ -2,7 +2,7 @@ import InboxStackIcon from "@heroicons/react/24/outline/InboxStackIcon";
 import isEmpty from "lodash/isEmpty";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { useIntl } from "react-intl";
-import { useQuery } from "urql";
+import { useMutation, useQuery } from "urql";
 
 import { useFeatureFlags } from "@gc-digital-talent/env";
 import { Input, RadioGroup, Select, Submit } from "@gc-digital-talent/forms";
@@ -17,6 +17,7 @@ import {
   narrowEnumType,
   errorMessages,
 } from "@gc-digital-talent/i18n";
+import { toast } from "@gc-digital-talent/toast";
 import { Button, ToggleSection } from "@gc-digital-talent/ui";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
@@ -24,7 +25,9 @@ import useToggleSectionInfo from "~/hooks/useToggleSectionInfo";
 import processMessages from "~/messages/processMessages";
 import {
   hasAllEmptyFields,
+  hasAllEmptyFieldsDeprecated,
   hasEmptyRequiredFields,
+  hasEmptyRequiredFieldsDeprecated,
 } from "~/validators/process/coreRequirements";
 
 import type { SectionProps } from "../../types";
@@ -36,6 +39,7 @@ import type { FormValues, CoreRequirementsSubmitData } from "./utils";
 import {
   LocationOption,
   dataToFormValuesDeprecated,
+  formValuesToProcessCoreRequirements,
   formValuesToSubmitData,
 } from "./utils";
 
@@ -149,6 +153,17 @@ const CoreRequirementOptions_Query = graphql(/* GraphQL */ `
   }
 `);
 
+const UpdateProcessCoreRequirements_Mutation = graphql(/* GraphQL */ `
+  mutation UpdateProcessCoreRequirements(
+    $id: UUID!
+    $pool: UpdateProcessCoreRequirementsInput!
+  ) {
+    updateProcessCoreRequirements(id: $id, pool: $pool) {
+      id
+    }
+  }
+`);
+
 type CoreRequirementsSectionProps = SectionProps<
   CoreRequirementsSubmitData,
   FragmentType<typeof EditPoolCoreRequirements_Fragment>
@@ -163,9 +178,16 @@ const CoreRequirementsSection = ({
   const { jobPosterPolicyCompliance } = useFeatureFlags();
   const [{ data }] = useQuery({ query: CoreRequirementOptions_Query });
   const pool = getFragment(EditPoolCoreRequirements_Fragment, poolQuery);
-  const isNull = hasAllEmptyFields(pool);
-  const emptyRequired = hasEmptyRequiredFields(pool);
+  const isNull = jobPosterPolicyCompliance
+    ? hasAllEmptyFields(pool)
+    : hasAllEmptyFieldsDeprecated(pool);
+  const emptyRequired = jobPosterPolicyCompliance
+    ? hasEmptyRequiredFields(pool)
+    : hasEmptyRequiredFieldsDeprecated(pool);
   const { isSubmitting } = useEditPoolContext();
+  const [{ fetching: updating }, executeUpdateMutation] = useMutation(
+    UpdateProcessCoreRequirements_Mutation,
+  );
   const { isEditing, setIsEditing, icon } = useToggleSectionInfo({
     isNull,
     emptyRequired,
@@ -205,8 +227,42 @@ const CoreRequirementsSection = ({
   const watchSpecificLocationEn = watch("specificLocationEn");
   const watchSpecificLocationFr = watch("specificLocationFr");
 
+  const updateCoreRequirements = async (formValues: FormValues) => {
+    return executeUpdateMutation({
+      id: pool.id,
+      pool: formValuesToProcessCoreRequirements(formValues),
+    }).then((result) => {
+      if (result.data?.updateProcessCoreRequirements) {
+        toast.success(
+          intl.formatMessage({
+            defaultMessage: "Process updated successfully!",
+            id: "/ZlzNi",
+            description: "Message displayed to user after pool is updated",
+          }),
+        );
+
+        return;
+      }
+
+      toast.error(
+        intl.formatMessage({
+          defaultMessage: "Error: process update failed",
+          id: "xnlBSd",
+          description:
+            "Message displayed to user after pool fails to get updated.",
+        }),
+      );
+
+      throw new Error("Failed to update core requirements");
+    });
+  };
+
   const handleSave = async (formValues: FormValues) => {
-    return onSave(formValuesToSubmitData(formValues))
+    const save = jobPosterPolicyCompliance
+      ? updateCoreRequirements(formValues)
+      : onSave(formValuesToSubmitData(formValues));
+
+    return save
       .then(() => {
         methods.reset(formValues, {
           keepDirty: false,
@@ -429,7 +485,7 @@ const CoreRequirementsSection = ({
                     })}
                     color="secondary"
                     mode="solid"
-                    isSubmitting={isSubmitting}
+                    isSubmitting={isSubmitting || updating}
                   />
                 )}
                 <ToggleSection.Close>
