@@ -520,16 +520,16 @@ export const DashboardPage = ({
                     as="h3"
                     title={intl.formatMessage({
                       defaultMessage:
-                        "Public Service Commission Diversity Questionnaire",
-                      id: "RAaMg/",
+                        "Public Service Commission (PSC) Diversity Questionnaire",
+                      id: "FsiL8t",
                       description:
                         "Link for the 'Public Service Commission Diversity Questionnaire' card",
                     })}
                     href={pscQuestionnaireUrl}
                     description={intl.formatMessage({
                       defaultMessage:
-                        "Your information helps us understand applicant representation and identify barriers in the hiring process. Participation is voluntary and confidential.",
-                      id: "ckJv2h",
+                        "Help the PSC understand who applies to federal public service jobs and whether that reflects Canada’s diversity.",
+                      id: "4fuB22",
                       description:
                         "the 'Public Service Commission Diversity Questionnaire' tool description",
                     })}
