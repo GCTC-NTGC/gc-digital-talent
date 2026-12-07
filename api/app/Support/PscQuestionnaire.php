@@ -6,8 +6,8 @@ use App\Exceptions\ApiDomainNotFoundException;
 use App\Exceptions\ApiTokenNotFoundException;
 use App\Exceptions\ExternalServiceException;
 use Illuminate\Http\Client\Response;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -45,7 +45,6 @@ class PscQuestionnaire
      * Generate URL
      *
      * Generate a user-specific URL for the PSC Questionnaire.
-     *
      */
     public static function generateUrl(string $locale): ?string
     {
@@ -61,12 +60,12 @@ class PscQuestionnaire
                 'return_url' => config('oauth.post_login_redirect'),
             ];
             $sessionResponse = Http::withToken(self::getApiToken())->post(self::getApiEndpoint().'/api/admin/launch-sessions', $body);
-            return $sessionResponse->json("state");
+
+            return $sessionResponse->json('state');
         }
 
         // we don't recognize an error so don't add a message
         Log::error('Error when trying to create a url: '.$response->body());
         throw new ExternalServiceException();
     }
-
 }

@@ -14,8 +14,9 @@ class PscQuestionnaireController extends Controller
         try {
             $locale = App::getLocale();
             $state = PscQuestionnaire::generateUrl($locale);
-             return response([
-                'url' => PscQuestionnaire::getApiEndpoint()."/?state=$state&mode=apply&lang=$locale"
+
+            return response([
+                'url' => PscQuestionnaire::getApiEndpoint()."/?state=$state&mode=apply&lang=$locale",
             ], 200);
         } catch (ExternalServiceException $error) {
             return response()->json([
