@@ -30,6 +30,7 @@ import {
 import type { SectionProps } from "../../types";
 import ActionWrapper from "../ActionWrapper";
 import { useEditPoolContext } from "../EditPoolContext";
+import ConditionalCoreRequirements from "./ConditionalCoreRequirements";
 import Display from "./Display";
 import type { FormValues, CoreRequirementsSubmitData } from "./utils";
 import {
@@ -121,16 +122,8 @@ const EditPoolCoreRequirements_Fragment = graphql(/* GraphQL */ `
 
 const CoreRequirementOptions_Query = graphql(/* GraphQL */ `
   query CoreRequirementOptions {
-    knownNumberOfPositions: localizedEnumOptions(
-      enumName: "NumberOfPositions"
-    ) {
-      ... on LocalizedNumberOfPositions {
-        value
-        label {
-          localized
-        }
-      }
-    }
+    ...ConditionalCoreRequirementsOptions
+
     languages: localizedEnumOptions(enumName: "PoolLanguage") {
       ... on LocalizedPoolLanguage {
         value
@@ -139,24 +132,8 @@ const CoreRequirementOptions_Query = graphql(/* GraphQL */ `
         }
       }
     }
-    officePresences: localizedEnumOptions(enumName: "OfficePresence") {
-      ... on LocalizedOfficePresence {
-        value
-        label {
-          localized
-        }
-      }
-    }
     processIntents: localizedEnumOptions(enumName: "ProcessIntent") {
       ... on LocalizedProcessIntent {
-        value
-        label {
-          localized
-        }
-      }
-    }
-    provinceTerritories: localizedEnumOptions(enumName: "ProvinceOrTerritory") {
-      ... on LocalizedProvinceOrTerritory {
         value
         label {
           localized
@@ -287,6 +264,7 @@ const CoreRequirementsSection = ({
                         label: processIntent.label?.localized ?? notAvailable,
                       }))}
                     />
+                    <ConditionalCoreRequirements query={data} />
                   </>
                 ) : (
                   <>

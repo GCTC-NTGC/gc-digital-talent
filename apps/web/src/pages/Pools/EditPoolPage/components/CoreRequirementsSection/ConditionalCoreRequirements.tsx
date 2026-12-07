@@ -1,0 +1,189 @@
+import { useFormContext } from "react-hook-form";
+import { useIntl } from "react-intl";
+
+import {
+  Checklist,
+  Field,
+  Input,
+  RadioGroup,
+  SwitchInput,
+} from "@gc-digital-talent/forms";
+import {
+  getFragment,
+  graphql,
+  NumberOfPositions,
+  ProcessIntent,
+  type FragmentType,
+} from "@gc-digital-talent/graphql";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
+import {
+  commonMessages,
+  ENUM_SORT_ORDER,
+  errorMessages,
+  narrowEnumType,
+  sortLocalizedEnumOptions,
+} from "@gc-digital-talent/i18n";
+
+import processMessages from "~/messages/processMessages";
+
+import ProvinceOrTerritoryInput from "./ProvinceOrTerritoryInput";
+import { officePresenceDescriptions, type FormValues } from "./utils";
+
+const ConditionalCoreRequirementsOptions_Fragment = graphql(/* GraphQL */ `
+  fragment ConditionalCoreRequirementsOptions on Query {
+    ...ProvinceOrTerritoryInput
+
+    knownNumberOfPositions: localizedEnumOptions(
+      enumName: "NumberOfPositions"
+    ) {
+      ... on LocalizedNumberOfPositions {
+        value
+        label {
+          localized
+        }
+      }
+    }
+    officePresences: localizedEnumOptions(enumName: "OfficePresence") {
+      ... on LocalizedOfficePresence {
+        value
+        label {
+          localized
+        }
+      }
+    }
+  }
+`);
+
+interface ConditionalCoreRequirementsProps {
+  query?: FragmentType<typeof ConditionalCoreRequirementsOptions_Fragment>;
+}
+
+const ConditionalCoreRequirements = ({
+  query,
+}: ConditionalCoreRequirementsProps) => {
+  const intl = useIntl();
+  const options = getFragment(
+    ConditionalCoreRequirementsOptions_Fragment,
+    query,
+  );
+  const { watch } = useFormContext<FormValues>();
+  const intent = watch("processIntent");
+
+  if (intent === ProcessIntent.PoolCandidates) {
+    return null;
+  }
+
+  const knownNumber = watch("knownNumberOfPositions");
+  const numberOfPositionsIsKnown =
+    intent === ProcessIntent.SpecificPositions ||
+    (intent === ProcessIntent.Anticipatory &&
+      knownNumber === NumberOfPositions.Specified);
+
+  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
+
+  return (
+    <>
+      {intent === ProcessIntent.Anticipatory && (
+        <RadioGroup
+          idPrefix="knownNumberOfPositions"
+          name="knownNumberOfPositions"
+          id="knownNumberOfPositions"
+          legend={intl.formatMessage(processMessages.knownNumberOfPositions)}
+          rules={{
+            required: intl.formatMessage(errorMessages.required),
+          }}
+          items={sortLocalizedEnumOptions(
+            ENUM_SORT_ORDER.KNOWN_NUMBER_OF_POSITIONS,
+            narrowEnumType(
+              unpackMaybes(options?.knownNumberOfPositions),
+              "NumberOfPositions",
+            ),
+          ).map((knownOrUnknown) => ({
+            value: knownOrUnknown.value,
+            label: knownOrUnknown.label?.localized ?? notAvailable,
+          }))}
+        />
+      )}
+
+      {numberOfPositionsIsKnown && (
+        <Input
+          id="numberOfPositions"
+          name="numberOfPositions"
+          type="number"
+          label={intl.formatMessage(processMessages.numberOfPositions)}
+          rules={{
+            required: intl.formatMessage(errorMessages.required),
+          }}
+        />
+      )}
+
+      <Field.Fieldset>
+        <Field.Legend>
+          {intl.formatMessage(processMessages.mainOffice)}
+        </Field.Legend>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <ProvinceOrTerritoryInput
+            query={options}
+            id="mainOffice.provinceOrTerritory"
+            name="mainOffice.provinceOrTerritory"
+          />
+          <Input
+            id="numberOfPositions"
+            name="numberOfPositions"
+            type="number"
+            label={intl.formatMessage(processMessages.numberOfPositions)}
+            rules={{
+              required: intl.formatMessage(errorMessages.required),
+            }}
+          />
+        </div>
+      </Field.Fieldset>
+
+      <Field.BoundingBox>
+        <SwitchInput
+          id="exceedsLocationLimit"
+          name="exceedsLocationLimit"
+          aria-describedby="exceedsLocationLimitDesc"
+          label={intl.formatMessage(processMessages.exceedsLocationLimit)}
+        />
+      </Field.BoundingBox>
+      <Field.Descriptions
+        ids={{ context: "exceedsLocationLimitDesc", error: "" }}
+        context={intl.formatMessage({
+          defaultMessage:
+            "Various locations: For processes hiring for specific positions and listing various locations, this indicates that there are multiple opportunities in different locations across Canada.",
+          id: "R0Kqpr",
+          description:
+            "Description for field indicating a process exceeds the location limit",
+        })}
+      />
+
+      <Checklist
+        idPrefix="officePresence"
+        id="officePresence"
+        name="officePresence"
+        legend={intl.formatMessage(processMessages.officePresence)}
+        rules={{
+          required: intl.formatMessage(errorMessages.required),
+        }}
+        items={sortLocalizedEnumOptions(
+          ENUM_SORT_ORDER.OFFICE_PRESENCE,
+          narrowEnumType(
+            unpackMaybes(options?.officePresences),
+            "OfficePresence",
+          ),
+        ).map((officePresence) => ({
+          value: officePresence.value,
+          label: officePresence.label?.localized ?? notAvailable,
+          contentBelow: officePresenceDescriptions[officePresence.value]
+            ? intl.formatMessage(
+                officePresenceDescriptions[officePresence.value],
+              )
+            : null,
+        }))}
+      />
+    </>
+  );
+};
+
+export default ConditionalCoreRequirements;
