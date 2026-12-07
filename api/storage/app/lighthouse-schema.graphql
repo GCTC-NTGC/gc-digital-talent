@@ -263,6 +263,11 @@ type LocalizedIndigenousCommunity implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
+type LocalizedLandClaimAgreements implements LocalizedEnumOption {
+  value: LandClaimAgreements!
+  label: LocalizedString!
+}
+
 type LocalizedLanguage implements LocalizedEnumOption {
   value: Language!
   label: LocalizedString!
@@ -515,11 +520,6 @@ type LocalizedTalentRequestTrackedUserStatus implements LocalizedEnumOption {
 
 type LocalizedTargetRole implements LocalizedEnumOption {
   value: TargetRole!
-  label: LocalizedString!
-}
-
-type LocalizedTerritoryAgreements implements LocalizedEnumOption {
-  value: TerritoryAgreements!
   label: LocalizedString!
 }
 
@@ -1267,7 +1267,7 @@ type Pool implements HasRoleAssignments {
   knownNumberOfPositions: LocalizedNumberOfPositions
   numberOfPositions: Int
   exceedsLocationLimit: Boolean
-  territoryAgreements: [LocalizedTerritoryAgreements!]
+  landClaimAgreements: [LocalizedLandClaimAgreements!]
   officePresence: [LocalizedOfficePresence!]
   locations: [Location!]
   mainOffice: [Location!]
@@ -3214,7 +3214,7 @@ input UpdateProcessCoreRequirementsInput {
   knownNumberOfPositions: NumberOfPositions
   numberOfPositions: Int
   exceedsLocationLimit: Boolean
-  territoryAgreements: [TerritoryAgreements]
+  landClaimAgreements: [LandClaimAgreements]
   officePresence: [OfficePresence!]
   locations: LocationBelongsToManyWithPivot
 }
@@ -4684,6 +4684,11 @@ enum JobPosterArchiveType {
   CLOSED
 }
 
+enum LandClaimAgreements {
+  NUNAVUT
+  YUKON
+}
+
 enum Language {
   EN
   FR
@@ -5085,11 +5090,6 @@ enum TargetRole {
 
 enum TbsSecurityLoggingEventId {
   EMAIL_SENT
-}
-
-enum TerritoryAgreements {
-  NUNAVUT
-  YUKON
 }
 
 enum TimeFrame {
