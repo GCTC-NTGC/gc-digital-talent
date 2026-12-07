@@ -22,11 +22,14 @@ class LocationTest extends TestCase
     use UsesProtectedGraphqlEndpoint;
 
     protected string $query = <<<'GRAPHQL'
-        query Locations($whereGeneralSearch: String) {
-            locations(whereGeneralSearch: $whereGeneralSearch) {
-                id
-                name { en fr }
-                provinceTerritory { value }
+        query Locations($excludeIds: [UUID!], $whereGeneralSearch: String) {
+            locations(excludeIds: $excludeIds, whereGeneralSearch: $whereGeneralSearch) {
+                data {
+                    id
+                    name { en fr }
+                    provinceTerritory { value }
+                }
+                paginatorInfo { total }
             }
         }
         GRAPHQL;
@@ -63,17 +66,21 @@ class LocationTest extends TestCase
         ]);
     }
 
-    private function searchLocations(?string $searchTerm): TestResponse
+    private function searchLocations(?string $searchTerm, ?array $excludeIds = null): TestResponse
     {
         return $this->actingAs($this->user, 'api')
-            ->graphQL($this->query, ['whereGeneralSearch' => $searchTerm]);
+            ->graphQL($this->query, [
+                'excludeIds' => $excludeIds,
+                'whereGeneralSearch' => $searchTerm,
+            ]);
     }
 
     public function testReturnsEveryLocationWithoutASearchTerm(): void
     {
         $this->searchLocations(null)
             ->assertGraphQLErrorFree()
-            ->assertJsonCount(3, 'data.locations');
+            ->assertJsonCount(3, 'data.locations.data')
+            ->assertJsonFragment(['total' => 3]);
     }
 
     public function testReturnsTheFieldsOfAMatchedLocation(): void
@@ -83,11 +90,14 @@ class LocationTest extends TestCase
             ->assertExactJson([
                 'data' => [
                     'locations' => [
-                        [
-                            'id' => $this->halifax->id,
-                            'name' => ['en' => 'Halifax (en)', 'fr' => 'Halifax (fr)'],
-                            'provinceTerritory' => ['value' => ProvinceOrTerritory::NOVA_SCOTIA->name],
+                        'data' => [
+                            [
+                                'id' => $this->halifax->id,
+                                'name' => ['en' => 'Halifax (en)', 'fr' => 'Halifax (fr)'],
+                                'provinceTerritory' => ['value' => ProvinceOrTerritory::NOVA_SCOTIA->name],
+                            ],
                         ],
+                        'paginatorInfo' => ['total' => 1],
                     ],
                 ],
             ]);
@@ -98,7 +108,7 @@ class LocationTest extends TestCase
     {
         $this->searchLocations($searchTerm)
             ->assertGraphQLErrorFree()
-            ->assertJsonCount(1, 'data.locations')
+            ->assertJsonCount(1, 'data.locations.data')
             ->assertJsonFragment([
                 'name' => ['en' => $expectedCity.' (en)', 'fr' => $expectedCity.' (fr)'],
             ]);
@@ -120,7 +130,8 @@ class LocationTest extends TestCase
     {
         $this->searchLocations('Saskatchewan')
             ->assertGraphQLErrorFree()
-            ->assertJsonCount(0, 'data.locations');
+            ->assertJsonCount(0, 'data.locations.data')
+            ->assertJsonFragment(['total' => 0]);
     }
 
     public function testSearchOmitsASoftDeletedLocation(): void
@@ -129,7 +140,22 @@ class LocationTest extends TestCase
 
         $this->searchLocations('Nova Scotia')
             ->assertGraphQLErrorFree()
-            ->assertJsonCount(1, 'data.locations')
+            ->assertJsonCount(1, 'data.locations.data')
             ->assertJsonFragment(['id' => $this->halifax->id]);
+    }
+
+    public function testSearchOmitsAnExcludedLocation(): void
+    {
+        $this->searchLocations(null, [$this->halifax->id, $this->ottawa->id])
+            ->assertGraphQLErrorFree()
+            ->assertJsonCount(1, 'data.locations.data')
+            ->assertJsonFragment(['id' => $this->montreal->id]);
+    }
+
+    public function testAnEmptyExcludeIdsListOmitsNoLocation(): void
+    {
+        $this->searchLocations(null, [])
+            ->assertGraphQLErrorFree()
+            ->assertJsonCount(3, 'data.locations.data');
     }
 }
