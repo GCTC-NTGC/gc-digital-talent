@@ -556,6 +556,7 @@ type Query {
   departments(whereArchived: Boolean = false): [Department]!
   developmentProgram(id: UUID!): DevelopmentProgram
   developmentPrograms: [DevelopmentProgram]!
+  locations(whereGeneralSearch: String): [Location!]
   jobPosterTemplate(id: UUID!): JobPosterTemplate
   jobPosterTemplates: [JobPosterTemplate!]
   talentRequest(id: UUID!): TalentRequest
