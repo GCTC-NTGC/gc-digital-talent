@@ -7,28 +7,58 @@ import {
   Card,
   CardSeparator,
   Heading,
+  Notice,
   type HeadingProps,
 } from "@gc-digital-talent/ui";
+import {
+  getFragment,
+  graphql,
+  type FragmentType,
+} from "@gc-digital-talent/graphql";
+
+import experienceMessages from "~/messages/experienceMessages";
+import {
+  isAwardExperience,
+  isCommunityExperience,
+  isEducationExperience,
+  isPersonalExperience,
+  isWorkExperience,
+} from "~/utils/experienceUtils";
 
 import ExperienceListSortSelector, {
   type SortValue,
 } from "../ExperienceListCard/ExperienceListSortSelector";
 import { SECTION_KEY } from "./types";
 import { TypeAccordion } from "./TypeAccordion";
+import GroupedExperiencePreviewList from "../ExperienceListCard/GroupedExperiencePreviewList";
+
+export const ExperienceAccordionDisplay_Fragment = graphql(/* GraphQL */ `
+  fragment ExperienceAccordionDisplay on Experience {
+    ...ExperienceTypeAccordion
+    ...GroupedExperiencePreviewList
+  }
+`);
 
 interface ExperienceAccordionDisplayProps {
   headingProps: HeadingProps;
   heading: string;
   description: string;
+  experiencesQuery: FragmentType<typeof ExperienceAccordionDisplay_Fragment>[];
 }
 
 const ExperienceAccordionDisplay = ({
   headingProps,
   heading,
   description,
+  experiencesQuery,
 }: ExperienceAccordionDisplayProps) => {
   const intl = useIntl();
   const [sortBy, setSortBy] = useState<SortValue>("type");
+
+  const experiences = getFragment(
+    ExperienceAccordionDisplay_Fragment,
+    experiencesQuery,
+  );
 
   const [openSections, setOpenSections] = useState<string[]>([]);
   const hasOpenSections = openSections.length > 0;
@@ -67,28 +97,64 @@ const ExperienceAccordionDisplay = ({
       </div>
       <p>{description}</p>
       <ExperienceListSortSelector sortBy={sortBy} setSortBy={setSortBy} />
-      {sortBy === "type" ? (
-        // display accordions
-        <Accordion.Root
-          type="multiple"
-          mode="simple"
-          size="md"
-          value={openSections}
-          onValueChange={setOpenSections}
-          className="-m-6 mt-6"
-        >
-          <TypeAccordion sectionKey={SECTION_KEY.WORK} />
-          <TypeAccordion sectionKey={SECTION_KEY.EDUCATION} />
-          <TypeAccordion sectionKey={SECTION_KEY.COMMUNITY} />
-          <TypeAccordion sectionKey={SECTION_KEY.PERSONAL} />
-          <TypeAccordion sectionKey={SECTION_KEY.AWARD} />
-        </Accordion.Root>
+      {experiences.length > 0 ? (
+        sortBy === "type" ? (
+          <Accordion.Root
+            type="multiple"
+            mode="simple"
+            size="md"
+            value={openSections}
+            onValueChange={setOpenSections}
+            className="-m-6 mt-6"
+          >
+            <TypeAccordion
+              sectionKey={SECTION_KEY.WORK}
+              title={intl.formatMessage(experienceMessages.work)}
+              experiencesQuery={experiences.filter(isWorkExperience)}
+            />
+            <TypeAccordion
+              sectionKey={SECTION_KEY.EDUCATION}
+              title={intl.formatMessage(experienceMessages.education)}
+              experiencesQuery={experiences.filter(isEducationExperience)}
+            />
+            <TypeAccordion
+              sectionKey={SECTION_KEY.COMMUNITY}
+              title={intl.formatMessage(experienceMessages.community)}
+              experiencesQuery={experiences.filter(isCommunityExperience)}
+            />
+            <TypeAccordion
+              sectionKey={SECTION_KEY.PERSONAL}
+              title={intl.formatMessage(experienceMessages.personal)}
+              experiencesQuery={experiences.filter(isPersonalExperience)}
+            />
+            <TypeAccordion
+              sectionKey={SECTION_KEY.AWARD}
+              title={intl.formatMessage(experienceMessages.award)}
+              experiencesQuery={experiences.filter(isAwardExperience)}
+            />
+          </Accordion.Root>
+        ) : (
+          <>
+            <CardSeparator space="sm" />
+            <GroupedExperiencePreviewList
+              experiencesQuery={experiences}
+              showEdit={false}
+            />
+          </>
+        )
       ) : (
-        // display timeline
-        <>
-          <CardSeparator space="sm" />
-          timeline stuff
-        </>
+        <Notice.Root>
+          <Notice.Content>
+            <p className="text-center">
+              {intl.formatMessage({
+                defaultMessage: "The user has not added any experiences.",
+                id: "3q3mNy",
+                description:
+                  "Notice text when the viewed user has no experiences",
+              })}
+            </p>
+          </Notice.Content>
+        </Notice.Root>
       )}
     </Card>
   );

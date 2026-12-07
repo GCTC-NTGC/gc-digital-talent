@@ -1,13 +1,40 @@
-import { useIntl } from "react-intl";
+import { Accordion, wrapParens } from "@gc-digital-talent/ui";
+import {
+  getFragment,
+  graphql,
+  type FragmentType,
+} from "@gc-digital-talent/graphql";
 
-import { Accordion } from "@gc-digital-talent/ui";
+import type { ExperienceType } from "~/types/experience";
+
+import GroupedExperiencePreviewList from "../ExperienceListCard/GroupedExperiencePreviewList";
+
+export const ExperienceTypeAccordion_Fragment = graphql(/* GraphQL */ `
+  fragment ExperienceTypeAccordion on Experience {
+    ...GroupedExperiencePreviewList
+  }
+`);
 
 interface TypeAccordionProps {
-  sectionKey: string;
+  sectionKey: ExperienceType;
+  title: string;
+  experiencesQuery: FragmentType<typeof ExperienceTypeAccordion_Fragment>[];
 }
 
-export const TypeAccordion = ({ sectionKey }: TypeAccordionProps) => {
-  const intl = useIntl();
+export const TypeAccordion = ({
+  sectionKey,
+  title,
+  experiencesQuery,
+}: TypeAccordionProps) => {
+  const experiences = getFragment(
+    ExperienceTypeAccordion_Fragment,
+    experiencesQuery,
+  );
+
+  if (experiences.length <= 0) {
+    return null;
+  }
+
   return (
     <Accordion.Item
       value={sectionKey}
@@ -16,15 +43,17 @@ export const TypeAccordion = ({ sectionKey }: TypeAccordionProps) => {
       <div className="py-3">
         <Accordion.Trigger as="h3">
           <span className="font-normal">
-            {intl.formatMessage({
-              defaultMessage: "Basic profile information",
-              id: "kAB20A",
-              description: "Title for basic profile information section",
-            })}
+            {title}
+            <span className="ml-1">{wrapParens(experiences.length)}</span>
           </span>
         </Accordion.Trigger>
       </div>
-      <Accordion.Content>Contents of awardion</Accordion.Content>
+      <Accordion.Content>
+        <GroupedExperiencePreviewList
+          experiencesQuery={experiences}
+          showEdit={false}
+        />
+      </Accordion.Content>
     </Accordion.Item>
   );
 };
