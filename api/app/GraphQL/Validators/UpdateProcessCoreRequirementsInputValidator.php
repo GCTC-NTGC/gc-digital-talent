@@ -65,7 +65,7 @@ class UpdateProcessCoreRequirementsInputValidator extends Validator
                 Rule::in(array_column(LandClaimAgreements::cases(), 'name')),
             ],
             'officePresence' => [
-                'required',
+                'nullable',
                 'array',
             ],
             'officePresence.*' => [
