@@ -577,7 +577,6 @@ type Query {
   trainingOpportunity(id: UUID!): TrainingOpportunity
   localizedEnumOptions(enumName: String!): [LocalizedEnumOption!]
   canMigrateMyAccount: Boolean!
-  emailNotificationSubscriptions(userId: UUID!, signature: String!): EmailNotificationSubscriptions
   usersPaginated(
     where: UserFilterInput
     orderBy: [QueryUsersPaginatedOrderByOrderByClause!]
@@ -810,7 +809,7 @@ type Mutation {
   deleteNotification(id: UUID!): Notification
   markAllNotificationsAsRead: [Notification]
   updateEnabledNotifications(enabledEmailNotifications: [NotificationFamily], enabledInAppNotifications: [NotificationFamily], enabledWorkEmailNotifications: [NotificationFamily]): User
-  unsubscribeFromEmailNotifications(userId: UUID!, signature: String!, emailFamilies: [NotificationFamily!]! = [], workEmailFamilies: [NotificationFamily!]! = []): EmailNotificationSubscriptions
+  unsubscribeFromEmailNotifications(userId: UUID!, signature: String!, families: [NotificationFamily!]!): Boolean
   createJobAlert(jobAlert: CreateJobAlertInput!): JobAlert
   updateJobAlert(id: UUID!, jobAlert: UpdateJobAlertInput!): JobAlert
   deleteJobAlert(id: UUID!): JobAlert
@@ -2254,13 +2253,6 @@ type EmployeeProfile {
   careerObjectiveCSuiteRoleTitle: LocalizedCSuiteRoleTitle
   communityInterests(id: UUID): [CommunityInterest!]
   userPublicProfile: UserPublicProfile
-}
-
-type EmailNotificationSubscriptions {
-  email: Email
-  enabledEmailNotifications: [NotificationFamily!]!
-  workEmail: Email
-  enabledWorkEmailNotifications: [NotificationFamily!]!
 }
 
 interface Notification {

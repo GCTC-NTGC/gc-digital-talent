@@ -15,7 +15,7 @@ class GenerateUnsubscribeLink extends Command
      * @var string
      */
     protected $signature = 'notifications:unsubscribe-link
-                            {user : The id or email address of the user}
+                            {user : The id, email address, or work email address of the user}
     ';
 
     /**
@@ -34,7 +34,9 @@ class GenerateUnsubscribeLink extends Command
 
         $user = Str::isUuid($identifier)
             ? User::find($identifier)
-            : User::where('email', $identifier)->first();
+            : User::where('email', $identifier)
+                ->orWhere('work_email', $identifier)
+                ->first();
 
         if (! $user) {
             $this->error("User not found: $identifier");

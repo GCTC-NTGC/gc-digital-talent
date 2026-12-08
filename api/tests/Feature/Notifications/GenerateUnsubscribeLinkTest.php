@@ -46,6 +46,15 @@ class GenerateUnsubscribeLinkTest extends TestCase
             ->assertExitCode(Command::SUCCESS);
     }
 
+    public function testPrintsLinkForUserFoundByWorkEmail(): void
+    {
+        $user = User::factory()->create(['work_email' => 'unsubscribe-me@gc.ca', 'preferred_lang' => 'en']);
+
+        $this->artisan('notifications:unsubscribe-link', ['user' => 'unsubscribe-me@gc.ca'])
+            ->expectsOutput($this->expectedLink($user, 'en'))
+            ->assertExitCode(Command::SUCCESS);
+    }
+
     public function testUsesPreferredLanguage(): void
     {
         $user = User::factory()->create(['preferred_lang' => 'fr']);
