@@ -2424,6 +2424,13 @@ type Location {
   provinceTerritory: LocalizedProvinceOrTerritory
 }
 
+type PoolLocation {
+  id: UUID!
+  name: LocalizedString
+  provinceTerritory: LocalizedProvinceOrTerritory
+  isMainOffice: Boolean
+}
+
 type Pool implements HasRoleAssignments {
   id: ID!
   community: Community
@@ -2486,7 +2493,7 @@ type Pool implements HasRoleAssignments {
   exceedsLocationLimit: Boolean
   landClaimAgreements: [LocalizedLandClaimAgreements!]
   officePresence: [LocalizedOfficePresence!]
-  locations: [Location!]
+  locations: [PoolLocation!]
   mainOffice: Location
   archives(type: JobPosterArchiveType): [JobPosterArchive!]
   applicantsCount: Int
