@@ -23,12 +23,12 @@ import useRoutes from "~/hooks/useRoutes";
 
 const UnsubscribeFromEmailNotifications_Mutation = graphql(/* GraphQL */ `
   mutation UnsubscribeFromEmailNotifications(
-    $userId: UUID!
+    $email: Email!
     $signature: String!
     $families: [NotificationFamily!]!
   ) {
     unsubscribeFromEmailNotifications(
-      userId: $userId
+      email: $email
       signature: $signature
       families: $families
     )
@@ -51,9 +51,9 @@ export const Component = () => {
   const intl = useIntl();
   const paths = useRoutes();
   const [searchParams] = useSearchParams();
-  const userId = searchParams.get("user") ?? "";
+  const email = searchParams.get("email") ?? "";
   const signature = searchParams.get("signature") ?? "";
-  const hasParams = !!userId && !!signature;
+  const hasParams = !!email && !!signature;
 
   const [{ error: mutationError }, executeMutation] = useMutation(
     UnsubscribeFromEmailNotifications_Mutation,
@@ -134,7 +134,7 @@ export const Component = () => {
   ];
 
   const handleSubmit: SubmitHandler<FormValues> = async ({ families }) => {
-    const result = await executeMutation({ userId, signature, families });
+    const result = await executeMutation({ email, signature, families });
     if (result.data?.unsubscribeFromEmailNotifications) {
       setUnsubscribed(true);
     }
@@ -194,6 +194,17 @@ export const Component = () => {
     return (
       <FormProvider {...methods}>
         <form onSubmit={methods.handleSubmit(handleSubmit)}>
+          <p className="mb-6">
+            {intl.formatMessage(
+              {
+                defaultMessage: "Email address: <strong>{email}</strong>",
+                id: "zq/iFV",
+                description:
+                  "Shows the email address that the unsubscribe form applies to",
+              },
+              { email },
+            )}
+          </p>
           <Checklist
             idPrefix="families"
             name="families"

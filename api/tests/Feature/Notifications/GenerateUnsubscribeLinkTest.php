@@ -20,59 +20,53 @@ class GenerateUnsubscribeLinkTest extends TestCase
         $this->seed(RolePermissionSeeder::class);
     }
 
-    private function expectedLink(User $user, string $locale): string
+    private function expectedLink(string $email, string $locale): string
     {
         return config('app.url').'/'.$locale.'/notifications/unsubscribe?'.http_build_query([
-            'user' => $user->id,
-            'signature' => UnsubscribeSignature::sign($user->id),
+            'email' => $email,
+            'signature' => UnsubscribeSignature::sign($email),
         ]);
     }
 
-    public function testPrintsLinkForUserFoundById(): void
+    public function testPrintsLinkForContactEmail(): void
     {
-        $user = User::factory()->create(['preferred_lang' => 'en']);
+        User::factory()->create(['email' => 'unsubscribe-me@example.org', 'preferred_lang' => 'en']);
 
-        $this->artisan('notifications:unsubscribe-link', ['user' => $user->id])
-            ->expectsOutput($this->expectedLink($user, 'en'))
+        $this->artisan('notifications:unsubscribe-link', ['email' => 'unsubscribe-me@example.org'])
+            ->expectsOutput($this->expectedLink('unsubscribe-me@example.org', 'en'))
             ->assertExitCode(Command::SUCCESS);
     }
 
-    public function testPrintsLinkForUserFoundByEmail(): void
+    public function testPrintsLinkForWorkEmail(): void
     {
-        $user = User::factory()->create(['email' => 'unsubscribe-me@example.org', 'preferred_lang' => 'en']);
+        User::factory()->create(['work_email' => 'unsubscribe-me@gc.ca', 'preferred_lang' => 'en']);
 
-        $this->artisan('notifications:unsubscribe-link', ['user' => 'unsubscribe-me@example.org'])
-            ->expectsOutput($this->expectedLink($user, 'en'))
+        $this->artisan('notifications:unsubscribe-link', ['email' => 'unsubscribe-me@gc.ca'])
+            ->expectsOutput($this->expectedLink('unsubscribe-me@gc.ca', 'en'))
             ->assertExitCode(Command::SUCCESS);
     }
 
-    public function testPrintsLinkForUserFoundByWorkEmail(): void
+    public function testNormalizesEmailInLink(): void
     {
-        $user = User::factory()->create(['work_email' => 'unsubscribe-me@gc.ca', 'preferred_lang' => 'en']);
+        User::factory()->create(['email' => 'Unsubscribe-Me@Example.org', 'preferred_lang' => 'en']);
 
-        $this->artisan('notifications:unsubscribe-link', ['user' => 'unsubscribe-me@gc.ca'])
-            ->expectsOutput($this->expectedLink($user, 'en'))
+        $this->artisan('notifications:unsubscribe-link', ['email' => ' UNSUBSCRIBE-ME@example.org '])
+            ->expectsOutput($this->expectedLink('unsubscribe-me@example.org', 'en'))
             ->assertExitCode(Command::SUCCESS);
     }
 
     public function testUsesPreferredLanguage(): void
     {
-        $user = User::factory()->create(['preferred_lang' => 'fr']);
+        User::factory()->create(['email' => 'unsubscribe-me@example.org', 'preferred_lang' => 'fr']);
 
-        $this->artisan('notifications:unsubscribe-link', ['user' => $user->id])
-            ->expectsOutput($this->expectedLink($user, 'fr'))
+        $this->artisan('notifications:unsubscribe-link', ['email' => 'unsubscribe-me@example.org'])
+            ->expectsOutput($this->expectedLink('unsubscribe-me@example.org', 'fr'))
             ->assertExitCode(Command::SUCCESS);
-    }
-
-    public function testFailsForUnknownUserId(): void
-    {
-        $this->artisan('notifications:unsubscribe-link', ['user' => '9f1c2b3a-0000-4000-8000-000000000099'])
-            ->assertExitCode(Command::FAILURE);
     }
 
     public function testFailsForUnknownEmail(): void
     {
-        $this->artisan('notifications:unsubscribe-link', ['user' => 'nobody@example.org'])
+        $this->artisan('notifications:unsubscribe-link', ['email' => 'nobody@example.org'])
             ->assertExitCode(Command::FAILURE);
     }
 }

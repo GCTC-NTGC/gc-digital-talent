@@ -425,9 +425,9 @@ export const apiMessages: Record<string, MessageDescriptor> = defineMessages({
   [ErrorCode.UnsubscribeLinkInvalid]: {
     defaultMessage:
       "This unsubscribe link isn't valid. Sign in to change your notification settings.",
-    id: "kXC9Gq",
+    id: "cNfKlz",
     description:
-      "Error message when an unsubscribe link has a bad signature or the user doesn't exist",
+      "Error message when an unsubscribe link has a bad signature or no user has its email address",
   },
   RATE_LIMIT: {
     defaultMessage: "Too many requests, please wait a minute and try again.",

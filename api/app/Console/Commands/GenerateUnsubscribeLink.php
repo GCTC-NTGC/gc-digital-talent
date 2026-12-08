@@ -5,7 +5,6 @@ namespace App\Console\Commands;
 use App\Models\User;
 use App\Support\UnsubscribeSignature;
 use Illuminate\Console\Command;
-use Illuminate\Support\Str;
 
 class GenerateUnsubscribeLink extends Command
 {
@@ -15,7 +14,7 @@ class GenerateUnsubscribeLink extends Command
      * @var string
      */
     protected $signature = 'notifications:unsubscribe-link
-                            {user : The id, email address, or work email address of the user}
+                            {email : The contact or work email address to unsubscribe}
     ';
 
     /**
@@ -23,30 +22,29 @@ class GenerateUnsubscribeLink extends Command
      *
      * @var string
      */
-    protected $description = 'Generate a link that lets a user choose email notifications to unsubscribe from without signing in';
+    protected $description = 'Generate a link that lets the owner of an email address choose email notifications to unsubscribe from without signing in';
 
     /**
      * Execute the console command.
      */
     public function handle(): int
     {
-        $identifier = (string) $this->argument('user');
+        $email = UnsubscribeSignature::normalize((string) $this->argument('email'));
 
-        $user = Str::isUuid($identifier)
-            ? User::find($identifier)
-            : User::where('email', $identifier)
-                ->orWhere('work_email', $identifier)
-                ->first();
+        // Only needed for the link's language, and to refuse addresses that no one has.
+        $user = User::whereRaw('lower(email) = ?', [$email])
+            ->orWhereRaw('lower(work_email) = ?', [$email])
+            ->first();
 
         if (! $user) {
-            $this->error("User not found: $identifier");
+            $this->error("No user has the email address: $email");
 
             return Command::FAILURE;
         }
 
         $query = http_build_query([
-            'user' => $user->id,
-            'signature' => UnsubscribeSignature::sign($user->id),
+            'email' => $email,
+            'signature' => UnsubscribeSignature::sign($email),
         ]);
 
         $this->line(config('app.url').'/'.$user->preferredLocale().'/notifications/unsubscribe?'.$query);

@@ -22,12 +22,12 @@ class UnsubscribeFromEmailNotificationsTest extends TestCase
 
     protected string $mutation = /** @lang GraphQL */ '
         mutation UnsubscribeFromEmailNotifications(
-            $userId: UUID!
+            $email: Email!
             $signature: String!
             $families: [NotificationFamily!]!
         ) {
             unsubscribeFromEmailNotifications(
-                userId: $userId
+                email: $email
                 signature: $signature
                 families: $families
             )
@@ -64,39 +64,82 @@ class UnsubscribeFromEmailNotificationsTest extends TestCase
         ])->save();
     }
 
-    private function signedArgs(array $extra = []): array
+    private function signedArgs(string $email, array $extra = []): array
     {
         return [
-            'userId' => $this->user->id,
-            'signature' => UnsubscribeSignature::sign($this->user->id),
+            'email' => $email,
+            'signature' => UnsubscribeSignature::sign($email),
             ...$extra,
         ];
     }
 
     private function invalidSignatureCases(): array
     {
-        $signature = UnsubscribeSignature::sign($this->user->id);
-        $missingUserId = '9f1c2b3a-0000-4000-8000-000000000099';
+        $signature = UnsubscribeSignature::sign($this->user->email);
 
         return [
             'tampered signature' => [
-                'userId' => $this->user->id,
+                'email' => $this->user->email,
                 'signature' => substr($signature, 0, -1).($signature[-1] === 'a' ? 'b' : 'a'),
             ],
-            'signature for another user' => [
-                'userId' => $this->user->id,
-                'signature' => UnsubscribeSignature::sign(User::factory()->create()->id),
+            'signature for another email' => [
+                'email' => $this->user->email,
+                'signature' => UnsubscribeSignature::sign('someone-else@example.org'),
             ],
-            'missing user' => [
-                'userId' => $missingUserId,
-                'signature' => UnsubscribeSignature::sign($missingUserId),
+            'signature for the same user\'s work email' => [
+                'email' => $this->user->email,
+                'signature' => UnsubscribeSignature::sign($this->user->work_email),
+            ],
+            'email no user has' => [
+                'email' => 'nobody@example.org',
+                'signature' => UnsubscribeSignature::sign('nobody@example.org'),
             ],
         ];
     }
 
-    public function testMutationUnsubscribesBothEmailsFromChosenFamiliesOnly(): void
+    public function testContactEmailLinkUnsubscribesOnlyContactEmail(): void
     {
-        $this->graphQL($this->mutation, $this->signedArgs([
+        $this->graphQL($this->mutation, $this->signedArgs($this->user->email, [
+            'families' => [NotificationFamily::JOB_ALERT->name],
+        ]))->assertExactJson(['data' => ['unsubscribeFromEmailNotifications' => true]]);
+
+        $user = $this->user->fresh();
+        $this->assertSame([NotificationFamily::APPLICATION_UPDATE->name], $user->enabled_email_notifications);
+        $this->assertSame(
+            [NotificationFamily::SYSTEM_MESSAGE->name, NotificationFamily::JOB_ALERT->name],
+            $user->enabled_work_email_notifications
+        );
+    }
+
+    public function testWorkEmailLinkUnsubscribesOnlyWorkEmail(): void
+    {
+        $this->graphQL($this->mutation, $this->signedArgs($this->user->work_email, [
+            'families' => [NotificationFamily::JOB_ALERT->name],
+        ]))->assertExactJson(['data' => ['unsubscribeFromEmailNotifications' => true]]);
+
+        $user = $this->user->fresh();
+        $this->assertSame([NotificationFamily::SYSTEM_MESSAGE->name], $user->enabled_work_email_notifications);
+        $this->assertSame(
+            [NotificationFamily::APPLICATION_UPDATE->name, NotificationFamily::JOB_ALERT->name],
+            $user->enabled_email_notifications
+        );
+    }
+
+    public function testEmailMatchesIgnoringCase(): void
+    {
+        $this->graphQL($this->mutation, $this->signedArgs('Unsubscribe-Test@Example.ORG', [
+            'families' => [NotificationFamily::JOB_ALERT->name],
+        ]))->assertExactJson(['data' => ['unsubscribeFromEmailNotifications' => true]]);
+
+        $this->assertSame([NotificationFamily::APPLICATION_UPDATE->name], $this->user->fresh()->enabled_email_notifications);
+    }
+
+    public function testSharedContactAndWorkEmailUnsubscribesBoth(): void
+    {
+        // Different case on each column, so each one must match ignoring case.
+        $this->user->forceFill(['work_email' => 'Unsubscribe-Test@Example.org'])->save();
+
+        $this->graphQL($this->mutation, $this->signedArgs($this->user->email, [
             'families' => [NotificationFamily::JOB_ALERT->name],
         ]))->assertExactJson(['data' => ['unsubscribeFromEmailNotifications' => true]]);
 
@@ -107,7 +150,7 @@ class UnsubscribeFromEmailNotificationsTest extends TestCase
 
     public function testMutationUnsubscribesFromAllChosenFamilies(): void
     {
-        $this->graphQL($this->mutation, $this->signedArgs([
+        $this->graphQL($this->mutation, $this->signedArgs($this->user->work_email, [
             'families' => [
                 NotificationFamily::SYSTEM_MESSAGE->name,
                 NotificationFamily::APPLICATION_UPDATE->name,
@@ -115,25 +158,12 @@ class UnsubscribeFromEmailNotificationsTest extends TestCase
             ],
         ]));
 
-        $user = $this->user->fresh();
-        $this->assertSame([], $user->enabled_email_notifications);
-        $this->assertSame([], $user->enabled_work_email_notifications);
-    }
-
-    public function testMutationUnsubscribesWorkEmailFromSystemMessages(): void
-    {
-        $this->graphQL($this->mutation, $this->signedArgs([
-            'families' => [NotificationFamily::SYSTEM_MESSAGE->name],
-        ]));
-
-        $user = $this->user->fresh();
-        $this->assertSame([NotificationFamily::JOB_ALERT->name], $user->enabled_work_email_notifications);
-        $this->assertCount(2, $user->enabled_email_notifications);
+        $this->assertSame([], $this->user->fresh()->enabled_work_email_notifications);
     }
 
     public function testMutationLeavesInAppNotificationsUnchanged(): void
     {
-        $this->graphQL($this->mutation, $this->signedArgs([
+        $this->graphQL($this->mutation, $this->signedArgs($this->user->email, [
             'families' => [NotificationFamily::APPLICATION_UPDATE->name, NotificationFamily::JOB_ALERT->name],
         ]));
 
@@ -149,9 +179,11 @@ class UnsubscribeFromEmailNotificationsTest extends TestCase
         $this->user->enabled_work_email_notifications = [NotificationFamily::APPLICATION_UPDATE->name];
         $this->user->save();
 
-        $this->graphQL($this->mutation, $this->signedArgs([
-            'families' => [NotificationFamily::JOB_ALERT->name, NotificationFamily::SYSTEM_MESSAGE->name],
-        ]));
+        foreach ([$this->user->email, $this->user->work_email] as $email) {
+            $this->graphQL($this->mutation, $this->signedArgs($email, [
+                'families' => [NotificationFamily::JOB_ALERT->name, NotificationFamily::SYSTEM_MESSAGE->name],
+            ]));
+        }
 
         $user = $this->user->fresh();
         $this->assertSame([NotificationFamily::APPLICATION_UPDATE->name], $user->enabled_email_notifications);
@@ -175,7 +207,7 @@ class UnsubscribeFromEmailNotificationsTest extends TestCase
 
     public function testMutationRejectsDeletedUser(): void
     {
-        $args = $this->signedArgs(['families' => [NotificationFamily::JOB_ALERT->name]]);
+        $args = $this->signedArgs($this->user->email, ['families' => [NotificationFamily::JOB_ALERT->name]]);
         $this->user->delete();
 
         $this->graphQL($this->mutation, $args)
