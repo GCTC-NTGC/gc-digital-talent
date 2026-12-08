@@ -7,6 +7,7 @@ use App\Console\Commands\AuthPing;
 use App\Console\Commands\PruneUserGeneratedFiles;
 use App\Console\Commands\ResumeReferrals;
 use App\Console\Commands\SendNotificationsApplicationDeadlineApproaching;
+use App\Console\Commands\SendNotificationsJobFilterAlerts;
 use App\Console\Commands\SendNotificationsPoolPublished;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
@@ -41,6 +42,13 @@ class Kernel extends ConsoleKernel
             ->dailyAt('22:00')
             ->onOneServer()
             ->appendOutputTo(storage_path('logs/send-notifications-application-deadline-approaching.log'));
+
+        // send out 'new pool' emails overnight
+        $schedule->command(SendNotificationsJobFilterAlerts::class)
+            ->timezone('America/Vancouver')
+            ->dailyAt('1:00') // 01:00 Vancouver PCT timezone or UTC-7
+            ->onOneServer()
+            ->appendOutputTo(storage_path('logs/send-notifications-job-filter-alerts.log'));
 
         // send out 'new pool' emails overnight
         $schedule->command(SendNotificationsPoolPublished::class)
