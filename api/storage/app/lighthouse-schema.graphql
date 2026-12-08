@@ -263,6 +263,11 @@ type LocalizedIndigenousCommunity implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
+type LocalizedLandClaimAgreements implements LocalizedEnumOption {
+  value: LandClaimAgreements!
+  label: LocalizedString!
+}
+
 type LocalizedLanguage implements LocalizedEnumOption {
   value: Language!
   label: LocalizedString!
@@ -518,11 +523,6 @@ type LocalizedTargetRole implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
-type LocalizedTerritoryAgreements implements LocalizedEnumOption {
-  value: TerritoryAgreements!
-  label: LocalizedString!
-}
-
 type LocalizedTimeFrame implements LocalizedEnumOption {
   value: TimeFrame!
   label: LocalizedString!
@@ -773,6 +773,8 @@ type Mutation {
   createPool(communityId: ID, pool: CreatePoolInput!): Pool
   duplicatePool(id: ID!, pool: DuplicatePoolInput!): Pool
   updatePool(id: ID!, pool: UpdatePoolInput!): Pool
+  updateProcessAreaOfSelection(id: UUID!, pool: UpdateProcessAreaOfSelectionInput!): Pool
+  updateProcessCoreRequirements(id: UUID!, pool: UpdateProcessCoreRequirementsInput!): Pool
   updatePublishedPool(id: ID!, pool: UpdatePublishedPoolInput!): Pool
   togglePoolUserBookmark(poolId: UUID!): Pool
   createPoolSkill(poolSkill: CreatePoolSkillInput!): PoolSkill
@@ -1199,6 +1201,12 @@ interface HasRoleAssignments {
   teamIdForRoleAssignment: ID
 }
 
+type Location {
+  id: UUID!
+  name: LocalizedString
+  provinceTerritory: LocalizedProvinceOrTerritory
+}
+
 type Pool implements HasRoleAssignments {
   id: ID!
   community: Community
@@ -1243,6 +1251,26 @@ type Pool implements HasRoleAssignments {
   areaOfSelection: LocalizedPoolAreaOfSelection
   selectionLimitations: [LocalizedPoolSelectionLimitation!]
   contactEmail: String
+  additionalInformation: LocalizedString
+  selectionScope: LocalizedSelectionScope
+  areaOfSelectionScope: LocalizedAreaOfSelectionScope
+  areaOfSelectionExclusionReason: LocalizedAreaOfSelectionExclusionReason
+  areaOfSelectionCriteria: LocalizedAreaOfSelectionCriteria
+  includesSlidingArea: Boolean
+  customAreaOfSelection: LocalizedString
+  positionDuration: [LocalizedPositionDuration!]
+  indeterminateType: [LocalizedIndeterminateType!]
+  specificStaffingType: [LocalizedSpecificStaffingType!]
+  employmentLengthYears: Int
+  employmentLengthMonths: Int
+  processIntent: LocalizedProcessIntent
+  knownNumberOfPositions: LocalizedNumberOfPositions
+  numberOfPositions: Int
+  exceedsLocationLimit: Boolean
+  landClaimAgreements: [LocalizedLandClaimAgreements!]
+  officePresence: [LocalizedOfficePresence!]
+  locations: [Location!]
+  mainOffice: [Location!]
   archives(type: JobPosterArchiveType): [JobPosterArchive!]
   applicantsCount: Int
   isHidden: Boolean
@@ -3154,6 +3182,7 @@ input UpdatePoolInput {
   specialNote: LocalizedStringInput
   whatToExpectAdmission: LocalizedStringInput
   aboutUs: LocalizedStringInput
+  additionalInformation: LocalizedStringInput
   language: PoolLanguage
   securityClearance: SecurityStatus
   location: LocalizedStringInput
@@ -3164,6 +3193,39 @@ input UpdatePoolInput {
   selectionLimitations: [PoolSelectionLimitation!]
   contactEmail: String
   isHidden: Boolean
+}
+
+input UpdateProcessAreaOfSelectionInput {
+  selectionScope: SelectionScope
+  areaOfSelectionScope: AreaOfSelectionScope
+  areaOfSelectionExclusionReason: AreaOfSelectionExclusionReason
+  areaOfSelectionCriteria: AreaOfSelectionCriteria
+  includesSlidingArea: Boolean
+  customAreaOfSelection: LocalizedStringInput
+  positionDuration: [PositionDuration!]
+  indeterminateType: [IndeterminateType!]
+  specificStaffingType: [SpecificStaffingType!]
+  employmentLengthYears: Int
+  employmentLengthMonths: Int
+}
+
+input UpdateProcessCoreRequirementsInput {
+  processIntent: ProcessIntent
+  knownNumberOfPositions: NumberOfPositions
+  numberOfPositions: Int
+  exceedsLocationLimit: Boolean
+  landClaimAgreements: [LandClaimAgreements]
+  officePresence: [OfficePresence!]
+  locations: LocationBelongsToManyWithPivot
+}
+
+input LocationBelongsToManyWithPivot {
+  sync: [ConnectLocationWithPivot!]
+}
+
+input ConnectLocationWithPivot {
+  id: UUID!
+  isMainOffice: Boolean
 }
 
 input UpdatePublishedPoolInput {
@@ -4401,6 +4463,8 @@ enum ErrorCode {
   UNARCHIVE_POOL_INVALID_STATUS
   ARCHIVE_POOL_INVALID_STATUS
   INVALID_COMMUNITY_DEPARTMENT_COMBO
+  MAIN_OFFICE_REQUIRED
+  MULTIPLE_MAIN_OFFICES
   INVALID_STATUS_DISQUALIFICATION
   INVALID_STATUS_PLACING
   INVALID_STATUS_QUALIFICATION
@@ -4618,6 +4682,11 @@ enum IndigenousCommunity {
 enum JobPosterArchiveType {
   PUBLISHED
   CLOSED
+}
+
+enum LandClaimAgreements {
+  NUNAVUT
+  YUKON
 }
 
 enum Language {
@@ -5021,11 +5090,6 @@ enum TargetRole {
 
 enum TbsSecurityLoggingEventId {
   EMAIL_SENT
-}
-
-enum TerritoryAgreements {
-  NUNAVUT
-  YUKON
 }
 
 enum TimeFrame {

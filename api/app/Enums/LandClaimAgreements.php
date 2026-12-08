@@ -4,7 +4,7 @@ namespace App\Enums;
 
 use App\Traits\HasLocalization;
 
-enum TerritoryAgreements
+enum LandClaimAgreements
 {
     use HasLocalization;
 
@@ -13,6 +13,6 @@ enum TerritoryAgreements
 
     public static function getLangFilename(): string
     {
-        return 'territory_agreements';
+        return 'land_claim_agreements';
     }
 }
