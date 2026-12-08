@@ -254,6 +254,11 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
         localized
       }
     }
+    knownNumberOfPositions {
+      label {
+        localized
+      }
+    }
     numberOfPositions
     officePresence {
       label {
@@ -769,7 +774,11 @@ export const PoolPoster = ({
                               "Label for the number of positions for a hiring process",
                           }) + intl.formatMessage(commonMessages.dividingColon)
                         }
-                        value={pool.numberOfPositions ?? notAvailable}
+                        value={
+                          pool.numberOfPositions ??
+                          pool.knownNumberOfPositions?.label.localized ??
+                          notAvailable
+                        }
                       />
                     )}
 
@@ -782,6 +791,7 @@ export const PoolPoster = ({
                             "Label for the locations of a hiring process",
                         }) + intl.formatMessage(commonMessages.dividingColon)
                       }
+                      className="xs:items-start"
                       value={
                         locations.length > 0
                           ? locations.join(". ")
