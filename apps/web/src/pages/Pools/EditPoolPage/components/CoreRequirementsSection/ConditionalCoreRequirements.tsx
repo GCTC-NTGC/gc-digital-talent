@@ -23,7 +23,7 @@ import {
   narrowEnumType,
   sortLocalizedEnumOptions,
 } from "@gc-digital-talent/i18n";
-import { Notice, Ul } from "@gc-digital-talent/ui";
+import { Notice } from "@gc-digital-talent/ui";
 
 import processMessages from "~/messages/processMessages";
 
@@ -31,7 +31,6 @@ import LocationInput from "./LocationInput";
 import {
   hasConditionalRequirements,
   isNumberOfPositionsKnown,
-  landClaimAgreementNotices,
   officePresenceDescriptions,
   type FormValues,
 } from "./utils";
@@ -80,21 +79,14 @@ const ConditionalCoreRequirements = ({
     query,
   );
   const { watch, resetField } = useFormContext<FormValues>();
-  const [
-    intent,
-    knownNumber,
-    mainOfficeId,
-    locationIds,
-    exceedsLocationLimit,
-    landClaimAgreements,
-  ] = watch([
-    "processIntent",
-    "knownNumberOfPositions",
-    "mainOffice",
-    "locations",
-    "exceedsLocationLimit",
-    "landClaimAgreements",
-  ]);
+  const [intent, knownNumber, mainOfficeId, locationIds, exceedsLocationLimit] =
+    watch([
+      "processIntent",
+      "knownNumberOfPositions",
+      "mainOffice",
+      "locations",
+      "exceedsLocationLimit",
+    ]);
 
   const selectedLocationIds = [
     ...(mainOfficeId ? [mainOfficeId] : []),
@@ -257,7 +249,7 @@ const ConditionalCoreRequirements = ({
         )}
       </Field.Fieldset>
 
-      {exceedsLocationLimit ? (
+      {exceedsLocationLimit && (
         <Checklist
           idPrefix="landClaimAgreements"
           id="landClaimAgreements"
@@ -276,22 +268,6 @@ const ConditionalCoreRequirements = ({
             label: landClaimAgreement.label?.localized ?? notAvailable,
           }))}
         />
-      ) : (
-        !!landClaimAgreements?.length && (
-          <Notice.Root small>
-            <Notice.Content>
-              <Ul>
-                {landClaimAgreements.map((landClaimAgreement) => (
-                  <li key={landClaimAgreement}>
-                    {intl.formatMessage(
-                      landClaimAgreementNotices[landClaimAgreement],
-                    )}
-                  </li>
-                ))}
-              </Ul>
-            </Notice.Content>
-          </Notice.Root>
-        )
       )}
 
       <Checklist
