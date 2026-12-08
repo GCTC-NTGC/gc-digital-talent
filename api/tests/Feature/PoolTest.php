@@ -1608,6 +1608,36 @@ class PoolTest extends TestCase
         $this->assertNull($duplicated->closing_reason);
     }
 
+    public function testDuplicateClosedEarlyPool()
+    {
+        $department = Department::factory()->create();
+
+        $original = Pool::factory()->closed()->create([
+            'closing_reason' => 'Closed early',
+        ]);
+
+        $response = $this->actingAs($this->communityRecruiter, 'api')
+            ->graphQL(
+                /** @lang GraphQL */
+                '
+                mutation Duplicate($id: ID!, $pool: DuplicatePoolInput!) {
+                    duplicatePool(id: $id, pool: $pool) {
+                        id
+                    }
+                }',
+                [
+                    'id' => $original->id,
+                    'pool' => ['department' => ['connect' => $department->id]],
+                ]
+            );
+
+        $duplicated = Pool::find($response->json('data.duplicatePool.id'));
+
+        $this->assertNull($duplicated->closing_reason);
+        $this->assertFalse($duplicated->was_closed_early);
+        $this->assertEquals(PoolStatus::DRAFT->name, $duplicated->status);
+    }
+
     public function testWasClosedEarlyAccessor()
     {
         $publishedWithReason = Pool::factory()->published()->create([
