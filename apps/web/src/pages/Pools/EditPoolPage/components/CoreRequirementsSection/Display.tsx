@@ -14,9 +14,9 @@ import { Ul } from "@gc-digital-talent/ui";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
 import processMessages from "~/messages/processMessages";
+import { getLocationName } from "~/utils/poolUtils";
 
 import type { DisplayProps } from "../../types";
-import { getLocationName } from "./LocationInput";
 import { hasConditionalRequirements, isNumberOfPositionsKnown } from "./utils";
 
 const grid = tv({
