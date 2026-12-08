@@ -3,7 +3,10 @@ import type { Mock } from "vitest";
 
 import { ACCESS_TOKEN } from "@gc-digital-talent/auth";
 
-import { createChannelSubscriber, createPusherClient } from "./createPusher";
+import {
+  createChannelSubscriber,
+  createPusherClient,
+} from "./subscribeToChannel";
 
 interface MockChannel {
   bind: Mock;

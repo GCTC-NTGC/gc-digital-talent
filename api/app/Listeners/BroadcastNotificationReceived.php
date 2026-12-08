@@ -36,7 +36,7 @@ class BroadcastNotificationReceived
         }
 
         UserNotificationReceived::dispatch(
-            $notifiable->id,
+            $notifiable->receivesBroadcastNotificationsOn(),
             $notification->id,
             class_basename($notification),
         );

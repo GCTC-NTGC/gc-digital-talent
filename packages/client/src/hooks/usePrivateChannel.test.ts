@@ -1,11 +1,11 @@
 import { renderHook } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-import subscribeToChannel from "../utils/createPusher";
+import { subscribeToChannel } from "../utils/subscribeToChannel";
 import usePrivateChannel from "./usePrivateChannel";
 
-vi.mock("../utils/createPusher", () => ({
-  default: vi.fn(),
+vi.mock("../utils/subscribeToChannel", () => ({
+  subscribeToChannel: vi.fn(),
 }));
 
 const subscribe = vi.mocked(subscribeToChannel);

@@ -82,6 +82,4 @@ export const createChannelSubscriber = (
   };
 };
 
-const subscribeToChannel = createChannelSubscriber();
-
-export default subscribeToChannel;
+export const subscribeToChannel = createChannelSubscriber();

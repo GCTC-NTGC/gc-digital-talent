@@ -1,11 +1,14 @@
 import { useEffect, useRef } from "react";
 
-import subscribeToChannel from "../utils/createPusher";
+import { subscribeToChannel } from "../utils/subscribeToChannel";
+
+/** A user's private channel, matching `User::receivesBroadcastNotificationsOn` in the API */
+export const userChannel = (userId: string) => `App.Models.User.${userId}`;
 
 /**
  * Listen for an event on a private broadcast channel.
  *
- * @param channel Channel name without the `private-` prefix (e.g. `App.Models.User.<id>`), or null to not listen
+ * @param channel Channel name without the `private-` prefix (e.g. from `userChannel`), or null to not listen
  * @param eventName Name the backend broadcasts as (`broadcastAs`)
  * @param handler Called with the event payload
  */

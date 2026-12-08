@@ -8,7 +8,7 @@ import type { UseQueryExecute } from "urql";
 import { useQuery } from "urql";
 
 import { useAuthorization } from "@gc-digital-talent/auth";
-import { usePrivateChannel } from "@gc-digital-talent/client";
+import { usePrivateChannel, userChannel } from "@gc-digital-talent/client";
 import { graphql, NotificationType } from "@gc-digital-talent/graphql";
 import { unpackMaybes, useIsSmallScreen } from "@gc-digital-talent/helpers";
 import { toast } from "@gc-digital-talent/toast";
@@ -248,7 +248,7 @@ const NotificationDialog = ({
 
   const { userAuthInfo } = useAuthorization();
   usePrivateChannel<ReceivedNotification>(
-    userAuthInfo?.id ? `App.Models.User.${userAuthInfo.id}` : null,
+    userAuthInfo?.id ? userChannel(userAuthInfo.id) : null,
     "notification.received",
     (notification) => {
       // The nav renders this dialog more than once, so key toasts by notification to avoid duplicates

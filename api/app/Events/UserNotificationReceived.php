@@ -15,14 +15,14 @@ class UserNotificationReceived implements ShouldBroadcast
     use Dispatchable, InteractsWithSockets;
 
     public function __construct(
-        public string $userId,
+        public string $channel,
         public string $notificationId,
         public string $type,
     ) {}
 
     public function broadcastOn(): PrivateChannel
     {
-        return new PrivateChannel('App.Models.User.'.$this->userId);
+        return new PrivateChannel($this->channel);
     }
 
     public function broadcastAs(): string
