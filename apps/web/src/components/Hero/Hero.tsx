@@ -4,6 +4,7 @@ import { useIntl } from "react-intl";
 import type { VariantProps } from "tailwind-variants";
 import { tv } from "tailwind-variants";
 
+import { uiMessages } from "@gc-digital-talent/i18n";
 import {
   Heading,
   type HeadingRef,
@@ -12,7 +13,6 @@ import {
   NavTabs,
   Container,
 } from "@gc-digital-talent/ui";
-import { uiMessages } from "@gc-digital-talent/i18n";
 
 import BackgroundGraphic from "./BackgroundPattern";
 import type { ButtonLinkType } from "./ButtonLinksArray";
@@ -25,7 +25,8 @@ const hero = tv({
     container: "relative pt-15",
     content: "relative z-3 text-center text-white",
     breadcrumbs: "flex flex-wrap justify-center gap-3 p-0 [&_li]:inline-block",
-    tabs: "mt-12 flex",
+    // Active tab opens into the page, so it matches the page background
+    tabs: "mt-12 flex [&_li[data-state=active]]:bg-background",
   },
   variants: {
     centered: {
@@ -116,7 +117,7 @@ const Hero = (
   const overlap = "overlap" in props ? props.overlap : false;
 
   const imgPath = "imgPath" in props ? props.imgPath : undefined;
-  const centered = "centered" in props && props.centered ? true : false;
+  const centered = !!props.centered;
 
   const intl = useIntl();
 

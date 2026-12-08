@@ -1,4 +1,4 @@
-/* eslint-disable formatjs/no-literal-string-in-jsx */
+/* oxlint-disable formatjs/no-literal-string-in-jsx */
 import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 
@@ -10,9 +10,9 @@ import "~/assets/css/tailwind.css";
 import type { Route } from "./+types/root";
 import RootErrorBoundary from "./components/Layout/RouteErrorBoundary/RootErrorBoundary";
 import { getDocumentNonce } from "./utils/csp";
-import { makeServerConfigJS } from "./utils/runtime";
-// eslint-disable-next-line import/extensions
+// oxlint-disable-next-line import/extensions
 import initTheme from "./utils/initTheme.js?raw";
+import { makeServerConfigJS } from "./utils/runtime";
 
 declare global {
   interface Window {
@@ -146,7 +146,7 @@ export function Layout({ children }: LayoutProps) {
         <Meta />
         <Links nonce={nonce} />
       </head>
-      <body className="bg-[#EEF1F9] font-sans text-black dark:bg-gray-700 dark:text-white">
+      <body className="bg-background font-sans text-black dark:text-white">
         <div className="isolate">{children}</div>
 
         <ScrollRestoration

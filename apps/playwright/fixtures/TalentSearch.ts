@@ -5,13 +5,6 @@ import type {
   EquitySelectionsInput,
   WorkRegion,
 } from "@gc-digital-talent/graphql";
-import type {
-  Classification,
-  LocalizedTalentRequestSource,
-  Skill,
-  WorkStream,
-} from "@gc-digital-talent/graphql/schema-types";
-import { TalentRequestSource } from "@gc-digital-talent/graphql/schema-types";
 import {
   FlexibleWorkLocation,
   LanguageAbility,
@@ -19,6 +12,13 @@ import {
   PositionDuration,
   TalentRequestReason,
 } from "@gc-digital-talent/graphql";
+import type {
+  Classification,
+  LocalizedTalentRequestSource,
+  Skill,
+  WorkStream,
+} from "@gc-digital-talent/graphql/schema-types";
+import { TalentRequestSource } from "@gc-digital-talent/graphql/schema-types";
 
 import { generateUniqueTestId } from "~/utils/id";
 
@@ -145,10 +145,6 @@ class TalentSearch extends AppPage {
   readonly reasonMap = reasonMap;
   readonly locationPrefUpdate = new LocationPreferenceUpdatePage(this.page);
 
-  constructor(page: Page) {
-    super(page);
-  }
-
   async goToIndex() {
     await this.page.goto(this.baseUrl);
     await this.waitForGraphqlResponse("SearchForm");
@@ -197,6 +193,16 @@ class TalentSearch extends AppPage {
         }),
       ).toBeChecked();
     }
+
+    // Counts are cached by filter, so set the skill before checking one.
+    const skillFilter = this.page.getByRole("combobox", {
+      name: /^skill$/i,
+    });
+
+    await skillFilter.fill(`${criteria.skill?.name.en}`);
+    await skillFilter.press("ArrowDown");
+    await skillFilter.press("Enter");
+
     const selectedClassification = classification.groupAndLevel;
     const classificationFilter = this.page.getByRole("combobox", {
       name: /classification/i,
@@ -248,14 +254,6 @@ class TalentSearch extends AppPage {
         })
         .click();
     }
-
-    const skillFilter = this.page.getByRole("combobox", {
-      name: /^skill$/i,
-    });
-
-    await skillFilter.fill(`${criteria.skill?.name.en}`);
-    await skillFilter.press("ArrowDown");
-    await skillFilter.press("Enter");
 
     await this.page
       .getByRole("radio", {

@@ -3,14 +3,14 @@ import { useFeatureFlags } from "@gc-digital-talent/env";
 
 import RequireAuth from "~/components/RequireAuth/RequireAuth";
 
-import ExperienceFormContainer from "./ExperienceFormPage";
 import EditExperienceTypeFormContainer from "./EditExperienceTypeFormPage";
+import ExperienceFormContainer from "./ExperienceFormPage";
 
 export const Component = () => {
   const { careerExperience } = useFeatureFlags();
 
   return (
-    <RequireAuth roles={[ROLE_NAME.Applicant]}>
+    <RequireAuth roles={[ROLE_NAME.BaseUser]}>
       {careerExperience ? (
         <EditExperienceTypeFormContainer />
       ) : (

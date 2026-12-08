@@ -279,10 +279,6 @@
     "defaultMessage": "Vous trouverez les processus de recrutement pour lesquels vous avez été qualifié(e) dans l'outil « Processus de recrutement » de votre tableau de bord.",
     "description": "Message informing applicant of the connected recruitment process in the preview list below"
   },
-  "/81xCT": {
-    "defaultMessage": "« Je suis métisse ou métis »",
-    "description": "Label text for Métis community declaration"
-  },
   "/86QL/": {
     "defaultMessage": "Temps restant : <strong>{remainingTime, plural, zero {0 seconde} one {# seconde} other {# secondes} }</strong>",
     "description": "Inactivity timer remaining time in seconds"
@@ -662,6 +658,10 @@
     "defaultMessage": "Informations sur le volet de travail",
     "description": "Heading for the 'create a work stream' form"
   },
+  "0blbyb": {
+    "defaultMessage": "Je suis membre des Premières Nations",
+    "description": "Text for the option to self-declare as first nations"
+  },
   "0c/3Iw": {
     "defaultMessage": "Vos objectifs et votre style de travail",
     "description": "Title for goals and work style section"
@@ -795,7 +795,7 @@
     "description": "Button text to mark all notifications as read"
   },
   "1G1iMu": {
-    "defaultMessage": "Supprimez cette expérience",
+    "defaultMessage": "Supprimer cette expérience",
     "description": "Button to remove the link between experience and skill"
   },
   "1HPhji": {
@@ -1029,10 +1029,6 @@
   "23YiFr": {
     "defaultMessage": "Deux années d'études secondaires",
     "description": "Title for the secondary school requirements"
-  },
-  "248YQT": {
-    "defaultMessage": "Pas encore prêt à partir? Retournez à la page d'accueil, découvrez de nouvelles possibilités, ou apprenez-en plus sur certaines recherches derrière cette plateforme.",
-    "description": "Description of the links presented on the logged out page."
   },
   "24NbNI": {
     "defaultMessage": "Masquer les renseignements sur la meilleure façon de décrire votre expérience de la compétence",
@@ -1442,6 +1438,10 @@
     "defaultMessage": "De quelle façon avez-vous démontré cette compétence dans ce rôle?",
     "description": "Question for clarifying skill details"
   },
+  "3f0YY3": {
+    "defaultMessage": "Période de publication de l'annonce",
+    "description": "Title for a timing of advertisement checklist"
+  },
   "3fHWz1": {
     "defaultMessage": "Modifier une participation à la collectivité",
     "description": "Title for the edit community participation experience page"
@@ -1815,7 +1815,7 @@
     "description": "Null message for job details form"
   },
   "5DfpAy": {
-    "defaultMessage": "Supprimez cette expérience",
+    "defaultMessage": "Supprimer cette expérience",
     "description": "Label on button to delete the current experience"
   },
   "5DwxBX": {
@@ -2962,6 +2962,10 @@
     "defaultMessage": "Outils d'assistance",
     "description": "Title of admin user support tools section"
   },
+  "9yKptF": {
+    "defaultMessage": "Enregistrer les filtres",
+    "description": "Command to save the filter set"
+  },
   "9zjyN4": {
     "defaultMessage": "Action",
     "description": "Label for the action filter for activity log"
@@ -3774,6 +3778,10 @@
     "defaultMessage": "{count, plural, one {# évaluation} other {# évaluations}}",
     "description": "Number of assessments for a skill"
   },
+  "DFXiaS": {
+    "defaultMessage": "{resultCount, plural, =0 {0 possibilité d'emploi fermée} one {# possibilité d'emploi fermée} other {# possibilités d'emploi fermées} }",
+    "description": "Number of closed job opportunities found"
+  },
   "DJL4F5": {
     "defaultMessage": "Vous n'avez pas encore ajouté de compétences constituant un atout.",
     "description": "Null message title for asset skills table."
@@ -3857,6 +3865,10 @@
   "DZ775N": {
     "defaultMessage": "Expérience ajoutée avec succès!",
     "description": "Success message displayed after adding experience to profile"
+  },
+  "DZdPO5": {
+    "defaultMessage": "{classification} à {departmentName} processus hors plateforme",
+    "description": "Title for an off platform recruitment process if department is given."
   },
   "DZfLMk": {
     "defaultMessage": "Ce compte d'utilisateur a été supprimé. Veuillez <inlineLink>communiquer avec nous</inlineLink> si vous avez des questions.",
@@ -4314,10 +4326,6 @@
     "defaultMessage": "Toute personne ayant déjà ajouté ce perfectionnement professionnel à ses renseignements liés à la collectivité le verra retiré (son expérience professionnelle ne sera pas touchée)",
     "description": "Third list item in warning message before removing a professionalization"
   },
-  "FRcbbi": {
-    "defaultMessage": "Je suis autochtone, mais je ne trouve pas ma communauté ici",
-    "description": "Label text for not represented community declaration"
-  },
   "FS23BP": {
     "defaultMessage": "Cette plateforme vous permet de postuler à des processus de recrutement qui permettent aux cadres supérieurs et aux équipes de recrutement des RH de vous trouver facilement. Cette page vous offre un aperçu de nos processus de recrutement ouverts. Revenez consulter cette page régulièrement!",
     "description": "Summary of the platform for executives and opportunities available"
@@ -4413,10 +4421,6 @@
   "FtP8OZ": {
     "defaultMessage": "Ajouter un drapeau",
     "description": "Label for adding a flag"
-  },
-  "FtlwFY": {
-    "defaultMessage": "Voir les bassins ouverts",
-    "description": "Link text to view all open pools"
   },
   "Ftq+3Y": {
     "defaultMessage": "Utilisateur",
@@ -4833,10 +4837,6 @@
     "defaultMessage": "Le sujet a été mis à jour avec succès!",
     "description": "Success message when updating a users subject"
   },
-  "Hgd/PL": {
-    "defaultMessage": "Retour à l'accueil",
-    "description": "Link text to return to the home page"
-  },
   "HhL+EB": {
     "defaultMessage": "Une nomination pour un transfert latéral exige que le nominateur ou la nominatrice recommande un ou plusieurs types d'expérience pour le nominé ou la nominée.",
     "description": "Trigger subtitle for lateral movement"
@@ -5100,6 +5100,10 @@
     "defaultMessage": "Information sur le processus",
     "description": "Page title for the individual pool page"
   },
+  "IXQy/Q": {
+    "defaultMessage": "Je suis métisse ou métis",
+    "description": "Label text for Métis community declaration"
+  },
   "IYUqNY": {
     "defaultMessage": "Pour commencer une nouvelle candidature, consultez la page « Parcourir les offres d’emploi » ou réajoutez des candidatures à votre tableau de bord à partir de la page « Candidatures ».",
     "description": "Body for notice when there are no applications in the dashboard"
@@ -5143,10 +5147,6 @@
   "IgniT6": {
     "defaultMessage": "Justification",
     "description": "Link text for rationale step of a talent nomination"
-  },
-  "Igrveg": {
-    "defaultMessage": "Liens rapides",
-    "description": "Title displayed for helpful links on logged out page."
   },
   "IgzSRR": {
     "defaultMessage": "Mots-clés",
@@ -5528,6 +5528,10 @@
     "defaultMessage": "Je consens à travailler sur place dans un lieu ministériel désigné au moins quatre jours par semaine, et à distance les autres jours.",
     "description": "Checklist option explanatory note"
   },
+  "KEMz1f": {
+    "defaultMessage": "{classification} processus hors plateforme",
+    "description": "Title for an off platform recruitment process if department is not given."
+  },
   "KESOSJ": {
     "defaultMessage": "Membre ajouté avec succès",
     "description": "Alert displayed to user when a community member was added to a community"
@@ -5539,6 +5543,10 @@
   "KF5u2L": {
     "defaultMessage": "Télécharger les profils complets (.docx)",
     "description": "Button label for downloading selected user profiles"
+  },
+  "KFgKGg": {
+    "defaultMessage": "Retirez {communityName}",
+    "description": "Title for to remove community from experience"
   },
   "KH3yb6": {
     "defaultMessage": "Date d’expiration (heure locale)",
@@ -5692,6 +5700,10 @@
     "defaultMessage": "Définissez les renseignements et les exigences de ce processus de recrutement.",
     "description": "Description of a process' advertisement"
   },
+  "KyyLUM": {
+    "defaultMessage": "Détails de l'offre d'emploi",
+    "description": "Title for opportunities filter dialog"
+  },
   "Kzbu79": {
     "defaultMessage": "Perfectionnement",
     "description": "Label for the development nomination type"
@@ -5755,10 +5767,6 @@
   "L9Tc5u": {
     "defaultMessage": "Le processus annuel de gestion des talents des cadres permet aux ministères et organismes d'échanger des renseignements sur les aspirations professionnelles et le potentiel de leurs cadres des finances. Il garantit ainsi que les talents appropriés sont prêts à occuper des postes de direction au fur et à mesure qu'ils deviennent disponibles.",
     "description": "Card description, for process"
-  },
-  "L9mWLV": {
-    "defaultMessage": "Rapport sur le Nuage de talents",
-    "description": "Link text to read the report on talent cloud"
   },
   "L9xXMG": {
     "defaultMessage": "Erreur : impossible de mettre à jour le statut de la demande de talents.",
@@ -5851,6 +5859,10 @@
   "LQpod/": {
     "defaultMessage": "Souhaitez-vous vraiment retirer <underline>{workEmail}</underline>? Si vous la retirez alors que vous êtes un membre du personnel vérifié, l'accès aux outils du personnel sera suspendu jusqu'à ce que vous confirmiez une nouvelle adresse courriel professionnelle.",
     "description": "Text to confirm deletion action"
+  },
+  "LRR7iu": {
+    "defaultMessage": "Organisations d'embauche",
+    "description": "Label for an organization picker"
   },
   "LTpCFL": {
     "defaultMessage": "À propos de nous",
@@ -6335,6 +6347,10 @@
     "defaultMessage": "Inscrivez-vous<hidden> au Programme d’apprentissage en TI pour les personnes autochtones</hidden> maintenant",
     "description": "Link text to go to IAP homepage on Browse IT jobs page"
   },
+  "NSowez": {
+    "defaultMessage": "Filtrer les possibilités d'emploi selon les exigences linguistiques.",
+    "description": "Subtitle for a language requirements filters dialog"
+  },
   "NT3jrI": {
     "defaultMessage": "Ce champ accepte les mots-clés associés à la compétence, séparés par des virgules.",
     "description": "Additional context describing the purpose of the skills 'keyword' field."
@@ -6352,7 +6368,7 @@
     "description": "Paragraph two, description of the managers community"
   },
   "NVEnZS": {
-    "defaultMessage": "Type d'études ou de formation",
+    "defaultMessage": "Type d'études ou de certificat",
     "description": "Label displayed on Education form for education type input"
   },
   "NVKfLp": {
@@ -6551,6 +6567,10 @@
     "defaultMessage": "Statut d'ancien combattant",
     "description": "Title for Veteran status"
   },
+  "OVeNqb": {
+    "defaultMessage": "Effacer les filtres",
+    "description": "Command to clear the filter set"
+  },
   "OWYrdr": {
     "defaultMessage": "Le processus pour {poolName} prend fin le {closingDate}.",
     "description": "Label for the application deadline approaching notification"
@@ -6665,6 +6685,10 @@
   "P/DHOG": {
     "defaultMessage": "Modèles d'emplois",
     "description": "Text for the breadcrumb navigation link"
+  },
+  "P3U7AV": {
+    "defaultMessage": "Admissibilité de la candidature",
+    "description": "Title for an area of selection checklist"
   },
   "P3WkJv": {
     "defaultMessage": "Ajoutez jusqu’à trois questions dans votre processus de candidature.",
@@ -7669,6 +7693,10 @@
     "defaultMessage": "Les compétences essentielles ou requises (également appelées critères de mérite) sont les compétences de base dont une personne candidate a besoin pour effectuer le travail. Cette liste comprend des compétences communes qui sont souvent requises dans le cadre de ce poste, mais nous recommandons de ne choisir que les compétences qui sont absolument nécessaires. Une liste plus courte de compétences requises permet de présenter des candidatures plus solides et simplifie le processus d’évaluation.",
     "description": "Description displayed on the job poster template 'essential technical skills' section."
   },
+  "St94tY": {
+    "defaultMessage": "Filtrer les possibilités d'emploi selon l'organisation d'embauche.",
+    "description": "Subtitle for organizations filter dialog"
+  },
   "Sth/c4": {
     "defaultMessage": "Prochain type de poste",
     "description": "Title for next role dialog"
@@ -8145,7 +8173,7 @@
     "description": "Title for the what to expect post admission section"
   },
   "Uy5Dg2": {
-    "defaultMessage": "Participation de la collectivité",
+    "defaultMessage": "Participation à la collectivité",
     "description": "Title for community experience section"
   },
   "V+cJvn": {
@@ -8580,6 +8608,10 @@
     "defaultMessage": "La présentation de ces renseignements sur cette plateforme est entièrement facultative <strong>et ne constitue pas une obligation</strong>.",
     "description": "Third paragraph for employment equity information."
   },
+  "WnuFnT": {
+    "defaultMessage": "Zone ministérielle de sélection",
+    "description": "Label for a departments area of selection"
+  },
   "WoFBmk": {
     "defaultMessage": "Je consens à travailler constamment à distance.",
     "description": "Checklist option explanatory note"
@@ -8607,10 +8639,6 @@
   "WpVd0l": {
     "defaultMessage": "Le droit de priorité est un statut offert par la Commission de la fonction publique du Canada. Pour en apprendre davantage, <priorityEntitlementLink>consultez le site Web Information sur les droits de priorité</priorityEntitlementLink>.",
     "description": "Sentence describing what priority entitlement is"
-  },
-  "Wpj2OY": {
-    "defaultMessage": "« Je suis membre d’une Première Nation »",
-    "description": "Text for the option to self-declare as first nations"
   },
   "WpoUnf": {
     "defaultMessage": "Offrir des possibilités de perfectionnement lors des nominations en gestion des talents",
@@ -8852,6 +8880,10 @@
     "defaultMessage": "S'enregistrer",
     "description": "Message displayed to users to sign up for an account"
   },
+  "XmF74L": {
+    "defaultMessage": "Organisations",
+    "description": "Title for organizations filter dialog"
+  },
   "XnXcun": {
     "defaultMessage": "Renseignements sur l’utilisateur",
     "description": "Labels for user details block"
@@ -8992,6 +9024,10 @@
     "defaultMessage": "Consultez le site Web de ConnexionCanada et assurez‑vous que votre adresse de courriel et votre numéro de téléphone correspondent aux coordonnées figurant dans votre profil Talents numériques du GC actuel.",
     "description": "Instruction to update contact information on CanadaLogin"
   },
+  "YRcKQM": {
+    "defaultMessage": "Je suis Inuk",
+    "description": "Label text for Inuk community declaration"
+  },
   "YSnedz": {
     "defaultMessage": "Ayant eu le privilège de travailler en étroite collaboration avec les apprenti·es autochtones et de constater l’immense talent et le potentiel qu’ils possèdent, notre équipe à IRCC est convaincue que cet investissement apportera une valeur considérable à la fois à notre ministère et à nos apprenti·es eux·elles-mêmes.",
     "description": "Quote from Darcy Pierlot about working with apprentices"
@@ -9056,6 +9092,10 @@
     "defaultMessage": "<strong>Remarque</strong> : si le programme ou la certification est accessible à toutes les classifications gérées par votre collectivité, veuillez laisser ce champ vide.",
     "description": "Additional context for classification restrictions checkbox"
   },
+  "YfUnG2": {
+    "defaultMessage": "Filtrer les offres d'emploi selon les critères d'admissibilité, la classification et l'échelle salariale.",
+    "description": "Subtitle for opportunity details dialog"
+  },
   "Yg2TIH": {
     "defaultMessage": "Rôles individuels",
     "description": "Heading for updating a users individual roles"
@@ -9063,6 +9103,10 @@
   "Yh/4po": {
     "defaultMessage": "Rétablir la recherche",
     "description": "Button text to reset search field on tables"
+  },
+  "Yh1sXR": {
+    "defaultMessage": "Je suis membre des Premières Nations (avec inscription)",
+    "description": "Text for the option to self-declare as a status first nations"
   },
   "Yh8UWM": {
     "defaultMessage": "Le perfectionnement est recommandé pour cette personne plutôt qu’une nomination pour un transfert latéral ou un avancement",
@@ -9464,6 +9508,10 @@
     "defaultMessage": "Que signifie {classification} {genericTitle}?",
     "description": "Title for description of a pool advertisements classification group/level"
   },
+  "aTcy3P": {
+    "defaultMessage": "Ajouter un mot‑clé",
+    "description": "Button to submit a keyword"
+  },
   "aXKkrb": {
     "defaultMessage": "Vue candidat(e)",
     "description": "Applicant role name for nav menu"
@@ -9575,6 +9623,10 @@
   "ay8mcT": {
     "defaultMessage": "En présentant votre demande tôt, les gestionnaires d’embauche peuvent également examiner votre demande plus rapidement. L’équipe pourra commencer à évaluer votre demande dès que vous la soumettez, même si la date limite n’est pas encore passée.",
     "description": "Text explaining the benefits of applying early"
+  },
+  "azUmah": {
+    "defaultMessage": "Aucune possibilité d'emploi fermée ne correspond à vos critères de recherche.",
+    "description": "Null state for closed opportunity search"
   },
   "b09U1u": {
     "defaultMessage": "À la fin de leurs 24 mois, les apprentis auront des attestations et des compétences en demande, ainsi que la confiance nécessaire pour contribuer à la main-d’œuvre numérique du Canada, tant à l’intérieur qu’à l’extérieur de la fonction publique fédérale.",
@@ -9783,6 +9835,10 @@
   "buTxFT": {
     "defaultMessage": "Confirmer une autre adresse courriel professionnelle",
     "description": "Link to update to a different email when initially your work email and contact email are the same"
+  },
+  "buavit": {
+    "defaultMessage": "Retirer le rôle {role}",
+    "description": "Label for the form to remove a role from a user"
   },
   "bw4CAS": {
     "defaultMessage": "Bon retour<hidden> sur votre tableau de bord de la candidate ou du candidat</hidden>, {name}",
@@ -10922,6 +10978,10 @@
     "defaultMessage": "Commencez par compléter l'information de base de votre compte.",
     "description": "Subtitle for the registration pages"
   },
+  "g/Jfxy": {
+    "defaultMessage": "Je suis membre des Premières Nations (sans inscription)",
+    "description": "Text for the option to self-declare as a non-status first nations"
+  },
   "g1WB3B": {
     "defaultMessage": "Ajouter une expérience",
     "description": "Title for add experience page"
@@ -10967,7 +11027,7 @@
     "description": "Button to submit an evaluation form"
   },
   "gBPQ/R": {
-    "defaultMessage": "Veuillez sélectionner un type d'études ou de formation pour continuer.",
+    "defaultMessage": "Veuillez sélectionner un type d'études ou de certificat pour continuer.",
     "description": "Text displayed on the education experience form when a user has not selected an education type."
   },
   "gChYmW": {
@@ -11893,6 +11953,10 @@
     "defaultMessage": "Mettre à jour mon profil",
     "description": "Link text to direct users to the profile page when signed in"
   },
+  "jgp03N": {
+    "defaultMessage": "Filtrer les possibilités d'emploi selon la période de publication de l'annonce ou le numéro du processus.",
+    "description": "Subtitle for advanced filters dialog"
+  },
   "jgysHD": {
     "defaultMessage": "Lier l’expérience",
     "description": "Button to confirm linking the selected education experience to a development program"
@@ -12413,6 +12477,10 @@
     "defaultMessage": "Langue de préférence pour l’entrevue",
     "description": "Title for preferred spoken interview language"
   },
+  "m8vrqy": {
+    "defaultMessage": "Numéro de référence ou du processus de sélection",
+    "description": "Label for a process number input"
+  },
   "mBaKVv": {
     "defaultMessage": "Informations sur les volets de travail",
     "description": "Nav tab label for work stream information"
@@ -12696,6 +12764,10 @@
   "nCqQlv": {
     "defaultMessage": "Disponible pour",
     "description": "Title for the classification list"
+  },
+  "nEE/Ds": {
+    "defaultMessage": "Exigences linguistiques",
+    "description": "Title for a language requirements filter dialog"
   },
   "nF3JZd": {
     "defaultMessage": "J'occupe actuellement ce rôle.",
@@ -13937,10 +14009,6 @@
     "defaultMessage": "Accédez à ConnexionCanada.",
     "description": "Text for first registrion step, head to canada login"
   },
-  "sSE4kt": {
-    "defaultMessage": "Je suis un membre des Premières Nations sans statut",
-    "description": "Text for the option to self-declare as a non-status first nations"
-  },
   "sTPYhS": {
     "defaultMessage": "La Bibliothèque de compétences est une ressource centralisée dans laquelle les principales compétences des collectivités fonctionnelles qui utilisent la plateforme sont définies et organisées. Elle fournit des descriptions claires de chacune des compétences, pour que les gestionnaires d’embauche, les spécialistes des RH et les personnes qui postulent comprennent la même chose.",
     "description": "Description of the skills library"
@@ -14028,10 +14096,6 @@
   "sry9Wl": {
     "defaultMessage": "Voici les profils linguistiques que vous pouvez trouver sur la plateforme Talents numériques du GC",
     "description": "Language profiles list for language requirements dialog"
-  },
-  "ssJxrj": {
-    "defaultMessage": "Je suis un membre des Premières Nations.",
-    "description": "Text for the option to self-declare as a status first nations"
   },
   "ssSdOn": {
     "defaultMessage": "Ce candidat a revendiqué le <strong>statut de vétéran</strong>.",
@@ -14421,10 +14485,6 @@
     "defaultMessage": "Statut de supervision",
     "description": "Talent request - supervisory status title"
   },
-  "uTf8vH": {
-    "defaultMessage": "Retirez<hidden> {communityName}</hidden>",
-    "description": "Title for to remove community from experience"
-  },
   "uVtmGg": {
     "defaultMessage": "Gestion d'un budget ou pouvoir de signature délégué",
     "description": "Label for budget management field"
@@ -14568,10 +14628,6 @@
   "vC9NsS": {
     "defaultMessage": "Nos normes",
     "description": "Title for the accessibility standards"
-  },
-  "vDb+O+": {
-    "defaultMessage": "« Je suis Inuk »",
-    "description": "Label text for Inuk community declaration"
   },
   "vEniKQ": {
     "defaultMessage": "Annulation des modifications",
@@ -15247,6 +15303,10 @@
     "defaultMessage": "Sélectionnez un ministère",
     "description": "Null selection for department select input in the request form."
   },
+  "y9M/D2": {
+    "defaultMessage": "Cette personne a été nominée pour {eventName}",
+    "description": "Notice Title for nomination details dialog for recruiter view on the GC profile"
+  },
   "yBV0YH": {
     "defaultMessage": "Aucune possibilité d'emploi ouverte ne correspond à vos critères de recherche. Essayez de modifier vos filtres ou enregistrez-les sous forme d'alerte afin de recevoir une notification lorsqu'une possibilité d'emploi correspondant à vos critères est publiée.",
     "description": "Null state for opportunity search"
@@ -15646,6 +15706,10 @@
   "zdeoxH": {
     "defaultMessage": "Diplôme d’études secondaires",
     "description": "Heading for the education requirement option secondary school diploma."
+  },
+  "zeinYk": {
+    "defaultMessage": "Je suis autochtone, mais je ne trouve pas ma communauté ici",
+    "description": "Label text for not represented community declaration"
   },
   "zejtvd": {
     "defaultMessage": "L'utilisateur perdra tous les rôles suivants dans le processus",

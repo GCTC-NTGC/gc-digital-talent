@@ -4,6 +4,7 @@ import {
   Checklist,
   Input,
   localizedEnumToOptions,
+  RichTextInput,
   Select,
 } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
@@ -12,14 +13,15 @@ import {
   getFragment,
   graphql,
 } from "@gc-digital-talent/graphql";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
   commonMessages,
   errorMessages,
   uiMessages,
 } from "@gc-digital-talent/i18n";
-import { unpackMaybes } from "@gc-digital-talent/helpers";
 
 import labels from "./labels";
+import { TEXT_AREA_MAX_WORDS_EN, TEXT_AREA_MAX_WORDS_FR } from "./utils";
 
 export const DepartmentFormOptions_Fragment = graphql(/* GraphQL */ `
   fragment DepartmentFormOptions on Query {
@@ -84,32 +86,30 @@ const FormFields = ({ optionsQuery }: FormFieldsProps) => {
         }}
         min="0"
       />
-      <div className="xs:col-span-2">
-        <Checklist
-          idPrefix="departmentType"
-          id="departmentType"
-          name="departmentType"
-          legend={intl.formatMessage(labels.departmentType)}
-          items={[
-            {
-              value: "isCorePublicAdministration",
-              label: intl.formatMessage(labels.corePublicAdmin),
-            },
-            {
-              value: "isCentralAgency",
-              label: intl.formatMessage(labels.centralAgency),
-            },
-            {
-              value: "isScience",
-              label: intl.formatMessage(labels.science),
-            },
-            {
-              value: "isRegulatory",
-              label: intl.formatMessage(labels.regulatory),
-            },
-          ]}
-        />
-      </div>
+      <Checklist
+        idPrefix="departmentType"
+        id="departmentType"
+        name="departmentType"
+        legend={intl.formatMessage(labels.departmentType)}
+        items={[
+          {
+            value: "isCorePublicAdministration",
+            label: intl.formatMessage(labels.corePublicAdmin),
+          },
+          {
+            value: "isCentralAgency",
+            label: intl.formatMessage(labels.centralAgency),
+          },
+          {
+            value: "isScience",
+            label: intl.formatMessage(labels.science),
+          },
+          {
+            value: "isRegulatory",
+            label: intl.formatMessage(labels.regulatory),
+          },
+        ]}
+      />
       <Select
         id="size"
         name="size"
@@ -127,6 +127,22 @@ const FormFields = ({ optionsQuery }: FormFieldsProps) => {
             DepartmentSize.Large,
           ],
         )}
+      />
+      <RichTextInput
+        id="areaOfSelection.en"
+        label={intl.formatMessage(labels.areaOfSelection)}
+        appendLanguageToLabel={"en"}
+        name="areaOfSelection.en"
+        wordLimit={TEXT_AREA_MAX_WORDS_EN}
+        rules={{ required: intl.formatMessage(errorMessages.required) }}
+      />
+      <RichTextInput
+        id="areaOfSelection.fr"
+        label={intl.formatMessage(labels.areaOfSelection)}
+        appendLanguageToLabel={"fr"}
+        name="areaOfSelection.fr"
+        wordLimit={TEXT_AREA_MAX_WORDS_FR}
+        rules={{ required: intl.formatMessage(errorMessages.required) }}
       />
     </div>
   );

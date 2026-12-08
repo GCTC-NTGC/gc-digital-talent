@@ -296,6 +296,21 @@ class Pool extends Model
         return $this->hasMany(AssessmentStep::class)->orderBy('sort_order', 'asc');
     }
 
+    /** @return BelongsToMany<Location, $this, LocationPool> */
+    public function locations(): BelongsToMany
+    {
+        return $this->belongsToMany(Location::class)
+            ->using(LocationPool::class)
+            ->withPivot(['id', 'is_main_office'])
+            ->withTimestamps();
+    }
+
+    /** @return BelongsToMany<Location, $this, LocationPool> */
+    public function mainOffice(): BelongsToMany
+    {
+        return $this->locations()->wherePivot('is_main_office', true);
+    }
+
     public function aggregateActivities($root, array $args = [])
     {
         return Activity::whereIsAggregatePoolActivity($args, $root);
@@ -390,7 +405,7 @@ class Pool extends Model
     /** @returns HasMany<JobPosterArchive, $this> */
     public function jobPosterArchives(): HasMany
     {
-        return $this->hasMany(JobPosterArchive::class);
+        return $this->hasMany(JobPosterArchive::class)->latest();
     }
 
     /* accessor to obtain Status, depends on two variables regarding published and expiry */
@@ -443,7 +458,8 @@ class Pool extends Model
     */
     public function getWasClosedEarlyAttribute()
     {
-        return ! is_null($this->closing_reason);
+        return ! is_null($this->closing_reason)
+            && in_array($this->status, [PoolStatus::CLOSED->name, PoolStatus::ARCHIVED->name]);
     }
 
     public function screeningStep(): Attribute

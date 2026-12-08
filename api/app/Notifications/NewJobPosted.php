@@ -7,11 +7,13 @@ use App\Enums\Language;
 use App\Enums\NotificationFamily;
 use App\Models\User;
 use App\Notifications\Messages\GcNotifyEmailMessage;
+use App\Traits\HasNotificationFamilyChannels;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
 
 class NewJobPosted extends Notification implements CanBeSentViaGcNotifyEmail, LowPriorityJob
 {
+    use HasNotificationFamilyChannels;
     use Queueable;
 
     /**
@@ -25,6 +27,11 @@ class NewJobPosted extends Notification implements CanBeSentViaGcNotifyEmail, Lo
         public string $displayNameFr,
     ) {}
 
+    protected function family(): NotificationFamily
+    {
+        return NotificationFamily::JOB_ALERT;
+    }
+
     /**
      * Get the notification's delivery channels.
      *
@@ -32,18 +39,7 @@ class NewJobPosted extends Notification implements CanBeSentViaGcNotifyEmail, Lo
      */
     public function via(User $notifiable): array
     {
-        $notificationFamily = NotificationFamily::JOB_ALERT->name;
-        $enabledChannels = [];
-
-        if (in_array($notificationFamily, $notifiable->enabled_email_notifications ?? [])) {
-            array_push($enabledChannels, GcNotifyEmailChannel::class);
-        }
-
-        if (in_array($notificationFamily, $notifiable->enabled_in_app_notifications ?? [])) {
-            array_push($enabledChannels, 'database');
-        }
-
-        return $enabledChannels;
+        return $this->familyChannels($notifiable);
     }
 
     /**
@@ -74,7 +70,6 @@ class NewJobPosted extends Notification implements CanBeSentViaGcNotifyEmail, Lo
             // English notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.new_job_posted_en'),
-                $notifiable->email,
                 [
                     'applicant name' => $notifiable->first_name,
                     'opportunity title' => $this->poolNameEn,
@@ -85,7 +80,6 @@ class NewJobPosted extends Notification implements CanBeSentViaGcNotifyEmail, Lo
             // French notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.new_job_posted_fr'),
-                $notifiable->email,
                 [
                     'applicant name' => $notifiable->first_name,
                     'opportunity title' => $this->poolNameFr,

@@ -10,14 +10,10 @@
   "scripts": {
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "prettier": "prettier --check .",
-    "prettier:fix": "prettier --write .",
     "tsc": "tsc --project tsconfig.json"
   },
   "devDependencies": {
-    "@gc-digital-talent/eslint-config": "workspace:*",
-    "@types/react": "^19.3.0",
-    "eslint": "^9.20.1",
+    "@types/react": "^19.3.3",
     "react": "^19.3.1",
     "tsconfig": "workspace:*",
     "typescript": "^6.0.3"

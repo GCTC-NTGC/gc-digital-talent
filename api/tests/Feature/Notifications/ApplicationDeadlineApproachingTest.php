@@ -113,7 +113,6 @@ class ApplicationDeadlineApproachingTest extends TestCase
         $message = $this->fixtureNotification->toGcNotifyEmail($user);
 
         assertEquals(config('notify.templates.application_deadline_approaching_en'), $message->templateId);
-        assertEquals('example@example.org', $message->emailAddress);
         assertEquals([
             'closing date' => 'December 31, 2999',
             'opportunity title' => 'poolNameEn',
@@ -134,7 +133,6 @@ class ApplicationDeadlineApproachingTest extends TestCase
         $message = $this->fixtureNotification->toGcNotifyEmail($user);
 
         assertEquals(config('notify.templates.application_deadline_approaching_fr'), $message->templateId);
-        assertEquals('example@example.org', $message->emailAddress);
         assertEquals([
             'closing date' => '31 décembre 2999',
             'opportunity title' => 'poolNameFr',

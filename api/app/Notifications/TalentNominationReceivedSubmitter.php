@@ -68,6 +68,16 @@ class TalentNominationReceivedSubmitter extends Notification implements CanBeSen
     }
 
     /**
+     * Get the email addresses to send the GC Notify message to.
+     *
+     * @return array<int, string>
+     */
+    public function toGcNotifyEmailAddresses(User $notifiable): array
+    {
+        return [$notifiable->work_email];
+    }
+
+    /**
      * Get the GC Notify representation of the notification.
      * Always sent to the work email
      */
@@ -85,7 +95,6 @@ class TalentNominationReceivedSubmitter extends Notification implements CanBeSen
             // English notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.nomination_received_submitter_en'),
-                $notifiable->work_email,
                 [
                     'recipient name' => $notifiable->full_name,
                     'submitter name' => $this->submitterName,
@@ -99,7 +108,6 @@ class TalentNominationReceivedSubmitter extends Notification implements CanBeSen
             // French notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.nomination_received_submitter_fr'),
-                $notifiable->work_email,
                 [
                     'recipient name' => $notifiable->full_name,
                     'submitter name' => $this->submitterName,

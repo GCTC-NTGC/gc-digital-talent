@@ -1,17 +1,25 @@
-import { useNavigate } from "react-router";
+import IdentificationIcon from "@heroicons/react/24/outline/IdentificationIcon";
 import type { SubmitHandler } from "react-hook-form";
 import { FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
+import { useNavigate } from "react-router";
 import { useMutation, useQuery } from "urql";
-import IdentificationIcon from "@heroicons/react/24/outline/IdentificationIcon";
 
-import { toast } from "@gc-digital-talent/toast";
+import { ROLE_NAME } from "@gc-digital-talent/auth";
 import { Submit } from "@gc-digital-talent/forms";
+import type {
+  DepartmentSize,
+  FragmentType,
+  LocalizedStringInput,
+  UpdateDepartmentInput,
+} from "@gc-digital-talent/graphql";
+import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import {
   commonMessages,
   formMessages,
   getLocalizedName,
 } from "@gc-digital-talent/i18n";
+import { toast } from "@gc-digital-talent/toast";
 import {
   Pending,
   NotFound,
@@ -20,22 +28,14 @@ import {
   CardSeparator,
   Card,
 } from "@gc-digital-talent/ui";
-import type {
-  DepartmentSize,
-  FragmentType,
-  LocalizedStringInput,
-  UpdateDepartmentInput,
-} from "@gc-digital-talent/graphql";
-import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { ROLE_NAME } from "@gc-digital-talent/auth";
 
-import SEO from "~/components/SEO/SEO";
-import useRoutes from "~/hooks/useRoutes";
-import useRequiredParams from "~/hooks/useRequiredParams";
-import useBreadcrumbs from "~/hooks/useBreadcrumbs";
-import pageTitles from "~/messages/pageTitles";
 import Hero from "~/components/Hero";
 import RequireAuth from "~/components/RequireAuth/RequireAuth";
+import SEO from "~/components/SEO/SEO";
+import useBreadcrumbs from "~/hooks/useBreadcrumbs";
+import useRequiredParams from "~/hooks/useRequiredParams";
+import useRoutes from "~/hooks/useRoutes";
+import pageTitles from "~/messages/pageTitles";
 
 import type { DepartmentFormOptions_Fragment } from "./FormFields";
 import FormFields from "./FormFields";
@@ -48,6 +48,7 @@ interface FormValues {
   orgIdentifier: number | null;
   size: DepartmentSize | null;
   departmentType: DepartmentType[] | boolean;
+  areaOfSelection?: LocalizedStringInput;
 }
 
 export function formValuesToUpdateInput({
@@ -56,11 +57,16 @@ export function formValuesToUpdateInput({
   name,
   departmentNumber,
   orgIdentifier,
+  areaOfSelection,
 }: FormValues): UpdateDepartmentInput {
   return {
     name: {
       en: name?.en,
       fr: name?.fr,
+    },
+    areaOfSelection: {
+      en: areaOfSelection?.en,
+      fr: areaOfSelection?.fr,
     },
     size: size ?? undefined,
     departmentNumber: departmentNumber ? Number(departmentNumber) : undefined,
@@ -88,6 +94,10 @@ export const DepartmentForm_Fragment = graphql(/* GraphQL */ `
     isCentralAgency
     isScience
     isRegulatory
+    areaOfSelection {
+      en
+      fr
+    }
   }
 `);
 
@@ -115,6 +125,7 @@ export const UpdateDepartmentForm = ({
       name: department.name,
       orgIdentifier: department.orgIdentifier,
       size: department.size?.value,
+      areaOfSelection: department.areaOfSelection,
       departmentType: [
         ...(department.isCorePublicAdministration
           ? (["isCorePublicAdministration"] satisfies DepartmentType[])

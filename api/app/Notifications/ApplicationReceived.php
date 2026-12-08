@@ -35,6 +35,16 @@ class ApplicationReceived extends Notification implements CanBeSentViaGcNotifyEm
     }
 
     /**
+     * Get the email addresses to send the GC Notify message to.
+     *
+     * @return array<int, string>
+     */
+    public function toGcNotifyEmailAddresses(object $notifiable): array
+    {
+        return [$this->applicantEmail];
+    }
+
+    /**
      * Get the GC Notify representation of the notification.
      */
     public function toGcNotifyEmail(object $notifiable): GcNotifyEmailMessage
@@ -45,7 +55,6 @@ class ApplicationReceived extends Notification implements CanBeSentViaGcNotifyEm
             // English notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.application_received_en'),
-                $this->applicantEmail,
                 [
                     'applicant name' => $this->applicantName,
                     'opportunity title' => $this->poolNameEn,
@@ -57,7 +66,6 @@ class ApplicationReceived extends Notification implements CanBeSentViaGcNotifyEm
             // French notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.application_received_fr'),
-                $this->applicantEmail,
                 [
                     'applicant name' => $this->applicantName,
                     'opportunity title' => $this->poolNameFr,

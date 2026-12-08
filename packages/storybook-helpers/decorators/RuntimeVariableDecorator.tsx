@@ -1,5 +1,5 @@
-import { useLayoutEffect } from "react";
 import type { Decorator } from "@storybook/react-vite";
+import { useLayoutEffect } from "react";
 import { useParameter } from "storybook/preview-api";
 
 export type RuntimeVariables = Record<string, string>;
@@ -25,10 +25,10 @@ const getServerConfig = (): Map<string, string> => {
     return new Map<string, string>();
   }
 
-  // eslint-disable-next-line no-underscore-dangle
+  // oxlint-disable-next-line no-underscore-dangle
   windowWithConfig.__SERVER_CONFIG__ ??= new Map<string, string>();
 
-  // eslint-disable-next-line no-underscore-dangle
+  // oxlint-disable-next-line no-underscore-dangle
   return windowWithConfig.__SERVER_CONFIG__;
 };
 

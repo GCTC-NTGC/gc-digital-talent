@@ -1,24 +1,23 @@
 import { useIntl } from "react-intl";
-import { tv } from "tailwind-variants";
 import { Outlet } from "react-router";
+import { tv } from "tailwind-variants";
 
-import { navigationMessages } from "@gc-digital-talent/i18n";
-import { Container, Flourish } from "@gc-digital-talent/ui";
-import { useTheme } from "@gc-digital-talent/theme";
 import { useFeatureFlags } from "@gc-digital-talent/env";
+import { navigationMessages } from "@gc-digital-talent/i18n";
+import { useTheme } from "@gc-digital-talent/theme";
+import { Container, Flourish } from "@gc-digital-talent/ui";
 
-import SEO from "~/components/SEO/SEO";
-import Hero from "~/components/Hero";
-import useRoutes from "~/hooks/useRoutes";
-import useBreadcrumbs from "~/hooks/useBreadcrumbs";
-import flourishTopLight from "~/assets/img/browse_top_light.webp";
+import flourishBottomDark from "~/assets/img/browse_bottom_dark.webp";
 import flourishBottomLight from "~/assets/img/browse_bottom_light.webp";
 import flourishTopDark from "~/assets/img/browse_top_dark.webp";
-import flourishBottomDark from "~/assets/img/browse_bottom_dark.webp";
+import flourishTopLight from "~/assets/img/browse_top_light.webp";
+import Hero from "~/components/Hero";
+import SEO from "~/components/SEO/SEO";
+import useBreadcrumbs from "~/hooks/useBreadcrumbs";
+import useRoutes from "~/hooks/useRoutes";
 
 import browseJobsMessages from "./browseJobsMessages";
 import ConversionFeatures from "./components/ConversionFeatures/ConversionFeatures";
-import OpenJobsPageDeprecated from "./OpenJobsPageDeprecated";
 
 const flourish = tv({
   base: "absolute z-1 w-[25vw]",
@@ -63,6 +62,10 @@ export const BrowseJobsLayout = () => {
             label: intl.formatMessage(browseJobsMessages.openOpportunities),
             url: paths.openOpportunities(),
           },
+          {
+            label: intl.formatMessage(browseJobsMessages.closedOpportunities),
+            url: paths.closedJobs(),
+          },
         ]}
       />
       <div className="relative overflow-hidden py-18">
@@ -84,7 +87,8 @@ export const BrowseJobsLayout = () => {
       <Flourish />
     </>
   ) : (
-    <OpenJobsPageDeprecated />
+    // each page shows its own deprecated version while the flag is off
+    <Outlet />
   );
 };
 

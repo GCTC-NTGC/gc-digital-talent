@@ -2,13 +2,13 @@ import { Fragment, useId } from "react";
 import { defineMessage, useIntl, type MessageDescriptor } from "react-intl";
 import { twMerge } from "tailwind-merge";
 
+import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
 import {
   Button,
   Card,
   type ButtonProps,
   type CardProps,
 } from "@gc-digital-talent/ui";
-import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
 
 import useBrowseJobsSearchParams, {
   sortByOptions,
@@ -36,16 +36,6 @@ const sortByLabels: Record<SortBy, MessageDescriptor> = {
   deadline: commonMessages.deadline,
 };
 
-const resultMessageWithNoFilters = defineMessage({
-  defaultMessage: `{resultCount, plural,
-                        =0 {0 open opportunities}
-                        one {# open opportunity}
-                        other {# open opportunities}
-                      }`,
-  id: "Efy/VY",
-  description: "Number of open job opportunities found",
-});
-
 const resultMessageWithSomeFilters = defineMessage({
   defaultMessage: `{resultCount, plural,
                         =0 {0 matching opportunities}
@@ -58,11 +48,13 @@ const resultMessageWithSomeFilters = defineMessage({
 interface ResultsBarProps extends CardProps {
   fetching: boolean;
   resultCount: number;
+  resultMessageWithNoFilters: MessageDescriptor;
 }
 
 const ResultsBar = ({
   fetching,
   resultCount,
+  resultMessageWithNoFilters,
   className,
   ...rest
 }: ResultsBarProps) => {

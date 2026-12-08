@@ -8,8 +8,6 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "prettier": "prettier --check .",
-    "prettier:fix": "prettier --write .",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix"
   },
@@ -18,8 +16,6 @@
     "@gc-digital-talent/env": "workspace:*"
   },
   "devDependencies": {
-    "@gc-digital-talent/eslint-config": "workspace:*",
-    "eslint": "^9.20.1",
     "tsconfig": "workspace:*",
     "typescript": "^6.0.3"
   }
