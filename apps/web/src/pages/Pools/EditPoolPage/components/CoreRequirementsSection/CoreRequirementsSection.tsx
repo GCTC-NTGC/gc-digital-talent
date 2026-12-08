@@ -77,6 +77,7 @@ const EditPoolCoreRequirements_Fragment = graphql(/* GraphQL */ `
     }
     locations {
       id
+      isMainOffice
       name {
         localized
       }
