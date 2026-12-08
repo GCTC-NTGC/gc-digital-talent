@@ -147,7 +147,7 @@ const ConditionalCoreRequirements = ({
   ]);
 
   if (!isConditional) {
-    return (
+    return intent === ProcessIntent.PoolCandidates ? (
       <Notice.Root small>
         <Notice.Content>
           <p>
@@ -161,7 +161,7 @@ const ConditionalCoreRequirements = ({
           </p>
         </Notice.Content>
       </Notice.Root>
-    );
+    ) : null;
   }
 
   const notAvailable = intl.formatMessage(commonMessages.notAvailable);
