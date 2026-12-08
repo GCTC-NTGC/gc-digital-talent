@@ -11,34 +11,34 @@ const ribbon = tv({
   slots: {
     base: "drop-shadow-(--ribbon-shadow)",
     label:
-      "relative inline-block rounded-l-md py-1 pr-9 pl-11.5 text-sm/normal font-bold [clip-path:polygon(0%_0%,100%_0%,calc(100%-1rem)_50%,100%_100%,0%_100%)]",
+      "relative inline-block rounded-l-md py-1 pr-9 pl-11.5 text-sm/normal font-bold [clip-path:polygon(0%_0%,100%_0%,calc(100%-1rem)_50%,100%_100%,0%_100%)] @min-[40rem]:whitespace-nowrap",
   },
   variants: {
     publicColor: {
       first: {
-        base: "z-2",
+        base: "z-2 -ml-6",
         label: "bg-primary-100 text-primary-700",
       },
       second: {
-        base: "z-1 sm:-ml-6",
+        base: "z-1 -ml-6",
         label: "bg-primary-200 text-primary-700",
       },
       third: {
-        base: "z-0 sm:-ml-6",
+        base: "z-0 -ml-6",
         label: "bg-primary-300 text-primary-700",
       },
     },
     employeeColor: {
       first: {
-        base: "z-2",
+        base: "z-2 -ml-6",
         label: "bg-secondary-100 text-secondary-700",
       },
       second: {
-        base: "z-1 sm:-ml-6",
+        base: "z-1 -ml-6",
         label: "bg-secondary-200 text-secondary-700",
       },
       third: {
-        base: "z-0 sm:-ml-6",
+        base: "z-0 -ml-6",
         label: "bg-secondary-300 text-secondary-700",
       },
     },
