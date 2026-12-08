@@ -111,7 +111,7 @@ const PolicyCompliantDisplay = ({
     knownNumberOfPositions?.value,
   );
   const otherLocations = unpackMaybes(locations).filter(
-    (location) => location.id !== mainOffice?.id,
+    (location) => !location.isMainOffice,
   );
 
   return (

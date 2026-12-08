@@ -38,7 +38,7 @@ class PoolCoreRequirementsTest extends TestCase
                 exceedsLocationLimit
                 landClaimAgreements { value }
                 officePresence { value }
-                locations { id }
+                locations { id isMainOffice }
                 mainOffice { id }
             }
         }
@@ -119,7 +119,7 @@ class PoolCoreRequirementsTest extends TestCase
                             ['value' => OfficePresence::ON_SITE->name],
                             ['value' => OfficePresence::HYBRID->name],
                         ],
-                        'locations' => [['id' => $mainOffice->id]],
+                        'locations' => [['id' => $mainOffice->id, 'isMainOffice' => true]],
                         'mainOffice' => ['id' => $mainOffice->id],
                     ],
                 ],
