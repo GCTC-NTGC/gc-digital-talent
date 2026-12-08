@@ -9,30 +9,13 @@ import { graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import { Notice, Ul } from "@gc-digital-talent/ui";
 
+import { getLocationName } from "~/utils/poolUtils";
+
 import {
   getLandClaimAgreements,
   landClaimAgreementNotices,
   type FormValues,
 } from "./utils";
-
-export function getLocationName(
-  city?: string | null,
-  provinceTerritory?: string | null,
-): string | null {
-  if (city && provinceTerritory) {
-    return `${city}, ${provinceTerritory}`;
-  }
-
-  if (city) {
-    return city;
-  }
-
-  if (provinceTerritory) {
-    return provinceTerritory;
-  }
-
-  return null;
-}
 
 const LocationInputSearch_Query = graphql(/* GraphQL */ `
   query LocationInputSearch(
