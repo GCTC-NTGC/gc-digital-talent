@@ -16,9 +16,7 @@ import {
   AlertDialog,
   Notice,
   Button,
-  Heading,
   Link,
-  Ul,
   Container,
 } from "@gc-digital-talent/ui";
 
@@ -187,52 +185,6 @@ export const Component = () => {
       <Hero title={pageTitle} crumbs={crumbs} />
       <Container size="sm" className="my-18">
         {alert}
-        <Heading size="h3" className="mt-18 mb-6 font-normal">
-          {intl.formatMessage({
-            defaultMessage: "Quick Links",
-            id: "Igrveg",
-            description:
-              "Title displayed for helpful links on logged out page.",
-          })}
-        </Heading>
-        <p className="mb-3">
-          {intl.formatMessage({
-            defaultMessage:
-              "Not ready to leave just yet? Head back to the homepage, check out new opportunities, or learn more about some of the research behind this platform.",
-            id: "248YQT",
-            description:
-              "Description of the links presented on the logged out page.",
-          })}
-        </p>
-        <Ul>
-          <li>
-            <Link href={paths.home()}>
-              {intl.formatMessage({
-                defaultMessage: "Return home",
-                id: "Hgd/PL",
-                description: "Link text to return to the home page",
-              })}
-            </Link>
-          </li>
-          <li>
-            <Link href={paths.jobs()}>
-              {intl.formatMessage({
-                defaultMessage: "View open pools",
-                id: "FtlwFY",
-                description: "Link text to view all open pools",
-              })}
-            </Link>
-          </li>
-          <li>
-            <Link href={paths.tcReport()} external>
-              {intl.formatMessage({
-                defaultMessage: "Talent Cloud report",
-                id: "L9mWLV",
-                description: "Link text to read the report on talent cloud",
-              })}
-            </Link>
-          </li>
-        </Ul>
       </Container>
       <AlertDialog.Root open={loggedIn}>
         <AlertDialog.Content>

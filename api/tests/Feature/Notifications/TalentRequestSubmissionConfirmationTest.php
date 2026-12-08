@@ -55,7 +55,7 @@ class TalentRequestSubmissionConfirmationTest extends TestCase
         $message = $this->fixtureNotification->toGcNotifyEmail($notifiable);
 
         assertEquals(config('notify.templates.talent_request_submission_confirmation_enfr'), $message->templateId);
-        assertEquals('example@example.org', $message->emailAddress);
+        assertEquals(['example@example.org'], $this->fixtureNotification->toGcNotifyEmailAddresses($notifiable));
         assertEquals([
             'tracking number' => '1',
             'requestor name' => 'full name',

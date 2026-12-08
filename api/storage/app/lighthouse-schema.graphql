@@ -757,7 +757,7 @@ type Mutation {
   markNotificationAsUnread(id: UUID!): Notification
   deleteNotification(id: UUID!): Notification
   markAllNotificationsAsRead: [Notification]
-  updateEnabledNotifications(enabledEmailNotifications: [NotificationFamily], enabledInAppNotifications: [NotificationFamily]): User
+  updateEnabledNotifications(enabledEmailNotifications: [NotificationFamily], enabledInAppNotifications: [NotificationFamily], enabledWorkEmailNotifications: [NotificationFamily]): User
   createJobAlert(jobAlert: CreateJobAlertInput!): JobAlert
   updateJobAlert(id: UUID!, jobAlert: UpdateJobAlertInput!): JobAlert
   deleteJobAlert(id: UUID!): JobAlert
@@ -919,6 +919,7 @@ type User {
   authInfo: UserAuthInfo
   enabledEmailNotifications: [NotificationFamily]
   enabledInAppNotifications: [NotificationFamily]
+  enabledWorkEmailNotifications: [NotificationFamily]
   offPlatformRecruitmentProcesses: [OffPlatformRecruitmentProcess!]
   jobAlerts: [JobAlert!]
   poolBookmarks: [Pool]
@@ -3795,7 +3796,6 @@ enum NotificationType {
 
 enum RoleName {
   BaseUser
-  Applicant
   ProcessOperator
   CommunityRecruiter
   CommunityAdmin
@@ -4305,6 +4305,7 @@ enum ErrorCode {
   ESSENTIAL_SKILL_REQUIRES_LEVEL
   NONESSENTIAL_SKILL_PROHIBITS_LEVEL
   CANNOT_ENABLE_NOTIFICATION_FAMILY
+  NEED_VERIFIED_WORK_EMAIL
   CLOSING_DATE_REQUIRED
   CLOSING_DATE_FUTURE
   LOCATION_REQUIRED

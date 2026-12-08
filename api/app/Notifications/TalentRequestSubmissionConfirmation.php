@@ -30,6 +30,22 @@ class TalentRequestSubmissionConfirmation extends Notification implements CanBeS
     }
 
     /**
+     * Get the email addresses to send the GC Notify message to.
+     *
+     * @return array<int, string>
+     */
+    public function toGcNotifyEmailAddresses(object $notifiable): array
+    {
+        if ($notifiable instanceof AnonymousNotifiable) {
+            $routingInfo = $notifiable->routeNotificationFor(GcNotifyEmailChannel::class);
+
+            return [$routingInfo['email address']];
+        }
+
+        throw new Exception('Not implemented');
+    }
+
+    /**
      * Get the GC Notify representation of the notification.
      */
     public function toGcNotifyEmail(object $notifiable): GcNotifyEmailMessage
@@ -41,7 +57,6 @@ class TalentRequestSubmissionConfirmation extends Notification implements CanBeS
             $routingInfo = $notifiable->routeNotificationFor(GcNotifyEmailChannel::class);
             $message = new GcNotifyEmailMessage(
                 $templateId,
-                $routingInfo['email address'],
                 [
                     'tracking number' => $this->trackingNumber,
                     'requestor name' => $routingInfo['requestor name'],
