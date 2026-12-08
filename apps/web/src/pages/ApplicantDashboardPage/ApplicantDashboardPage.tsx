@@ -202,8 +202,8 @@ interface DashboardPageProps {
 }
 
 export const clientLoader = async () => {
-  return await getUrl().catch((err: Error) => {
-    return Promise.reject(err);
+  return await getUrl().catch(() => {
+    return null;
   });
 };
 
