@@ -82,6 +82,7 @@ class SnapshotShapeTest extends TestCase
             'priorityWeight',
             'enabledEmailNotifications',
             'enabledInAppNotifications',
+            'enabledWorkEmailNotifications',
             'emailVerifiedAt',
             'workEmailVerifiedAt',
             'lastSignInAt',
@@ -203,7 +204,6 @@ class SnapshotShapeTest extends TestCase
     {
         $community = Community::factory()->create();
         $user = User::factory()
-            ->asApplicant()
             ->withGovEmployeeProfile()
             ->withCommunityInterests([$community->id])
             ->create();

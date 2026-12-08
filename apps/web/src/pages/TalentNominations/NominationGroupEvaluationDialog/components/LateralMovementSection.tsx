@@ -1,6 +1,6 @@
-import { useIntl } from "react-intl";
-import { useFormContext } from "react-hook-form";
 import { useEffect } from "react";
+import { useFormContext } from "react-hook-form";
+import { useIntl } from "react-intl";
 
 import {
   Combobox,
@@ -9,8 +9,6 @@ import {
   RadioGroup,
   RichTextInput,
 } from "@gc-digital-talent/forms";
-import { Heading, Ul, Notice } from "@gc-digital-talent/ui";
-import { commonMessages, errorMessages } from "@gc-digital-talent/i18n";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
   getFragment,
@@ -23,13 +21,15 @@ import {
   uniqueItems,
   unpackMaybes,
 } from "@gc-digital-talent/helpers";
+import { commonMessages, errorMessages } from "@gc-digital-talent/i18n";
+import { Heading, Ul, Notice } from "@gc-digital-talent/ui";
 
-import FieldDisplay from "~/components/FieldDisplay/FieldDisplay";
 import BoolCheckIcon from "~/components/BoolCheckIcon/BoolCheckIcon";
+import FieldDisplay from "~/components/FieldDisplay/FieldDisplay";
 
 import { formMessages as talentNominationGroupMessages } from "../../NominationGroup/messages";
-import { formMessages } from "../messages";
 import type { FormValues } from "../form";
+import { formMessages } from "../messages";
 
 const NominationGroupEvaluationDialogLateralMovementOptions_Fragment = graphql(
   /* GraphQL */ `
@@ -290,9 +290,10 @@ const LateralMovementSection = ({
             id="lateralMovementReferralExpiryDate"
             name="lateralMovementReferralExpiryDate"
             legend={intl.formatMessage({
-              defaultMessage: "Referral expiry date",
-              id: "VeYTqO",
-              description: "Label for referral expiry date field",
+              defaultMessage: "Lateral movement referral expiry date",
+              id: "keX5Nz",
+              description:
+                "Label for lateral movement referral expiry date field",
             })}
             context={intl.formatMessage({
               defaultMessage:

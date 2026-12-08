@@ -1,17 +1,17 @@
-/* eslint-disable playwright/no-conditional-in-test */
+/* oxlint-disable playwright/no-conditional-in-test */
 import type { User } from "@gc-digital-talent/graphql/schema-types";
 import {
   FlexibleWorkLocation,
   WorkRegion,
 } from "@gc-digital-talent/graphql/schema-types";
 
+import testConfig from "~/constants/config";
 import { expect, test } from "~/fixtures";
 import LocationPreferenceUpdatePage from "~/fixtures/locationPreferenceUpdatePage";
 import type { GraphQLContext } from "~/utils/graphql";
 import graphql from "~/utils/graphql";
 import { generateUniqueTestId } from "~/utils/id";
 import { createUserWithRoles, deleteUser, NO_USER } from "~/utils/user";
-import testConfig from "~/constants/config";
 
 test.describe("Location Preference Update", () => {
   let locationPrefPage: LocationPreferenceUpdatePage;
@@ -57,7 +57,7 @@ test.describe("Location Preference Update", () => {
         email: `${sub}@test.org`,
         sub,
       },
-      roles: ["base_user", "applicant"],
+      roles: ["base_user"],
     });
 
     user = createdUser ?? NO_USER;

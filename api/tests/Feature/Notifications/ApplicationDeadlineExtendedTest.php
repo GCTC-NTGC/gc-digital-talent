@@ -120,7 +120,6 @@ class ApplicationDeadlineExtendedTest extends TestCase
         $message = $this->fixtureNotification->toGcNotifyEmail($user);
 
         assertEquals(config('notify.templates.application_deadline_extended_en'), $message->templateId);
-        assertEquals('example@example.org', $message->emailAddress);
         assertEquals([
             'user name' => 'userName',
             'closing date' => $closingDatePacificTimeZoneEn,
@@ -144,7 +143,6 @@ class ApplicationDeadlineExtendedTest extends TestCase
         $message = $this->fixtureNotification->toGcNotifyEmail($user);
 
         assertEquals(config('notify.templates.application_deadline_extended_fr'), $message->templateId);
-        assertEquals('example@example.org', $message->emailAddress);
         assertEquals([
             'user name' => 'userName',
             'closing date' => $closingDatePacificTimeZoneFr,

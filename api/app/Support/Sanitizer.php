@@ -24,7 +24,7 @@ class Sanitizer
     }
 
     /**
-     * Sanitizes HTML to the strict project subset (p, li, ul, a).
+     * Sanitizes HTML to the elements the rich text editor can produce.
      * Set $escape to true to satisfy "safely encoded" requirements in email bodies.
      */
     public static function html(?string $html, bool $escape = false): string
@@ -39,6 +39,11 @@ class Sanitizer
             ->allowElement('p')
             ->allowElement('li')
             ->allowElement('ul')
+            ->allowElement('br')
+            ->allowElement('hr')
+            ->allowElement('dl')
+            ->allowElement('dt')
+            ->allowElement('dd')
             ->allowElement('a', ['href'])
             ->allowLinkSchemes(['http', 'https', 'mailto'])
             ->forceHttpsUrls()

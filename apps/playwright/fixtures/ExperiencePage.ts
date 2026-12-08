@@ -12,7 +12,11 @@ import type {
 import AppPage from "./AppPage";
 
 export type ExperienceType =
-  "award" | "community" | "education" | "personal" | "work";
+  | "award"
+  | "community"
+  | "education"
+  | "personal"
+  | "work";
 
 /**
  * Experience Page
@@ -699,7 +703,7 @@ class ExperiencePage extends AppPage {
       .click();
 
     await this.page
-      .getByLabel(/institution/i)
+      .getByLabel(/institution or school/i)
       .fill(input?.institution ?? "test institution");
 
     await this.page

@@ -1,13 +1,12 @@
-/* eslint-disable testing-library/no-debugging-utils */
-import { getLogger } from "@gc-digital-talent/logger";
 import type { Locales } from "@gc-digital-talent/i18n";
+import { getLogger } from "@gc-digital-talent/logger";
 
-import type { AuthenticationState } from "../types";
 import { ACCESS_TOKEN, ID_TOKEN, REFRESH_TOKEN } from "../const";
-import logoutAndRefreshPage, { getLogoutVars } from "./logout";
-import type { TokenSet } from "./setTokensFromLocation";
+import type { AuthenticationState } from "../types";
 import getTokenRefreshPath from "./getTokenRefreshPath";
+import logoutAndRefreshPage, { getLogoutVars } from "./logout";
 import { getLogoutChannel } from "./logoutChannel";
+import type { TokenSet } from "./setTokensFromLocation";
 
 interface TokenRefreshResponseBody {
   access_token: string;
@@ -55,7 +54,6 @@ function getAuthenticationState({
       const response = await fetch(tokenRefreshPath, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        // eslint-disable-next-line camelcase
         body: JSON.stringify({ refresh_token: storedRefreshToken }),
       });
       if (response.ok) {

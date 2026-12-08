@@ -273,6 +273,38 @@ const Test_GetUserByIdDocument = /* GraphQL */ `
   query Test_GetUserById($id: UUID!) {
     user(id: $id) {
       id
+      firstName
+      lastName
+      email
+      telephone
+      currentCity
+      currentProvince {
+        label {
+          en
+        }
+      }
+      preferredLang {
+        label {
+          en
+        }
+      }
+      armedForcesStatus {
+        label {
+          en
+        }
+      }
+      citizenship {
+        label {
+          en
+        }
+      }
+      department {
+        name {
+          en
+        }
+      }
+      workEmail
+      priorityNumber
       experiences {
         id
         __typename
@@ -297,7 +329,6 @@ export const getUserById: GraphQLRequestFunc<User, GetUserByIdArgs> = async (
     .then((res) => res.user);
 };
 
-// eslint-disable-next-line camelcase
 const Test_DeleteUser = /* GraphQL */ `
   mutation Test_DeleteUser($id: ID!) {
     deleteUser(id: $id) {

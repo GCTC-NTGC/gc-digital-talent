@@ -8,12 +8,12 @@ import {
   graphql,
   type FragmentType,
 } from "@gc-digital-talent/graphql";
-import { PreviewList } from "@gc-digital-talent/ui";
 import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { PreviewList } from "@gc-digital-talent/ui";
 
-import { useExperienceInfo } from "~/utils/experienceUtils";
-import experienceMessages from "~/messages/experienceMessages";
 import WorkExperienceDialog from "~/components/ExperienceDialog/WorkExperienceDialog";
+import experienceMessages from "~/messages/experienceMessages";
+import { useExperienceInfo } from "~/utils/experienceUtils";
 
 import type { ExperienceItemProps } from "./types";
 
@@ -81,6 +81,8 @@ const WorkPreviewListItem = ({
     EmploymentCategory.GovernmentOfCanada;
   const isStudent =
     experience.govEmploymentType?.value === GovEmployeeType.Student;
+  const isContractor =
+    experience.govEmploymentType?.value === GovEmployeeType.Contractor;
   const isActing =
     isGovExperience &&
     experience.govPositionType?.value === GovPositionType.Acting;
@@ -97,7 +99,7 @@ const WorkPreviewListItem = ({
           description: "Text when government position is acting",
         }) + " "
       : "") +
-    (isGovExperience && !isStudent
+    (isGovExperience && !isStudent && !isContractor
       ? classification + intl.formatMessage(commonMessages.dividingColon)
       : "") +
     experience.role;

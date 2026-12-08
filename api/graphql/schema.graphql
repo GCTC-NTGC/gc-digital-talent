@@ -174,7 +174,12 @@ type User {
     @rename(attribute: "enabled_email_notifications")
   enabledInAppNotifications: [NotificationFamily]
     @rename(attribute: "enabled_in_app_notifications")
+  enabledWorkEmailNotifications: [NotificationFamily]
+    @rename(attribute: "enabled_work_email_notifications")
   offPlatformRecruitmentProcesses: [OffPlatformRecruitmentProcess!]
+
+  # Job alerts
+  jobAlerts: [JobAlert!] @hasMany
 
   # Bookmarks
   poolBookmarks: [Pool] @guard @belongsToMany(scopes: ["authorizedToView"])
@@ -206,9 +211,6 @@ type CommunityInterest {
   jobInterest: Boolean @rename(attribute: "job_interest")
   trainingInterest: Boolean @rename(attribute: "training_interest")
   additionalInformation: String @rename(attribute: "additional_information")
-  interestInDevelopmentPrograms: [DevelopmentProgramInterest!]
-    @hasMany
-    @deprecated(reason: "replaced by user.developmentProgramUserRecords")
   #finance-only fields
   financeIsChief: Boolean @rename(attribute: "finance_is_chief")
   communityInterestAdditionalDuties: [LocalizedCommunityInterestAdditionalDuty!]
@@ -229,17 +231,6 @@ type OffPlatformRecruitmentProcess {
   classification: Classification! @belongsTo
   platform: LocalizedHiringPlatform!
   platformOther: String @rename(attribute: "platform_other")
-}
-
-# A pivot table for employees to express interest in the development programs of a community.
-type DevelopmentProgramInterest {
-  id: UUID!
-  communityDevelopmentProgram: CommunityDevelopmentProgram! @belongsTo
-  developmentProgram: DevelopmentProgram!
-    @hasOne(relation: "developmentProgramThroughPivot")
-  participationStatus: DevelopmentProgramParticipationStatus
-    @rename(attribute: "participation_status")
-  completionDate: Date @rename(attribute: "completion_date")
 }
 
 type EmployeeProfile {
@@ -845,12 +836,6 @@ type DevelopmentProgram {
   name: LocalizedString!
   descriptionForProfile: LocalizedString!
     @rename(attribute: "description_for_profile")
-  descriptionForNominations: LocalizedString
-    @rename(attribute: "description_for_nominations")
-    @deprecated(
-      reason: "replaced by description on community_development_program_talent_nomination_event pivot"
-    )
-  eligibleClassifications: [Classification!] @belongsToMany
   communityDevelopmentPrograms: [CommunityDevelopmentProgram!] @hasMany
   associatedCommunities: [Community!]
     @hasMany(relation: "communitiesThroughPivot")
@@ -1053,6 +1038,7 @@ type TalentNominationGroupAsNominee
   nominatorNames: [String!]!
     @rename(attribute: "approved_nominator_names")
     @with(relation: "nominations.nominator")
+  classificationAtTimeOfLastApproval: Classification @belongsTo
   updatedAt: DateTime @rename(attribute: "updated_at")
 }
 
@@ -1113,6 +1099,24 @@ type PoolCandidateFilter {
   pools: [Pool] @belongsToMany @canResolved(ability: "view")
 }
 
+type JobAlert {
+  id: UUID!
+  name: String!
+  isPaused: Boolean! @rename(attribute: "is_paused")
+  jobAlertFilter: JobAlertFilter! # read from JobAlert's eager-loaded $with, not @hasOne, so a deleted alert can still return it
+}
+
+# Matches PublishedPoolsSearchInput field names so a saved filter can be loaded back into the search
+type JobAlertFilter {
+  id: UUID!
+  keywordSearch: [String!] @rename(attribute: "keyword_search")
+  eligibility: [LocalizedPoolAreaOfSelection!]
+  departments: [Department!] @belongsToMany
+  classifications: [Classification!] @belongsToMany
+  languages: [LocalizedLanguageAbility!]
+  salaryRange: LocalizedSalaryRange @rename(attribute: "salary_range")
+}
+
 # ApplicantFilter only includes the fields which Talent Seekers can use to search for candidates.
 type ApplicantFilter {
   id: ID!
@@ -1153,7 +1157,7 @@ type TalentRequest {
     @rename(attribute: "position_type")
   reason: LocalizedTalentRequestReason
   community: Community @belongsTo
-  user: User @belongsTo
+  user: UserPublicProfile @belongsTo
   initialResultCount: Int @rename(attribute: "initial_result_count")
   talentRequestStatus: LocalizedTalentRequestStatus @rename(attribute: "status")
   inProgressDetails: LocalizedTalentRequestInProgressDetail
@@ -1209,7 +1213,8 @@ type TalentRequestTrackedUser {
   matchingLateralMovementSources: [TalentNominationGroup!]
     @field(resolver: "MatchingSources")
     @with(relation: "talentRequest.applicantFilter")
-  referralSummary: TalentRequestReferralSummary!  # user-wide aggregate across all talent requests
+  referralSummary: TalentRequestReferralSummary!
+    # user-wide aggregate across all talent requests
     @with(relation: "user.talentRequestTrackedUsers")
 }
 
@@ -1645,11 +1650,16 @@ type TalentRequestResult {
   sources: [LocalizedTalentRequestSource!]!
     @method(name: "talentRequestSources")
   matchingQualifiedInPoolSources: [PoolCandidate!]
+    @field(resolver: "MatchingSources")
   matchingAtLevelSources: [CommunityInterest!]
+    @field(resolver: "MatchingSources")
   matchingAdvancementSources: [TalentNominationGroup!]
+    @field(resolver: "MatchingSources")
   matchingLateralMovementSources: [TalentNominationGroup!]
+    @field(resolver: "MatchingSources")
   skillCount: Int @rename(attribute: "skill_count")
-  referralSummary: TalentRequestReferralSummary!  # user-wide aggregate; root is the User model
+  referralSummary: TalentRequestReferralSummary!
+    # user-wide aggregate; root is the User model
     @with(relation: "talentRequestTrackedUsers")
 }
 
@@ -1777,7 +1787,7 @@ type Query {
   me: User @auth
   user(id: UUID! @eq): User @find @softDeletes @guard @canQuery(ability: "view")
   govEmployeeProfile(
-    workEmail: String! @scope(name: "whereExactWorkEmail")
+    workEmail: String! @scope(name: "whereWorkEmailMatches")
   ): BasicGovEmployeeProfile
     @guard
     @validator
@@ -1820,13 +1830,15 @@ type Query {
       model: "App\\Models\\User"
     )
     @guard
+  # Cached for 15mins
   countTalentRequestMatches(where: TalentRequestMatchFilterInput): Int!
+    @cache(maxAge: 900)
   countTalentRequestMatchesByPool(
     where: TalentRequestMatchFilterInput
-  ): [TalentRequestMatchPoolCount!]!
+  ): [TalentRequestMatchPoolCount!]! @cache(maxAge: 900)
   countTalentRequestMatchesByCommunity(
     where: TalentRequestMatchFilterInput
-  ): [TalentRequestMatchCommunityCount!]!
+  ): [TalentRequestMatchCommunityCount!]! @cache(maxAge: 900)
   pool(id: UUID! @eq): Pool
     @find
     @canQuery(ability: "view", scopes: ["withPolicyEagerLoads"])
@@ -1853,12 +1865,10 @@ type Query {
     where: PublishedPoolsSearchInput
     orderBy: _ @orderBy(columnsEnum: "PublishedPoolsSearchOrderByColumn")
   ): [Pool]!
-    @paginate(
-      defaultCount: 10
+    @cursorPaginate(
       maxCount: 100
       scopes: ["wherePublished", "whereNotArchived", "whereNotHidden"]
     )
-    @orderBy(column: "id", direction: DESC)
   poolCandidate(id: UUID! @eq): PoolCandidate
     @find
     @guard
@@ -2601,10 +2611,6 @@ input UpdateCommunityInput {
   contactEmail: String @rename(attribute: "contact_email")
 }
 
-input DevelopmentProgramBelongsToMany {
-  sync: [UUID!]
-}
-
 input CommunityDevelopmentProgramBelongsToMany {
   sync: [UUID!]
 }
@@ -2816,6 +2822,29 @@ input CreateApplicantFilterInput {
 
 input ApplicantFilterBelongsTo {
   create: CreateApplicantFilterInput!
+}
+
+input CreateJobAlertFilterInput {
+  keywordSearch: [String!] @rename(attribute: "keyword_search")
+  eligibility: [PoolAreaOfSelection!]
+  departments: DepartmentBelongsToMany
+  classifications: ClassificationBelongsToMany
+  languages: [LanguageAbility!]
+  salaryRange: SalaryRange @rename(attribute: "salary_range")
+}
+
+input JobAlertFilterHasOne {
+  create: CreateJobAlertFilterInput!
+}
+
+input CreateJobAlertInput {
+  name: String!
+  jobAlertFilter: JobAlertFilterHasOne!
+}
+
+input UpdateJobAlertInput {
+  name: String
+  isPaused: Boolean @rename(attribute: "is_paused")
 }
 
 input CreateTalentRequestInput {
@@ -3381,11 +3410,6 @@ input UpdateJobPosterTemplateInput @validator {
   jobPosterTemplateSkills: UpdateJobPosterTemplateSkillsInput
 }
 
-input SendUserEmailsVerificationInput @validator {
-  emailAddress: String!
-  emailTypes: [EmailType]
-}
-
 input CreateCommunityDevelopmentProgramInput {
   communityId: UUID! @rename(attribute: "community_id")
   developmentProgramId: UUID! @rename(attribute: "development_program_id")
@@ -3429,28 +3453,10 @@ type Mutation {
     @guard
     @update(model: "EmployeeProfile")
     @canFind(ability: "update", find: "id", model: "EmployeeProfile")
-  createCommunityInterest(
-    communityInterest: CreateCommunityInterestInput! @spread
-  ): CommunityInterest
-    @guard
-    @create
-    @canModel(ability: "create", injectArgs: true)
-    @deprecated(
-      reason: "replaced by createCommunityInterestWithDevelopmentPrograms"
-    )
   createCommunityInterestWithDevelopmentPrograms(
     communityInterestWithDevelopmentPrograms: CreateCommunityInterestWithDevelopmentProgramsInput!
       @spread
   ): CommunityInterest @guard @canModel(ability: "create", injectArgs: true)
-  updateCommunityInterest(
-    communityInterest: UpdateCommunityInterestInput! @spread
-  ): CommunityInterest
-    @guard
-    @update(model: "CommunityInterest")
-    @canFind(ability: "update", find: "id", model: "CommunityInterest")
-    @deprecated(
-      reason: "replaced by updateCommunityInterestWithDevelopmentPrograms"
-    )
   updateCommunityInterestWithDevelopmentPrograms(
     communityInterestWithDevelopmentPrograms: UpdateCommunityInterestWithDevelopmentProgramsInput!
       @spread
@@ -3488,10 +3494,10 @@ type Mutation {
     @guard
     @canFind(ability: "restore", find: "id")
 
-  sendUserEmailsVerification(
-    sendUserEmailsVerificationInput: SendUserEmailsVerificationInput! @spread
-  ): User @guard
-  verifyUserEmails(code: String!): User @guard
+  sendUserWorkEmailVerification(emailAddress: String!): User
+    @guard
+    @validator(class: "WorkEmailAddressValidator")
+  verifyUserWorkEmail(code: String!): User @guard
   removeUserWorkEmail(id: UUID!): User
     @guard
     @canFind(ability: "removeWorkEmailInformation")
@@ -3728,7 +3734,7 @@ type Mutation {
   # TalentRequest mutations
   createTalentRequest(
     talentRequest: CreateTalentRequestInput! @spread
-  ): TalentRequest @create @canModel(ability: "create") @validator
+  ): TalentRequest @create @guard @canModel(ability: "create") @validator
   updateTalentRequest(
     id: ID!
     talentRequest: UpdateTalentRequestInput! @spread
@@ -4138,7 +4144,26 @@ type Mutation {
   updateEnabledNotifications(
     enabledEmailNotifications: [NotificationFamily]
     enabledInAppNotifications: [NotificationFamily]
+    enabledWorkEmailNotifications: [NotificationFamily]
   ): User @guard @validator
+
+  # Job alert mutations
+  createJobAlert(jobAlert: CreateJobAlertInput! @spread): JobAlert
+    @create
+    @inject(context: "user.id", name: "user_id")
+    @guard
+    @canModel(ability: "create")
+    @validator
+  updateJobAlert(id: UUID!, jobAlert: UpdateJobAlertInput! @spread): JobAlert
+    @update
+    @guard
+    @canFind(ability: "update", find: "id")
+    @validator
+  deleteJobAlert(id: UUID! @whereKey): JobAlert
+    @delete
+    @guard
+    @canFind(ability: "delete", find: "id")
+
   # UserSkill mutations
   createUserSkill(
     userId: UUID! @rename(attribute: "user_id")
