@@ -138,6 +138,22 @@ const LocationInput = ({
         isExternalSearch
         fetching={fetching}
         onSearch={handleDebouncedSearch}
+        rules={
+          isMulti
+            ? {
+                max: {
+                  value: 10,
+                  message: intl.formatMessage({
+                    defaultMessage:
+                      "You have reached the limit for additional office locations.",
+                    id: "/VpKZc",
+                    description:
+                      "Error message when locations exceed the limit",
+                  }),
+                },
+              }
+            : {}
+        }
         onSelectedChange={() => {
           const selected = unpackMaybes([
             getValues("mainOffice"),
