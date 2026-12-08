@@ -87,9 +87,16 @@ interface SearchByKeywordForm {
 
 interface FilterBarProps extends ComponentPropsWithoutRef<"div"> {
   optionsFragment: FragmentType<typeof Options_Fragment>;
+  // whether this page offers job alerts, once the feature is on
+  showAlertButtons: boolean;
 }
 
-const FilterBar = ({ optionsFragment, className, ...rest }: FilterBarProps) => {
+const FilterBar = ({
+  optionsFragment,
+  showAlertButtons,
+  className,
+  ...rest
+}: FilterBarProps) => {
   const intl = useIntl();
   const featureFlags = useFeatureFlags();
   const options = getFragment(Options_Fragment, optionsFragment);
@@ -317,7 +324,7 @@ const FilterBar = ({ optionsFragment, className, ...rest }: FilterBarProps) => {
             <FilterChips filters={advancedFilters} />
           </div>
         </div>
-        {featureFlags.jobAlerts2 ? (
+        {showAlertButtons && featureFlags.jobAlerts2 ? (
           <>
             <Card.Separator className="my-6" />
             <Button mode="inline" icon={BellAlertIcon}>
@@ -330,7 +337,7 @@ const FilterBar = ({ optionsFragment, className, ...rest }: FilterBarProps) => {
           </>
         ) : null}
       </Card>
-      {featureFlags.jobAlerts2 ? (
+      {showAlertButtons && featureFlags.jobAlerts2 ? (
         <Card space="md">
           <Button mode="inline" icon={Cog8ToothIcon} counter={1}>
             {intl.formatMessage({

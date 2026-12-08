@@ -10,9 +10,17 @@ class GcNotifyEmailChannel
 {
     /**
      * Send the given notification.
+     *
+     * Dispatches one GC Notify request for each distinct recipient address.
      */
     public function send(object $notifiable, CanBeSentViaGcNotifyEmail $notification): void
     {
+        $emailAddresses = $this->resolveEmailAddresses($notifiable, $notification);
+
+        if (empty($emailAddresses)) {
+            return;
+        }
+
         $message = $notification->toGcNotifyEmail($notifiable);
 
         if (! config('notify.client.apiKey')) {
@@ -23,11 +31,31 @@ class GcNotifyEmailChannel
             $errorMessage = 'GC Notify Template ID is missing.';
             Log::error($errorMessage);
             throw new \Exception($errorMessage);
-        } else {
-            GcNotifyApiRequest::dispatch($message)->onQueue(
-                $this->resolveQueuePriority($notification)
-            );
         }
+
+        $queue = $this->resolveQueuePriority($notification);
+        foreach ($emailAddresses as $emailAddress) {
+            GcNotifyApiRequest::dispatch($message, $emailAddress)->onQueue($queue);
+        }
+    }
+
+    /**
+     * Get the non-empty recipient addresses, without case-insensitive duplicates
+     *
+     * @return array<int, string>
+     */
+    private function resolveEmailAddresses(object $notifiable, CanBeSentViaGcNotifyEmail $notification): array
+    {
+        $emailAddresses = [];
+        foreach ($notification->toGcNotifyEmailAddresses($notifiable) as $emailAddress) {
+            if (! is_string($emailAddress) || trim($emailAddress) === '') {
+                continue;
+            }
+            $key = mb_strtolower(trim($emailAddress));
+            $emailAddresses[$key] ??= $emailAddress;
+        }
+
+        return array_values($emailAddresses);
     }
 
     /**

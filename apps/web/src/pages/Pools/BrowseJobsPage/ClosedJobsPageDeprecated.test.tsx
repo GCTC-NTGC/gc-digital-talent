@@ -10,7 +10,7 @@ import {
   renderWithProviders,
 } from "@gc-digital-talent/vitest-helpers";
 
-import ClosedJobs from "./ClosedJobsPage";
+import ClosedJobs from "./ClosedJobsPageDeprecated";
 
 interface MockPool {
   id: string;

@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\AcceptLanguageMiddleware;
 use App\Http\Middleware\AuditQueryMiddleware;
+use App\Http\Middleware\LimitBatchedOperations;
 use App\Http\Middleware\SlowQueryLoggerMiddleware;
 use Illuminate\Support\Facades\Route;
 use Nuwave\Lighthouse\Http\GraphQLController;
@@ -46,6 +47,9 @@ Route::middleware([
 
     // Throttles based on RateLimiter in RouteServiceProvider.
     'throttle:graphql',
+
+    // Limits how many operations one batched request can send
+    LimitBatchedOperations::class,
 ])->group(function () {
     // regular access to the graphql controller
     Route::post('/graphql', GraphQLController::class)

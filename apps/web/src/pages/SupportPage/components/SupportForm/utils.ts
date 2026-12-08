@@ -1,3 +1,4 @@
+import { ACCESS_TOKEN } from "@gc-digital-talent/auth";
 import type { Locales } from "@gc-digital-talent/i18n";
 import type { Logger } from "@gc-digital-talent/logger";
 
@@ -23,7 +24,6 @@ class InvalidEmailError extends Error {
 }
 
 export interface FormValues {
-  user_id: string;
   name: string;
   email: string;
   description: string;
@@ -42,11 +42,17 @@ export async function submitTicket(
   logger: Logger,
   locale: Locales,
 ): Promise<boolean> {
+  const accessToken = localStorage.getItem(ACCESS_TOKEN);
   const response = await fetch(API_SUPPORT_ENDPOINT, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "Accept-Language": locale,
+      ...(accessToken
+        ? {
+            Authorization: `Bearer ${localStorage.getItem(ACCESS_TOKEN)}`,
+          }
+        : {}),
     },
     body: JSON.stringify(values),
   });
@@ -59,7 +65,7 @@ export async function submitTicket(
     logger.error(`Failed to submit ticket: ${JSON.stringify(body)}`);
 
     const errorCode = `${response.status} - ${response.statusText}`;
-    let error = new UnknownError(errorCode);
+    let error: Error = new UnknownError(errorCode);
     if (
       body?.serviceResponse === "error" &&
       body?.errorDetail === "invalid_email"

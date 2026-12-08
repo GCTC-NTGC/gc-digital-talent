@@ -703,7 +703,7 @@ class ExperiencePage extends AppPage {
       .click();
 
     await this.page
-      .getByLabel(/institution/i)
+      .getByLabel(/institution or school/i)
       .fill(input?.institution ?? "test institution");
 
     await this.page

@@ -7,12 +7,14 @@ use App\Enums\Language;
 use App\Enums\NotificationFamily;
 use App\Models\User;
 use App\Notifications\Messages\GcNotifyEmailMessage;
+use App\Traits\HasNotificationFamilyChannels;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Carbon;
 
 class ApplicationDeadlineApproaching extends Notification implements CanBeSentViaGcNotifyEmail, LowPriorityJob
 {
+    use HasNotificationFamilyChannels;
     use Queueable;
 
     /**
@@ -26,6 +28,11 @@ class ApplicationDeadlineApproaching extends Notification implements CanBeSentVi
         public string $poolCandidateId,
     ) {}
 
+    protected function family(): NotificationFamily
+    {
+        return NotificationFamily::APPLICATION_UPDATE;
+    }
+
     /**
      * Get the notification's delivery channels.
      *
@@ -33,18 +40,7 @@ class ApplicationDeadlineApproaching extends Notification implements CanBeSentVi
      */
     public function via(User $notifiable): array
     {
-        $notificationFamily = NotificationFamily::APPLICATION_UPDATE->name;
-        $enabledChannels = [];
-
-        if (in_array($notificationFamily, $notifiable->enabled_email_notifications ?? [])) {
-            array_push($enabledChannels, GcNotifyEmailChannel::class);
-        }
-
-        if (in_array($notificationFamily, $notifiable->enabled_in_app_notifications ?? [])) {
-            array_push($enabledChannels, 'database');
-        }
-
-        return $enabledChannels;
+        return $this->familyChannels($notifiable);
     }
 
     /**
@@ -80,7 +76,6 @@ class ApplicationDeadlineApproaching extends Notification implements CanBeSentVi
             // English notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.application_deadline_approaching_en'),
-                $notifiable->email,
                 [
                     'closing date' => $localizedClosingDateString,
                     'opportunity title' => $this->poolNameEn,
@@ -92,7 +87,6 @@ class ApplicationDeadlineApproaching extends Notification implements CanBeSentVi
             // French notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.application_deadline_approaching_fr'),
-                $notifiable->email,
                 [
                     'closing date' => $localizedClosingDateString,
                     'opportunity title' => $this->poolNameFr,

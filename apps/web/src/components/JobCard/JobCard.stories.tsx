@@ -97,6 +97,7 @@ const employee = {
         __typename: "LocalizedPoolAreaOfSelection",
         value: PoolAreaOfSelection.Employees,
       },
+      selectionLimitations: [],
     },
     JobCard_Fragment,
   ),
