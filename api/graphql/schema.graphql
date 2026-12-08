@@ -302,15 +302,6 @@ type EmployeeProfile {
   userPublicProfile: UserPublicProfile
 }
 
-# What an unsubscribe link may see: only the email addresses and their enabled notification families, never the rest of the user.
-type EmailNotificationSubscriptions {
-  email: Email
-  enabledEmailNotifications: [NotificationFamily!]!
-  # Null, with no enabled families, unless the work email is verified: an unverified one receives no notifications.
-  workEmail: Email
-  enabledWorkEmailNotifications: [NotificationFamily!]!
-}
-
 interface Notification {
   id: ID!
   readAt: DateTime @rename(attribute: "read_at")
@@ -2079,12 +2070,6 @@ type Query {
     )
 
   canMigrateMyAccount: Boolean! @guard
-
-  # Unauthenticated: the signature from an unsubscribe link authorizes it.
-  emailNotificationSubscriptions(
-    userId: UUID!
-    signature: String!
-  ): EmailNotificationSubscriptions @throttle(name: "graphql")
 }
 
 input ClassificationBelongsTo {
@@ -4280,9 +4265,8 @@ type Mutation {
   unsubscribeFromEmailNotifications(
     userId: UUID!
     signature: String!
-    emailFamilies: [NotificationFamily!]! = []
-    workEmailFamilies: [NotificationFamily!]! = []
-  ): EmailNotificationSubscriptions @throttle(name: "graphql")
+    families: [NotificationFamily!]!
+  ): Boolean @throttle(name: "graphql")
 
   # Job alert mutations
   createJobAlert(jobAlert: CreateJobAlertInput! @spread): JobAlert

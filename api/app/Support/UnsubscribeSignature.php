@@ -2,7 +2,6 @@
 
 namespace App\Support;
 
-use App\Models\User;
 use RuntimeException;
 
 /**
@@ -26,15 +25,6 @@ class UnsubscribeSignature
     public static function verify(string $userId, string $signature): bool
     {
         return hash_equals(self::sign($userId), $signature);
-    }
-
-    /**
-     * The user a link names, or null if the signature is bad or the user doesn't exist.
-     * Both cases look the same, so a link reveals nothing about which users exist.
-     */
-    public static function findUser(string $userId, string $signature): ?User
-    {
-        return self::verify($userId, $signature) ? User::find($userId) : null;
     }
 
     private static function key(): string
