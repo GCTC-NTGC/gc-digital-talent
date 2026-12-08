@@ -809,7 +809,7 @@ type Mutation {
   deleteNotification(id: UUID!): Notification
   markAllNotificationsAsRead: [Notification]
   updateEnabledNotifications(enabledEmailNotifications: [NotificationFamily], enabledInAppNotifications: [NotificationFamily], enabledWorkEmailNotifications: [NotificationFamily]): User
-  unsubscribeFromEmailNotifications(userId: UUID!, signature: String!, families: [NotificationFamily!]!): Boolean
+  unsubscribeFromEmailNotifications(email: Email!, signature: String!, families: [NotificationFamily!]!): Boolean
   createJobAlert(jobAlert: CreateJobAlertInput!): JobAlert
   updateJobAlert(id: UUID!, jobAlert: UpdateJobAlertInput!): JobAlert
   deleteJobAlert(id: UUID!): JobAlert

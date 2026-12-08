@@ -4243,9 +4243,9 @@ type Mutation {
     enabledInAppNotifications: [NotificationFamily]
     enabledWorkEmailNotifications: [NotificationFamily]
   ): User @guard @validator
-  # Unauthenticated: the signature from an unsubscribe link authorizes it. Can only turn families off, never on.
+  # Unauthenticated: the signature from an unsubscribe link authorizes it for one email address. Can only turn families off, never on.
   unsubscribeFromEmailNotifications(
-    userId: UUID!
+    email: Email!
     signature: String!
     families: [NotificationFamily!]!
   ): Boolean @throttle(name: "graphql")
