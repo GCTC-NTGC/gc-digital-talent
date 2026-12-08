@@ -458,7 +458,8 @@ class Pool extends Model
     */
     public function getWasClosedEarlyAttribute()
     {
-        return ! is_null($this->closing_reason);
+        return ! is_null($this->closing_reason)
+            && in_array($this->status, [PoolStatus::CLOSED->name, PoolStatus::ARCHIVED->name]);
     }
 
     public function screeningStep(): Attribute
