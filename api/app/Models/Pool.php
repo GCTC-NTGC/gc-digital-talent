@@ -177,7 +177,6 @@ class Pool extends Model
             'special_note',
             'about_us',
             'what_to_expect_admission',
-            'additional_information',
         ],
     ];
 
@@ -195,6 +194,7 @@ class Pool extends Model
 
         'bilingual' => [
             'custom_area_of_selection',
+            'additional_information',
         ],
     ];
 
@@ -636,7 +636,22 @@ class Pool extends Model
             && $this->hasEssentialSkills()
             && $this->hasPoolSkillLevels()
             && $this->hasRequiredLocation()
-            && $this->hasAreaOfSelectionDetails()
+            && $this->passesPolicyComplianceChecks();
+    }
+
+    /**
+     * Check completeness of the fields added for job poster policy compliance
+     *
+     * Delete this method and move its calls into passesAllCompletenessChecks()
+     * once the feature is on everywhere.
+     */
+    protected function passesPolicyComplianceChecks(): bool
+    {
+        if (! config('feature.job_poster_policy_compliance')) {
+            return true;
+        }
+
+        return $this->hasAreaOfSelectionDetails()
             && $this->hasStaffingTypeDetails()
             && $this->hasNumberOfPositions()
             && $this->hasLandClaimAgreements()
