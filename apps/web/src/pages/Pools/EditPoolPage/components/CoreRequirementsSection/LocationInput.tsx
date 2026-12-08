@@ -1,13 +1,19 @@
 import debounce from "lodash/debounce";
 import { useMemo, useState } from "react";
 import { useFormContext } from "react-hook-form";
+import { useIntl } from "react-intl";
 import { useQuery } from "urql";
 
 import { Combobox } from "@gc-digital-talent/forms";
 import { graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
+import { Notice, Ul } from "@gc-digital-talent/ui";
 
-import { getLandClaimAgreements, type FormValues } from "./utils";
+import {
+  getLandClaimAgreements,
+  landClaimAgreementNotices,
+  type FormValues,
+} from "./utils";
 
 export function getLocationName(
   city?: string | null,
@@ -61,7 +67,7 @@ const LocationInputSearch_Query = graphql(/* GraphQL */ `
 `);
 
 interface LocationInputProps {
-  id: string;
+  id: "mainOffice" | "locations";
   label: string;
   isMulti?: boolean;
   excludeIds?: string[];
@@ -75,7 +81,9 @@ const LocationInput = ({
   includeIds,
   excludeIds,
 }: LocationInputProps) => {
-  const { setValue, getValues } = useFormContext<FormValues>();
+  const intl = useIntl();
+  const { setValue, getValues, watch } = useFormContext<FormValues>();
+  const value = watch(id);
   const [query, setQuery] = useState<string>("");
   const [{ data, fetching }] = useQuery({
     query: LocationInputSearch_Query,
@@ -125,38 +133,63 @@ const LocationInput = ({
     return [...unique.values()];
   }, [locations]);
 
+  const agreements = useMemo(() => {
+    const selectedIds = unpackMaybes(Array.isArray(value) ? value : [value]);
+
+    return getLandClaimAgreements(
+      locations
+        .filter((location) => selectedIds.includes(location.id))
+        .map((location) => location.provinceTerritory?.value),
+    );
+  }, [value, locations]);
+
   return (
-    <Combobox
-      id={id}
-      name={id}
-      label={label}
-      isMulti={isMulti}
-      options={options}
-      total={total}
-      isExternalSearch
-      fetching={fetching}
-      onSearch={handleDebouncedSearch}
-      onSelectedChange={() => {
-        const selected = unpackMaybes([
-          getValues("mainOffice"),
-          ...(getValues("locations") ?? []),
-        ]);
-        const selectedLocations = locations.filter((location) =>
-          selected.includes(location.id),
-        );
+    <div className="flex flex-col gap-y-3">
+      <Combobox
+        id={id}
+        name={id}
+        label={label}
+        isMulti={isMulti}
+        options={options}
+        total={total}
+        isExternalSearch
+        fetching={fetching}
+        onSearch={handleDebouncedSearch}
+        onSelectedChange={() => {
+          const selected = unpackMaybes([
+            getValues("mainOffice"),
+            ...(getValues("locations") ?? []),
+          ]);
+          const selectedLocations = locations.filter((location) =>
+            selected.includes(location.id),
+          );
 
-        if (selectedLocations.length < selected.length) return;
+          if (selectedLocations.length < selected.length) return;
 
-        setValue(
-          "landClaimAgreements",
-          getLandClaimAgreements(
-            selectedLocations.map(
-              (location) => location.provinceTerritory?.value,
+          setValue(
+            "landClaimAgreements",
+            getLandClaimAgreements(
+              selectedLocations.map(
+                (location) => location.provinceTerritory?.value,
+              ),
             ),
-          ),
-        );
-      }}
-    />
+          );
+        }}
+      />
+      {!!agreements.length && (
+        <Notice.Root small>
+          <Notice.Content>
+            <Ul>
+              {agreements.map((agreement) => (
+                <li key={agreement}>
+                  {intl.formatMessage(landClaimAgreementNotices[agreement])}
+                </li>
+              ))}
+            </Ul>
+          </Notice.Content>
+        </Notice.Root>
+      )}
+    </div>
   );
 };
 
