@@ -765,7 +765,7 @@ class Pool extends Model
 
     protected function hasLandClaimAgreements(): bool
     {
-        $hadLandClaimAgreementLocation = $this->locations->contains(
+        $hasLandClaimAgreementLocation = $this->locations->contains(
             fn ($location) => in_array($location->province_territory, ProvinceOrTerritory::landClaimAgreements())
         );
 
