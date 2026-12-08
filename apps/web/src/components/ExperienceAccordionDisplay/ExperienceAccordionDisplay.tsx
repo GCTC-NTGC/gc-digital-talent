@@ -2,6 +2,11 @@ import { useState } from "react";
 import { useIntl } from "react-intl";
 
 import {
+  getFragment,
+  graphql,
+  type FragmentType,
+} from "@gc-digital-talent/graphql";
+import {
   Accordion,
   Button,
   Card,
@@ -10,11 +15,6 @@ import {
   Notice,
   type HeadingProps,
 } from "@gc-digital-talent/ui";
-import {
-  getFragment,
-  graphql,
-  type FragmentType,
-} from "@gc-digital-talent/graphql";
 
 import experienceMessages from "~/messages/experienceMessages";
 import {
@@ -28,9 +28,9 @@ import {
 import ExperienceListSortSelector, {
   type SortValue,
 } from "../ExperienceListCard/ExperienceListSortSelector";
-import { SECTION_KEY } from "./types";
-import { TypeAccordion } from "./TypeAccordion";
 import GroupedExperiencePreviewList from "../ExperienceListCard/GroupedExperiencePreviewList";
+import { TypeAccordion } from "./TypeAccordion";
+import { SECTION_KEY } from "./types";
 
 export const ExperienceAccordionDisplay_Fragment = graphql(/* GraphQL */ `
   fragment ExperienceAccordionDisplay on Experience {

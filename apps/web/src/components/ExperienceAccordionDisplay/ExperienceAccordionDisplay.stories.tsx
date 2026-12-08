@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { faker } from "@faker-js/faker";
 import NewspaperIcon from "@heroicons/react/24/outline/NewspaperIcon";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { allModes } from "@gc-digital-talent/storybook-helpers";
 import { fakeExperiences } from "@gc-digital-talent/fake-data";
 import { makeFragmentData } from "@gc-digital-talent/graphql";
+import { allModes } from "@gc-digital-talent/storybook-helpers";
 
 import ExperienceAccordionDisplay, {
   ExperienceAccordionDisplay_Fragment,

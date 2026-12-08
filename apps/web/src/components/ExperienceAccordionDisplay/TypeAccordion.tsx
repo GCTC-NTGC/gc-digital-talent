@@ -1,9 +1,9 @@
-import { Accordion, wrapParens } from "@gc-digital-talent/ui";
 import {
   getFragment,
   graphql,
   type FragmentType,
 } from "@gc-digital-talent/graphql";
+import { Accordion, wrapParens } from "@gc-digital-talent/ui";
 
 import type { ExperienceType } from "~/types/experience";
 

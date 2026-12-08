@@ -1,7 +1,6 @@
-import { Fragment } from "react/jsx-runtime";
 import { useIntl } from "react-intl";
+import { Fragment } from "react/jsx-runtime";
 
-import { CardSeparator, PreviewList } from "@gc-digital-talent/ui";
 import {
   EmploymentCategory,
   getFragment,
@@ -10,7 +9,9 @@ import {
 } from "@gc-digital-talent/graphql";
 import { groupBy } from "@gc-digital-talent/helpers";
 import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { CardSeparator, PreviewList } from "@gc-digital-talent/ui";
 
+import useRoutes from "~/hooks/useRoutes";
 import {
   compareByDate,
   isAwardExperience,
@@ -19,7 +20,6 @@ import {
   isPersonalExperience,
   isWorkExperience,
 } from "~/utils/experienceUtils";
-import useRoutes from "~/hooks/useRoutes";
 
 import AwardPreviewListItem from "./AwardPreviewListItem";
 import CommunityPreviewListItem from "./CommunityPreviewListItem";
