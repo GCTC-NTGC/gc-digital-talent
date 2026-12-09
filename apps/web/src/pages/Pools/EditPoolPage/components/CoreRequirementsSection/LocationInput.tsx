@@ -7,6 +7,7 @@ import { useQuery } from "urql";
 import { Combobox } from "@gc-digital-talent/forms";
 import { graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
+import { errorMessages } from "@gc-digital-talent/i18n";
 import { Notice, Ul } from "@gc-digital-talent/ui";
 
 import { getLocationName } from "~/utils/poolUtils";
@@ -152,7 +153,9 @@ const LocationInput = ({
                   }),
                 },
               }
-            : {}
+            : {
+                required: intl.formatMessage(errorMessages.required),
+              }
         }
         onSelectedChange={() => {
           const selected = unpackMaybes([
