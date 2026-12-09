@@ -15,6 +15,7 @@ import {
   PoolOpportunityLength,
   PoolAreaOfSelection,
   PoolSelectionLimitation,
+  SelectionScope,
 } from "@gc-digital-talent/graphql/schema-types";
 
 import fakeAssessmentSteps from "./fakeAssessmentSteps";
@@ -142,6 +143,10 @@ const generatePool = (
       fakeAssessmentSteps(1, AssessmentStepType.InterviewFollowup)[0],
     ],
     areaOfSelection: areaOfSelection,
+    selectionScope: toLocalizedEnum(
+      faker.helpers.arrayElement(Object.values(SelectionScope)),
+      "LocalizedSelectionScope",
+    ),
     selectionLimitations:
       areaOfSelection.value == PoolAreaOfSelection.Employees
         ? faker.helpers.arrayElements(

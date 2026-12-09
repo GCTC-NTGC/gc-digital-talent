@@ -6,6 +6,7 @@ import type {
   UpdatePublishedPoolInput,
   EditPoolWhatToExpectAdmissionFragment,
   EditPoolAboutUsFragment,
+  EditPoolAreaOfSelectionFragment,
   EditPoolClosingDateFragment,
   EditPoolCoreRequirementsFragment,
   EditPoolEducationRequirementsFragment,
@@ -23,6 +24,7 @@ import type { EditPoolSectionMetadata } from "~/types/pool";
 
 type PoolDisplayFragments =
   | EditPoolAboutUsFragment
+  | EditPoolAreaOfSelectionFragment
   | EditPoolClosingDateFragment
   | EditPoolCoreRequirementsFragment
   | EditPoolEducationRequirementsFragment
@@ -53,6 +55,7 @@ export interface PublishedEditableSectionProps {
 
 export type SectionKey =
   | "basicInfo"
+  | "areaOfSelection"
   | "poolName"
   | "processNumber"
   | "closingDate"

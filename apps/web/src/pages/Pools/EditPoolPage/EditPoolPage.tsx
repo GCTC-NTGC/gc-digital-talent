@@ -52,6 +52,7 @@ import { hasEmptyRequiredFields as yourImpactError } from "~/validators/process/
 import type { ContextType } from "../PoolLayout";
 import type { AboutUsSubmitData } from "./components/AboutUsSection/AboutUsSection";
 import AboutUsSection from "./components/AboutUsSection/AboutUsSection";
+import AreaOfSelectionSection from "./components/AreaOfSelectionSection/AreaOfSelectionSection";
 import AssetSkillsSection from "./components/AssetSkillsSection";
 import ClosingDateSection, {
   type ClosingDateSubmitData,
@@ -94,6 +95,7 @@ import type { PoolSkillMutationsType, SectionKey } from "./types";
 export const EditPool_Fragment = graphql(/* GraphQL */ `
   fragment EditPool on Pool {
     ...EditPoolAboutUs
+    ...EditPoolAreaOfSelection
     ...EditPoolClosingDate
     ...EditPoolCoreRequirements
     ...EditPoolEducationRequirements
@@ -225,6 +227,9 @@ export const EditPool_Fragment = graphql(/* GraphQL */ `
         fr
       }
     }
+    selectionScope {
+      value
+    }
     contactEmail
   }
 `);
@@ -316,6 +321,12 @@ export const EditPoolForm = ({
       }),
       icon: basicInfoHasError ? ExclamationCircleIcon : CheckCircleIcon,
       color: basicInfoHasError ? "error" : "success",
+    },
+    areaOfSelection: {
+      id: "area-of-selection",
+      hasError: !pool.selectionScope,
+      title: intl.formatMessage(processMessages.areaOfSelection),
+      inList: false,
     },
     poolName: {
       id: "pool-name",
@@ -560,6 +571,10 @@ export const EditPoolForm = ({
                     </Heading>
                     <p>{sectionMetadata.basicInfo.subtitle}</p>
                   </div>
+                  <AreaOfSelectionSection
+                    poolQuery={pool}
+                    sectionMetadata={sectionMetadata.areaOfSelection}
+                  />
                   <PoolNameSection
                     poolQuery={pool}
                     classificationsQuery={classifications}
