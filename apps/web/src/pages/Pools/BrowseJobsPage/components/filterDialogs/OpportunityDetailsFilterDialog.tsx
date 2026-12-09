@@ -147,9 +147,9 @@ const OpportunityDetailsFilterDialog = ({ optionsQuery, children }: Props) => {
       <RadioGroup
         idPrefix="minimumSalary"
         legend={intl.formatMessage({
-          defaultMessage: "Minimum salary",
-          id: "VWEwki",
-          description: "Label for classification minimum salary display",
+          defaultMessage: "Starting salary range",
+          id: "j0BuMb",
+          description: "Label for classification starting salary range display",
         })}
         items={minimumSalaryOptions}
         name="minimumSalary"
