@@ -133,6 +133,10 @@ return [
             'password' => env('REDIS_PASSWORD', null),
             'port' => env('REDIS_PORT', '6379'),
             'database' => env('REDIS_DB', '0'),
+            // seconds, kept short so the redis_failover cache store falls back quickly when Redis is unreachable
+            // (REDIS_TIMEOUT is Reverb's, which needs a longer one)
+            'timeout' => env('REDIS_CONNECT_TIMEOUT', 1),
+            'read_timeout' => env('REDIS_READ_TIMEOUT', 2),
         ],
 
         'cache' => [
@@ -141,6 +145,10 @@ return [
             'password' => env('REDIS_PASSWORD', null),
             'port' => env('REDIS_PORT', '6379'),
             'database' => env('REDIS_CACHE_DB', '1'),
+            // seconds, kept short so the redis_failover cache store falls back quickly when Redis is unreachable
+            // (REDIS_TIMEOUT is Reverb's, which needs a longer one)
+            'timeout' => env('REDIS_CONNECT_TIMEOUT', 1),
+            'read_timeout' => env('REDIS_READ_TIMEOUT', 2),
         ],
 
     ],
