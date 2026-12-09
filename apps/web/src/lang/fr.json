@@ -1466,6 +1466,10 @@
     "defaultMessage": "Veuillez utiliser uniquement des lettres minuscules et des traits de soulignement.",
     "description": "Description for rule pattern on key field"
   },
+  "3q3mNy": {
+    "defaultMessage": "Cette personne n'a ajouté aucune expérience.",
+    "description": "Notice text when the viewed user has no experiences"
+  },
   "3qzYUJ": {
     "defaultMessage": "Il s'agit d'un rôle de cadre supérieur.",
     "description": "Label text for employee profile, is c-suite"
@@ -5155,6 +5159,10 @@
   "IhXvCe": {
     "defaultMessage": "Êtes-vous certain de vouloir supprimer cette expérience de votre profil? Cette action ne peut être annulée.",
     "description": "Question displayed when a user attempts to delete an experience from their profile"
+  },
+  "Iioy1F": {
+    "defaultMessage": "Réduire toutes les sections<hidden> de type d'expérience</hidden>",
+    "description": "Button text to close all experience type accordions"
   },
   "IjlIde": {
     "defaultMessage": "Processus de mutation latérale",
@@ -15071,6 +15079,10 @@
   "x4HViJ": {
     "defaultMessage": "encouragent ou incitent toute activité illégale ou criminelle",
     "description": "Comments or contributions list item"
+  },
+  "x6AW/b": {
+    "defaultMessage": "Agrandir toutes les sections<hidden> de type d'expérience</hidden>",
+    "description": "Button text to open all experience type accordions"
   },
   "xA7XvK": {
     "defaultMessage": "Les sections suivantes peuvent être élargies pour fournir des renseignements sur le profil du nominé ou de la nominée, son intérêt pour cette collectivité et ses objectifs de carrière.",
