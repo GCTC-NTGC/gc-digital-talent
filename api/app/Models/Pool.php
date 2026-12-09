@@ -838,20 +838,17 @@ class Pool extends Model
 
     protected function hasRequiredOfficePresence(): bool
     {
-        return ! $this->requiresOfficeDetails() || filled($this->office_presence);
+        return $this->isForPoolCandidates() || filled($this->office_presence);
     }
 
     protected function hasRequiredMainOffice(): bool
     {
-        return ! $this->requiresOfficeDetails() || filled($this->main_office);
+        return $this->isForPoolCandidates() || filled($this->main_office);
     }
 
-    protected function requiresOfficeDetails(): bool
+    protected function isForPoolCandidates(): bool
     {
-        return in_array($this->process_intent, [
-            ProcessIntent::SPECIFIC_POSITIONS->name,
-            ProcessIntent::ANTICIPATORY->name,
-        ]);
+        return $this->process_intent === ProcessIntent::POOL_CANDIDATES->name;
     }
 
     protected function hasArchive(JobPosterArchiveType $type): bool
