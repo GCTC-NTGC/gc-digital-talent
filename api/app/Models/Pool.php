@@ -66,6 +66,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property ?string $area_of_selection_scope
  * @property ?string $area_of_selection_criteria
  * @property ?string $area_of_selection_exclusion_reason
+ * @property ?array $office_presence
  * @property ?array $indeterminate_staffing_type
  * @property ?array $specific_staffing_type
  * @property ?int $employment_length_years
@@ -168,35 +169,40 @@ class Pool extends Model
             'work_stream_id',
         ],
 
-        'booleans' => [
-            'is_remote',
-        ],
+        'booleans' => [],
 
         'bilingual' => [
             'name',
             'your_impact',
             'key_tasks',
-            'advertisement_location',
             'special_note',
             'about_us',
             'what_to_expect_admission',
         ],
     ];
 
+    /** Only required while the job poster policy compliance feature is off */
+    protected $deprecatedRequirements = [
+        'fields' => [],
+
+        'booleans' => [
+            'is_remote',
+        ],
+
+        'bilingual' => [
+            'advertisement_location',
+        ],
+    ];
+
     /** Only required while the job poster policy compliance feature is on */
     protected $policyComplianceRequirements = [
         'fields' => [
-            'selection_scope',
-            'area_of_selection_scope',
-            'position_duration',
             'process_intent',
-            'office_presence',
         ],
 
         'booleans' => [],
 
         'bilingual' => [
-            'custom_area_of_selection',
             'additional_information',
         ],
     ];
@@ -684,6 +690,7 @@ class Pool extends Model
             && $this->hasStaffingTypeDetails()
             && $this->hasNumberOfPositions()
             && $this->hasLandClaimAgreements()
+            && $this->hasRequiredOfficePresence()
             && $this->hasRequiredMainOffice();
     }
 
@@ -696,7 +703,10 @@ class Pool extends Model
     protected function completenessGroup(string $group): array
     {
         if (! config('feature.job_poster_policy_compliance')) {
-            return $this->completenessRequirements[$group];
+            return array_merge(
+                $this->completenessRequirements[$group],
+                $this->deprecatedRequirements[$group]
+            );
         }
 
         return array_merge(
@@ -759,8 +769,18 @@ class Pool extends Model
         );
     }
 
+    /**
+     * Check the deprecated location fields
+     *
+     * Delete this method and its call in passesAllCompletenessChecks()
+     * once the job poster policy compliance feature is on everywhere.
+     */
     protected function hasRequiredLocation(): bool
     {
+        if (config('feature.job_poster_policy_compliance')) {
+            return true;
+        }
+
         return $this->is_remote || filled($this->advertisement_location);
     }
 
@@ -816,18 +836,22 @@ class Pool extends Model
         return ! $hasLandClaimAgreementLocation || filled($this->land_claim_agreements);
     }
 
+    protected function hasRequiredOfficePresence(): bool
+    {
+        return ! $this->requiresOfficeDetails() || filled($this->office_presence);
+    }
+
     protected function hasRequiredMainOffice(): bool
     {
-        $intentsRequiringMainOffice = [
+        return ! $this->requiresOfficeDetails() || filled($this->main_office);
+    }
+
+    protected function requiresOfficeDetails(): bool
+    {
+        return in_array($this->process_intent, [
             ProcessIntent::SPECIFIC_POSITIONS->name,
             ProcessIntent::ANTICIPATORY->name,
-        ];
-
-        if (! in_array($this->process_intent, $intentsRequiringMainOffice)) {
-            return true;
-        }
-
-        return filled($this->main_office);
+        ]);
     }
 
     protected function hasArchive(JobPosterArchiveType $type): bool
