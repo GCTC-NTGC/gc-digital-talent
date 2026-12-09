@@ -9,6 +9,7 @@ import type { OperationContext } from "urql";
 import { useQuery } from "urql";
 
 import { ROLE_NAME } from "@gc-digital-talent/auth";
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import type {
   FragmentType,
   UpdatePublishedPoolInput,
@@ -266,6 +267,7 @@ export const EditPoolForm = ({
   poolSkillMutations,
 }: EditPoolFormProps): JSX.Element => {
   const intl = useIntl();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const pool = getFragment(EditPool_Fragment, poolQuery);
 
   const pageTitle = intl.formatMessage({
@@ -571,10 +573,12 @@ export const EditPoolForm = ({
                     </Heading>
                     <p>{sectionMetadata.basicInfo.subtitle}</p>
                   </div>
-                  <AreaOfSelectionSection
-                    poolQuery={pool}
-                    sectionMetadata={sectionMetadata.areaOfSelection}
-                  />
+                  {jobPosterPolicyCompliance && (
+                    <AreaOfSelectionSection
+                      poolQuery={pool}
+                      sectionMetadata={sectionMetadata.areaOfSelection}
+                    />
+                  )}
                   <PoolNameSection
                     poolQuery={pool}
                     classificationsQuery={classifications}
