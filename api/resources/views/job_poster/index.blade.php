@@ -1,3 +1,9 @@
+@php
+    $policyCompliance = config('feature.job_poster_policy_compliance');
+    $languageRequirementFootnote = $policyCompliance ? 3 : 4;
+    $securityClearanceFootnote = $policyCompliance ? 4 : 5;
+@endphp
+
 <h1>{{ $pool->display_name['display'] }}</h1>
 
 @localized($pool->special_note)
@@ -18,7 +24,9 @@
     <h2 id="footnotes">@lang('footnote.heading')</h2>
     @include('job_poster.partials.salary_range')
     @include('job_poster.partials.deadline')
-    @include('job_poster.partials.work_location')
+    @unless ($policyCompliance)
+        @include('job_poster.partials.work_location')
+    @endunless
     @include('job_poster.partials.language_requirement')
     @include('job_poster.partials.security_clearance')
 </section>
