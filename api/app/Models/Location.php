@@ -4,7 +4,9 @@ namespace App\Models;
 
 use App\Casts\LocalizedString;
 use App\Enums\ProvinceOrTerritory;
+use App\Utilities\LanguageHelpers;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -21,6 +23,7 @@ use Illuminate\Support\Str;
  * @property Carbon $created_at
  * @property ?Carbon $updated_at
  * @property ?Carbon $deleted_at
+ * @property string $formatted_name
  */
 class Location extends Model
 {
@@ -32,6 +35,21 @@ class Location extends Model
     protected $casts = [
         'name' => LocalizedString::class,
     ];
+
+    /**
+     * Get the city and the province or territory in the current locale
+     */
+    protected function formattedName(): Attribute
+    {
+        $locale = app()->getLocale();
+
+        return Attribute::get(function () use ($locale) {
+            return collect([
+                $this->name['localized'] ?? null,
+                LanguageHelpers::localizeEnum($this->province_territory, ProvinceOrTerritory::class, $locale),
+            ])->filter()->join(', ');
+        });
+    }
 
     /** @return BelongsToMany<Pool, $this> */
     public function pools(): BelongsToMany

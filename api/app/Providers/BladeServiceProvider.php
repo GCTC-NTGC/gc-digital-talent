@@ -21,5 +21,8 @@ class BladeServiceProvider extends ServiceProvider
 
         // Echo the localized label of an enum value in blade
         Blade::directive('enum', fn (string $expression) => "<?php echo \App\Support\BladeHelpers::renderEnum($expression); ?>");
+
+        // Echo the localized labels of a list of enum values in blade
+        Blade::directive('enums', fn (string $expression) => "<?php echo \App\Support\BladeHelpers::renderEnums($expression); ?>");
     }
 }

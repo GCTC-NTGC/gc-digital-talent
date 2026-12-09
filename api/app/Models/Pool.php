@@ -71,6 +71,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property ?int $employment_length_years
  * @property ?int $employment_length_months
  * @property ?int $number_of_positions
+ * @property bool $exceeds_location_limit
  * @property ?array $land_claim_agreements
  * @property ?string $process_intent
  * @property \Illuminate\Support\Carbon $created_at
@@ -85,6 +86,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property ?Location $main_office
  * @property array $display_name
  * @property ?string $formattedClosingDate
+ * @property string $formattedLocations
  * @property bool $is_hidden
  */
 class Pool extends Model
@@ -599,6 +601,31 @@ class Pool extends Model
                 ?->setTimezone('America/Vancouver')
                 ->locale($locale)
                 ->translatedFormat($locale === 'fr' ? 'j F Y' : 'F jS, Y');
+        });
+    }
+
+    protected function formattedLocations(): Attribute
+    {
+        $locale = app()->getLocale();
+
+        return Attribute::get(function () use ($locale) {
+            $variousLocations = Lang::get('job_poster.employment_details.various_locations', [], $locale);
+
+            if ($this->process_intent === ProcessIntent::POOL_CANDIDATES->name && ! $this->exceeds_location_limit) {
+                return $variousLocations;
+            }
+
+            $locations = $this->locations
+                ->sortByDesc('pivot.is_main_office')
+                ->map(fn ($location) => $location->formatted_name)
+                ->filter()
+                ->values();
+
+            if ($this->exceeds_location_limit) {
+                $locations->push($variousLocations);
+            }
+
+            return $locations->join('. ');
         });
     }
 
