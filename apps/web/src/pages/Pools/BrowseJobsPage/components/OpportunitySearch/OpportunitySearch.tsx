@@ -1,4 +1,8 @@
-import { useIntl, type MessageDescriptor } from "react-intl";
+import {
+  useIntl,
+  type MessageDescriptor,
+  type TypedMessageDescriptor,
+} from "react-intl";
 import { useQuery } from "urql";
 
 import {
@@ -52,7 +56,7 @@ interface OpportunitySearchProps {
   // the only pool status this search returns
   poolStatus: PoolStatus.Published | PoolStatus.Closed;
   showAlertButtons: boolean;
-  resultMessageWithNoFilters: MessageDescriptor;
+  resultMessageWithNoFilters: TypedMessageDescriptor<{ resultCount: number }>;
   emptyMessage: MessageDescriptor;
   // order of the "Deadline" sort
   deadlineOrder: SortOrder;
