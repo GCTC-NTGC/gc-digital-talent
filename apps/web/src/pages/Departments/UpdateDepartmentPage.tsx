@@ -48,6 +48,7 @@ interface FormValues {
   orgIdentifier: number | null;
   size: DepartmentSize | null;
   departmentType: DepartmentType[] | boolean;
+  areaOfSelection?: LocalizedStringInput;
 }
 
 export function formValuesToUpdateInput({
@@ -56,11 +57,16 @@ export function formValuesToUpdateInput({
   name,
   departmentNumber,
   orgIdentifier,
+  areaOfSelection,
 }: FormValues): UpdateDepartmentInput {
   return {
     name: {
       en: name?.en,
       fr: name?.fr,
+    },
+    areaOfSelection: {
+      en: areaOfSelection?.en,
+      fr: areaOfSelection?.fr,
     },
     size: size ?? undefined,
     departmentNumber: departmentNumber ? Number(departmentNumber) : undefined,
@@ -88,6 +94,10 @@ export const DepartmentForm_Fragment = graphql(/* GraphQL */ `
     isCentralAgency
     isScience
     isRegulatory
+    areaOfSelection {
+      en
+      fr
+    }
   }
 `);
 
@@ -115,6 +125,7 @@ export const UpdateDepartmentForm = ({
       name: department.name,
       orgIdentifier: department.orgIdentifier,
       size: department.size?.value,
+      areaOfSelection: department.areaOfSelection,
       departmentType: [
         ...(department.isCorePublicAdministration
           ? (["isCorePublicAdministration"] satisfies DepartmentType[])

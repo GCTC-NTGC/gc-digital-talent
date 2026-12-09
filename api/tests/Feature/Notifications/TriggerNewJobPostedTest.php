@@ -32,7 +32,6 @@ class TriggerNewJobPostedTest extends TestCase
         Community::factory()->create();
 
         $this->regularUser = User::factory()
-            ->asApplicant()
             ->create([
                 'sub' => 'regularUser',
                 'enabled_email_notifications' => [NotificationFamily::JOB_ALERT->name],
@@ -116,7 +115,6 @@ class TriggerNewJobPostedTest extends TestCase
     public function testNotifiesWorkEmailOnlyUser(): void
     {
         $workEmailUser = User::factory()
-            ->asApplicant()
             ->create([
                 'sub' => 'workEmailUser',
                 'work_email' => 'work-email-user@gc.ca',
@@ -144,7 +142,6 @@ class TriggerNewJobPostedTest extends TestCase
     public function testSpecificCommandNotifiesWorkEmailOnlyUser(): void
     {
         $workEmailUser = User::factory()
-            ->asApplicant()
             ->create([
                 'sub' => 'workEmailUser',
                 'work_email' => 'work-email-user@gc.ca',

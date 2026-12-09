@@ -41,7 +41,7 @@ const bordered =
   "rounded-md border border-gray-500 px-6 py-3 dark:border-gray-300";
 
 export const Default: StoryFn<typeof Toolbar.Root> = () => (
-  <Toolbar.Root aria-label="Bulk actions" className={bordered}>
+  <Toolbar.Root ariaLabel="Bulk actions" className={bordered}>
     <Toolbar.Button
       render={
         <IconButton color="black" icon={ArrowDownTrayIcon} label="Download" />
@@ -69,7 +69,7 @@ export const Default: StoryFn<typeof Toolbar.Root> = () => (
 
 export const WithTooltips: StoryFn<typeof Toolbar.Root> = () => (
   <Tooltip.Provider>
-    <Toolbar.Root aria-label="Bulk actions" className={bordered}>
+    <Toolbar.Root ariaLabel="Bulk actions" className={bordered}>
       <Tooltip.Root>
         <Tooltip.Trigger
           render={

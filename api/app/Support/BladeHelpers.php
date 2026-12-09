@@ -35,10 +35,14 @@ class BladeHelpers
     /**
      * Render a localized rich text field as sanitized HTML
      *
-     * @param  iterable<string, mixed>  $field  A localized field
+     * @param  iterable<string, mixed>|null  $field  A localized field
      */
-    public static function renderRichText(iterable $field): string
+    public static function renderRichText(?iterable $field): string
     {
+        if (is_null($field)) {
+            return '';
+        }
+
         return Sanitizer::html(self::renderLocalized($field));
     }
 

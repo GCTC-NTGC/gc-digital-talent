@@ -8608,6 +8608,10 @@
     "defaultMessage": "La présentation de ces renseignements sur cette plateforme est entièrement facultative <strong>et ne constitue pas une obligation</strong>.",
     "description": "Third paragraph for employment equity information."
   },
+  "WnuFnT": {
+    "defaultMessage": "Zone ministérielle de sélection",
+    "description": "Label for a departments area of selection"
+  },
   "WoFBmk": {
     "defaultMessage": "Je consens à travailler constamment à distance.",
     "description": "Checklist option explanatory note"

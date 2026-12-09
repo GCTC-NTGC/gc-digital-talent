@@ -25,7 +25,7 @@ class DepartmentFactory extends Factory
         $faker = $this->faker;
 
         return [
-            'name' => ['en' => $faker->name, 'fr' => $faker->name],
+            'name' => $this->faker->localizedString(method: 'name'),
             'department_number' => $faker->randomNumber(5, true),
             'org_identifier' => $faker->randomNumber(5, true),
             'size' => $this->faker->randomElement(DepartmentSize::cases())->name,
@@ -33,6 +33,7 @@ class DepartmentFactory extends Factory
             'is_central_agency' => $this->faker->boolean(),
             'is_science' => $this->faker->boolean(),
             'is_regulatory' => $this->faker->boolean(),
+            'area_of_selection' => $this->faker->localizedString(method: 'paragraph'),
         ];
     }
 }

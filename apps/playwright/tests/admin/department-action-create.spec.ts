@@ -14,6 +14,7 @@ test("Create department", async ({ appPage }) => {
   const uniqueTestId = generateUniqueTestId();
   const uniqueDepartmentNumber = generateUniqueNumber();
   const DEPARTMENT_TITLE = `Test department ${uniqueTestId}`;
+  const DEPARTMENT_AREA_OF_SELECTION = `Test area of selection ${uniqueTestId}`;
   const adminCtx = await graphql.newContext();
 
   const createDept = new Department(appPage.page);
@@ -22,6 +23,10 @@ test("Create department", async ({ appPage }) => {
     name: {
       en: `${DEPARTMENT_TITLE}EN`,
       fr: `${DEPARTMENT_TITLE}FR`,
+    },
+    areaOfSelection: {
+      en: `${DEPARTMENT_AREA_OF_SELECTION}EN`,
+      fr: `${DEPARTMENT_AREA_OF_SELECTION}FR`,
     },
     departmentNumber: parseInt(uniqueDepartmentNumber),
     orgIdentifier: parseInt(generateUniqueNumber()),

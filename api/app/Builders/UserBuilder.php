@@ -893,6 +893,7 @@ class UserBuilder extends Builder
 
     /*
      * Find the existing users that would be possible to migrate to
+     * if changing the below - may need to update index added in migrations/2026_12_04_120000_add_users_lower_trim_email_backup_index.php
      */
     public function whereIsPossibleMigrationTarget(string $sourceUserId, string $email, string $telephone): self
     {
