@@ -89,7 +89,7 @@ const GroupedExperiencePreviewList = ({
     experiencesQuery,
   );
 
-  const sortedExperiences = experiences?.sort(compareByDate) ?? [];
+  const sortedExperiences = experiences?.toSorted(compareByDate) ?? [];
   const groupedExperiences = groupBy(sortedExperiences, (exp) => {
     if (isAwardExperience(exp)) {
       return exp.issuedBy ?? intl.formatMessage(commonMessages.notAvailable);
