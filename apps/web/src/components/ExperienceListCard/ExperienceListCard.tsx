@@ -184,7 +184,7 @@ const ExperienceListCard = ({
           />
         ))}
       <CardSeparator space="sm" />
-      {Object.keys(filteredExperiences).length > 0 ? (
+      {filteredExperiences.length > 0 ? (
         <GroupedExperiencePreviewList
           experiencesQuery={filteredExperiences}
           applicationId={applicationId}
