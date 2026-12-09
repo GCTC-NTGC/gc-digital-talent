@@ -71,12 +71,17 @@ enum ErrorCode
     case ENUM_NOT_FOUND;
     case ENUM_NOT_LOCALIZED;
 
+    // Job alert
+    case JOB_ALERT_LIMIT_REACHED;
+    case JOB_ALERT_FILTER_REQUIRED;
+
     // Job poster template
     case ESSENTIAL_SKILL_REQUIRES_LEVEL;
     case NONESSENTIAL_SKILL_PROHIBITS_LEVEL;
 
     // Notifications
     case CANNOT_ENABLE_NOTIFICATION_FAMILY;
+    case NEED_VERIFIED_WORK_EMAIL;
 
     // Pool
     case CLOSING_DATE_REQUIRED;
@@ -99,6 +104,8 @@ enum ErrorCode
     case UNARCHIVE_POOL_INVALID_STATUS;
     case ARCHIVE_POOL_INVALID_STATUS;
     case INVALID_COMMUNITY_DEPARTMENT_COMBO;
+    case MAIN_OFFICE_REQUIRED;
+    case MULTIPLE_MAIN_OFFICES;
 
     // Pool candidate
     case INVALID_STATUS_DISQUALIFICATION;

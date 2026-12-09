@@ -29,6 +29,21 @@ type LocalizedApplicationStatus implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
+type LocalizedAreaOfSelectionCriteria implements LocalizedEnumOption {
+  value: AreaOfSelectionCriteria!
+  label: LocalizedString!
+}
+
+type LocalizedAreaOfSelectionExclusionReason implements LocalizedEnumOption {
+  value: AreaOfSelectionExclusionReason!
+  label: LocalizedString!
+}
+
+type LocalizedAreaOfSelectionScope implements LocalizedEnumOption {
+  value: AreaOfSelectionScope!
+  label: LocalizedString!
+}
+
 type LocalizedArmedForcesStatus implements LocalizedEnumOption {
   value: ArmedForcesStatus!
   label: LocalizedString!
@@ -249,8 +264,18 @@ type LocalizedHiringPlatform implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
+type LocalizedIndeterminateType implements LocalizedEnumOption {
+  value: IndeterminateType!
+  label: LocalizedString!
+}
+
 type LocalizedIndigenousCommunity implements LocalizedEnumOption {
   value: IndigenousCommunity!
+  label: LocalizedString!
+}
+
+type LocalizedLandClaimAgreements implements LocalizedEnumOption {
+  value: LandClaimAgreements!
   label: LocalizedString!
 }
 
@@ -276,6 +301,16 @@ type LocalizedMentorship implements LocalizedEnumOption {
 
 type LocalizedNineBoxRating implements LocalizedEnumOption {
   value: NineBoxRating!
+  label: LocalizedString!
+}
+
+type LocalizedNumberOfPositions implements LocalizedEnumOption {
+  value: NumberOfPositions!
+  label: LocalizedString!
+}
+
+type LocalizedOfficePresence implements LocalizedEnumOption {
+  value: OfficePresence!
   label: LocalizedString!
 }
 
@@ -349,6 +384,11 @@ type LocalizedPriorityWeight implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
+type LocalizedProcessIntent implements LocalizedEnumOption {
+  value: ProcessIntent!
+  label: LocalizedString!
+}
+
 type LocalizedProvinceOrTerritory implements LocalizedEnumOption {
   value: ProvinceOrTerritory!
   label: LocalizedString!
@@ -369,6 +409,11 @@ type LocalizedSecurityStatus implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
+type LocalizedSelectionScope implements LocalizedEnumOption {
+  value: SelectionScope!
+  label: LocalizedString!
+}
+
 type LocalizedSkillCategory implements LocalizedEnumOption {
   value: SkillCategory!
   label: LocalizedString!
@@ -381,6 +426,11 @@ type LocalizedSkillLevel implements LocalizedEnumOption {
 
 type LocalizedSpecialApplicationType implements LocalizedEnumOption {
   value: SpecialApplicationType!
+  label: LocalizedString!
+}
+
+type LocalizedSpecificStaffingType implements LocalizedEnumOption {
+  value: SpecificStaffingType!
   label: LocalizedString!
 }
 
@@ -952,7 +1002,6 @@ enum NotificationType {
 
 enum RoleName {
   BaseUser
-  Applicant
   ProcessOperator
   CommunityRecruiter
   CommunityAdmin
@@ -1159,6 +1208,28 @@ enum ApplicationStep {
   SKILL_REQUIREMENTS
   SCREENING_QUESTIONS
   REVIEW_AND_SUBMIT
+}
+
+enum AreaOfSelectionCriteria {
+  GEOGRAPHIC
+  ORGANIZATIONAL
+  OCCUPATIONAL
+  DESIGNATED_EQUITY_GROUPS
+}
+
+enum AreaOfSelectionExclusionReason {
+  AUTHORITY_APPROVED
+  EQUITY_UNDER_REPRESENTATION
+  SIX_MONTHS_OR_LESS
+  SEASONAL
+  STUDENT_APPOINTMENT
+}
+
+enum AreaOfSelectionScope {
+  NATIONAL
+  EXCEPTION
+  DEPARTMENT
+  CUSTOM
 }
 
 enum ArmedForcesStatus {
@@ -1457,9 +1528,12 @@ enum ErrorCode {
   DEVELOPMENT_PROGRAM_MUST_CONNECT_OWN_EDUCATION_EXPERIENCE
   ENUM_NOT_FOUND
   ENUM_NOT_LOCALIZED
+  JOB_ALERT_LIMIT_REACHED
+  JOB_ALERT_FILTER_REQUIRED
   ESSENTIAL_SKILL_REQUIRES_LEVEL
   NONESSENTIAL_SKILL_PROHIBITS_LEVEL
   CANNOT_ENABLE_NOTIFICATION_FAMILY
+  NEED_VERIFIED_WORK_EMAIL
   CLOSING_DATE_REQUIRED
   CLOSING_DATE_FUTURE
   LOCATION_REQUIRED
@@ -1480,6 +1554,8 @@ enum ErrorCode {
   UNARCHIVE_POOL_INVALID_STATUS
   ARCHIVE_POOL_INVALID_STATUS
   INVALID_COMMUNITY_DEPARTMENT_COMBO
+  MAIN_OFFICE_REQUIRED
+  MULTIPLE_MAIN_OFFICES
   INVALID_STATUS_DISQUALIFICATION
   INVALID_STATUS_PLACING
   INVALID_STATUS_QUALIFICATION
@@ -1680,6 +1756,11 @@ enum HiringPlatform {
   OTHER
 }
 
+enum IndeterminateType {
+  APPOINTMENT
+  DEPLOYMENT
+}
+
 enum IndigenousCommunity {
   STATUS_FIRST_NATIONS
   NON_STATUS_FIRST_NATIONS
@@ -1692,6 +1773,11 @@ enum IndigenousCommunity {
 enum JobPosterArchiveType {
   PUBLISHED
   CLOSED
+}
+
+enum LandClaimAgreements {
+  NUNAVUT
+  YUKON
 }
 
 enum Language {
@@ -1732,6 +1818,17 @@ enum NotificationFamily {
 enum NullsOption {
   ORDER_FIRST
   ORDER_LAST
+}
+
+enum NumberOfPositions {
+  SPECIFIED
+  UNSPECIFIED
+}
+
+enum OfficePresence {
+  REMOTE
+  HYBRID
+  ON_SITE
 }
 
 enum OldEducationType {
@@ -1850,6 +1947,12 @@ enum PriorityWeight {
   OTHER
 }
 
+enum ProcessIntent {
+  SPECIFIC_POSITIONS
+  POOL_CANDIDATES
+  ANTICIPATORY
+}
+
 enum ProvinceOrTerritory {
   BRITISH_COLUMBIA
   ALBERTA
@@ -1888,6 +1991,11 @@ enum SecurityStatus {
   TOP_SECRET
 }
 
+enum SelectionScope {
+  INTERNAL
+  EXTERNAL
+}
+
 enum SkillCategory {
   TECHNICAL
   BEHAVIOURAL
@@ -1909,6 +2017,17 @@ enum SpecialApplicationType {
   PSC_REQUEST
   EMPLOYEE_CURRENTLY_ON_LEAVE
   OTHER
+}
+
+enum SpecificStaffingType {
+  TERM_APPOINTMENT
+  TERM_DEPLOYMENT
+  ASSIGNMENT
+  SECONDMENT
+  ACTING
+  SEASONAL
+  STUDENT
+  CASUAL
 }
 
 enum SupervisoryStatus {

@@ -6,12 +6,14 @@ use App\Enums\Language;
 use App\Enums\NotificationFamily;
 use App\Models\User;
 use App\Notifications\Messages\GcNotifyEmailMessage;
+use App\Traits\HasNotificationFamilyChannels;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
 
 class ApplicationStatusChanged extends Notification implements CanBeSentViaGcNotifyEmail, ShouldQueue
 {
+    use HasNotificationFamilyChannels;
     use Queueable;
 
     /**
@@ -22,6 +24,11 @@ class ApplicationStatusChanged extends Notification implements CanBeSentViaGcNot
         public string $poolNameFr,
     ) {}
 
+    protected function family(): NotificationFamily
+    {
+        return NotificationFamily::APPLICATION_UPDATE;
+    }
+
     /**
      * Get the notification's delivery channels.
      *
@@ -29,18 +36,7 @@ class ApplicationStatusChanged extends Notification implements CanBeSentViaGcNot
      */
     public function via(User $notifiable): array
     {
-        $notificationFamily = NotificationFamily::APPLICATION_UPDATE->name;
-        $enabledChannels = [];
-
-        if (in_array($notificationFamily, $notifiable->enabled_email_notifications ?? [])) {
-            array_push($enabledChannels, GcNotifyEmailChannel::class);
-        }
-
-        if (in_array($notificationFamily, $notifiable->enabled_in_app_notifications ?? [])) {
-            array_push($enabledChannels, 'database');
-        }
-
-        return $enabledChannels;
+        return $this->familyChannels($notifiable);
     }
 
     /**
@@ -70,7 +66,6 @@ class ApplicationStatusChanged extends Notification implements CanBeSentViaGcNot
             // English notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.application_status_changed_en'),
-                $notifiable->email,
                 [
                     'applicant name' => $notifiable->first_name,
                     'opportunity title' => $this->poolNameEn,
@@ -80,7 +75,6 @@ class ApplicationStatusChanged extends Notification implements CanBeSentViaGcNot
             // French notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.application_status_changed_fr'),
-                $notifiable->email,
                 [
                     'applicant name' => $notifiable->first_name,
                     'opportunity title' => $this->poolNameFr,

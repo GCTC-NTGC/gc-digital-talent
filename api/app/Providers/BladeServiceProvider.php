@@ -16,6 +16,9 @@ class BladeServiceProvider extends ServiceProvider
         // Handle localized strings in blade templates
         Blade::stringable('iterable', BladeHelpers::renderLocalized(...));
 
+        // Echo a localized rich text field as sanitized HTML in blade
+        Blade::directive('richtext', fn (string $expression) => "<?php echo \App\Support\BladeHelpers::renderRichText($expression); ?>");
+
         // Echo the localized label of an enum value in blade
         Blade::directive('enum', fn (string $expression) => "<?php echo \App\Support\BladeHelpers::renderEnum($expression); ?>");
     }

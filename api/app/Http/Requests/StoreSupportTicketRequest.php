@@ -24,7 +24,6 @@ class StoreSupportTicketRequest extends FormRequest
             // Optional fields:
             'previous_url' => $sanitizePlain('previous_url'),
             'user_agent' => $sanitizePlain('user_agent'),
-            'user_id' => $sanitizePlain('user_id'),
         ]);
     }
 

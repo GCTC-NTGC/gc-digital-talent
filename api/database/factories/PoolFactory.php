@@ -2,22 +2,33 @@
 
 namespace Database\Factories;
 
+use App\Enums\AreaOfSelectionCriteria;
+use App\Enums\AreaOfSelectionExclusionReason;
+use App\Enums\AreaOfSelectionScope;
 use App\Enums\AssessmentStepType;
+use App\Enums\IndeterminateType;
 use App\Enums\JobPosterArchiveType;
+use App\Enums\OfficePresence;
 use App\Enums\OperationalRequirement;
 use App\Enums\PoolAreaOfSelection;
 use App\Enums\PoolLanguage;
 use App\Enums\PoolOpportunityLength;
 use App\Enums\PoolSelectionLimitation;
 use App\Enums\PoolSkillType;
+use App\Enums\PositionDuration;
+use App\Enums\ProcessIntent;
+use App\Enums\ProvinceOrTerritory;
 use App\Enums\SecurityStatus;
+use App\Enums\SelectionScope;
 use App\Enums\SkillCategory;
 use App\Enums\SkillLevel;
+use App\Enums\SpecificStaffingType;
 use App\Models\Classification;
 use App\Models\Community;
 use App\Models\Department;
 use App\Models\GeneralQuestion;
 use App\Models\JobPosterArchive;
+use App\Models\Location;
 use App\Models\Pool;
 use App\Models\ScreeningQuestion;
 use App\Models\Skill;
@@ -97,6 +108,46 @@ class PoolFactory extends BaseFactory
                         ->firstOr(fn () => WorkStream::factory()->for($community)->create())
                         ->id;
                 },
+                'selection_scope' => $this->faker->enum(SelectionScope::class),
+                'area_of_selection_scope' => $this->faker->enum(AreaOfSelectionScope::class),
+                'area_of_selection_exclusion_reason' => function (array $attributes) {
+                    return $attributes['area_of_selection_scope'] === AreaOfSelectionScope::EXCEPTION->name
+                        ? $this->faker->enum(AreaOfSelectionExclusionReason::class)
+                        : null;
+                },
+                'area_of_selection_criteria' => function (array $attributes) {
+                    return $this->needsCustomAreaOfSelection($attributes['area_of_selection_scope'])
+                        ? $this->faker->enum(AreaOfSelectionCriteria::class)
+                        : null;
+                },
+                'custom_area_of_selection' => function (array $attributes) {
+                    return $this->needsCustomAreaOfSelection($attributes['area_of_selection_scope'])
+                        ? $this->faker->localizedString()
+                        : null;
+                },
+                'position_duration' => $this->faker->enums(PositionDuration::class, 1),
+                'indeterminate_staffing_type' => function (array $attributes) {
+                    return in_array(PositionDuration::PERMANENT->name, $attributes['position_duration'])
+                        ? $this->faker->enums(IndeterminateType::class, 1)
+                        : null;
+                },
+                'specific_staffing_type' => function (array $attributes) {
+                    return in_array(PositionDuration::TEMPORARY->name, $attributes['position_duration'])
+                        ? $this->faker->enums(SpecificStaffingType::class, 2)
+                        : null;
+                },
+                'employment_length_years' => function (array $attributes) {
+                    return in_array(PositionDuration::TEMPORARY->name, $attributes['position_duration'])
+                        ? $this->faker->numberBetween(0, 5)
+                        : null;
+                },
+                'employment_length_months' => function (array $attributes) {
+                    return in_array(PositionDuration::TEMPORARY->name, $attributes['position_duration'])
+                        ? $this->faker->numberBetween(0, 12)
+                        : null;
+                },
+                'process_intent' => ProcessIntent::POOL_CANDIDATES->name,
+                'office_presence' => $this->faker->enums(OfficePresence::class, 1),
                 'selection_limitations' => function (array $attributes) {
                     $possibleLimitations = match ($attributes['area_of_selection']) {
                         PoolAreaOfSelection::EMPLOYEES->name => PoolSelectionLimitation::limitationsForEmployees(),
@@ -111,6 +162,17 @@ class PoolFactory extends BaseFactory
                 },
             ];
         });
+    }
+
+    /**
+     * Does the area of selection scope require a custom area of selection?
+     */
+    private function needsCustomAreaOfSelection(string $scope): bool
+    {
+        return in_array($scope, [
+            AreaOfSelectionScope::EXCEPTION->name,
+            AreaOfSelectionScope::CUSTOM->name,
+        ]);
     }
 
     /**
@@ -217,6 +279,38 @@ class PoolFactory extends BaseFactory
                     $pool->addProcessOperators($userId);
                 }
             }
+        });
+    }
+
+    /**
+     * Attach locations to the pool.
+     *
+     * @param  int  $count  How many locations to attach (default: 1)
+     * @param  bool  $hasMainOffice  Mark the first location as the main office (default: true)
+     * @param  bool  $hasLandAgreement  Place the last location in Yukon or Nunavut (default: false)
+     * @return static
+     */
+    public function withLocations(int $count = 1, bool $hasMainOffice = true, bool $hasLandAgreement = false): self
+    {
+        return $this->afterCreating(function (Pool $pool) use ($count, $hasMainOffice, $hasLandAgreement) {
+            $states = array_fill(0, $count, []);
+
+            if ($hasLandAgreement) {
+                $states[$count - 1] = [
+                    'province_territory' => $this->faker->randomElement([
+                        ProvinceOrTerritory::YUKON->name,
+                        ProvinceOrTerritory::NUNAVUT->name,
+                    ]),
+                ];
+            }
+
+            $locations = Location::factory()->count($count)->sequence(...$states)->create();
+
+            $pool->locations()->attach($locations->mapWithKeys(
+                fn (Location $location, int $index) => [
+                    $location->id => ['is_main_office' => $hasMainOffice && $index === 0],
+                ]
+            ));
         });
     }
 
