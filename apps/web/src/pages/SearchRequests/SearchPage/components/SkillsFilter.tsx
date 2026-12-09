@@ -74,8 +74,8 @@ const SkillsFilter = () => {
         <Notice.Root className="w-full">
           <Notice.Title icon={InformationCircleIcon}>
             {intl.formatMessage({
-              defaultMessage: "There are no selected skills",
-              id: "xdcCJ5",
+              defaultMessage: "You haven't selected any skills yet",
+              id: "vvzwsP",
               description:
                 "Title for the null state when no skills are selected in the talent search form",
             })}
@@ -84,8 +84,8 @@ const SkillsFilter = () => {
             <p>
               {intl.formatMessage({
                 defaultMessage:
-                  "Use the Add or remove skills button to add skills to this form.",
-                id: "2iKXUk",
+                  "Use the “Add or remove skills” button to add skills to this form.",
+                id: "Z8KScV",
                 description:
                   "Message for the null state when no skills are selected in the talent search form",
               })}

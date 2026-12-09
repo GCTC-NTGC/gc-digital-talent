@@ -51,7 +51,7 @@ describe("SkillsFilter", () => {
     renderSkillsFilter([], executeQuery);
 
     expect(
-      screen.getByText(/there are no selected skills/i),
+      screen.getByText(/you haven.t selected any skills yet/i),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /add or remove skills/i }),

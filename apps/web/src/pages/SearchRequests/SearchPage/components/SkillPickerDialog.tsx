@@ -85,15 +85,12 @@ const SkillPickerForm = ({
         </p>
         <SkillBrowser query={skills} name="skills" />
         <p className="mb-3 font-bold">
-          {intl.formatMessage(
-            {
-              defaultMessage: "Selected skills definitions ({count})",
-              id: "tqIPm5",
-              description:
-                "Heading for the list of definitions of selected skills in the talent search skill dialog",
-            },
-            { count: selectedSkills.length },
-          )}
+          {intl.formatMessage({
+            defaultMessage: "Skill definitions",
+            id: "T5cnR/",
+            description:
+              "Heading for the list of definitions of selected skills in the talent search skill dialog",
+          })}
         </p>
         {selectedSkills.length > 0 && (
           <dl>

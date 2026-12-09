@@ -175,8 +175,8 @@ const messages = defineMessages({
   },
   skillsNote: {
     defaultMessage:
-      "<strong>Note:</strong> Results will include any candidate that matches <strong>1 or more</strong> of the selected skills",
-    id: "kLGIuJ",
+      "Results will include any candidate that matches one or more of the selected skills. This includes those who have added this skill to their profile but may not yet have been qualified in a process with this specific skill.",
+    id: "zad4mO",
     description: "Context for skills selection filter in search form.",
   },
 });
