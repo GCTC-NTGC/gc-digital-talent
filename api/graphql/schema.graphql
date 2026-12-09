@@ -4413,14 +4413,3 @@ type Mutation {
     @canFind(ability: "view", find: "id", model: "TalentNominationGroup")
   migrateMyAccount: Boolean! @guard
 }
-
-type UserNotification {
-  id: String
-  type: NotificationType
-  userId: String @rename(attribute: "user_id")
-  data: JSON
-}
-
-type Subscription {
-  notificationReceived: UserNotification
-}
