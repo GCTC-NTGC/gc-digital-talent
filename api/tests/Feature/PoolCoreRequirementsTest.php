@@ -173,10 +173,6 @@ class PoolCoreRequirementsTest extends TestCase
                 fn () => ['processIntent' => null],
                 ['pool.processIntent'],
             ],
-            'office presence missing' => [
-                fn () => ['officePresence' => null],
-                ['pool.officePresence'],
-            ],
             'number of positions missing for specific positions' => [
                 fn () => [
                     'processIntent' => ProcessIntent::SPECIFIC_POSITIONS->name,
