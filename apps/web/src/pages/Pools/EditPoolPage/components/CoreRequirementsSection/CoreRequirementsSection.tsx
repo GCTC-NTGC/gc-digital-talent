@@ -203,9 +203,9 @@ const CoreRequirementsSection = ({
           knownNumberOfPositions: pool.knownNumberOfPositions?.value,
           numberOfPositions: pool.numberOfPositions ?? undefined,
           mainOffice: pool.mainOffice?.id,
-          locations: unpackMaybes(pool.locations).flatMap(
-            (location) => location.id,
-          ),
+          locations: unpackMaybes(pool.locations)
+            .filter((location) => !location.isMainOffice)
+            .flatMap((location) => location.id),
           exceedsLocationLimit: pool.exceedsLocationLimit ?? false,
           landClaimAgreements: unpackMaybes(pool.landClaimAgreements).flatMap(
             (agreement) => agreement.value,

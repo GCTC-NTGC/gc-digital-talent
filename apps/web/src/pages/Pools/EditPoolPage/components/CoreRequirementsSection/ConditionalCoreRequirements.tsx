@@ -78,7 +78,11 @@ const ConditionalCoreRequirements = ({
     ConditionalCoreRequirementsOptions_Fragment,
     query,
   );
-  const { watch, resetField } = useFormContext<FormValues>();
+  const {
+    watch,
+    resetField,
+    formState: { dirtyFields },
+  } = useFormContext<FormValues>();
   const [intent, knownNumber, mainOfficeId, locationIds, exceedsLocationLimit] =
     watch([
       "processIntent",
@@ -126,7 +130,7 @@ const ConditionalCoreRequirements = ({
       resetDirtyField("numberOfPositions");
     }
 
-    if (exceedsLocationLimit) {
+    if (exceedsLocationLimit && dirtyFields.exceedsLocationLimit) {
       resetDirtyField("locations");
       resetDirtyField("landClaimAgreements");
     }
@@ -136,6 +140,7 @@ const ConditionalCoreRequirements = ({
     intent,
     numberOfPositionsIsKnown,
     exceedsLocationLimit,
+    dirtyFields.exceedsLocationLimit,
   ]);
 
   if (!isConditional) {

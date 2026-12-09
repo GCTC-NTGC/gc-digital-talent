@@ -164,7 +164,7 @@ export const formValuesToProcessCoreRequirements = (
     securityClearance: securityClearance ?? undefined, // can't be set to null, assume not updating if empty
     knownNumberOfPositions: knownNumberOfPositions ?? null,
     numberOfPositions: numberOfPositions ? Number(numberOfPositions) : null,
-    exceedsLocationLimit: exceedsLocationLimit ?? null,
+    exceedsLocationLimit: exceedsLocationLimit ?? false,
     landClaimAgreements: hasConditionalRequirements(processIntent)
       ? (landClaimAgreements ?? [])
       : [],
