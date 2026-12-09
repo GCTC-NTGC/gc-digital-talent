@@ -450,6 +450,9 @@ const CoreRequirementsSection = ({
                       value: language.value,
                       label: language.label?.localized ?? notAvailable,
                     }))}
+                    rules={{
+                      required: intl.formatMessage(errorMessages.required),
+                    }}
                     disabled={formDisabled}
                     className="w-full"
                   />
@@ -474,6 +477,9 @@ const CoreRequirementsSection = ({
                       value: securityStatus.value,
                       label: securityStatus.label?.localized ?? notAvailable,
                     }))}
+                    rules={{
+                      required: intl.formatMessage(errorMessages.required),
+                    }}
                     disabled={formDisabled}
                     className="w-full"
                   />
