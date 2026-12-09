@@ -220,21 +220,25 @@ const ConditionalCoreRequirements = ({
           <SwitchInput
             id="exceedsLocationLimit"
             name="exceedsLocationLimit"
-            aria-describedby="exceedsLocationLimitDesc"
             color="secondary"
             label={intl.formatMessage(processMessages.exceedsLocationLimit)}
+            aria-describedby={
+              exceedsLocationLimit ? "exceedsLocationLimitDesc" : undefined
+            }
           />
         </Field.BoundingBox>
-        <Field.Descriptions
-          ids={{ context: "exceedsLocationLimitDesc", error: "" }}
-          context={intl.formatMessage({
-            defaultMessage:
-              "Various locations: For processes hiring for specific positions and listing various locations, this indicates that there are multiple opportunities in different locations across Canada.",
-            id: "R0Kqpr",
-            description:
-              "Description for field indicating a process exceeds the location limit",
-          })}
-        />
+        {exceedsLocationLimit && (
+          <Field.Descriptions
+            ids={{ context: "exceedsLocationLimitDesc", error: "" }}
+            context={intl.formatMessage({
+              defaultMessage:
+                "Various locations: For processes hiring for specific positions and listing various locations, this indicates that there are multiple opportunities in different locations across Canada.",
+              id: "R0Kqpr",
+              description:
+                "Description for field indicating a process exceeds the location limit",
+            })}
+          />
+        )}
 
         {!exceedsLocationLimit && (
           <div className="mt-3">
