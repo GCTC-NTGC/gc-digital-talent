@@ -322,10 +322,17 @@ class PoolBuilder extends Builder
                             ->where('min_salary', '<', 120000);
                     });
                 }
-                if ((SalaryRange::OVER_120000->name === $salaryRange)) {
+                if ((SalaryRange::BETWEEN_120000_149999->name === $salaryRange)) {
                     $query->orWhere(function ($query) {
                         $query
-                            ->where('min_salary', '>=', 120000);
+                            ->where('min_salary', '>=', 120000)
+                            ->where('min_salary', '<', 150000);
+                    });
+                }
+                if ((SalaryRange::OVER_150000->name === $salaryRange)) {
+                    $query->orWhere(function ($query) {
+                        $query
+                            ->where('min_salary', '>=', 150000);
                     });
                 }
             });
