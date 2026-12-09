@@ -10,8 +10,10 @@ enum AreaOfSelectionExclusionReason
 
     case AUTHORITY_APPROVED;
     case EQUITY_UNDER_REPRESENTATION;
+    case NON_PSEA_ORGANIZATION;
     case SIX_MONTHS_OR_LESS;
     case SEASONAL;
+    case SECURITY_REQUIREMENT;
     case STUDENT_APPOINTMENT;
 
     public static function getLangFilename(): string
