@@ -229,7 +229,8 @@ export const ENUM_SORT_ORDER = {
     SalaryRange.Between_60000_79999,
     SalaryRange.Between_80000_99999,
     SalaryRange.Between_100000_119999,
-    SalaryRange.Over_120000,
+    SalaryRange.Between_120000_149999,
+    SalaryRange.Over_150000,
   ],
   SCREENING_STAGE: [
     ScreeningStage.NewApplication,

@@ -356,6 +356,9 @@ class PoolBuilderTest extends TestCase
         $onBoundary = Pool::factory()->published()->create([
             'classification_id' => Classification::factory()->create(['min_salary' => 40000, 'max_salary' => 50000])->id,
         ]);
+        $belowTopBoundary = Pool::factory()->published()->create([
+            'classification_id' => Classification::factory()->create(['min_salary' => 149999, 'max_salary' => 159999])->id,
+        ]);
         $onTopBoundary = Pool::factory()->published()->create([
             'classification_id' => Classification::factory()->create(['min_salary' => 150000, 'max_salary' => 160000])->id,
         ]);
@@ -370,6 +373,12 @@ class PoolBuilderTest extends TestCase
         $poolIds = Pool::query()->whereSalaryRangeIn(SalaryRange::BETWEEN_40000_59999->name)->get()->pluck('id')->toArray();
         assertEqualsCanonicalizing([
             $onBoundary->id,
+        ], $poolIds);
+
+        // match 120000-149999, inclusive on 149999
+        $poolIds = Pool::query()->whereSalaryRangeIn(SalaryRange::BETWEEN_120000_149999->name)->get()->pluck('id')->toArray();
+        assertEqualsCanonicalizing([
+            $belowTopBoundary->id,
         ], $poolIds);
 
         // match 150000 and above, inclusive on 150000
