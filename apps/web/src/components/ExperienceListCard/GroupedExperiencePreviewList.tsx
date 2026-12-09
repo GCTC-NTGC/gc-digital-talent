@@ -182,7 +182,7 @@ const GroupedExperiencePreviewList = ({
                 showEdit={showEdit}
               />
             );
-          } else
+          } else if (isWorkExperience(experience)) {
             return (
               <WorkPreviewListItem
                 key={experience.id}
@@ -195,6 +195,8 @@ const GroupedExperiencePreviewList = ({
                 showEdit={showEdit}
               />
             );
+          }
+          return <></>;
         })}
       </PreviewList.Root>
     </Fragment>
