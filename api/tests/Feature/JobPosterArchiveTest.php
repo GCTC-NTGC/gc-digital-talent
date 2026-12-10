@@ -3,11 +3,13 @@
 namespace Tests\Feature;
 
 use App\Console\Commands\ArchiveClosedJobPosters;
+use App\Console\Commands\RepairJobHtml;
 use App\Enums\JobPosterArchiveType;
 use App\Models\Community;
 use App\Models\JobPosterArchive;
 use App\Models\Pool;
 use App\Models\User;
+use App\Support\Sanitizer;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -281,5 +283,105 @@ class JobPosterArchiveTest extends TestCase
         Artisan::call(ArchiveClosedJobPosters::class);
 
         $this->assertEquals(0, $pool->jobPosterArchives()->count());
+    }
+
+    public function testRepairCommandRestoresRichTextStoredBeforeTheFix()
+    {
+        $archive = $this->pool->jobPosterArchives()
+            ->where('type', JobPosterArchiveType::CLOSED->name)
+            ->sole();
+        $expected = json_decode($archive->getRawOriginal('html'), true);
+
+        $archive->update(['html' => $this->escapeRichText($expected)]);
+        $archive->refresh();
+
+        $this->assertStringContainsString('&lt;p&gt;Impact&lt;/p&gt;', $archive->html['en']);
+        $this->assertStringContainsString('&lt;p&gt;Impact&lt;/p&gt;', $archive->html['fr']);
+
+        Artisan::call(RepairJobHtml::class);
+
+        $this->assertEquals($expected, json_decode($archive->fresh()->getRawOriginal('html'), true));
+    }
+
+    public function testRepairCommandLeavesArchivesStoredAfterTheFixUnchanged()
+    {
+        $before = JobPosterArchive::all()
+            ->mapWithKeys(fn ($archive) => [$archive->id => $archive->getRawOriginal('html')])
+            ->all();
+
+        Artisan::call(RepairJobHtml::class);
+
+        $after = JobPosterArchive::all()
+            ->mapWithKeys(fn ($archive) => [$archive->id => $archive->getRawOriginal('html')])
+            ->all();
+
+        $this->assertEquals($before, $after);
+        $this->assertStringContainsString('0 archives have escaped tags', Artisan::output());
+    }
+
+    public function testRepairCommandPreservesEscapedCharactersInText()
+    {
+        $pool = Pool::factory()->closed()->create([
+            'your_impact' => ['en' => '<p>5 &lt; 10 &amp; counting</p>', 'fr' => '<p>5 &lt; 10 &amp; counting</p>'],
+        ]);
+        $archive = $pool->jobPosterArchives()
+            ->where('type', JobPosterArchiveType::CLOSED->name)
+            ->sole();
+        $before = $archive->getRawOriginal('html');
+
+        $this->assertStringContainsString('5 &lt; 10 &amp; counting', $archive->html['en']);
+
+        Artisan::call(RepairJobHtml::class);
+
+        $this->assertEquals($before, $archive->fresh()->getRawOriginal('html'));
+    }
+
+    public function testRepairCommandDryRunReportsWithoutWriting()
+    {
+        $archive = $this->pool->jobPosterArchives()
+            ->where('type', JobPosterArchiveType::CLOSED->name)
+            ->sole();
+        $broken = $this->escapeRichText(json_decode($archive->getRawOriginal('html'), true));
+
+        $archive->update(['html' => $broken]);
+
+        Artisan::call(RepairJobHtml::class, ['--dry-run' => true]);
+        $output = Artisan::output();
+
+        $this->assertStringContainsString($archive->id, $output);
+        $this->assertStringContainsString('1 archives have escaped tags', $output);
+        $this->assertEquals($broken, json_decode($archive->fresh()->getRawOriginal('html'), true));
+    }
+
+    public function testRepairCommandUpdatesEveryAffectedArchive()
+    {
+        JobPosterArchive::all()->each(fn ($archive) => $archive->update([
+            'html' => $this->escapeRichText(json_decode($archive->getRawOriginal('html'), true)),
+        ]));
+
+        Artisan::call(RepairJobHtml::class);
+
+        $this->assertStringContainsString('2 archives have escaped tags', Artisan::output());
+
+        foreach (JobPosterArchive::all() as $archive) {
+            $this->assertStringNotContainsString('&lt;p&gt;', $archive->html['en']);
+            $this->assertStringContainsString('<p>Impact</p>', $archive->html['en']);
+        }
+    }
+
+    protected function escapeRichText(array $html): array
+    {
+        $fields = ['your_impact', 'key_tasks', 'about_us', 'what_to_expect', 'what_to_expect_admission'];
+
+        foreach ($html as $locale => $localeHtml) {
+            foreach ($fields as $field) {
+                $value = json_decode($this->pool->getRawOriginal($field), true)[$locale];
+                $localeHtml = str_replace(Sanitizer::html($value), e($value), $localeHtml);
+            }
+
+            $html[$locale] = $localeHtml;
+        }
+
+        return $html;
     }
 }
