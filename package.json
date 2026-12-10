@@ -60,7 +60,7 @@
     "eslint-plugin-testing-library": "^7.16.3",
     "eslint-plugin-turbo": "^2.11.11",
     "jsdom": "^31.0.0",
-    "oxfmt": "^0.80.0",
+    "oxfmt": "^0.81.0",
     "oxlint": "^1.95.0",
     "oxlint-tsgolint": "^7.0.2009",
     "playwright": "^1.65.1",
