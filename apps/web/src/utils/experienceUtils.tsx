@@ -907,6 +907,27 @@ interface EducationExperienceFields {
   prospectiveEndDate?: string | null;
 }
 
+const getEducationStatusDefaultValue = (
+  status: EducationExperienceFields["status"],
+  educationType: EducationExperienceFields["educationType"],
+) => {
+  if (status?.value === EducationStatus.Audited) return null;
+
+  const licenseOrCertification =
+    educationType?.value === EducationType.LicenseAccreditation ||
+    educationType?.value === EducationType.ProfessionalCertification;
+
+  if (
+    licenseOrCertification &&
+    (status?.value === EducationStatus.SuccessCredential ||
+      status?.value === EducationStatus.SuccessNoCredential)
+  ) {
+    return EducationStatus.Success;
+  }
+
+  return status?.value;
+};
+
 const getEducationExperienceDefaultValues = (
   experience: EducationExperienceFields,
 ) => {
@@ -930,8 +951,7 @@ const getEducationExperienceDefaultValues = (
   } = experience;
   return {
     educationType: educationType?.value,
-    educationStatus:
-      status?.value === EducationStatus.Audited ? null : status?.value,
+    educationStatus: getEducationStatusDefaultValue(status, educationType),
     areaOfStudy:
       degreeType?.value === DegreeType.HighSchool ||
       educationType?.value === EducationType.LicenseAccreditation ||

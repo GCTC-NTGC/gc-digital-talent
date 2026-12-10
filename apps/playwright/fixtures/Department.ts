@@ -15,6 +15,8 @@ import AppPage from "./AppPage";
 const FIELD = {
   NAME_EN: "nameEn",
   NAME_FR: "nameFr",
+  AREA_OF_SELECTION_EN: "areaOfSelectionEn",
+  AREA_OF_SELECTION_FR: "areaOfSelectionFr",
   NUMBER: "number",
   ORG_ID: "orgId",
   TYPE: "type",
@@ -60,6 +62,12 @@ class Department extends AppPage {
     this.locators = {
       [FIELD.NAME_EN]: page.getByRole("textbox", { name: /name \(english\)/i }),
       [FIELD.NAME_FR]: page.getByRole("textbox", { name: /name \(french\)/i }),
+      [FIELD.AREA_OF_SELECTION_EN]: page.getByRole("textbox", {
+        name: /area of selection \(english\)/i,
+      }),
+      [FIELD.AREA_OF_SELECTION_FR]: page.getByRole("textbox", {
+        name: /area of selection \(french\)/i,
+      }),
       [FIELD.NUMBER]: page.getByRole("spinbutton", {
         name: /department number/i,
       }),
@@ -95,6 +103,7 @@ class Department extends AppPage {
     await this.fillNumber(createDepartment.departmentNumber);
     await this.fillOrgId(createDepartment.orgIdentifier);
     await this.fillSize(createDepartment.size);
+    await this.fillAreaofSelection(createDepartment.areaOfSelection);
 
     const {
       isScience,
@@ -120,6 +129,7 @@ class Department extends AppPage {
     await this.fillNumber(department.departmentNumber);
     await this.fillOrgId(department.orgIdentifier);
     await this.fillSize(department.size);
+    await this.fillAreaofSelection(department.areaOfSelection);
 
     const {
       isScience,
@@ -146,6 +156,16 @@ class Department extends AppPage {
 
     if (name?.fr) {
       await this.locators.nameFr.fill(name.fr);
+    }
+  }
+
+  async fillAreaofSelection(areaOfSelection?: LocalizedStringInput | null) {
+    if (areaOfSelection?.en) {
+      await this.locators.areaOfSelectionEn.fill(areaOfSelection.en);
+    }
+
+    if (areaOfSelection?.fr) {
+      await this.locators.areaOfSelectionFr.fill(areaOfSelection.fr);
     }
   }
 
