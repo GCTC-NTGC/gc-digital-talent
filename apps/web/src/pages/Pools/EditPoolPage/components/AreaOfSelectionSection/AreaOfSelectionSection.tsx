@@ -8,7 +8,9 @@ import { useQuery } from "urql";
 import type { CheckboxOption } from "@gc-digital-talent/forms";
 import {
   Checklist,
+  Field,
   RadioGroup,
+  Select,
   localizedEnumToOptions,
 } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
@@ -21,7 +23,11 @@ import {
   SelectionScope,
   SpecificStaffingType,
 } from "@gc-digital-talent/graphql";
-import { commonMessages, errorMessages } from "@gc-digital-talent/i18n";
+import {
+  commonMessages,
+  errorMessages,
+  uiMessages,
+} from "@gc-digital-talent/i18n";
 import { Button, Notice, ToggleSection } from "@gc-digital-talent/ui";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
@@ -35,6 +41,8 @@ import {
   advertisementScopeLegend,
   applicantScopeLegend,
   dataToFormValues,
+  employmentLengthLegend,
+  employmentLengthMessages,
   indeterminateAppointmentNote,
   nationalAreaOfSelectionNotice,
   positionDurationLabels,
@@ -89,6 +97,8 @@ const EditPoolAreaOfSelection_Fragment = graphql(/* GraphQL */ `
         localized
       }
     }
+    employmentLengthYears
+    employmentLengthMonths
   }
 `);
 
@@ -149,6 +159,9 @@ const INTERNAL_SPECIFIC_STAFFING_VALUES: SpecificStaffingType[] = [
   SpecificStaffingType.Secondment,
   SpecificStaffingType.Acting,
 ];
+
+const EMPLOYMENT_LENGTH_MAX_YEARS = 5; // check what max years should be allowed for employment length
+const EMPLOYMENT_LENGTH_MAX_MONTHS = 12;
 
 interface AreaOfSelectionSectionProps {
   poolQuery: FragmentType<typeof EditPoolAreaOfSelection_Fragment>;
@@ -252,6 +265,22 @@ const AreaOfSelectionSection = ({
   const indeterminateTypeItems = localizedEnumToOptions(
     data?.indeterminateTypes,
     intl,
+  );
+
+  const yearOptions = Array.from(
+    { length: EMPLOYMENT_LENGTH_MAX_YEARS + 1 },
+    (_, value) => ({
+      value: String(value),
+      label: intl.formatNumber(value),
+    }),
+  );
+
+  const monthOptions = Array.from(
+    { length: EMPLOYMENT_LENGTH_MAX_MONTHS + 1 },
+    (_, value) => ({
+      value: String(value),
+      label: intl.formatNumber(value),
+    }),
   );
 
   const subtitle = intl.formatMessage({
@@ -367,6 +396,43 @@ const AreaOfSelectionSection = ({
                   }}
                   items={specificStaffingItems}
                 />
+              )}
+              {showSpecifiedPeriodStaffing && (
+                <Field.Fieldset id="employmentLength">
+                  <Field.Legend>
+                    {intl.formatMessage(employmentLengthLegend)}
+                  </Field.Legend>
+                  <div className="mt-4 grid gap-6 sm:grid-cols-2">
+                    <Select
+                      id="employmentLengthYears"
+                      name="employmentLengthYears"
+                      label={intl.formatMessage(
+                        employmentLengthMessages.yearsLabel,
+                      )}
+                      nullSelection={intl.formatMessage(
+                        uiMessages.nullSelectionOption,
+                      )}
+                      options={yearOptions}
+                      disabled={formDisabled}
+                      doNotSort
+                      className="w-full"
+                    />
+                    <Select
+                      id="employmentLengthMonths"
+                      name="employmentLengthMonths"
+                      label={intl.formatMessage(
+                        employmentLengthMessages.monthsLabel,
+                      )}
+                      nullSelection={intl.formatMessage(
+                        uiMessages.nullSelectionOption,
+                      )}
+                      options={monthOptions}
+                      disabled={formDisabled}
+                      doNotSort
+                      className="w-full"
+                    />
+                  </div>
+                </Field.Fieldset>
               )}
             </div>
             <ActionWrapper>

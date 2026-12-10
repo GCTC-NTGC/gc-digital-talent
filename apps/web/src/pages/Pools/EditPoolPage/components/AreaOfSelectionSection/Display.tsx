@@ -9,6 +9,8 @@ import type { DisplayProps } from "../../types";
 import {
   advertisementScopeLegend,
   applicantScopeLegend,
+  employmentLengthLegend,
+  employmentLengthMessages,
   positionDurationLabels,
   positionDurationLegend,
   specifiedPeriodStaffingLegend,
@@ -24,6 +26,8 @@ const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
     positionDuration,
     specificStaffingType,
     indeterminateType,
+    employmentLengthYears,
+    employmentLengthMonths,
   } = pool;
 
   const positionDurationDisplay = positionDuration?.length
@@ -47,6 +51,24 @@ const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
         .filter(Boolean)
         .join(", ")
     : notProvided;
+
+  const employmentLengthDisplay =
+    employmentLengthYears != null || employmentLengthMonths != null
+      ? [
+          employmentLengthYears != null
+            ? `${intl.formatNumber(employmentLengthYears)} ${intl.formatMessage(
+                employmentLengthMessages.yearsLabel,
+              )}`
+            : null,
+          employmentLengthMonths != null
+            ? `${intl.formatNumber(
+                employmentLengthMonths,
+              )} ${intl.formatMessage(employmentLengthMessages.monthsLabel)}`
+            : null,
+        ]
+          .filter(Boolean)
+          .join(", ")
+      : notProvided;
 
   return (
     <div className="grid gap-6">
@@ -77,6 +99,11 @@ const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
         label={intl.formatMessage(indeterminateStaffingLegend)}
       >
         {indeterminateDisplay}
+      </ToggleForm.FieldDisplay>
+      <ToggleForm.FieldDisplay
+        label={intl.formatMessage(employmentLengthLegend)}
+      >
+        {employmentLengthDisplay}
       </ToggleForm.FieldDisplay>
     </div>
   );

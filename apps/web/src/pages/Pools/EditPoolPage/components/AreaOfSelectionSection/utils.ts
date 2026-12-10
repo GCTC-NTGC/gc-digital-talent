@@ -14,6 +14,8 @@ export interface FormValues {
   positionDuration?: PositionDuration[] | null;
   specificStaffingType?: SpecificStaffingType[] | null;
   indeterminateType?: IndeterminateType[] | null;
+  employmentLengthYears?: string | null;
+  employmentLengthMonths?: string | null;
 }
 
 export const dataToFormValues = (
@@ -24,6 +26,14 @@ export const dataToFormValues = (
   positionDuration: pool.positionDuration?.map((d) => d.value) ?? [],
   specificStaffingType: pool.specificStaffingType?.map((s) => s.value) ?? [],
   indeterminateType: pool.indeterminateType?.map((i) => i.value) ?? [],
+  employmentLengthYears:
+    pool.employmentLengthYears != null
+      ? String(pool.employmentLengthYears)
+      : undefined,
+  employmentLengthMonths:
+    pool.employmentLengthMonths != null
+      ? String(pool.employmentLengthMonths)
+      : undefined,
 });
 
 export const advertisementScopeLegend = defineMessage({
@@ -75,6 +85,25 @@ export const specifiedPeriodStaffingLegend = defineMessage({
   defaultMessage: "Specified period staffing mechanism",
   id: "42RymE",
   description: "Legend for the specified period staffing mechanism field",
+});
+
+export const employmentLengthLegend = defineMessage({
+  defaultMessage: "Employment length",
+  id: "rJzbtJ",
+  description: "Legend for the employment length field",
+});
+
+export const employmentLengthMessages = defineMessages({
+  yearsLabel: {
+    defaultMessage: "Years",
+    id: "+3c9wk",
+    description: "Label for the employment length years field",
+  },
+  monthsLabel: {
+    defaultMessage: "Months",
+    id: "Oqa0HN",
+    description: "Label for the employment length months field",
+  },
 });
 
 export const selectionScopeDescriptions = defineMessages({
