@@ -16,6 +16,7 @@ export interface FormValues {
   indeterminateType?: IndeterminateType[] | null;
   employmentLengthYears?: string | null;
   employmentLengthMonths?: string | null;
+  atLevelOpportunity?: string[] | null;
 }
 
 export const dataToFormValues = (
@@ -34,6 +35,7 @@ export const dataToFormValues = (
     pool.employmentLengthMonths != null
       ? String(pool.employmentLengthMonths)
       : undefined,
+  atLevelOpportunity: [],
 });
 
 export const advertisementScopeLegend = defineMessage({
@@ -103,6 +105,19 @@ export const employmentLengthMessages = defineMessages({
     defaultMessage: "Months",
     id: "Oqa0HN",
     description: "Label for the employment length months field",
+  },
+});
+
+export const atLevelOpportunityMessages = defineMessages({
+  legend: {
+    defaultMessage: "At-level opportunity",
+    id: "0FyC+y",
+    description: "Legend for the at level opportunity field",
+  },
+  option: {
+    defaultMessage: "Advertise this as an at-level opportunity",
+    id: "YOZMUG",
+    description: "Checkbox option for advertising an at-level opportunity",
   },
 });
 

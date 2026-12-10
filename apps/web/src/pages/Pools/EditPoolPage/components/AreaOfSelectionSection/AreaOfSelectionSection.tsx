@@ -42,6 +42,7 @@ import {
   advertisementScopeLegend,
   applicantScopeLegend,
   areaOfSelectionLearnMore,
+  atLevelOpportunityMessages,
   dataToFormValues,
   departmentalAreaOfSelectionNotice,
   employmentLengthLegend,
@@ -313,6 +314,13 @@ const AreaOfSelectionSection = ({
     }),
   );
 
+  const atLevelOpportunityItems: CheckboxOption[] = [
+    {
+      value: "atLevelOpportunity",
+      label: intl.formatMessage(atLevelOpportunityMessages.option),
+    },
+  ];
+
   const subtitle = intl.formatMessage({
     defaultMessage: "This section lets you specify who is eligible to apply.",
     id: "4ZajMI",
@@ -485,6 +493,19 @@ const AreaOfSelectionSection = ({
                     />
                   </div>
                 </Field.Fieldset>
+              )}
+              {isInternal && (
+                <Checklist
+                  id="atLevelOpportunity"
+                  idPrefix="atLevelOpportunity"
+                  name="atLevelOpportunity"
+                  legend={intl.formatMessage(atLevelOpportunityMessages.legend)}
+                  disabled={formDisabled}
+                  rules={{
+                    required: intl.formatMessage(errorMessages.required),
+                  }}
+                  items={atLevelOpportunityItems}
+                />
               )}
             </div>
             <ActionWrapper>
