@@ -9,7 +9,7 @@ import {
   formMessages,
   getEmploymentEquityGroup,
 } from "@gc-digital-talent/i18n";
-import { Dialog } from "@gc-digital-talent/ui";
+import { Dialog, Notice } from "@gc-digital-talent/ui";
 
 import { CommunityList } from "~/components/SelfDeclaration/CommunitySelection";
 import { getSelfDeclarationLabels } from "~/components/SelfDeclaration/utils";
@@ -20,7 +20,6 @@ import {
 } from "~/utils/indigenousDeclaration";
 
 import type { IndigenousDialogProps } from "../types";
-import Definition from "./Definition";
 import DialogFooter from "./DialogFooter";
 import UnderReview from "./UnderReview";
 
@@ -83,20 +82,16 @@ const IndigenousDialog = ({
         </Dialog.Header>
         <Dialog.Body>
           <UnderReview />
-          <Definition
-            url={
-              intl.locale === "en"
-                ? "https://www23.statcan.gc.ca/imdb/p3Var.pl?Function=DEC&Id=42927"
-                : "https://www23.statcan.gc.ca/imdb/p3Var_f.pl?Function=DEC&Id=42927"
-            }
-            quotedDefinition={intl.formatMessage({
-              defaultMessage:
-                '"refers to whether the person identified with the Indigenous peoples of Canada. This includes those who identify as First Nations (North American Indian), Métis and/or Inuk (Inuit), and/or those who report being Registered or Treaty Indians (that is, registered under the Indian Act of Canada), and/or those who have membership in a First Nation or Indian band. Aboriginal peoples of Canada (referred to here as Indigenous peoples) are defined in the Constitution Act, 1982, Section 35 (2) as including the Indian, Inuit and Métis peoples of Canada."',
-              id: "eX+V6c",
-              description:
-                "Definition of Indigenous identity from the StatsCan 'Indigenous identity of person' page.",
-            })}
-          />
+          <Notice.Root>
+            <Notice.Content>
+              {intl.formatMessage({
+                defaultMessage:
+                  "An Indigenous person is a North American Indian or a member of a First Nation, Métis or Inuit. North American Indians or members of a First Nation include status, treaty or registered Indians, as well as non-status and non-registered Indians.",
+                id: "eMijB0",
+                description: "Definition of Indigenous identity",
+              })}
+            </Notice.Content>
+          </Notice.Root>
           <FormProvider {...methods}>
             <form onSubmit={handleSubmit(submitHandler)}>
               <p className="mt-6 mb-3">

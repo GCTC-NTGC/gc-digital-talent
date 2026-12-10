@@ -7,10 +7,9 @@ import {
   formMessages,
   getEmploymentEquityGroup,
 } from "@gc-digital-talent/i18n";
-import { Dialog } from "@gc-digital-talent/ui";
+import { Dialog, Notice } from "@gc-digital-talent/ui";
 
 import type { EquityDialogProps } from "../types";
-import Definition from "./Definition";
 import DialogFooter from "./DialogFooter";
 import UnderReview from "./UnderReview";
 
@@ -56,20 +55,16 @@ const VisibleMinorityDialog = ({
         </Dialog.Header>
         <Dialog.Body>
           <UnderReview />
-          <Definition
-            url={
-              intl.locale === "en"
-                ? "https://www23.statcan.gc.ca/imdb/p3Var.pl?Function=DEC&Id=45152"
-                : "https://www23.statcan.gc.ca/imdb/p3Var_f.pl?Function=DEC&Id=45152"
-            }
-            quotedDefinition={intl.formatMessage({
-              defaultMessage:
-                '"refers to whether a person is a visible minority or not, as defined by the Employment Equity Act. The Employment Equity Act defines visible minorities as "persons, other than Aboriginal peoples, who are non-Caucasian in race or non-white in colour". The visible minority population consists mainly of the following groups: South Asian, Chinese, Black, Filipino, Arab, Latin American, Southeast Asian, West Asian, Korean and Japanese."',
-              id: "3tu/Mv",
-              description:
-                "Definition of Visible minority from the StatsCan 'Visible minority of person' page.",
-            })}
-          />
+          <Notice.Root>
+            <Notice.Content>
+              {intl.formatMessage({
+                defaultMessage:
+                  "A person in a visible minority group in Canada is someone (other than an Indigenous person) who is non-Caucasian in race or non-white in colour, regardless of place of birth.",
+                id: "NwAmEl",
+                description: "Definition of Visible minority",
+              })}
+            </Notice.Content>
+          </Notice.Root>
           <FormProvider {...methods}>
             <form onSubmit={handleSubmit(submitHandler)}>
               <div className="mt-6">

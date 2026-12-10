@@ -7,10 +7,9 @@ import {
   formMessages,
   getEmploymentEquityGroup,
 } from "@gc-digital-talent/i18n";
-import { Dialog } from "@gc-digital-talent/ui";
+import { Dialog, Notice, Ol } from "@gc-digital-talent/ui";
 
 import type { EquityDialogProps } from "../types";
-import Definition from "./Definition";
 import DialogFooter from "./DialogFooter";
 import UnderReview from "./UnderReview";
 
@@ -56,20 +55,44 @@ const DisabilityDialog = ({
         </Dialog.Header>
         <Dialog.Body>
           <UnderReview />
-          <Definition
-            url={
-              intl.locale === "en"
-                ? "https://www23.statcan.gc.ca/imdb/p3VD.pl?Function=getVD&TVD=247841&CVD=247841&CLV=0&MLV=1&D=1"
-                : "https://www23.statcan.gc.ca/imdb/p3VD_f.pl?Function=getVD&TVD=247841&CVD=247841&CLV=0&MLV=1&D=1"
-            }
-            quotedDefinition={intl.formatMessage({
-              defaultMessage:
-                '"refers to a person whose daily activities are limited as a result of an impairment or difficulty with particular tasks. The only exception to this is for developmental disabilities where a person is considered to be disabled if the respondent has been diagnosed with this condition."',
-              id: "JbSK7q",
-              description:
-                "Definition of Person with a disability from the StatsCan 'Classification of Status of Disability' page.",
-            })}
-          />
+          <Notice.Root>
+            <Notice.Content>
+              {
+                <>
+                  {intl.formatMessage({
+                    defaultMessage:
+                      "A person with a disability has a long-term or recurring physical, mental, sensory, psychiatric or learning impairment, and:",
+                    id: "GHQxHc",
+                    description: "Definition of Person with a disability 1",
+                  })}
+                  <Ol>
+                    <li>
+                      {intl.formatMessage({
+                        defaultMessage:
+                          "considers himself or herself to be disadvantaged in employment by reason of that impairment; or",
+                        id: "SlFceh",
+                        description: "Definition of Person with a disability 2",
+                      })}
+                    </li>
+                    <li>
+                      {intl.formatMessage({
+                        defaultMessage:
+                          "believes that an employer or potential employer is likely to consider him or her to be disadvantaged in employment by reason of that impairment,",
+                        id: "/QfyI9",
+                        description: "Definition of Person with a disability 3",
+                      })}
+                    </li>
+                  </Ol>
+                  {intl.formatMessage({
+                    defaultMessage:
+                      "and includes persons whose functional limitations owing to their impairment have been accommodated in their current job or workplace.",
+                    id: "mWijX9",
+                    description: "Definition of Person with a disability 4",
+                  })}
+                </>
+              }
+            </Notice.Content>
+          </Notice.Root>
           <FormProvider {...methods}>
             <form onSubmit={handleSubmit(submitHandler)}>
               <div className="mt-6">
