@@ -23,11 +23,6 @@ scalar UUID @scalar(class: "UUID")
 "A signed integer, not limited to the 32-bit range of the built-in `Int` scalar, but capped to JavaScript's safe integer range (±2^53 - 1)."
 scalar BigInt
 
-type LocalizedEnumString {
-  value: String!
-  label: LocalizedString!
-}
-
 type Definition {
   term: String!
   definition: LocalizedString!
@@ -2027,12 +2022,6 @@ type Query {
       model: "App\\Models\\TrainingOpportunity"
     )
 
-  localizedEnumStrings(
-    enumName: String!
-      @rules(apply: ["required", "App\\Rules\\LocalizedEnumExists"])
-  ): [LocalizedEnumString!]
-    @field(resolver: "App\\GraphQL\\Queries\\LocalizedEnumOptions")
-    @deprecated(reason: "Replaced by localizedEnumOptions")
   localizedEnumOptions(
     enumName: String!
       @rules(apply: ["required", "App\\Rules\\LocalizedEnumExists"])
