@@ -43,7 +43,7 @@ class Kernel extends ConsoleKernel
             ->onOneServer()
             ->appendOutputTo(storage_path('logs/send-notifications-application-deadline-approaching.log'));
 
-        // send out 'new pool' emails overnight
+        // send out job alert digest emails overnight
         $schedule->command(SendNotificationsJobFilterAlerts::class)
             ->timezone('America/Vancouver')
             ->dailyAt('1:00') // 01:00 Vancouver PCT timezone or UTC-7

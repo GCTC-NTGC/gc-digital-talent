@@ -35,7 +35,7 @@ class SendNotificationsJobFilterAlerts extends Command
     {
         // if feature flag not enabled, then return early
         if (! config('feature.job_alerts_2')) {
-            return;
+            return Command::SUCCESS;
         }
 
         $this->info('SendNotificationsJobFilterAlerts running at '.Carbon::now()->toDateTimeString().'.');
@@ -44,15 +44,16 @@ class SendNotificationsJobFilterAlerts extends Command
         $failureCount = 0;
 
         // assuming this command is running at 01:00 Vancouver PCT timezone or UTC-7
-        $startOfSpan = Carbon::now('America/Vancouver')->yesterday()->startOfDay();
-        $endOfSpan = Carbon::now('America/Vancouver')->yesterday()->endOfDay();
+        $startOfSpan = Carbon::yesterday('America/Vancouver');
+        $endOfSpan = Carbon::today('America/Vancouver'); // exclusive
 
         $successCount = 0; // users notified
         $failureCount = 0; // users errored notification
 
-        User::whereJsonContains('enabled_email_notifications', NotificationFamily::JOB_ALERT->name)
+        User::where(fn ($query) => $query
+            ->whereJsonContains('enabled_email_notifications', NotificationFamily::JOB_ALERT->name)
             // ->orWhereJsonContains('enabled_in_app_notifications', NotificationFamily::JOB_ALERT->name) TODO in #18922
-            ->orWhereJsonContains('enabled_work_email_notifications', NotificationFamily::JOB_ALERT->name)
+            ->orWhereJsonContains('enabled_work_email_notifications', NotificationFamily::JOB_ALERT->name))
             ->where(/* statement that asserts a user has one or more active job filter alerts */)
             ->chunk(200, function (Collection $users) use (&$successCount, &$failureCount) {
                 foreach ($users as $user) {

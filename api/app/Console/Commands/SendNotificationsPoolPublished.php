@@ -36,6 +36,11 @@ class SendNotificationsPoolPublished extends Command
      */
     public function handle()
     {
+        // replaced by SendNotificationsJobFilterAlerts when the feature flag is on
+        if (config('feature.job_alerts_2')) {
+            return Command::SUCCESS;
+        }
+
         $this->info('SendNotificationsPoolPublished running at '.Carbon::now()->toDateTimeString().'.');
 
         $successCount = 0;
