@@ -4,11 +4,7 @@ import { useIntl } from "react-intl";
 
 import { Input } from "@gc-digital-talent/forms";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import {
-  errorMessages,
-  formMessages,
-  getEmploymentEquityGroup,
-} from "@gc-digital-talent/i18n";
+import { errorMessages, formMessages } from "@gc-digital-talent/i18n";
 import { Dialog, Notice } from "@gc-digital-talent/ui";
 
 import { CommunityList } from "~/components/SelfDeclaration/CommunitySelection";
@@ -76,7 +72,11 @@ const IndigenousDialog = ({
                 "Heading for the add employment equity option to profile dialogs",
             },
             {
-              title: intl.formatMessage(getEmploymentEquityGroup("indigenous")),
+              title: intl.formatMessage({
+                defaultMessage: "Indigenous Peoples",
+                id: "HB7Pty",
+                description: "Title of Indigenous identity",
+              }),
             },
           )}
         </Dialog.Header>

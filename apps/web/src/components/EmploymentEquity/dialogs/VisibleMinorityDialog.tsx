@@ -3,10 +3,7 @@ import { FormProvider, useForm, type SubmitHandler } from "react-hook-form";
 import { useIntl } from "react-intl";
 
 import { Checklist } from "@gc-digital-talent/forms";
-import {
-  formMessages,
-  getEmploymentEquityGroup,
-} from "@gc-digital-talent/i18n";
+import { formMessages } from "@gc-digital-talent/i18n";
 import { Dialog, Notice } from "@gc-digital-talent/ui";
 
 import type { EquityDialogProps } from "../types";
@@ -49,7 +46,11 @@ const VisibleMinorityDialog = ({
                 "Heading for the add employment equity option to profile dialogs",
             },
             {
-              title: intl.formatMessage(getEmploymentEquityGroup("minority")),
+              title: intl.formatMessage({
+                defaultMessage: "Members of visible minorities",
+                id: "BbAuZH",
+                description: "Title of Visible minority",
+              }),
             },
           )}
         </Dialog.Header>

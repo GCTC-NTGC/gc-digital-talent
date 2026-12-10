@@ -3386,6 +3386,10 @@
     "defaultMessage": "Veuillez sélectionner l'évaluation de cette nomination pour continuer.",
     "description": "Prompt for the user to evaluate the nomination before continuing"
   },
+  "BbAuZH": {
+    "defaultMessage": "Membres d’une minorité visible",
+    "description": "Title of Visible minority"
+  },
   "BbI16K": {
     "defaultMessage": "L'ajout du membre a échoué",
     "description": "Alert displayed to user when a community member was not added to a community"
@@ -4744,6 +4748,10 @@
   "H6seW1": {
     "defaultMessage": "Numéro du processus de sélection",
     "description": "Label for pool advertisement selection process number"
+  },
+  "HB7Pty": {
+    "defaultMessage": "Autochtones",
+    "description": "Title of Indigenous identity"
   },
   "HBmwNb": {
     "defaultMessage": "Messages du système",
@@ -7025,6 +7033,10 @@
   "QDDnVO": {
     "defaultMessage": "Femme autochtone qui échange virtuellement avec un apprentis par l'entremise d'un portable.",
     "description": "Description of a decorative image of a woman and a laptop"
+  },
+  "QDlA9t": {
+    "defaultMessage": "Femmes",
+    "description": "Title of the Woman category"
   },
   "QEwqmf": {
     "defaultMessage": "Abréviation",
@@ -11425,6 +11437,10 @@
   "hml0gm": {
     "defaultMessage": "Êtes-vous un(e) dirigeant(E) qui cherche à attirer ou à promouvoir des talents à fort potentiel au sein de la collectivité du numérique (domaines de la GI, de la TI ou des données)? Y a-t-il des employés talentueux que vous souhaitez nominer au niveau EX moins un vers le groupe et le niveau EX-03? Vous faites partie de la collectivité des ressources humaines et vous voulez créer des possibilités interministérielles pour votre main-d’œuvre numérique?",
     "description": "Paragraph one, about who is eligible for exposition"
+  },
+  "hnu0R3": {
+    "defaultMessage": "Personnes en situation de handicap",
+    "description": "Title of Person with a disability"
   },
   "hq5u5/": {
     "defaultMessage": "Votre relation avec le nominateur ou la nominatrice",

@@ -3,12 +3,7 @@ import { FormProvider, useForm, type SubmitHandler } from "react-hook-form";
 import { useIntl } from "react-intl";
 
 import { Checklist } from "@gc-digital-talent/forms";
-import {
-  formMessages,
-  getEmploymentEquityGroup,
-  getLocale,
-  type Locales,
-} from "@gc-digital-talent/i18n";
+import { formMessages, getLocale, type Locales } from "@gc-digital-talent/i18n";
 import { Dialog, Link, Notice } from "@gc-digital-talent/ui";
 
 import type { EquityDialogProps } from "../types";
@@ -66,7 +61,11 @@ const WomanDialog = ({
                 "Heading for the add employment equity option to profile dialogs",
             },
             {
-              title: intl.formatMessage(getEmploymentEquityGroup("woman")),
+              title: intl.formatMessage({
+                defaultMessage: "Women",
+                id: "QDlA9t",
+                description: "Title of the Woman category",
+              }),
             },
           )}
         </Dialog.Header>

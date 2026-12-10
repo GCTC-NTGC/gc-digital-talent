@@ -9,7 +9,6 @@ import { notEmpty } from "@gc-digital-talent/helpers";
 import type { GenericLocalizedEnum, Locales } from "@gc-digital-talent/i18n";
 import {
   commonMessages,
-  getEmploymentEquityGroup,
   getEmploymentEquityStatement,
   getLocale,
 } from "@gc-digital-talent/i18n";
@@ -271,9 +270,11 @@ const EquityOptions = ({
                     indigenousCommunities={resolvedIndigenousCommunities}
                     signature={indigenousDeclarationSignature ?? undefined}
                     onSave={(newValues) => handleMultipleFieldSave(newValues)}
-                    title={intl.formatMessage(
-                      getEmploymentEquityGroup("indigenous"),
-                    )}
+                    title={intl.formatMessage({
+                      defaultMessage: "Indigenous Peoples",
+                      id: "HB7Pty",
+                      description: "Title of Indigenous identity",
+                    })}
                     description={intl.formatMessage({
                       defaultMessage:
                         "An Indigenous person is a North American Indian or a member of a First Nation, Métis or Inuit. North American Indians or members of a First Nation include status, treaty or registered Indians, as well as non-status and non-registered Indians.",
@@ -290,9 +291,11 @@ const EquityOptions = ({
                     onSave={(newValue) =>
                       handleOptionSave("hasDisability", newValue)
                     }
-                    title={intl.formatMessage(
-                      getEmploymentEquityGroup("disability"),
-                    )}
+                    title={intl.formatMessage({
+                      defaultMessage: "Persons with disabilities",
+                      id: "hnu0R3",
+                      description: "Title of Person with a disability",
+                    })}
                     description={
                       <>
                         {intl.formatMessage({
@@ -341,9 +344,11 @@ const EquityOptions = ({
                     onSave={(newValue) =>
                       handleOptionSave("isVisibleMinority", newValue)
                     }
-                    title={intl.formatMessage(
-                      getEmploymentEquityGroup("minority"),
-                    )}
+                    title={intl.formatMessage({
+                      defaultMessage: "Members of visible minorities",
+                      id: "BbAuZH",
+                      description: "Title of Visible minority",
+                    })}
                     description={intl.formatMessage({
                       defaultMessage:
                         "A person in a visible minority group in Canada is someone (other than an Indigenous person) who is non-Caucasian in race or non-white in colour, regardless of place of birth.",
@@ -358,9 +363,11 @@ const EquityOptions = ({
                     option="woman"
                     isAdded={resolvedWoman}
                     onSave={(newValue) => handleOptionSave("isWoman", newValue)}
-                    title={intl.formatMessage(
-                      getEmploymentEquityGroup("woman"),
-                    )}
+                    title={intl.formatMessage({
+                      defaultMessage: "Women",
+                      id: "QDlA9t",
+                      description: "Title of the Woman category",
+                    })}
                     description={intl.formatMessage(
                       {
                         defaultMessage:
