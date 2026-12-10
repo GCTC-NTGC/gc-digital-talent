@@ -1,3 +1,4 @@
+import BuildingIcon from "@heroicons/react/24/outline/BuildingOffice2Icon";
 import NewspaperIcon from "@heroicons/react/24/outline/NewspaperIcon";
 import GlobeAmericasIcon from "@heroicons/react/24/solid/GlobeAmericasIcon";
 import type { JSX } from "react";
@@ -40,7 +41,9 @@ import type { FormValues } from "./utils";
 import {
   advertisementScopeLegend,
   applicantScopeLegend,
+  areaOfSelectionLearnMore,
   dataToFormValues,
+  departmentalAreaOfSelectionNotice,
   employmentLengthLegend,
   employmentLengthMessages,
   indeterminateAppointmentNote,
@@ -135,9 +138,14 @@ const AreaOfSelectionOptions_Query = graphql(/* GraphQL */ `
   }
 `);
 
-const APPLICANT_SCOPE_VALUES: AreaOfSelectionScope[] = [
+const EXTERNAL_APPLICANT_SCOPE_VALUES: AreaOfSelectionScope[] = [
   AreaOfSelectionScope.National,
   AreaOfSelectionScope.Exception,
+];
+
+const INTERNAL_APPLICANT_SCOPE_VALUES: AreaOfSelectionScope[] = [
+  AreaOfSelectionScope.Department,
+  AreaOfSelectionScope.Custom,
 ];
 
 const POSITION_DURATION_VALUES: PositionDuration[] = [
@@ -208,6 +216,10 @@ const AreaOfSelectionSection = ({
     isExternal &&
     selectedAreaOfSelectionScope === AreaOfSelectionScope.National;
 
+  const showDepartmentalAreaNotice =
+    isInternal &&
+    selectedAreaOfSelectionScope === AreaOfSelectionScope.Department;
+
   const showIndeterminateNote = isPermanent && isExternal;
 
   const showIndeterminateStaffing = isPermanent && isInternal;
@@ -234,9 +246,17 @@ const AreaOfSelectionSection = ({
   }));
 
   const applicantScopeItems = localizedEnumToOptions(
-    data?.areaOfSelectionScopes?.filter((scope) =>
-      APPLICANT_SCOPE_VALUES.includes(scope.value as AreaOfSelectionScope),
-    ),
+    isInternal
+      ? data?.areaOfSelectionScopes?.filter((scope) =>
+          INTERNAL_APPLICANT_SCOPE_VALUES.includes(
+            scope.value as AreaOfSelectionScope,
+          ),
+        )
+      : data?.areaOfSelectionScopes?.filter((scope) =>
+          EXTERNAL_APPLICANT_SCOPE_VALUES.includes(
+            scope.value as AreaOfSelectionScope,
+          ),
+        ),
     intl,
   );
 
@@ -248,14 +268,14 @@ const AreaOfSelectionSection = ({
   );
 
   const specificStaffingItems = localizedEnumToOptions(
-    isExternal
+    isInternal
       ? data?.specificStaffingTypes?.filter((type) =>
-          EXTERNAL_SPECIFIC_STAFFING_VALUES.includes(
+          INTERNAL_SPECIFIC_STAFFING_VALUES.includes(
             type.value as SpecificStaffingType,
           ),
         )
       : data?.specificStaffingTypes?.filter((type) =>
-          INTERNAL_SPECIFIC_STAFFING_VALUES.includes(
+          EXTERNAL_SPECIFIC_STAFFING_VALUES.includes(
             type.value as SpecificStaffingType,
           ),
         ),
@@ -347,11 +367,26 @@ const AreaOfSelectionSection = ({
                     </p>
                   </Notice.Content>
                   <Notice.Footer>
+                    <p>{intl.formatMessage(areaOfSelectionLearnMore)}</p>
+                  </Notice.Footer>
+                </Notice.Root>
+              )}
+              {showDepartmentalAreaNotice && (
+                <Notice.Root color="gray">
+                  <Notice.Title icon={BuildingIcon} as="h4">
+                    {intl.formatMessage(
+                      departmentalAreaOfSelectionNotice.title,
+                    )}
+                  </Notice.Title>
+                  <Notice.Content>
                     <p>
                       {intl.formatMessage(
-                        nationalAreaOfSelectionNotice.learnMore,
+                        departmentalAreaOfSelectionNotice.body,
                       )}
                     </p>
+                  </Notice.Content>
+                  <Notice.Footer>
+                    <p>{intl.formatMessage(areaOfSelectionLearnMore)}</p>
                   </Notice.Footer>
                 </Notice.Root>
               )}

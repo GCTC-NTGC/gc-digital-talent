@@ -120,6 +120,14 @@ export const selectionScopeDescriptions = defineMessages({
   },
 });
 
+export const areaOfSelectionLearnMore = defineMessage({
+  defaultMessage:
+    "Learn more about area of selection in the <strong>Spotlight on area of selection</strong>",
+  id: "bdvbQY",
+  description:
+    "Learn more link shown in the area of selection informational notices",
+});
+
 export const nationalAreaOfSelectionNotice = defineMessages({
   title: {
     defaultMessage: "National area of selection",
@@ -133,11 +141,20 @@ export const nationalAreaOfSelectionNotice = defineMessages({
     id: "PnVs9d",
     description: "Body for the national area of selection informational notice",
   },
-  learnMore: {
-    defaultMessage:
-      "Learn more about area of selection in the <strong>Spotlight on area of selection</strong>",
-    id: "4Ar+Bf",
+});
+
+export const departmentalAreaOfSelectionNotice = defineMessages({
+  title: {
+    defaultMessage: "Departmental area of selection",
+    id: "OFrs4j",
     description:
-      "Learn more text for the national area of selection informational notice",
+      "Title for the departmental area of selection informational notice",
+  },
+  body: {
+    defaultMessage:
+      "“Current employees of the Treasury Board of Canada Secretariat, located in the national capital region may apply.”",
+    id: "vZ3SM3",
+    description:
+      "Body for the departmental area of selection informational notice",
   },
 });
