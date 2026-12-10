@@ -35,12 +35,12 @@ jobs:
           git fetch origin +refs/heads/main:refs/remotes/origin/main || exit 1
 
           if ! push refs/remotes/origin/main:refs/heads/main; then
-            echo "##vso[task.logissue type=error]Push of main to the fallback repo was rejected. If fixes were committed there during an outage, follow the recovery steps in documentation/github-outage-fallback.md"
+            echo "##vso[task.logissue type=error]Push of main to the fallback repo was rejected. If fixes were committed there during an outage, follow Troubleshooting in documentation/github-outage-runbook.md"
             exit 1
           fi
 
           if ! push 'refs/tags/*:refs/tags/*'; then
-            echo "##vso[task.logissue type=error]Push of tags to the fallback repo was rejected. A tag with the same name points to a different commit there, see the log above for which one. Follow the tag steps in documentation/github-outage-fallback.md"
+            echo "##vso[task.logissue type=error]Push of tags to the fallback repo was rejected. A tag with the same name points to a different commit there, see the log above for which one. Follow Troubleshooting in documentation/github-outage-runbook.md"
             exit 1
           fi
 

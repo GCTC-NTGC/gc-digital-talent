@@ -2,12 +2,12 @@
 
 If GitHub is down, Azure DevOps can't fetch our code, so we can't build anything new. The site keeps running and we can still redeploy an existing build, but an urgent fix would be stuck.
 
-To cover that, every merge to `main` is pushed to the `gc-digital-talent-fallback` repo in Azure Repos, and a fallback pipeline can build from it by hand.
+To cover that, every merge to `main` is pushed to the `gc-digital-talent-fallback` repo in Azure Repos, and a fallback pipeline can build from it by hand. This page covers setup and testing. For what to do during an outage, see the [runbook](./github-outage-runbook.md).
 
 ## How it works
 
-- [`azure-pipelines-mirror.yml`](../infrastructure/azure-pipelines-mirror.yml) runs on every merge to `main` and pushes GitHub's `main` and tags to the fallback repo. The push isn't forced, so it fails instead of overwriting fixes made there during an outage. Run from any other branch, it also pushes that branch to `verify/<branch>`.
-- [`azure-pipelines.yml`](../infrastructure/azure-pipelines.yml) publishes a `composer-cache` artifact on every build. Composer downloads most packages from GitHub, so the fallback build installs from this cache instead.
+- [`azure-pipelines-mirror.yml`](../infrastructure/azure-pipelines-mirror.yml) runs on every merge to `main` and pushes GitHub's `main` and tags to the fallback repo. The push isn't forced, so it fails instead of overwriting anything committed there during an outage. Run from any other branch, it also pushes that branch to `verify/<branch>`.
+- [`azure-pipelines.yml`](../infrastructure/azure-pipelines.yml) publishes a `composer-cache` artifact on every build. Composer downloads most packages from GitHub, so the fallback build installs from this cache instead. Normal builds also cache the packages of the last 3 release tags, so we can patch what's in prod even when `main` has moved on.
 - The fallback pipeline runs the same `azure-pipelines.yml` from the fallback repo with `fallback` turned on.
 
 A fix that changes `composer.lock` can't be built during an outage, since the new packages aren't in the cache.
@@ -29,53 +29,13 @@ A fix that changes `composer.lock` can't be built during an outage, since the ne
 
 ## During an outage
 
-If you can still push to GitHub (only Actions or PRs are down, say), keep working as usual. Use this only when pushing to GitHub or building from it fails.
-
-1. Make the fix in the fallback repo, either in the Azure Repos web editor or from your local clone:
-
-   ```sh
-   git remote add fallback https://dev.azure.com/tbs-sct/Talent%20Cloud/_git/gc-digital-talent-fallback
-   git fetch fallback
-   git switch -c my-fix fallback/main
-   # commit the fix
-   git push fallback my-fix
-   ```
-
-   Then merge it into the fallback repo's `main`, ideally through an Azure Repos PR.
-
-2. Run the fallback pipeline on `main` with **Fallback build** checked.
-3. Deploy its artifact with `gc-digital-talent-fallback-release`.
-
-## After GitHub is back
-
-1. Push the fallback repo's `main` to a GitHub branch and open a PR:
-
-   ```sh
-   git fetch fallback
-   git push origin fallback/main:refs/heads/outage-fixes
-   ```
-
-2. Merge it with a **merge commit** (not squash), so GitHub `main` contains the fallback commits.
-3. Check that the next mirror run is green.
-4. If it was squash merged anyway, or the mirror stays red, someone with force push rights on the fallback repo resets its `main` once:
-
-   ```sh
-   git fetch origin main
-   git push --force fallback origin/main:refs/heads/main
-   ```
-
-5. If the mirror fails on a tag instead (a tag was moved on GitHub, or made in the fallback repo during the outage), replace that tag in the fallback repo with GitHub's:
-
-   ```sh
-   git fetch --force origin tag <tag>
-   git push --force fallback refs/tags/<tag>:refs/tags/<tag>
-   ```
+Follow the [GitHub outage runbook](./github-outage-runbook.md).
 
 ## Drill
 
 Run this every few months, and after any big change to the build.
 
-1. Run the fallback pipeline with **Fallback build** and **Block GitHub on the agent** both checked. This blocks GitHub on the build agent, like a real outage.
+1. Make a branch off the latest release tag in the fallback repo, and run the fallback pipeline on it with **Fallback build** and **Block GitHub on the agent** both checked. This blocks GitHub on the build agent, like a real outage.
 2. Deploy the artifact with `gc-digital-talent-fallback-release` to DEV, and check the site loads.
 
 ## Testing a change to these pipelines
@@ -83,6 +43,8 @@ Run this every few months, and after any big change to the build.
 Without merging to `main` first:
 
 1. Run the mirror pipeline on your branch with **Run pipeline** (not **Rerun**, which reuses the old commit). It pushes your branch to `verify/<branch>` in the fallback repo, listed under the **All** tab on the Branches page.
-2. Run the fallback pipeline on `verify/<branch>` with **Fallback build** off and **Composer cache source** set to `self`. This publishes a composer cache for the next run.
+2. The first time on a branch, run the fallback pipeline on `verify/<branch>` with **Fallback build** off and **Composer cache source** set to `self`. This publishes a composer cache for the next runs.
 3. Run it again with **Fallback build** and **Block GitHub on the agent** on, and **Composer cache source** `self`.
 4. Deploy that artifact with `gc-digital-talent-fallback-release` to DEV.
+
+Leave **Build mode** on `default` for fallback builds. The cache only has the packages a default build needs.
