@@ -50,7 +50,13 @@ jobs:
     steps:
       - checkout: self
         clean: true
-        fetchDepth: 1
+        # Fallback builds fetch history and tags, so the footer shows the release
+        # tag the patch is based on (gitVersionPlugin uses git describe)
+        ${{ if parameters.fallback }}:
+          fetchDepth: 0
+          fetchTags: true
+        ${{ else }}:
+          fetchDepth: 1
 
       # GitHub runner only includes one version of PHP that is not necessarily the value of the assigned therefore the Personal Package Archive (PPA) is necessary.
       - script: |
