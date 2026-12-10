@@ -102,6 +102,15 @@ const EditPoolAreaOfSelection_Fragment = graphql(/* GraphQL */ `
     }
     employmentLengthYears
     employmentLengthMonths
+    department {
+      id
+      name {
+        localized
+      }
+    }
+    customAreaOfSelection {
+      localized
+    }
   }
 `);
 
@@ -181,6 +190,7 @@ const AreaOfSelectionSection = ({
   sectionMetadata,
 }: AreaOfSelectionSectionProps): JSX.Element => {
   const intl = useIntl();
+  const notProvided = intl.formatMessage(commonMessages.notProvided);
   const pool = getFragment(EditPoolAreaOfSelection_Fragment, poolQuery);
   const [{ data }] = useQuery({ query: AreaOfSelectionOptions_Query });
   const isNull = !pool.selectionScope;
@@ -382,6 +392,13 @@ const AreaOfSelectionSection = ({
                     <p>
                       {intl.formatMessage(
                         departmentalAreaOfSelectionNotice.body,
+                        {
+                          department:
+                            pool.department?.name?.localized ?? notProvided,
+                          area:
+                            pool.customAreaOfSelection?.localized ??
+                            notProvided,
+                        },
                       )}
                     </p>
                   </Notice.Content>

@@ -152,8 +152,8 @@ export const departmentalAreaOfSelectionNotice = defineMessages({
   },
   body: {
     defaultMessage:
-      "“Current employees of the Treasury Board of Canada Secretariat, located in the national capital region may apply.”",
-    id: "vZ3SM3",
+      "“Current employees of the {department}, located in {area} may apply.”",
+    id: "NSYyej",
     description:
       "Body for the departmental area of selection informational notice",
   },
