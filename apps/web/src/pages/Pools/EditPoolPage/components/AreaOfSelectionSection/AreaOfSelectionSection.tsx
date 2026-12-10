@@ -19,6 +19,7 @@ import {
   PoolStatus,
   PositionDuration,
   SelectionScope,
+  SpecificStaffingType,
 } from "@gc-digital-talent/graphql";
 import { commonMessages, errorMessages } from "@gc-digital-talent/i18n";
 import { Button, Notice, ToggleSection } from "@gc-digital-talent/ui";
@@ -119,6 +120,14 @@ const POSITION_DURATION_VALUES: PositionDuration[] = [
   PositionDuration.Temporary,
 ];
 
+// Externally advertised the specified period staffing mechanism options
+const EXTERNAL_SPECIFIC_STAFFING_VALUES: SpecificStaffingType[] = [
+  SpecificStaffingType.TermAppointment,
+  SpecificStaffingType.Seasonal,
+  SpecificStaffingType.Casual,
+  SpecificStaffingType.Student,
+];
+
 interface AreaOfSelectionSectionProps {
   poolQuery: FragmentType<typeof EditPoolAreaOfSelection_Fragment>;
   sectionMetadata: EditPoolSectionMetadata;
@@ -152,8 +161,9 @@ const AreaOfSelectionSection = ({
     "areaOfSelectionScope",
     "positionDuration",
   ]);
+  const isExternal = selectedSelectionScope === SelectionScope.External;
   const showNationalAreaNotice =
-    selectedSelectionScope === SelectionScope.External &&
+    isExternal &&
     selectedAreaOfSelectionScope === AreaOfSelectionScope.National;
   const showIndeterminateNote = !!selectedPositionDuration?.includes(
     PositionDuration.Permanent,
@@ -195,7 +205,13 @@ const AreaOfSelectionSection = ({
   );
 
   const specificStaffingItems = localizedEnumToOptions(
-    data?.specificStaffingTypes,
+    isExternal
+      ? data?.specificStaffingTypes?.filter((type) =>
+          EXTERNAL_SPECIFIC_STAFFING_VALUES.includes(
+            type.value as SpecificStaffingType,
+          ),
+        )
+      : data?.specificStaffingTypes,
     intl,
   );
 
@@ -294,7 +310,9 @@ const AreaOfSelectionSection = ({
                   name="specificStaffingType"
                   legend={intl.formatMessage(specifiedPeriodStaffingLegend)}
                   disabled={formDisabled}
-                  rules={{ required: intl.formatMessage(errorMessages.required) }}
+                  rules={{
+                    required: intl.formatMessage(errorMessages.required),
+                  }}
                   items={specificStaffingItems}
                 />
               )}
