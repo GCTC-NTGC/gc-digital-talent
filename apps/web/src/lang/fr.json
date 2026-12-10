@@ -323,6 +323,10 @@
     "defaultMessage": "Votre nomination pour un transfert latéral signifie qu’il pourrait être avantageux pour vous de diversifier votre expérience en occupant des postes similaires au vôtre, ce qui vous permettra d’approfondir votre connaissance du gouvernement, et de ses programmes et services. Les mutations latérales peuvent vous aider à atteindre vos objectifs professionnels : elles vous permettent de connaître de nouvelles perspectives, de renforcer vos compétences et d’acquérir toute l’expérience nécessaire en vue de futures promotions.",
     "description": "Description for lateral movement nomination meaning"
   },
+  "/QfyI9": {
+    "defaultMessage": "Elle pense qu’elle risque d’être classée dans cette catégorie par son employeur ou par d’éventuels employeurs en raison d’une telle déficience.",
+    "description": "Definition of Person with a disability 3"
+  },
   "/SLyVF": {
     "defaultMessage": "Les analystes (<abbreviation>IT-02</abbreviation>) fournissent des services techniques, des conseils, des analyses et de la recherche dans leur domaine d'expertise pour appuyer la prestation de services aux clients et aux intervenants. Les analystes de la <abbreviation>TI</abbreviation> se retrouvent dans tous les volets de travail.",
     "description": "blurb describing IT-02"
@@ -4538,6 +4542,10 @@
     "defaultMessage": "Autres commentaires",
     "description": "Title for the additional comments block for a search request"
   },
+  "GHQxHc": {
+    "defaultMessage": "Une personne en situation de handicap est une personne qui a une déficience durable ou récurrente soit de sa capacité physique, mentale ou sensorielle, soit d’ordre psychiatrique ou en matière d’apprentissage et :",
+    "description": "Definition of Person with a disability 1"
+  },
   "GHlK/f": {
     "defaultMessage": "Handicap",
     "description": "Message for disability option in the employment equity section of the request page."
@@ -6411,6 +6419,10 @@
     "defaultMessage": "Vous pouvez également associer une formation ou une certification de votre parcours professionnel afin d'aider les recruteurs et les gestionnaires d'embauche à valider votre participation ou votre certification.",
     "description": "Description before linked experience buttons."
   },
+  "NwAmEl": {
+    "defaultMessage": "Un membre d’une minorité visible au Canada est une personne (autre qu’un Autochtone) qui n’est pas de race blanche ou de peau blanche, quel que soit le lieu de naissance.",
+    "description": "Definition of Visible minority"
+  },
   "NxIPbD": {
     "defaultMessage": "Gérer les collectivités",
     "description": "Link to manage the users community interests"
@@ -7657,6 +7669,10 @@
     "defaultMessage": "Numéro de suivi",
     "description": "Alternate name for ID column header"
   },
+  "SlFceh": {
+    "defaultMessage": "Elle considère qu’elle a des aptitudes réduites pour exercer un emploi ;",
+    "description": "Definition of Person with a disability 2"
+  },
   "SlSHQo": {
     "defaultMessage": "Ces renseignements seront utilisés pour établir une correspondance entre votre profil et des emplois qui donnent la préférence aux personnes candidates issues des groupes visés par l'équité en matière d'emploi.",
     "description": "Explanation on how employment equity information will be used, item two"
@@ -7708,6 +7724,10 @@
   "T29e79": {
     "defaultMessage": "Statut de ce rôle",
     "description": "Label for status of this role experience field"
+  },
+  "T2HUOB": {
+    "defaultMessage": "En vertu de la <link>Loi sur l’équité en matière d’emploi</link>, les femmes font partie d’un groupe désigné.",
+    "description": "Definition of the Woman category"
   },
   "T2nOMo": {
     "defaultMessage": "Réduire toutes<hidden> les sections</hidden> des outils d’assistance",
@@ -10458,6 +10478,10 @@
     "defaultMessage": "Votre session va bientôt se terminer en raison de l'inactivité",
     "description": "Title for the inactivity dialog"
   },
+  "eMijB0": {
+    "defaultMessage": "Un Autochtone est une personne faisant partie du groupe des Indiens de l’Amérique du Nord ou d’une Première Nation ou qui est Métis ou Inuit. Les termes « Indien de l’Amérique du Nord » et « Première Nation » désignent les Indiens inscrits, les Indiens non-inscrits et les Indiens visés par un traité.",
+    "description": "Definition of Indigenous identity"
+  },
   "eMrYDr": {
     "defaultMessage": "Compte d'utilisateur supprimé",
     "description": "Title for the alert displayed after a user signs into a deleted account"
@@ -12564,6 +12588,10 @@
   "mVeDxD": {
     "defaultMessage": "Archiver le processus",
     "description": "Title to archive a process"
+  },
+  "mWijX9": {
+    "defaultMessage": "La présente définition vise également une personne dont les limitations fonctionnelles liées à leur déficience font l’objet de mesures d’adaptation pour leur emploi ou dans leur lieu de travail.",
+    "description": "Definition of Person with a disability 4"
   },
   "mXwAfu": {
     "defaultMessage": "Mémoire ou thèse",
