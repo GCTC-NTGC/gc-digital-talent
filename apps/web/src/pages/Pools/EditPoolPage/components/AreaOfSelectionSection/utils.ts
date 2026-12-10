@@ -3,12 +3,15 @@ import { defineMessage, defineMessages } from "react-intl";
 import type {
   EditPoolAreaOfSelectionFragment,
   AreaOfSelectionScope,
+  SpecificStaffingType,
 } from "@gc-digital-talent/graphql";
-import { SelectionScope } from "@gc-digital-talent/graphql";
+import { PositionDuration, SelectionScope } from "@gc-digital-talent/graphql";
 
 export interface FormValues {
   selectionScope?: SelectionScope | null;
   areaOfSelectionScope?: AreaOfSelectionScope | null;
+  positionDuration?: PositionDuration[] | null;
+  specificStaffingType?: SpecificStaffingType[] | null;
 }
 
 export const dataToFormValues = (
@@ -16,6 +19,8 @@ export const dataToFormValues = (
 ): FormValues => ({
   selectionScope: pool.selectionScope?.value ?? undefined,
   areaOfSelectionScope: pool.areaOfSelectionScope?.value ?? undefined,
+  positionDuration: pool.positionDuration?.map((d) => d.value) ?? [],
+  specificStaffingType: pool.specificStaffingType?.map((s) => s.value) ?? [],
 });
 
 export const advertisementScopeLegend = defineMessage({
@@ -28,6 +33,39 @@ export const applicantScopeLegend = defineMessage({
   defaultMessage: "Applicant scope",
   id: "3cRPuk",
   description: "Legend for the applicant scope field",
+});
+
+export const positionDurationLegend = defineMessage({
+  defaultMessage: "Position duration",
+  id: "Dku5s4",
+  description: "Legend for the position duration field",
+});
+
+export const positionDurationLabels = defineMessages({
+  [PositionDuration.Permanent]: {
+    defaultMessage: "Indeterminate",
+    id: "arLZzL",
+    description: "Label for the indeterminate (permanent) position duration",
+  },
+  [PositionDuration.Temporary]: {
+    defaultMessage: "Specified period",
+    id: "nI/tDZ",
+    description: "Label for the specified period (temporary) position duration",
+  },
+});
+
+export const indeterminateAppointmentNote = defineMessage({
+  defaultMessage:
+    "The staffing mechanism(s) used to fill this position will include <strong>indeterminate appointment</strong>.",
+  id: "62eGbJ",
+  description:
+    "Note shown when the indeterminate position duration is selected",
+});
+
+export const specifiedPeriodStaffingLegend = defineMessage({
+  defaultMessage: "Specified period staffing mechanism",
+  id: "42RymE",
+  description: "Legend for the specified period staffing mechanism field",
 });
 
 export const selectionScopeDescriptions = defineMessages({

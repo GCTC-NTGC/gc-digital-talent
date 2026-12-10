@@ -6,12 +6,38 @@ import { commonMessages } from "@gc-digital-talent/i18n";
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
 
 import type { DisplayProps } from "../../types";
-import { advertisementScopeLegend, applicantScopeLegend } from "./utils";
+import {
+  advertisementScopeLegend,
+  applicantScopeLegend,
+  positionDurationLabels,
+  positionDurationLegend,
+  specifiedPeriodStaffingLegend,
+} from "./utils";
 
 const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
   const intl = useIntl();
   const notProvided = intl.formatMessage(commonMessages.notProvided);
-  const { selectionScope, areaOfSelectionScope } = pool;
+  const {
+    selectionScope,
+    areaOfSelectionScope,
+    positionDuration,
+    specificStaffingType,
+  } = pool;
+
+  const positionDurationDisplay = positionDuration?.length
+    ? positionDuration
+        .map((duration) =>
+          intl.formatMessage(positionDurationLabels[duration.value]),
+        )
+        .join(", ")
+    : notProvided;
+
+  const specificStaffingDisplay = specificStaffingType?.length
+    ? specificStaffingType
+        .map((type) => type.label?.localized)
+        .filter(Boolean)
+        .join(", ")
+    : notProvided;
 
   return (
     <div className="grid gap-6">
@@ -26,6 +52,17 @@ const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
         label={intl.formatMessage(applicantScopeLegend)}
       >
         {areaOfSelectionScope?.label?.localized ?? notProvided}
+      </ToggleForm.FieldDisplay>
+      <ToggleForm.FieldDisplay
+        hasError={!positionDuration?.length}
+        label={intl.formatMessage(positionDurationLegend)}
+      >
+        {positionDurationDisplay}
+      </ToggleForm.FieldDisplay>
+      <ToggleForm.FieldDisplay
+        label={intl.formatMessage(specifiedPeriodStaffingLegend)}
+      >
+        {specificStaffingDisplay}
       </ToggleForm.FieldDisplay>
     </div>
   );

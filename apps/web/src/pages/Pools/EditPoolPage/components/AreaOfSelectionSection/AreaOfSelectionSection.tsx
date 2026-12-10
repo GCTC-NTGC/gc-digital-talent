@@ -5,13 +5,19 @@ import { FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useQuery } from "urql";
 
-import { RadioGroup, localizedEnumToOptions } from "@gc-digital-talent/forms";
+import type { CheckboxOption } from "@gc-digital-talent/forms";
+import {
+  Checklist,
+  RadioGroup,
+  localizedEnumToOptions,
+} from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
   AreaOfSelectionScope,
   getFragment,
   graphql,
   PoolStatus,
+  PositionDuration,
   SelectionScope,
 } from "@gc-digital-talent/graphql";
 import { commonMessages } from "@gc-digital-talent/i18n";
@@ -28,8 +34,12 @@ import {
   advertisementScopeLegend,
   applicantScopeLegend,
   dataToFormValues,
+  indeterminateAppointmentNote,
   nationalAreaOfSelectionNotice,
+  positionDurationLabels,
+  positionDurationLegend,
   selectionScopeDescriptions,
+  specifiedPeriodStaffingLegend,
 } from "./utils";
 
 const EditPoolAreaOfSelection_Fragment = graphql(/* GraphQL */ `
@@ -58,21 +68,10 @@ const EditPoolAreaOfSelection_Fragment = graphql(/* GraphQL */ `
         localized
       }
     }
-  }
-`);
-
-const AreaOfSelectionOptions_Query = graphql(/* GraphQL */ `
-  query AreaOfSelectionOptions {
-    selectionScopes: localizedEnumStrings(enumName: "SelectionScope") {
+    positionDuration {
       value
-      label {
-        en
-        fr
-      }
     }
-    areaOfSelectionScopes: localizedEnumStrings(
-      enumName: "AreaOfSelectionScope"
-    ) {
+    specificStaffingType {
       value
       label {
         en
@@ -83,10 +82,41 @@ const AreaOfSelectionOptions_Query = graphql(/* GraphQL */ `
   }
 `);
 
-// The applicant scope field only offers these two options from the enum
+const AreaOfSelectionOptions_Query = graphql(/* GraphQL */ `
+  query AreaOfSelectionOptions {
+    selectionScopes: localizedEnumStrings(enumName: "SelectionScope") {
+      value
+      label {
+        localized
+      }
+    }
+    areaOfSelectionScopes: localizedEnumStrings(
+      enumName: "AreaOfSelectionScope"
+    ) {
+      value
+      label {
+        localized
+      }
+    }
+    specificStaffingTypes: localizedEnumStrings(
+      enumName: "SpecificStaffingType"
+    ) {
+      value
+      label {
+        localized
+      }
+    }
+  }
+`);
+
 const APPLICANT_SCOPE_VALUES: AreaOfSelectionScope[] = [
   AreaOfSelectionScope.National,
   AreaOfSelectionScope.Exception,
+];
+
+const POSITION_DURATION_VALUES: PositionDuration[] = [
+  PositionDuration.Permanent,
+  PositionDuration.Temporary,
 ];
 
 interface AreaOfSelectionSectionProps {
@@ -113,13 +143,24 @@ const AreaOfSelectionSection = ({
     defaultValues: dataToFormValues(pool),
   });
 
-  const [selectedSelectionScope, selectedAreaOfSelectionScope] = methods.watch([
+  const [
+    selectedSelectionScope,
+    selectedAreaOfSelectionScope,
+    selectedPositionDuration,
+  ] = methods.watch([
     "selectionScope",
     "areaOfSelectionScope",
+    "positionDuration",
   ]);
   const showNationalAreaNotice =
     selectedSelectionScope === SelectionScope.External &&
     selectedAreaOfSelectionScope === AreaOfSelectionScope.National;
+  const showIndeterminateNote = !!selectedPositionDuration?.includes(
+    PositionDuration.Permanent,
+  );
+  const showSpecifiedPeriodStaffing = !!selectedPositionDuration?.includes(
+    PositionDuration.Temporary,
+  );
 
   // disabled unless status is draft
   const formDisabled = pool.status?.value !== PoolStatus.Draft;
@@ -140,11 +181,22 @@ const AreaOfSelectionSection = ({
   }));
 
   const applicantScopeItems = localizedEnumToOptions(
-    data?.areaOfSelectionScopes,
+    data?.areaOfSelectionScopes?.filter((scope) =>
+      APPLICANT_SCOPE_VALUES.includes(scope.value as AreaOfSelectionScope),
+    ),
     intl,
-    APPLICANT_SCOPE_VALUES,
-  ).filter((option) =>
-    APPLICANT_SCOPE_VALUES.includes(option.value as AreaOfSelectionScope),
+  );
+
+  const positionDurationItems = POSITION_DURATION_VALUES.map<CheckboxOption>(
+    (value) => ({
+      value,
+      label: intl.formatMessage(positionDurationLabels[value]),
+    }),
+  );
+
+  const specificStaffingItems = localizedEnumToOptions(
+    data?.specificStaffingTypes,
+    intl,
   );
 
   const subtitle = intl.formatMessage({
@@ -216,6 +268,31 @@ const AreaOfSelectionSection = ({
                     </p>
                   </Notice.Footer>
                 </Notice.Root>
+              )}
+              <Checklist
+                id="positionDuration"
+                idPrefix="positionDuration"
+                name="positionDuration"
+                legend={intl.formatMessage(positionDurationLegend)}
+                disabled={formDisabled}
+                items={positionDurationItems}
+              />
+              {showIndeterminateNote && (
+                <Notice.Root color="gray">
+                  <Notice.Content>
+                    {intl.formatMessage(indeterminateAppointmentNote)}
+                  </Notice.Content>
+                </Notice.Root>
+              )}
+              {showSpecifiedPeriodStaffing && (
+                <Checklist
+                  id="specificStaffingType"
+                  idPrefix="specificStaffingType"
+                  name="specificStaffingType"
+                  legend={intl.formatMessage(specifiedPeriodStaffingLegend)}
+                  disabled={formDisabled}
+                  items={specificStaffingItems}
+                />
               )}
             </div>
             <ActionWrapper>
