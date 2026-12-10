@@ -15,7 +15,7 @@ A fix that changes `composer.lock` can't be built during an outage, since the ne
 ## One-time setup
 
 1. Create an Azure Repos repo named `gc-digital-talent-fallback` in the same project. Uncheck **Add a README** so it starts empty.
-2. In **Project settings → Repositories → gc-digital-talent-fallback → Security**, check `Talent Cloud Build Service` has **Contribute**, **Create branch** and **Create tag**. If the mirror push gets a 403, give them to `Project Collection Build Service` too.
+2. In **Project settings → Repositories → gc-digital-talent-fallback → Security**, check `Talent Cloud Build Service` has **Contribute**, **Create branch** and **Create tag**. If the mirror push gets a 403, give them to `Project Collection Build Service` too. If you add branch policies to `main` on the fallback repo, also give it **Bypass policies when pushing**, or the mirror push is rejected.
 3. Create the mirror pipeline from `infrastructure/azure-pipelines-mirror.yml` in GitHub. Leave its triggers as they are in the YAML. After the first run, check `main` is the fallback repo's default branch.
 4. Create the fallback pipeline from `infrastructure/azure-pipelines.yml` in the **fallback repo**, on `main`.
    - Triggers: turn on **Override the YAML continuous integration trigger** and **Disable continuous integration**, otherwise it builds on every mirror push.
@@ -62,6 +62,13 @@ If you can still push to GitHub (only Actions or PRs are down, say), keep workin
    ```sh
    git fetch origin main
    git push --force fallback origin/main:refs/heads/main
+   ```
+
+5. If the mirror fails on a tag instead (a tag was moved on GitHub, or made in the fallback repo during the outage), replace that tag in the fallback repo with GitHub's:
+
+   ```sh
+   git fetch --force origin tag <tag>
+   git push --force fallback refs/tags/<tag>:refs/tags/<tag>
    ```
 
 ## Drill
