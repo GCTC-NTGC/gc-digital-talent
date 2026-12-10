@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
 
+import type { SnapshotProps } from "../types";
+import { getSupportedVersionComponent } from "../utils";
 import type { GovernmentInformationSnapshotV1 } from "./GovernmentInformationV1";
 import GovernmentInformationV1 from "./GovernmentInformationV1";
-import { getSupportedVersionComponent } from "../utils";
-import type { SnapshotProps } from "../types";
 
 type GovernmentInformationSnapshotProps =
   SnapshotProps<GovernmentInformationSnapshotV1>;
@@ -24,6 +24,6 @@ export default function GovernmentInformationSnapshot(
   if (!Component) return null;
 
   // componentMap is constant, so this is always the same component, not a new one.
-  // eslint-disable-next-line react-hooks/static-components
+  // oxlint-disable-next-line react/static-components
   return <Component {...props} />;
 }

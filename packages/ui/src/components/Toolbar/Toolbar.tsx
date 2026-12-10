@@ -7,25 +7,14 @@ import { tv } from "tailwind-variants";
 const root = tv({ base: "flex flex-wrap items-center gap-x-3 gap-y-2" });
 
 interface RootProps extends Omit<ToolbarPrimitive.Root.Props, "className"> {
+  ariaLabel: string;
   className?: string;
 }
 
-const Root = ({ className, ...rest }: RootProps) => (
-  <ToolbarPrimitive.Root className={root({ class: className })} {...rest} />
-);
-
-const separator = tv({ base: "h-6 w-px bg-gray-300 dark:bg-gray-500" });
-
-interface SeparatorProps extends Omit<
-  ToolbarPrimitive.Separator.Props,
-  "className"
-> {
-  className?: string;
-}
-
-const Separator = ({ className, ...rest }: SeparatorProps) => (
-  <ToolbarPrimitive.Separator
-    className={separator({ class: className })}
+const Root = ({ className, ariaLabel, ...rest }: RootProps) => (
+  <ToolbarPrimitive.Root
+    aria-label={ariaLabel}
+    className={root({ class: className })}
     {...rest}
   />
 );
@@ -36,5 +25,4 @@ export default {
   Root,
   Button: ToolbarPrimitive.Button,
   Group: ToolbarPrimitive.Group,
-  Separator,
 };

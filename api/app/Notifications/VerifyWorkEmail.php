@@ -39,6 +39,16 @@ class VerifyWorkEmail extends Notification implements CanBeSentViaGcNotifyEmail
     }
 
     /**
+     * Get the email addresses to send the GC Notify message to.
+     *
+     * @return array<int, string>
+     */
+    public function toGcNotifyEmailAddresses(object $notifiable): array
+    {
+        return [$this->emailAddress];
+    }
+
+    /**
      * Get the GC Notify representation of the notification.
      */
     public function toGcNotifyEmail(object $notifiable): GcNotifyEmailMessage
@@ -53,7 +63,6 @@ class VerifyWorkEmail extends Notification implements CanBeSentViaGcNotifyEmail
 
             $message = new GcNotifyEmailMessage(
                 $templateId,
-                $this->emailAddress,
                 [
                     // if triggered during the onboarding flow the user might not have a first name yet
                     'person name' => $notifiable->first_name ?? $this->emailAddress,

@@ -1,6 +1,7 @@
 import ClientProvider from "./components/ClientProvider/ClientProvider";
-import { isUuidError, extractValidationMessageKeys } from "./utils/errors";
+import usePrivateChannel, { userChannel } from "./hooks/usePrivateChannel";
 import canAccessProtectedEndpoint from "./utils/canAccessProtectedEndpoint";
+import { isUuidError, extractValidationMessageKeys } from "./utils/errors";
 import { getClient } from "./utils/getClient";
 import { protectedEndpointContext } from "./utils/protectedEndpointContext";
 
@@ -11,4 +12,6 @@ export {
   protectedEndpointContext,
   getClient,
   extractValidationMessageKeys,
+  usePrivateChannel,
+  userChannel,
 };

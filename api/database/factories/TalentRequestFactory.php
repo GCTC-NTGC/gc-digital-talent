@@ -146,7 +146,7 @@ class TalentRequestFactory extends BaseFactory
         $matchesNomination = $matchesAdvancement || $matchesLateralMovement;
 
         $user = User::factory()
-            ->when($matchesNomination, fn ($factory) => $factory->asApplicant()->withGovEmployeeProfile())
+            ->when($matchesNomination, fn ($factory) => $factory->withGovEmployeeProfile())
             ->create($this->matchingUserAttributes($filter));
 
         if ($matchesQualifiedInPool) {
@@ -210,6 +210,7 @@ class TalentRequestFactory extends BaseFactory
             $this->nominate($user, $talentRequest->applicantFilter, $forAdvancement, $forLateralMovement);
 
             TalentRequestTrackedUser::factory()
+                ->referred()
                 ->for($talentRequest)
                 ->create(['user_id' => $user->id]);
         });

@@ -17,26 +17,39 @@ Issue templates live in the repo at `.github/ISSUE_TEMPLATE/`. Read the relevant
 
 When referring to people by name, use their role or team instead (e.g. "the product owner" not "Gray").
 
+### Attribution
+
+End every issue body with this line, after a blank line, so the team can see the ticket was written by Claude and which model wrote it:
+
+```markdown
+🤖 Written by Claude <model> with [Claude Code](https://claude.com/claude-code)
+```
+
+- Replace `<model>` with the exact name of the model you are running as (e.g. `Opus 5.5`). Don't guess or reuse a version from another ticket.
+- Include the line in the draft you present for review, so it's visible before the issue is created.
+- Use only this line. Don't add a separate "Generated with Claude Code" line.
+- When editing an existing issue, leave its attribution as it is unless asked.
+
 ---
 
 ## Ticket Writing Guidelines
 
 ### Choosing the Right Type
 
-| Type | Template | When to Use |
-|------|----------|-------------|
-| Bug `🐛` | bug_report | Something broken or behaving unexpectedly |
-| Feature `✨` | feature | New functionality or changes to existing behavior |
-| Refactor `♻️` | refactor | Improving code without changing user-facing behavior |
-| Copy `🔤` | copy | Text/translation additions or corrections (auto-labeled `copy`) |
-| Testing `🧪` | testing | Writing or updating automated tests |
+| Type              | Template      | When to Use                                                                   |
+| ----------------- | ------------- | ----------------------------------------------------------------------------- |
+| Bug `🐛`          | bug_report    | Something broken or behaving unexpectedly                                     |
+| Feature `✨`      | feature       | New functionality or changes to existing behavior                             |
+| Refactor `♻️`     | refactor      | Improving code without changing user-facing behavior                          |
+| Copy `🔤`         | copy          | Text/translation additions or corrections (auto-labeled `copy`)               |
+| Testing `🧪`      | testing       | Writing or updating automated tests                                           |
 | Accessibility `⌨` | accessibility | WCAG compliance or assistive technology issues (auto-labeled `accessibility`) |
-| Platform `🛠️` | platform | Tooling, infrastructure, CI/CD, dependencies |
+| Platform `🛠️`     | platform      | Tooling, infrastructure, CI/CD, dependencies                                  |
 
 ### Titles
 
 - Keep under ~80 characters after the emoji prefix.
-- Use backticks for code references: `` ✨ `TalentRequest` policies ``
+- Use backticks for code references: ``✨ `TalentRequest` policies``
 - Lead with the user-visible problem or change, not the implementation: "🐛 Can't rollback migration" not "🐛 Fix column drop order in migration".
 - Bug titles often start with the environment if scoped: "🐛 UAT | Follow-up date validation allows..."
 

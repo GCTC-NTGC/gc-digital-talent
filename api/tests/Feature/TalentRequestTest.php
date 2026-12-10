@@ -130,7 +130,6 @@ class TalentRequestTest extends TestCase
         ]);
 
         $this->adminUser = User::factory()
-            ->asApplicant()
             ->asAdmin()
             ->create([
                 'email' => 'admin-user@test.com',
@@ -179,9 +178,10 @@ class TalentRequestTest extends TestCase
 
     public function testCreateSucceedsWithAllRequiredFields(): void
     {
-        $this->graphQL($this->createMutation, [
-            'talentRequest' => $this->buildCreateInput(),
-        ])
+        $this->actingAs($this->adminUser, 'api')
+            ->graphQL($this->createMutation, [
+                'talentRequest' => $this->buildCreateInput(),
+            ])
             ->assertGraphQLErrorFree()
             ->assertJsonFragment([
                 'fullName' => 'Test User',
@@ -191,21 +191,22 @@ class TalentRequestTest extends TestCase
 
     public function testCreateStoresTalentSources(): void
     {
-        $response = $this->graphQL($this->createMutation, [
-            'talentRequest' => $this->buildCreateInput([
-                'applicantFilter' => [
-                    'create' => [
-                        'hasDiploma' => true,
-                        'locationPreferences' => [WorkRegion::NATIONAL_CAPITAL->name],
-                        'community' => ['connect' => Community::inRandomOrder()->first()->id],
-                        'talentSources' => [
-                            TalentRequestSource::QUALIFIED_IN_POOL->name,
-                            TalentRequestSource::AT_LEVEL->name,
+        $response = $this->actingAs($this->adminUser, 'api')
+            ->graphQL($this->createMutation, [
+                'talentRequest' => $this->buildCreateInput([
+                    'applicantFilter' => [
+                        'create' => [
+                            'hasDiploma' => true,
+                            'locationPreferences' => [WorkRegion::NATIONAL_CAPITAL->name],
+                            'community' => ['connect' => Community::inRandomOrder()->first()->id],
+                            'talentSources' => [
+                                TalentRequestSource::QUALIFIED_IN_POOL->name,
+                                TalentRequestSource::AT_LEVEL->name,
+                            ],
                         ],
                     ],
-                ],
-            ]),
-        ])->assertGraphQLErrorFree();
+                ]),
+            ])->assertGraphQLErrorFree();
 
         $id = $response->json('data.createTalentRequest.id');
         $talentRequest = TalentRequest::find($id);
@@ -278,13 +279,13 @@ class TalentRequestTest extends TestCase
         ])->assertGraphQLValidationKeys(['talentRequest.email']);
     }
 
-    public function testUserIdIsNullForUnauthenticatedCreate(): void
+    public function testUnauthenticatedCannotCreate(): void
     {
         $this->graphQL($this->createMutation, [
             'talentRequest' => $this->buildCreateInput(),
-        ])
-            ->assertGraphQLErrorFree()
-            ->assertJsonFragment(['user' => null]);
+        ])->assertGraphQLErrorMessage('Unauthenticated.');
+
+        $this->assertDatabaseCount('talent_requests', 0);
     }
 
     public function testUserIdIsSetForAuthenticatedCreate(): void
@@ -351,7 +352,7 @@ class TalentRequestTest extends TestCase
 
     public function testSubmitterCannotViewAdminDataOfOwnRequest(): void
     {
-        $submitter = User::factory()->asApplicant()->create();
+        $submitter = User::factory()->create();
         $talentRequest = $this->createRequestWithAdminData($submitter);
 
         $this->actingAs($submitter, 'api')
@@ -365,7 +366,7 @@ class TalentRequestTest extends TestCase
 
     public function testSubmitterCanViewOtherFieldsOfOwnRequest(): void
     {
-        $submitter = User::factory()->asApplicant()->create();
+        $submitter = User::factory()->create();
         $talentRequest = $this->createRequestWithAdminData($submitter);
 
         $this->actingAs($submitter, 'api')
@@ -410,7 +411,6 @@ class TalentRequestTest extends TestCase
     public function testTeamMemberCannotViewAdminDataOfOwnRequestToOtherCommunity(): void
     {
         $submittingRecruiter = User::factory()
-            ->asApplicant()
             ->asCommunityRecruiter([$this->authorizedCommunity->id])
             ->create();
         $talentRequest = $this->createRequestWithAdminData($submittingRecruiter, $this->otherCommunity);

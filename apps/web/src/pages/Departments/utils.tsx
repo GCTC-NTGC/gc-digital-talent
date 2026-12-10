@@ -1,13 +1,16 @@
 import type { IntlShape } from "react-intl";
 
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
 import type { FragmentType, LocalizedString } from "@gc-digital-talent/graphql";
 import {
   DepartmentSize,
   getFragment,
   graphql,
 } from "@gc-digital-talent/graphql";
+import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
 import { Chip } from "@gc-digital-talent/ui";
+
+export const TEXT_AREA_MAX_WORDS_EN = 60;
+export const TEXT_AREA_MAX_WORDS_FR = TEXT_AREA_MAX_WORDS_EN * 1.4;
 
 export type DepartmentType =
   | "isCorePublicAdministration"

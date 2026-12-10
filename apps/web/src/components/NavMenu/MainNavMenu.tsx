@@ -1,18 +1,18 @@
 import { useIntl } from "react-intl";
 
-import { notEmpty, useIsSmallScreen } from "@gc-digital-talent/helpers";
-import { NavMenu } from "@gc-digital-talent/ui";
 import { ROLE_NAME, useAuthorization } from "@gc-digital-talent/auth";
+import { notEmpty, useIsSmallScreen } from "@gc-digital-talent/helpers";
 import { navigationMessages } from "@gc-digital-talent/i18n";
+import { NavMenu } from "@gc-digital-talent/ui";
 
 import useRoutes from "~/hooks/useRoutes";
 
 import useNavContext from "../NavContext/useNavContext";
-import useMainNavLinks from "./useMainNavLinks";
-import navMenuMessages from "./messages";
+import HomeLink from "./HomeLink";
 import Menu, { borderItem } from "./Menu";
 import MenuSeparator from "./MenuSeparator";
-import HomeLink from "./HomeLink";
+import navMenuMessages from "./messages";
+import useMainNavLinks from "./useMainNavLinks";
 
 const MainNavMenu = () => {
   const intl = useIntl();
@@ -25,11 +25,7 @@ const MainNavMenu = () => {
     useMainNavLinks();
 
   const usefulRoleAssignments =
-    userAuthInfo?.roleAssignments
-      ?.filter(notEmpty)
-      ?.filter(
-        (roleAssignment) => roleAssignment.role?.name !== ROLE_NAME.BaseUser,
-      ) ?? [];
+    userAuthInfo?.roleAssignments?.filter(notEmpty) ?? [];
 
   const roleNames = {
     applicant: intl.formatMessage(navMenuMessages.applicant),
@@ -41,12 +37,12 @@ const MainNavMenu = () => {
   const hasMoreThanOneRole =
     navRole !== null && usefulRoleAssignments.length > 1;
 
-  const onlyHasOneRoleNotApplicant =
+  const onlyHasOneRoleNotBaseUser =
     navRole !== null &&
     usefulRoleAssignments.length === 1 &&
-    usefulRoleAssignments[0].role?.name !== ROLE_NAME.Applicant;
+    usefulRoleAssignments[0].role?.name !== ROLE_NAME.BaseUser;
 
-  const showRoleSwitcher = onlyHasOneRoleNotApplicant || hasMoreThanOneRole;
+  const showRoleSwitcher = onlyHasOneRoleNotBaseUser || hasMoreThanOneRole;
 
   return (
     <Menu

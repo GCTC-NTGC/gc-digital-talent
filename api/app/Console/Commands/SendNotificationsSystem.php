@@ -80,7 +80,7 @@ class SendNotificationsSystem extends Command
             ];
             $this->emailContent = [
                 'en' => $viewGroup.'.email_content_en',
-                'fr' => $viewGroup.'.email_subject_fr',
+                'fr' => $viewGroup.'.email_content_fr',
             ];
             $configuredViews[] = $this->emailSubject['en'];
             $configuredViews[] = $this->emailSubject['fr'];
