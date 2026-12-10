@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { FAR_PAST_DATE } from "@gc-digital-talent/date-helpers";
 import { fakeCommunityInterests } from "@gc-digital-talent/fake-data";
 import {
+  CommunityInterestAdditionalDuty,
   DevelopmentProgramParticipationStatus,
+  FinanceChiefRole,
   makeFragmentData,
 } from "@gc-digital-talent/graphql";
 import { OverlayOrDialogDecorator } from "@gc-digital-talent/storybook-helpers";
@@ -57,25 +59,25 @@ const communityInterestOptionsQuery = makeFragmentData(
     __typename: "Query",
     communityInterestAdditionalDuties: [
       {
-        __typename: "LocalizedEnumString",
-        value: "1",
+        __typename: "LocalizedCommunityInterestAdditionalDuty",
+        value: CommunityInterestAdditionalDuty.HumanResources,
         label: { __typename: "LocalizedString", localized: "Duty 1" },
       },
       {
-        __typename: "LocalizedEnumString",
-        value: "2",
+        __typename: "LocalizedCommunityInterestAdditionalDuty",
+        value: CommunityInterestAdditionalDuty.Procurement,
         label: { __typename: "LocalizedString", localized: "Duty 2" },
       },
     ],
     financeChiefRoles: [
       {
-        __typename: "LocalizedEnumString",
-        value: "1",
+        __typename: "LocalizedFinanceChiefRole",
+        value: FinanceChiefRole.ChiefInformationOfficer,
         label: { __typename: "LocalizedString", localized: "Role 1" },
       },
       {
-        __typename: "LocalizedEnumString",
-        value: "2",
+        __typename: "LocalizedFinanceChiefRole",
+        value: FinanceChiefRole.ChiefSecurityOfficer,
         label: { __typename: "LocalizedString", localized: "Role 2" },
       },
     ],

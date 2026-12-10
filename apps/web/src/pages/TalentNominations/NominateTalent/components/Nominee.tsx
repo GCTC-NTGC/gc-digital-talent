@@ -19,7 +19,8 @@ import {
   TalentNominationNomineeRelationshipToNominator,
   TalentNominationStep,
 } from "@gc-digital-talent/graphql";
-import { errorMessages } from "@gc-digital-talent/i18n";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
+import { errorMessages, narrowEnumType } from "@gc-digital-talent/i18n";
 
 import EmployeeSearchInput from "~/components/EmployeeSearchInput/EmployeeSearchInput";
 import { fragmentToEmployee } from "~/components/EmployeeSearchInput/utils";
@@ -42,21 +43,25 @@ interface FormValues extends BaseFormValues {
 
 const NomineeFieldOptions_Fragment = graphql(/* GraphQL */ `
   fragment NomineeFieldOptions on Query {
-    nomineeReviewOptions: localizedEnumStrings(
+    nomineeReviewOptions: localizedEnumOptions(
       enumName: "TalentNominationUserReview"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedTalentNominationUserReview {
+        value
+        label {
+          localized
+        }
       }
     }
 
-    relationshipToNominatorOptions: localizedEnumStrings(
+    relationshipToNominatorOptions: localizedEnumOptions(
       enumName: "TalentNominationNomineeRelationshipToNominator"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedTalentNominationNomineeRelationshipToNominator {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -109,7 +114,10 @@ const NomineeFields = ({ optionsQuery }: NomineeFieldsProps) => {
         })}
         rules={{ required: intl.formatMessage(errorMessages.required) }}
         items={localizedEnumToOptions(
-          options?.nomineeReviewOptions,
+          narrowEnumType(
+            unpackMaybes(options?.nomineeReviewOptions),
+            "TalentNominationUserReview",
+          ),
           intl,
           userReviewOptionsSortOrder,
         )}
@@ -127,7 +135,10 @@ const NomineeFields = ({ optionsQuery }: NomineeFieldsProps) => {
         })}
         rules={{ required: intl.formatMessage(errorMessages.required) }}
         items={localizedEnumToOptions(
-          options?.relationshipToNominatorOptions,
+          narrowEnumType(
+            unpackMaybes(options?.relationshipToNominatorOptions),
+            "TalentNominationNomineeRelationshipToNominator",
+          ),
           intl,
           [
             TalentNominationNomineeRelationshipToNominator.CurrentEmployee,

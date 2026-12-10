@@ -18,6 +18,7 @@ import {
   commonMessages,
   errorMessages,
   uiMessages,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 
 import labels from "./labels";
@@ -25,10 +26,12 @@ import { TEXT_AREA_MAX_WORDS_EN, TEXT_AREA_MAX_WORDS_FR } from "./utils";
 
 export const DepartmentFormOptions_Fragment = graphql(/* GraphQL */ `
   fragment DepartmentFormOptions on Query {
-    departmentSize: localizedEnumStrings(enumName: "DepartmentSize") {
-      value
-      label {
-        localized
+    departmentSize: localizedEnumOptions(enumName: "DepartmentSize") {
+      ... on LocalizedDepartmentSize {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -118,7 +121,10 @@ const FormFields = ({ optionsQuery }: FormFieldsProps) => {
         rules={{ required: intl.formatMessage(errorMessages.required) }}
         doNotSort
         options={localizedEnumToOptions(
-          unpackMaybes(options?.departmentSize),
+          narrowEnumType(
+            unpackMaybes(options?.departmentSize),
+            "DepartmentSize",
+          ),
           intl,
           [
             DepartmentSize.Micro,

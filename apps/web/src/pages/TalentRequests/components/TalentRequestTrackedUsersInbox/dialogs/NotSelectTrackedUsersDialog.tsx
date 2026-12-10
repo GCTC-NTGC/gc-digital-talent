@@ -14,6 +14,7 @@ import {
   errorMessages,
   formMessages,
   uiMessages,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Button, Dialog } from "@gc-digital-talent/ui";
@@ -25,12 +26,14 @@ import StatusDialogLayout from "./StatusDialogLayout";
 
 const InboxNotSelectReasons_Query = graphql(/* GraphQL */ `
   query InboxNotSelectReasons {
-    reasons: localizedEnumStrings(
+    reasons: localizedEnumOptions(
       enumName: "TalentRequestTrackedUserNotSelectedReason"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedTalentRequestTrackedUserNotSelectedReason {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -71,7 +74,10 @@ const NotSelectTrackedUsersDialog = ({
     id: "s8WaQk",
     description: "Label for the not selected reason select field",
   });
-  const reasonOptions = unpackMaybes(data?.reasons).map((reason) => ({
+  const reasonOptions = narrowEnumType(
+    unpackMaybes(data?.reasons),
+    "TalentRequestTrackedUserNotSelectedReason",
+  ).map((reason) => ({
     value: reason.value,
     label: reason.label?.localized ?? reason.value,
   }));

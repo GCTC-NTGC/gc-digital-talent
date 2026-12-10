@@ -1,6 +1,5 @@
 import { useIntl, type MessageDescriptor } from "react-intl";
 
-import type { LocalizedEnumString } from "@gc-digital-talent/graphql";
 import {
   TalentRequestSource,
   FlexibleWorkLocation,
@@ -40,7 +39,7 @@ const ApplicantFilters = ({
   talentSourceOptions,
 }: {
   applicantFilter?: PartialApplicantFilter | null;
-  flexibleWorkLocationOptions: LocalizedEnumString[];
+  flexibleWorkLocationOptions: GenericLocalizedEnum<FlexibleWorkLocation>[];
   talentSourceOptions: GenericLocalizedEnum<TalentRequestSource>[];
 }) => {
   const intl = useIntl();
@@ -120,7 +119,7 @@ const ApplicantFilters = ({
 
   // not rendering ONSITE here
   const flexibleLocationOptions = flexibleWorkLocationOptions.filter(
-    (loc) => loc.value !== (FlexibleWorkLocation.Onsite as string),
+    (loc) => loc.value !== FlexibleWorkLocation.Onsite,
   );
   const filterFlexibleLocations = unpackMaybes(
     applicantFilter?.flexibleWorkLocations?.map((loc) => loc?.value),
@@ -274,9 +273,7 @@ const ApplicantFilters = ({
                 {flexibleLocationOptions.map((loc) => (
                   <li key={loc.value}>
                     <BoolCheckIcon
-                      value={filterFlexibleLocations.includes(
-                        loc.value as FlexibleWorkLocation,
-                      )}
+                      value={filterFlexibleLocations.includes(loc.value)}
                       trueLabel={intl.formatMessage(commonMessages.interested)}
                       falseLabel={intl.formatMessage(
                         commonMessages.notInterested,
@@ -311,7 +308,7 @@ const ApplicantFilters = ({
 
 interface SearchRequestFiltersProps {
   filters?: PartialApplicantFilter | null;
-  flexibleWorkLocationOptions: LocalizedEnumString[];
+  flexibleWorkLocationOptions: GenericLocalizedEnum<FlexibleWorkLocation>[];
   talentSourceOptions: GenericLocalizedEnum<TalentRequestSource>[];
 }
 

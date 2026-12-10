@@ -5,7 +5,7 @@ import { useIntl } from "react-intl";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { empty, unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { commonMessages, narrowEnumType } from "@gc-digital-talent/i18n";
 import type { AccordionMetaData } from "@gc-digital-talent/ui";
 import {
   Accordion,
@@ -66,22 +66,22 @@ const CareerDevelopmentTaskCardUser_Fragment = graphql(/* GraphQL */ `
 
 export const CareerDevelopmentTaskCardOptions_Fragment = graphql(/* GraphQL */ `
   fragment CareerDevelopmentTaskCardOptions on Query {
-    organizationTypeInterest: localizedEnumStrings(
+    organizationTypeInterest: localizedEnumOptions(
       enumName: "OrganizationTypeInterest"
     ) {
-      value
-      label {
-        en
-        fr
-        localized
+      ... on LocalizedOrganizationTypeInterest {
+        value
+        label {
+          localized
+        }
       }
     }
-    timeFrame: localizedEnumStrings(enumName: "TimeFrame") {
-      value
-      label {
-        en
-        fr
-        localized
+    timeFrame: localizedEnumOptions(enumName: "TimeFrame") {
+      ... on LocalizedTimeFrame {
+        value
+        label {
+          localized
+        }
       }
     }
     ...PreviewListItemFunctionalCommunityOptions
@@ -302,7 +302,10 @@ const CareerDevelopmentTaskCard = ({
                       >
                         {lateralMoveOrganizationType ? (
                           <Ul space="md" unStyled>
-                            {unpackMaybes(organizationTypeInterest).map((x) => {
+                            {narrowEnumType(
+                              unpackMaybes(organizationTypeInterest),
+                              "OrganizationTypeInterest",
+                            ).map((x) => {
                               const iconValue =
                                 lateralMoveOrganizationTypes.includes(x.value);
                               return (
@@ -376,7 +379,10 @@ const CareerDevelopmentTaskCard = ({
                       >
                         {promotionMoveOrganizationType ? (
                           <ul>
-                            {unpackMaybes(organizationTypeInterest).map((x) => {
+                            {narrowEnumType(
+                              unpackMaybes(organizationTypeInterest),
+                              "OrganizationTypeInterest",
+                            ).map((x) => {
                               const iconValue =
                                 promotionMoveOrganizationTypes.includes(
                                   x.value,

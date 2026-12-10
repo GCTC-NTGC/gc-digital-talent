@@ -9,31 +9,41 @@ import {
   graphql,
   type EducationOptionsQuery,
 } from "@gc-digital-talent/graphql";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
+import { narrowEnumType } from "@gc-digital-talent/i18n";
 
 export const EducationOptions_Query = graphql(/* GraphQL */ `
   query EducationOptions {
-    educationTypes: localizedEnumStrings(enumName: "EducationType") {
-      value
-      label {
-        localized
+    educationTypes: localizedEnumOptions(enumName: "EducationType") {
+      ... on LocalizedEducationType {
+        value
+        label {
+          localized
+        }
       }
     }
-    degreeTypes: localizedEnumStrings(enumName: "DegreeType") {
-      value
-      label {
-        localized
+    degreeTypes: localizedEnumOptions(enumName: "DegreeType") {
+      ... on LocalizedDegreeType {
+        value
+        label {
+          localized
+        }
       }
     }
-    fellowshipTypes: localizedEnumStrings(enumName: "FellowshipType") {
-      value
-      label {
-        localized
+    fellowshipTypes: localizedEnumOptions(enumName: "FellowshipType") {
+      ... on LocalizedFellowshipType {
+        value
+        label {
+          localized
+        }
       }
     }
-    educationStatuses: localizedEnumStrings(enumName: "EducationStatus") {
-      value
-      label {
-        localized
+    educationStatuses: localizedEnumOptions(enumName: "EducationStatus") {
+      ... on LocalizedEducationStatus {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -43,38 +53,50 @@ export const getEducationTypeOptions = (
   educationTypes: EducationOptionsQuery["educationTypes"] | undefined,
   intl: IntlShape,
 ) => {
-  return localizedEnumToOptions(educationTypes, intl, [
-    EducationType.DegreeDiplomaCertificate,
-    EducationType.LicenseAccreditation,
-    EducationType.ProfessionalCertification,
-    EducationType.IndividualCourse,
-    EducationType.Fellowship,
-    EducationType.Other,
-  ]);
+  return localizedEnumToOptions(
+    narrowEnumType(unpackMaybes(educationTypes), "EducationType"),
+    intl,
+    [
+      EducationType.DegreeDiplomaCertificate,
+      EducationType.LicenseAccreditation,
+      EducationType.ProfessionalCertification,
+      EducationType.IndividualCourse,
+      EducationType.Fellowship,
+      EducationType.Other,
+    ],
+  );
 };
 
 export const getDegreeTypeOptions = (
   degreeTypes: EducationOptionsQuery["degreeTypes"] | undefined,
   intl: IntlShape,
 ) => {
-  return localizedEnumToOptions(degreeTypes, intl, [
-    DegreeType.HighSchool,
-    DegreeType.CollegeDiploma,
-    DegreeType.BachelorsDegree,
-    DegreeType.MastersDegree,
-    DegreeType.Phd,
-  ]);
+  return localizedEnumToOptions(
+    narrowEnumType(unpackMaybes(degreeTypes), "DegreeType"),
+    intl,
+    [
+      DegreeType.HighSchool,
+      DegreeType.CollegeDiploma,
+      DegreeType.BachelorsDegree,
+      DegreeType.MastersDegree,
+      DegreeType.Phd,
+    ],
+  );
 };
 
 export const getFellowshipTypeOptions = (
   fellowshipTypes: EducationOptionsQuery["fellowshipTypes"] | undefined,
   intl: IntlShape,
 ) => {
-  return localizedEnumToOptions(fellowshipTypes, intl, [
-    FellowshipType.PostDoctoral,
-    FellowshipType.Industry,
-    FellowshipType.Other,
-  ]);
+  return localizedEnumToOptions(
+    narrowEnumType(unpackMaybes(fellowshipTypes), "FellowshipType"),
+    intl,
+    [
+      FellowshipType.PostDoctoral,
+      FellowshipType.Industry,
+      FellowshipType.Other,
+    ],
+  );
 };
 
 export const getEducationStatusOptions = (
@@ -95,7 +117,9 @@ export const getEducationStatusOptions = (
         EducationStatus.DidNotComplete,
       ];
   return localizedEnumToOptions(
-    educationStatuses?.filter((status) => statusesToUse.includes(status.value)),
+    narrowEnumType(unpackMaybes(educationStatuses), "EducationStatus").filter(
+      (status) => statusesToUse.includes(status.value),
+    ),
     intl,
     statusesToUse,
   );

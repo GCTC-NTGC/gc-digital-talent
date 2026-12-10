@@ -24,6 +24,7 @@ import {
   formMessages,
   getLocale,
   getLocalizedName,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import {
   Button,
@@ -70,11 +71,12 @@ const JobPosterTemplates_Query = graphql(/* GraphQL */ `
       level
       groupAndLevel
     }
-    supervisoryStatuses: localizedEnumStrings(enumName: "SupervisoryStatus") {
-      value
-      label {
-        en
-        fr
+    supervisoryStatuses: localizedEnumOptions(enumName: "SupervisoryStatus") {
+      ... on LocalizedSupervisoryStatus {
+        value
+        label {
+          localized
+        }
       }
     }
     workStreams {
@@ -384,7 +386,10 @@ const JobPosterTemplatesPage = () => {
                       idPrefix="supervisoryStatuses"
                       name="supervisoryStatuses"
                       items={localizedEnumToOptions(
-                        unpackMaybes(data?.supervisoryStatuses),
+                        narrowEnumType(
+                          unpackMaybes(data?.supervisoryStatuses),
+                          "SupervisoryStatus",
+                        ),
                         intl,
                       )}
                       legend={intl.formatMessage({

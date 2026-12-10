@@ -8,7 +8,8 @@ import {
 } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment } from "@gc-digital-talent/graphql";
-import { errorMessages } from "@gc-digital-talent/i18n";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
+import { errorMessages, narrowEnumType } from "@gc-digital-talent/i18n";
 import { CardSeparator } from "@gc-digital-talent/ui";
 
 import { getConsideredLangItems } from "~/utils/languageUtils";
@@ -30,7 +31,10 @@ const FormFields = ({ labels, optionsQuery }: FormFieldProps) => {
 
   const options = getFragment(LanguageProfileOptions_Fragment, optionsQuery);
 
-  const languageOptions = localizedEnumToOptions(options?.languages, intl);
+  const languageOptions = localizedEnumToOptions(
+    narrowEnumType(unpackMaybes(options?.languages), "Language"),
+    intl,
+  );
 
   return (
     <div className="flex flex-col gap-6">

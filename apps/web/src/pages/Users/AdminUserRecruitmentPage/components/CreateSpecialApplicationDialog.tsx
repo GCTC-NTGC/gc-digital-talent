@@ -16,6 +16,7 @@ import {
   getLocale,
   navigationMessages,
   uiMessages,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Dialog, Button, Notice } from "@gc-digital-talent/ui";
@@ -70,12 +71,14 @@ const CreateSpecialApplicationDialogOptions_Query = graphql(/* GraphQL */ `
         }
       }
     }
-    specialApplicationTypes: localizedEnumStrings(
+    specialApplicationTypes: localizedEnumOptions(
       enumName: "SpecialApplicationType"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedSpecialApplicationType {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -134,7 +137,10 @@ const CreateSpecialApplicationDialog = ({
   }));
 
   const specialApplicationTypeOptions = unpackMaybes(
-    data?.specialApplicationTypes,
+    narrowEnumType(
+      unpackMaybes(data?.specialApplicationTypes),
+      "SpecialApplicationType",
+    ),
   ).map((item) => ({
     value: item.value,
     label: item.label.localized ?? intl.formatMessage(commonMessages.notFound),
