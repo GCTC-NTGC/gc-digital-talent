@@ -95,15 +95,15 @@ const ApplicantFilters = ({
     operationalRequirementIds.map((id) =>
       intl.formatMessage(getOperationalRequirement(id)),
     );
-  const languageAbility: string = applicantFilter?.languageAbility?.label
-    ? getLocalizedName(applicantFilter.languageAbility.label, intl)
-    : intl.formatMessage(commonMessages.anyLanguage);
+  const languageAbility: string =
+    applicantFilter?.languageAbility?.label.localized ??
+    intl.formatMessage(commonMessages.anyLanguage);
 
   const workLocations = unpackMaybes(
     applicantFilter?.locationPreferences?.flatMap(
-      (workRegion) => workRegion?.label,
+      (workRegion) => workRegion?.label.localized,
     ),
-  ).map((label) => getLocalizedName(label, intl));
+  );
 
   const streams = unpackMaybes(
     applicantFilter?.qualifiedInWorkStreams?.flatMap((stream) => stream?.name),
