@@ -20,7 +20,7 @@
     "lodash": "^4.18.1",
     "motion": "^14.14.0",
     "react-router": "^8.5.3",
-    "urql": "^5.0.4",
+    "urql": "^5.0.5",
     "wonka": "^6.3.6"
   },
   "devDependencies": {
