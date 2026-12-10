@@ -7,6 +7,7 @@ import { useQuery } from "urql";
 import { RadioGroup, localizedEnumToOptions } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
+  AreaOfSelectionScope,
   getFragment,
   graphql,
   PoolStatus,
@@ -24,6 +25,7 @@ import Display from "./Display";
 import type { FormValues } from "./utils";
 import {
   advertisementScopeLegend,
+  applicantScopeLegend,
   dataToFormValues,
   selectionScopeDescriptions,
 } from "./utils";
@@ -46,6 +48,14 @@ const EditPoolAreaOfSelection_Fragment = graphql(/* GraphQL */ `
         localized
       }
     }
+    areaOfSelectionScope {
+      value
+      label {
+        en
+        fr
+        localized
+      }
+    }
   }
 `);
 
@@ -58,8 +68,24 @@ const AreaOfSelectionOptions_Query = graphql(/* GraphQL */ `
         fr
       }
     }
+    areaOfSelectionScopes: localizedEnumStrings(
+      enumName: "AreaOfSelectionScope"
+    ) {
+      value
+      label {
+        en
+        fr
+        localized
+      }
+    }
   }
 `);
+
+// The applicant scope field only offers these two options from the enum
+const APPLICANT_SCOPE_VALUES: AreaOfSelectionScope[] = [
+  AreaOfSelectionScope.National,
+  AreaOfSelectionScope.Exception,
+];
 
 interface AreaOfSelectionSectionProps {
   poolQuery: FragmentType<typeof EditPoolAreaOfSelection_Fragment>;
@@ -82,7 +108,7 @@ const AreaOfSelectionSection = ({
   });
 
   const methods = useForm<FormValues>({
-    defaultValues: dataToFormValues(pool.selectionScope?.value),
+    defaultValues: dataToFormValues(pool),
   });
 
   // disabled unless status is draft
@@ -102,6 +128,14 @@ const AreaOfSelectionSection = ({
           )
         : undefined,
   }));
+
+  const applicantScopeItems = localizedEnumToOptions(
+    data?.areaOfSelectionScopes,
+    intl,
+    APPLICANT_SCOPE_VALUES,
+  ).filter((option) =>
+    APPLICANT_SCOPE_VALUES.includes(option.value as AreaOfSelectionScope),
+  );
 
   const subtitle = intl.formatMessage({
     defaultMessage: "This sections lets you specify who is eligible to apply.",
@@ -145,6 +179,14 @@ const AreaOfSelectionSection = ({
                 legend={intl.formatMessage(advertisementScopeLegend)}
                 disabled={formDisabled}
                 items={scopeItems}
+              />
+              <RadioGroup
+                id="areaOfSelectionScope"
+                idPrefix="areaOfSelectionScope"
+                name="areaOfSelectionScope"
+                legend={intl.formatMessage(applicantScopeLegend)}
+                disabled={formDisabled}
+                items={applicantScopeItems}
               />
             </div>
             <ActionWrapper>
