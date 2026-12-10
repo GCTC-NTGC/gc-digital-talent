@@ -6,6 +6,7 @@ use App\Exceptions\ApiKeyNotFoundException;
 use App\Exceptions\ExternalServiceException;
 use App\Http\Requests\StoreSupportTicketRequest;
 use App\Support\Freshdesk;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -64,7 +65,7 @@ class SupportController extends Controller
         $parameters = [
             'description' => $request->input('description'),
             'subject' => $request->input('subject'),
-            'email' => $request->input('email'),
+            'email' => $request->input('email'), // Prefer submitted email over auth email
             'name' => $request->input('name'),
             'priority' => 1, // Required by Freshdesk API. Priority of the ticket. The default value is 1.
             'status' => 2, // Required by Freshdesk API. Status of the ticket. The default value is 2.
@@ -87,8 +88,8 @@ class SupportController extends Controller
         if ($request->cookie('ai_session')) {
             $parameters['custom_fields']['cf_application_insights_session_id'] = (string) $request->cookie('ai_session');
         }
-        if ($request->input('user_id')) {
-            $parameters['unique_external_id'] = (string) $request->input('user_id');
+        if ($userId = Auth::guard('api')->id()) {
+            $parameters['unique_external_id'] = (string) $userId;
         }
 
         try {

@@ -224,7 +224,7 @@ describe("OpenOpportunitiesPage", () => {
     renderPage({ firstPage: resultsPage([]), totalCount: 0 });
 
     expect(
-      screen.getByText(/there aren’t any active opportunities/i),
+      screen.getByText(/there aren’t any open opportunities/i),
     ).toBeInTheDocument();
     expect(screen.queryByRole("button", loadMore)).not.toBeInTheDocument();
   });

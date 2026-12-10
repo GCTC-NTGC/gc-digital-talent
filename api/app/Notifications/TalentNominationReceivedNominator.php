@@ -74,31 +74,27 @@ class TalentNominationReceivedNominator extends Notification implements CanBeSen
     }
 
     /**
-     * Get the GC Notify representation of the notification.
+     * Get the email addresses to send the GC Notify message to.
      * Always sent to the work email
+     *
+     * @return array<int, string>
+     */
+    public function toGcNotifyEmailAddresses(User|AnonymousNotifiable $notifiable): array
+    {
+        return [$this->recipient($notifiable)['workEmail']];
+    }
+
+    /**
+     * Get the GC Notify representation of the notification.
      */
     public function toGcNotifyEmail(User|AnonymousNotifiable $notifiable): GcNotifyEmailMessage
     {
-        $locale = match (get_class($notifiable)) {
-            User::class => $this->locale ?? $notifiable->preferredLocale(),
-            default => $this->locale ?? 'en-fr', // fallback to bilingual
-        };
-
-        $recipientName = match (get_class($notifiable)) {
-            User::class => $notifiable->full_name,
-            default => $this->nominatorName, // we don't know exactly who it will be sent to, so guess the nominator
-        };
-
-        $recipientEmailAddress = match (get_class($notifiable)) {
-            User::class => $notifiable->work_email,
-            default => $this->nominatorWorkEmail, // we don't know exactly who it will be sent to, so guess the nominator
-        };
+        ['name' => $recipientName, 'locale' => $locale] = $this->recipient($notifiable);
 
         $message = match (true) {
             // English notification
             Language::EN->localeMatches($locale) => new GcNotifyEmailMessage(
                 config('notify.templates.nomination_received_nominator_en'),
-                $recipientEmailAddress,
                 [
                     'recipient name' => $recipientName,
                     'submitter name' => $this->submitterName,
@@ -115,7 +111,6 @@ class TalentNominationReceivedNominator extends Notification implements CanBeSen
             // French notification
             Language::FR->localeMatches($locale) => new GcNotifyEmailMessage(
                 config('notify.templates.nomination_received_nominator_fr'),
-                $recipientEmailAddress,
                 [
                     'recipient name' => $recipientName,
                     'submitter name' => $this->submitterName,
@@ -132,7 +127,6 @@ class TalentNominationReceivedNominator extends Notification implements CanBeSen
             // Bilingual notification
             default => new GcNotifyEmailMessage(
                 config('notify.templates.nomination_received_nominator_enfr'),
-                $recipientEmailAddress,
                 [
                     'recipient name' => $recipientName,
                     'submitter name' => $this->submitterName,
@@ -155,5 +149,25 @@ class TalentNominationReceivedNominator extends Notification implements CanBeSen
         };
 
         return $message;
+    }
+
+    /**
+     * An anonymous notifiable is assumed to be the nominator and gets the bilingual template
+     *
+     * @return array{name: ?string, workEmail: ?string, locale: string}
+     */
+    private function recipient(User|AnonymousNotifiable $notifiable): array
+    {
+        return $notifiable instanceof User
+            ? [
+                'name' => $notifiable->full_name,
+                'workEmail' => $notifiable->work_email,
+                'locale' => $this->locale ?? $notifiable->preferredLocale(),
+            ]
+            : [
+                'name' => $this->nominatorName,
+                'workEmail' => $this->nominatorWorkEmail,
+                'locale' => $this->locale ?? 'en-fr',
+            ];
     }
 }

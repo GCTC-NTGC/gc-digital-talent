@@ -6,6 +6,7 @@ use App\Enums\Language;
 use App\Enums\NotificationFamily;
 use App\Models\User;
 use App\Notifications\Messages\GcNotifyEmailMessage;
+use App\Traits\HasNotificationFamilyChannels;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
@@ -13,6 +14,7 @@ use Illuminate\Support\Carbon;
 
 class ApplicationDeadlineExtended extends Notification implements CanBeSentViaGcNotifyEmail, ShouldQueue
 {
+    use HasNotificationFamilyChannels;
     use Queueable;
 
     /**
@@ -26,6 +28,11 @@ class ApplicationDeadlineExtended extends Notification implements CanBeSentViaGc
         public string $poolCandidateId,
     ) {}
 
+    protected function family(): NotificationFamily
+    {
+        return NotificationFamily::APPLICATION_UPDATE;
+    }
+
     /**
      * Get the notification's delivery channels.
      *
@@ -33,18 +40,7 @@ class ApplicationDeadlineExtended extends Notification implements CanBeSentViaGc
      */
     public function via(User $notifiable): array
     {
-        $notificationFamily = NotificationFamily::APPLICATION_UPDATE->name;
-        $enabledChannels = [];
-
-        if (in_array($notificationFamily, $notifiable->enabled_email_notifications ?? [])) {
-            array_push($enabledChannels, GcNotifyEmailChannel::class);
-        }
-
-        if (in_array($notificationFamily, $notifiable->enabled_in_app_notifications ?? [])) {
-            array_push($enabledChannels, 'database');
-        }
-
-        return $enabledChannels;
+        return $this->familyChannels($notifiable);
     }
 
     /**
@@ -80,7 +76,6 @@ class ApplicationDeadlineExtended extends Notification implements CanBeSentViaGc
             // English notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.application_deadline_extended_en'),
-                $notifiable->email,
                 [
                     'user name' => $this->userName,
                     'opportunity title' => $this->poolNameEn,
@@ -92,7 +87,6 @@ class ApplicationDeadlineExtended extends Notification implements CanBeSentViaGc
             // French notification
             $message = new GcNotifyEmailMessage(
                 config('notify.templates.application_deadline_extended_fr'),
-                $notifiable->email,
                 [
                     'user name' => $this->userName,
                     'opportunity title' => $this->poolNameFr,
