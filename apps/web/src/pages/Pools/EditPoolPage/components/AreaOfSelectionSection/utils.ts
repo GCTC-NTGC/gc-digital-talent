@@ -43,3 +43,25 @@ export const selectionScopeDescriptions = defineMessages({
     description: "Description of the internally advertised selection scope",
   },
 });
+
+export const nationalAreaOfSelectionNotice = defineMessages({
+  title: {
+    defaultMessage: "National area of selection",
+    id: "uFzc3C",
+    description:
+      "Title for the national area of selection informational notice",
+  },
+  body: {
+    defaultMessage:
+      "“Persons residing in Canada, and Canadian citizens and permanent residents abroad”",
+    id: "PnVs9d",
+    description: "Body for the national area of selection informational notice",
+  },
+  learnMore: {
+    defaultMessage:
+      "Learn more about area of selection in the <strong>Spotlight on area of selection</strong>",
+    id: "4Ar+Bf",
+    description:
+      "Learn more text for the national area of selection informational notice",
+  },
+});

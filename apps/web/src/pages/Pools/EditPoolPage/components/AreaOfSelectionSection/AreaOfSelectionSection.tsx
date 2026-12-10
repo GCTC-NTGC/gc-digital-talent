@@ -1,4 +1,5 @@
 import NewspaperIcon from "@heroicons/react/24/outline/NewspaperIcon";
+import GlobeAmericasIcon from "@heroicons/react/24/solid/GlobeAmericasIcon";
 import type { JSX } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
@@ -14,7 +15,7 @@ import {
   SelectionScope,
 } from "@gc-digital-talent/graphql";
 import { commonMessages } from "@gc-digital-talent/i18n";
-import { Button, ToggleSection } from "@gc-digital-talent/ui";
+import { Button, Notice, ToggleSection } from "@gc-digital-talent/ui";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
 import useToggleSectionInfo from "~/hooks/useToggleSectionInfo";
@@ -27,6 +28,7 @@ import {
   advertisementScopeLegend,
   applicantScopeLegend,
   dataToFormValues,
+  nationalAreaOfSelectionNotice,
   selectionScopeDescriptions,
 } from "./utils";
 
@@ -111,6 +113,14 @@ const AreaOfSelectionSection = ({
     defaultValues: dataToFormValues(pool),
   });
 
+  const [selectedSelectionScope, selectedAreaOfSelectionScope] = methods.watch([
+    "selectionScope",
+    "areaOfSelectionScope",
+  ]);
+  const showNationalAreaNotice =
+    selectedSelectionScope === SelectionScope.External &&
+    selectedAreaOfSelectionScope === AreaOfSelectionScope.National;
+
   // disabled unless status is draft
   const formDisabled = pool.status?.value !== PoolStatus.Draft;
 
@@ -188,6 +198,25 @@ const AreaOfSelectionSection = ({
                 disabled={formDisabled}
                 items={applicantScopeItems}
               />
+              {showNationalAreaNotice && (
+                <Notice.Root color="gray">
+                  <Notice.Title icon={GlobeAmericasIcon} as="h4">
+                    {intl.formatMessage(nationalAreaOfSelectionNotice.title)}
+                  </Notice.Title>
+                  <Notice.Content>
+                    <p>
+                      {intl.formatMessage(nationalAreaOfSelectionNotice.body)}
+                    </p>
+                  </Notice.Content>
+                  <Notice.Footer>
+                    <p>
+                      {intl.formatMessage(
+                        nationalAreaOfSelectionNotice.learnMore,
+                      )}
+                    </p>
+                  </Notice.Footer>
+                </Notice.Root>
+              )}
             </div>
             <ActionWrapper>
               <ToggleSection.Close>
