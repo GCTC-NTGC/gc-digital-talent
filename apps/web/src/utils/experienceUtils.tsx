@@ -1568,22 +1568,28 @@ export const getExperienceDate = (
       educationType === EducationType.LicenseAccreditation ||
       educationType === EducationType.ProfessionalCertification;
 
-    if (experience.status?.value === EducationStatus.InProgress) {
-      if (experience.prospectiveEndDate) {
-        return `${getDateRange({ startDate, endDate: experience.prospectiveEndDate, intl })} (${getExperienceFormLabels(intl, "education").expectedEndDate})`;
-      }
+    const inProgress = experience.status?.value === EducationStatus.InProgress;
+    const educationEndDate = inProgress
+      ? experience.prospectiveEndDate
+      : endDate;
+
+    if (!educationEndDate) {
       return endDateOptional
         ? formattedDate(startDate, intl)
         : intl.formatMessage(experienceMessages.dateRangeMissingEndDate, {
             startDate,
           });
-    } else {
-      return endDate || endDateOptional
-        ? getDateRange({ startDate, endDate, intl })
-        : intl.formatMessage(experienceMessages.dateRangeMissingEndDate, {
-            startDate,
-          });
     }
+
+    const dateRange = getDateRange({
+      startDate,
+      endDate: educationEndDate,
+      intl,
+    });
+
+    return inProgress
+      ? `${dateRange} (${getExperienceFormLabels(intl, "education").expectedEndDate})`
+      : dateRange;
   }
 
   return getDateRange({ startDate, endDate, intl });
