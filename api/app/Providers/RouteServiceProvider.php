@@ -64,6 +64,15 @@ class RouteServiceProvider extends ServiceProvider
                 ], 429);
             });
         });
+        RateLimiter::for('broadcasting', function (Request $request) {
+            return Limit::perMinute(config('app.rate_limit'))->by(
+                $request->user('api')->id ?? $request->ip()
+            )->response(function () {
+                return response([
+                    'message' => 'Rate Limit Reached for Broadcasting',
+                ], 429);
+            });
+        });
         RateLimiter::for('web', function (Request $request) {
             return Limit::perMinute(config('app.rate_limit'))->by(
                 $request->user()->id

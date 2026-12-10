@@ -348,6 +348,12 @@ class User extends Model implements Authenticatable, HasLocalePreference, Laratr
         return strtolower($this->preferred_lang ?? 'en');
     }
 
+    /* The user's private broadcast channel (authorized in routes/channels.php, built by userChannel on the frontend) */
+    public function receivesBroadcastNotificationsOn(): string
+    {
+        return 'App.Models.User.'.$this->id;
+    }
+
     /** @return BelongsToMany<Pool, $this> */
     public function poolBookmarks(): BelongsToMany
     {
