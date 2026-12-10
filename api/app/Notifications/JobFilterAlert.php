@@ -19,7 +19,7 @@ class JobFilterAlert extends Notification implements CanBeSentViaGcNotifyEmail, 
     /**
      * Create a new notification instance.
      *
-     * @param  array{poolId: string, poolNameEn: string, poolNameFr: string, displayNameEn: string, displayNameFr: string }  $pools
+     * @param  array<int, array{poolId: string, poolNameEn: string, poolNameFr: string, displayNameEn: string, displayNameFr: string}>  $pools
      */
     public function __construct(
         public array $pools,
