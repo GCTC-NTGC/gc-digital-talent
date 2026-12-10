@@ -12,6 +12,7 @@ import {
   positionDurationLabels,
   positionDurationLegend,
   specifiedPeriodStaffingLegend,
+  indeterminateStaffingLegend,
 } from "./utils";
 
 const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
@@ -22,6 +23,7 @@ const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
     areaOfSelectionScope,
     positionDuration,
     specificStaffingType,
+    indeterminateType,
   } = pool;
 
   const positionDurationDisplay = positionDuration?.length
@@ -34,6 +36,13 @@ const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
 
   const specificStaffingDisplay = specificStaffingType?.length
     ? specificStaffingType
+        .map((type) => type.label?.localized)
+        .filter(Boolean)
+        .join(", ")
+    : notProvided;
+
+  const indeterminateDisplay = indeterminateType?.length
+    ? indeterminateType
         .map((type) => type.label?.localized)
         .filter(Boolean)
         .join(", ")
@@ -63,6 +72,11 @@ const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
         label={intl.formatMessage(specifiedPeriodStaffingLegend)}
       >
         {specificStaffingDisplay}
+      </ToggleForm.FieldDisplay>
+      <ToggleForm.FieldDisplay
+        label={intl.formatMessage(indeterminateStaffingLegend)}
+      >
+        {indeterminateDisplay}
       </ToggleForm.FieldDisplay>
     </div>
   );

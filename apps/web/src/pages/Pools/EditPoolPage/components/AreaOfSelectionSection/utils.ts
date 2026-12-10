@@ -4,6 +4,7 @@ import type {
   EditPoolAreaOfSelectionFragment,
   AreaOfSelectionScope,
   SpecificStaffingType,
+  IndeterminateType,
 } from "@gc-digital-talent/graphql";
 import { PositionDuration, SelectionScope } from "@gc-digital-talent/graphql";
 
@@ -12,6 +13,7 @@ export interface FormValues {
   areaOfSelectionScope?: AreaOfSelectionScope | null;
   positionDuration?: PositionDuration[] | null;
   specificStaffingType?: SpecificStaffingType[] | null;
+  indeterminateType?: IndeterminateType[] | null;
 }
 
 export const dataToFormValues = (
@@ -21,6 +23,7 @@ export const dataToFormValues = (
   areaOfSelectionScope: pool.areaOfSelectionScope?.value ?? undefined,
   positionDuration: pool.positionDuration?.map((d) => d.value) ?? [],
   specificStaffingType: pool.specificStaffingType?.map((s) => s.value) ?? [],
+  indeterminateType: pool.indeterminateType?.map((i) => i.value) ?? [],
 });
 
 export const advertisementScopeLegend = defineMessage({
@@ -60,6 +63,12 @@ export const indeterminateAppointmentNote = defineMessage({
   id: "62eGbJ",
   description:
     "Note shown when the indeterminate position duration is selected",
+});
+
+export const indeterminateStaffingLegend = defineMessage({
+  defaultMessage: "Indeterminate staffing mechanism",
+  id: "XxmrLU",
+  description: "Legend for the indeterminate staffing mechanism field",
 });
 
 export const specifiedPeriodStaffingLegend = defineMessage({

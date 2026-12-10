@@ -41,6 +41,7 @@ import {
   positionDurationLegend,
   selectionScopeDescriptions,
   specifiedPeriodStaffingLegend,
+  indeterminateStaffingLegend,
 } from "./utils";
 
 const EditPoolAreaOfSelection_Fragment = graphql(/* GraphQL */ `
@@ -80,6 +81,14 @@ const EditPoolAreaOfSelection_Fragment = graphql(/* GraphQL */ `
         localized
       }
     }
+    indeterminateType {
+      value
+      label {
+        en
+        fr
+        localized
+      }
+    }
   }
 `);
 
@@ -107,6 +116,12 @@ const AreaOfSelectionOptions_Query = graphql(/* GraphQL */ `
         localized
       }
     }
+    indeterminateTypes: localizedEnumStrings(enumName: "IndeterminateType") {
+      value
+      label {
+        localized
+      }
+    }
   }
 `);
 
@@ -120,12 +135,19 @@ const POSITION_DURATION_VALUES: PositionDuration[] = [
   PositionDuration.Temporary,
 ];
 
-// Externally advertised the specified period staffing mechanism options
 const EXTERNAL_SPECIFIC_STAFFING_VALUES: SpecificStaffingType[] = [
   SpecificStaffingType.TermAppointment,
   SpecificStaffingType.Seasonal,
   SpecificStaffingType.Casual,
   SpecificStaffingType.Student,
+];
+
+const INTERNAL_SPECIFIC_STAFFING_VALUES: SpecificStaffingType[] = [
+  SpecificStaffingType.TermAppointment,
+  SpecificStaffingType.TermDeployment,
+  SpecificStaffingType.Assignment,
+  SpecificStaffingType.Secondment,
+  SpecificStaffingType.Acting,
 ];
 
 interface AreaOfSelectionSectionProps {
@@ -161,18 +183,26 @@ const AreaOfSelectionSection = ({
     "areaOfSelectionScope",
     "positionDuration",
   ]);
+
   const isExternal = selectedSelectionScope === SelectionScope.External;
+  const isInternal = selectedSelectionScope === SelectionScope.Internal;
+
+  const isPermanent = !!selectedPositionDuration?.includes(
+    PositionDuration.Permanent,
+  );
+
   const showNationalAreaNotice =
     isExternal &&
     selectedAreaOfSelectionScope === AreaOfSelectionScope.National;
-  const showIndeterminateNote = !!selectedPositionDuration?.includes(
-    PositionDuration.Permanent,
-  );
+
+  const showIndeterminateNote = isPermanent && isExternal;
+
+  const showIndeterminateStaffing = isPermanent && isInternal;
+
   const showSpecifiedPeriodStaffing = !!selectedPositionDuration?.includes(
     PositionDuration.Temporary,
   );
 
-  // disabled unless status is draft
   const formDisabled = pool.status?.value !== PoolStatus.Draft;
 
   const scopeItems = localizedEnumToOptions(data?.selectionScopes, intl, [
@@ -211,13 +241,22 @@ const AreaOfSelectionSection = ({
             type.value as SpecificStaffingType,
           ),
         )
-      : data?.specificStaffingTypes,
+      : data?.specificStaffingTypes?.filter((type) =>
+          INTERNAL_SPECIFIC_STAFFING_VALUES.includes(
+            type.value as SpecificStaffingType,
+          ),
+        ),
+    intl,
+  );
+
+  const indeterminateTypeItems = localizedEnumToOptions(
+    data?.indeterminateTypes,
     intl,
   );
 
   const subtitle = intl.formatMessage({
-    defaultMessage: "This sections lets you specify who is eligible to apply.",
-    id: "RFqu46",
+    defaultMessage: "This section lets you specify who is eligible to apply.",
+    id: "4ZajMI",
     description: "Describes the area of selection section of a process",
   });
 
@@ -302,6 +341,19 @@ const AreaOfSelectionSection = ({
                     {intl.formatMessage(indeterminateAppointmentNote)}
                   </Notice.Content>
                 </Notice.Root>
+              )}
+              {showIndeterminateStaffing && (
+                <Checklist
+                  id="indeterminateType"
+                  idPrefix="indeterminateType"
+                  name="indeterminateType"
+                  legend={intl.formatMessage(indeterminateStaffingLegend)}
+                  disabled={formDisabled}
+                  rules={{
+                    required: intl.formatMessage(errorMessages.required),
+                  }}
+                  items={indeterminateTypeItems}
+                />
               )}
               {showSpecifiedPeriodStaffing && (
                 <Checklist
