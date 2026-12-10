@@ -20,7 +20,7 @@ import {
   PositionDuration,
   SelectionScope,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { commonMessages, errorMessages } from "@gc-digital-talent/i18n";
 import { Button, Notice, ToggleSection } from "@gc-digital-talent/ui";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
@@ -240,6 +240,7 @@ const AreaOfSelectionSection = ({
                 name="selectionScope"
                 legend={intl.formatMessage(advertisementScopeLegend)}
                 disabled={formDisabled}
+                rules={{ required: intl.formatMessage(errorMessages.required) }}
                 items={scopeItems}
               />
               <RadioGroup
@@ -248,6 +249,7 @@ const AreaOfSelectionSection = ({
                 name="areaOfSelectionScope"
                 legend={intl.formatMessage(applicantScopeLegend)}
                 disabled={formDisabled}
+                rules={{ required: intl.formatMessage(errorMessages.required) }}
                 items={applicantScopeItems}
               />
               {showNationalAreaNotice && (
@@ -275,6 +277,7 @@ const AreaOfSelectionSection = ({
                 name="positionDuration"
                 legend={intl.formatMessage(positionDurationLegend)}
                 disabled={formDisabled}
+                rules={{ required: intl.formatMessage(errorMessages.required) }}
                 items={positionDurationItems}
               />
               {showIndeterminateNote && (
@@ -291,6 +294,7 @@ const AreaOfSelectionSection = ({
                   name="specificStaffingType"
                   legend={intl.formatMessage(specifiedPeriodStaffingLegend)}
                   disabled={formDisabled}
+                  rules={{ required: intl.formatMessage(errorMessages.required) }}
                   items={specificStaffingItems}
                 />
               )}
