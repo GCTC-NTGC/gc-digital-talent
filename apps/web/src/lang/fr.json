@@ -460,7 +460,7 @@
     "description": "Heading for executive jobs in government"
   },
   "0/jj1v": {
-    "defaultMessage": "Réinitialisez tous les filtres",
+    "defaultMessage": "Réinitialiser tous les filtres",
     "description": "Button text to reset a filter form"
   },
   "00j3Hy": {
@@ -8608,6 +8608,10 @@
     "defaultMessage": "La présentation de ces renseignements sur cette plateforme est entièrement facultative <strong>et ne constitue pas une obligation</strong>.",
     "description": "Third paragraph for employment equity information."
   },
+  "WnuFnT": {
+    "defaultMessage": "Zone ministérielle de sélection",
+    "description": "Label for a departments area of selection"
+  },
   "WoFBmk": {
     "defaultMessage": "Je consens à travailler constamment à distance.",
     "description": "Checklist option explanatory note"
@@ -10043,6 +10047,10 @@
   "cm1uO9": {
     "defaultMessage": "Précisez les options de perfectionnement professionnel parmi lesquelles les personnes proposant des nominations peuvent choisir lorsqu'elles recommandent une personne pour des possibilités de perfectionnement. Vous pouvez également fournir, au besoin, du contexte additionnel pour mieux orienter les choix. Si vous ne trouvez pas le programme ou le certificat requis, veuillez communiquer avec la personne chargée de l'administration de votre collectivité afin d'ajouter les options nécessaires.",
     "description": "Description for subsection in talent management event form"
+  },
+  "cmGYIE": {
+    "defaultMessage": "Aucune possibilité d'emploi ouverte ne correspond à vos critères de recherche. Essayez de modifier vos filtres ou enregistrez-les sous forme d'alerte afin de recevoir une notification lorsqu'une possibilité d'emploi correspondant à vos critères est publiée.",
+    "description": "Null state for opportunity search"
   },
   "cmVa0p": {
     "defaultMessage": "Veuillez indiquer vos niveaux les plus récents obtenus auprès de la Commission de la fonction publique.",
@@ -15302,10 +15310,6 @@
   "y9M/D2": {
     "defaultMessage": "Cette personne a été nominée pour {eventName}",
     "description": "Notice Title for nomination details dialog for recruiter view on the GC profile"
-  },
-  "yBV0YH": {
-    "defaultMessage": "Aucune possibilité d'emploi ouverte ne correspond à vos critères de recherche. Essayez de modifier vos filtres ou enregistrez-les sous forme d'alerte afin de recevoir une notification lorsqu'une possibilité d'emploi correspondant à vos critères est publiée.",
-    "description": "Null state for opportunity search"
   },
   "yBpua7": {
     "defaultMessage": "L'expérience professionnelle est un excellent endroit pour présenter vos expériences à temps partiel, à temps plein, de travail autonome, dans le secteur sans but lucratif ou de stage.",

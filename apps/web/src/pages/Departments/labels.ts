@@ -42,4 +42,9 @@ export default defineMessages({
     id: "REF6ea",
     description: "Label for the size of a department",
   },
+  areaOfSelection: {
+    defaultMessage: "Departmental area of selection",
+    id: "WnuFnT",
+    description: "Label for a departments area of selection",
+  },
 });
