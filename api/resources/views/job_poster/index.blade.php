@@ -6,10 +6,12 @@
 
 <h1>{{ $pool->display_name['display'] }}</h1>
 
-@localized($pool->special_note)
-<h2>@lang('job_poster.label_special_note')</h2>
-@richtext($pool->special_note)
-@endlocalized
+@unless ($policyCompliance)
+    @localized($pool->special_note)
+        <h2>@lang('job_poster.label_special_note')</h2>
+        @richtext($pool->special_note)
+    @endlocalized
+@endunless
 
 @include('job_poster.partials.area_of_selection')
 @include('job_poster.partials.employment_details')
