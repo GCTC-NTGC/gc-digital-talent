@@ -274,7 +274,7 @@
 
 @media (min-width: 100rem) {
   :root {
-    font-size: 18px;
+    font-size: 112.5%;
     line-height: 1.5;
   }
 }
