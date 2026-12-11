@@ -4,6 +4,7 @@ import type {
   EditPoolAreaOfSelectionFragment,
   AreaOfSelectionScope,
   SpecificStaffingType,
+  UpdateProcessAreaOfSelectionInput,
   IndeterminateType,
 } from "@gc-digital-talent/graphql";
 import { PositionDuration, SelectionScope } from "@gc-digital-talent/graphql";
@@ -37,6 +38,17 @@ export const dataToFormValues = (
       : undefined,
   atLevelOpportunity: [],
 });
+
+export type AreaOfSelectionSubmitData = Pick<
+  UpdateProcessAreaOfSelectionInput,
+  | "selectionScope"
+  | "areaOfSelectionScope"
+  | "positionDuration"
+  | "indeterminateType"
+  | "specificStaffingType"
+  | "employmentLengthYears"
+  | "employmentLengthMonths"
+>;
 
 export const advertisementScopeLegend = defineMessage({
   defaultMessage: "Advertisement scope",
