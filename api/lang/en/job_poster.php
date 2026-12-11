@@ -36,6 +36,16 @@ return [
             'url' => 'https://laws-lois.justice.gc.ca/eng/acts/p-33.01/',
         ],
     ],
+    'who_can_apply_section' => [
+        'title' => 'Who can apply',
+        'internal' => 'This is an internally advertised opportunity.',
+        'external' => 'This is an externally advertised opportunity. Job application is open to the public.',
+        'national' => 'Persons residing in Canada, and Canadian citizens and Permanent residents abroad may apply.',
+        'internal_veterans' => 'Eligible veterans and CAF members may apply. Learn more about mobility for veterans and CAF members.',
+        'external_veterans' => 'Preference will be given to veterans first, followed by Canadian citizens and permanent residents. Learn more about preference to veterans.',
+        'yukon' => 'For positions located in the Yukon, qualified Yukon First Nations will be appointed first, followed by qualified Indigenous persons.',
+        'nunavut' => 'For positions located in Nunavut, qualified Inuit enrolled under the Nunavut Agreement will be appointed first.',
+    ],
     'who_can_apply' => [
         'employees' => [
             'content' => 'Employees of the Government of Canada, persons employed by a Government of Canada agency, <a href=":url">and eligible veterans and Canadian Armed Forces members.</a>',
