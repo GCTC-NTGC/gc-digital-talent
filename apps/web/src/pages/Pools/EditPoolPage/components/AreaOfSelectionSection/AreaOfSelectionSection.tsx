@@ -221,7 +221,7 @@ const INTERNAL_SPECIFIC_STAFFING_VALUES: SpecificStaffingType[] = [
   SpecificStaffingType.Acting,
 ];
 
-const EMPLOYMENT_LENGTH_MAX_YEARS = 5; // check what max years should be allowed for employment length
+const EMPLOYMENT_LENGTH_MAX_YEARS = 20;
 const EMPLOYMENT_LENGTH_MAX_MONTHS = 12;
 
 const TEXT_AREA_MAX_WORDS_EN = 60;
@@ -269,10 +269,14 @@ const AreaOfSelectionSection = ({
     selectedSelectionScope,
     selectedAreaOfSelectionScope,
     selectedPositionDuration,
+    selectedEmploymentLengthYears,
+    selectedEmploymentLengthMonths,
   ] = methods.watch([
     "selectionScope",
     "areaOfSelectionScope",
     "positionDuration",
+    "employmentLengthYears",
+    "employmentLengthMonths",
   ]);
 
   const isExternal = selectedSelectionScope === SelectionScope.External;
@@ -390,6 +394,12 @@ const AreaOfSelectionSection = ({
       label: intl.formatNumber(value),
     }),
   );
+
+  const validateEmploymentLength = (): string | true =>
+    Number(selectedEmploymentLengthYears) === 0 &&
+    Number(selectedEmploymentLengthMonths) === 0
+      ? intl.formatMessage(employmentLengthMessages.minimumError)
+      : true;
 
   const atLevelOpportunityItems: CheckboxOption[] = [
     {
@@ -663,6 +673,9 @@ const AreaOfSelectionSection = ({
                         )}
                         options={yearOptions}
                         disabled={formDisabled}
+                        rules={{
+                          required: intl.formatMessage(errorMessages.required),
+                        }}
                         doNotSort
                         className="w-full"
                       />
@@ -677,6 +690,10 @@ const AreaOfSelectionSection = ({
                         )}
                         options={monthOptions}
                         disabled={formDisabled}
+                        rules={{
+                          required: intl.formatMessage(errorMessages.required),
+                          validate: validateEmploymentLength,
+                        }}
                         doNotSort
                         className="w-full"
                       />

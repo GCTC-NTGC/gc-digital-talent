@@ -219,6 +219,12 @@ export const employmentLengthMessages = defineMessages({
     id: "Oqa0HN",
     description: "Label for the employment length months field",
   },
+  minimumError: {
+    defaultMessage: "Employment length must be at least one month.",
+    id: "nLCKh7",
+    description:
+      "Error shown when the employment length is set to zero years and zero months",
+  },
 });
 
 export const atLevelOpportunityMessages = defineMessages({
@@ -279,9 +285,8 @@ export const departmentalAreaOfSelectionNotice = defineMessages({
       "Title for the departmental area of selection informational notice",
   },
   body: {
-    defaultMessage:
-      "“Current employees of the {department}, located in {area} may apply.”",
-    id: "NSYyej",
+    defaultMessage: "“Current employees of the {department}”",
+    id: "tZErO+",
     description:
       "Body for the departmental area of selection informational notice",
   },
