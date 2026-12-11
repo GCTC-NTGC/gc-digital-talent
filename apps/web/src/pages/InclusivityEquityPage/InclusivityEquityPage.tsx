@@ -120,7 +120,6 @@ export const Component = () => {
           <TableOfContents.Content>
             <TableOfContents.Section id={sections.importance.id}>
               <TableOfContents.Heading
-                size="h3"
                 icon={LightBulbIcon}
                 color="primary"
                 className="mt-0"
@@ -174,7 +173,6 @@ export const Component = () => {
             </Text>
             <TableOfContents.Section id={sections.howDataIsUsed.id}>
               <TableOfContents.Heading
-                size="h3"
                 icon={AdjustmentsHorizontalIcon}
                 color="secondary"
               >
@@ -228,11 +226,7 @@ export const Component = () => {
               </Ul>
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.commitment.id}>
-              <TableOfContents.Heading
-                size="h3"
-                icon={HandRaisedIcon}
-                color="error"
-              >
+              <TableOfContents.Heading icon={HandRaisedIcon} color="error">
                 {sections.commitment.title}
               </TableOfContents.Heading>
               <Text>

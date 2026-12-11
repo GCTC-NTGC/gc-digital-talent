@@ -50,7 +50,7 @@ interface FunctionalCommunityListItemProps {
 }
 
 const FunctionalCommunityCard = ({
-  headingAs,
+  headingAs = "h2",
   functionalCommunityListItemQuery,
   edit,
   remove,

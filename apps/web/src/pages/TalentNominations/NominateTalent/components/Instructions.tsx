@@ -145,7 +145,7 @@ const Instructions = ({ instructionsQuery }: InstructionsProps) => {
 
   return (
     <UpdateForm isPastEvent={isPastEvent} defaultValues={{ id: data.id }}>
-      <SubHeading icon={ClipboardDocumentListIcon}>
+      <SubHeading rank="h2" icon={ClipboardDocumentListIcon}>
         {intl.formatMessage({
           defaultMessage: "Instructions",
           id: "fhbTHo",

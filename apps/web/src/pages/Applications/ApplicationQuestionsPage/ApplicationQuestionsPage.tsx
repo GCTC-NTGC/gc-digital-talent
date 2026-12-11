@@ -136,7 +136,7 @@ const ApplicationQuestions = ({ application }: ApplicationPageProps) => {
       {screeningQuestions.length > 0 && (
         <div className="mb-24">
           <div className="mb-6 flex xs:items-end xs:justify-between">
-            <Heading size="h3" className="m-0 font-normal">
+            <Heading rank="h2" className="m-0">
               {intl.formatMessage(processMessages.screeningQuestions)}
             </Heading>
             <Link
@@ -189,7 +189,7 @@ const ApplicationQuestions = ({ application }: ApplicationPageProps) => {
       {generalQuestions.length > 0 && (
         <>
           <div className="mb-6 xs:flex xs:items-end xs:justify-between">
-            <Heading size="h3" className="m-0 font-normal">
+            <Heading rank="h2" className="m-0">
               {intl.formatMessage(processMessages.generalQuestions)}
             </Heading>
             {screeningQuestions.length === 0 && (

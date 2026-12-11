@@ -190,7 +190,10 @@ export const Component = () => {
                   </div>
                 </div>
                 <div className="xs:col-span-4">
-                  <Heading className="relative z-[1] my-12 text-center text-3xl text-primary-600 xs:m-0 xs:text-left lg:text-4xl dark:text-primary-200">
+                  <Heading
+                    rank="h2"
+                    className="relative z-[1] my-12 text-center text-3xl text-primary-600 xs:m-0 xs:text-left lg:text-4xl dark:text-primary-200"
+                  >
                     {intl.formatMessage({
                       defaultMessage: "About the program",
                       id: "+DMD0L",
@@ -258,7 +261,10 @@ export const Component = () => {
               {/* how the program works section */}
               <div className="grid gap-6 pt-12 xs:grid-cols-7 xs:gap-18">
                 <div className="xs:col-span-4">
-                  <Heading className="mt-0 text-center text-3xl text-primary-700 xs:text-left lg:text-4xl dark:text-primary-200">
+                  <Heading
+                    rank="h2"
+                    className="mt-0 text-center text-3xl text-primary-700 xs:text-left lg:text-4xl dark:text-primary-200"
+                  >
                     {intl.formatMessage({
                       defaultMessage: "How the program works",
                       id: "u7IbDO",
@@ -457,7 +463,10 @@ export const Component = () => {
           {/* ready for IT section */}
           <div className="grid gap-6 xs:grid-cols-2 xs:gap-18">
             <div className="xs:order-1">
-              <Heading className="mt-0 mb-6 text-center text-3xl text-primary-600 xs:text-left lg:text-4xl dark:text-primary-200">
+              <Heading
+                rank="h2"
+                className="mt-0 mb-6 text-center text-3xl text-primary-600 xs:text-left lg:text-4xl dark:text-primary-200"
+              >
                 {intl.formatMessage({
                   defaultMessage:
                     "Indigenous talent ready for IT apprenticeships",
@@ -616,6 +625,7 @@ export const Component = () => {
               </div>
               <div className="relative xs:col-span-4">
                 <Heading
+                  rank="h2"
                   size="h3"
                   className="mt-30 mb-12 text-center font-bold text-primary-600 xs:m-0 xs:text-left dark:text-primary-200"
                 >
@@ -661,6 +671,7 @@ export const Component = () => {
                   </Notice.Content>
                 </Notice.Root>
                 <Heading
+                  rank="h2"
                   size="h3"
                   className="mt-12 mb-3 text-center font-bold text-primary-600 xs:text-left dark:text-primary-200"
                 >

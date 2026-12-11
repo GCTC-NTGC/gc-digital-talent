@@ -126,7 +126,7 @@ export const CommunityProfessionalizationForm = ({
         <Card>
           <div className="mb-3 flex flex-col gap-6 px-3 pt-3">
             <Heading
-              size="h3"
+              rank="h2"
               icon={CheckBadgeIcon}
               color="primary"
               className="mt-0"

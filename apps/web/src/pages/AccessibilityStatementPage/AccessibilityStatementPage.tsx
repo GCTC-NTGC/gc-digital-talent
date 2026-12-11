@@ -273,7 +273,7 @@ export const Component = () => {
               )}
             </p>
             <TableOfContents.Section id={sections[0].id}>
-              <TableOfContents.Heading size="h3" className="mt-18 mb-6">
+              <TableOfContents.Heading className="mt-18 mb-6">
                 {sections[0].title}
               </TableOfContents.Heading>
               <p className="my-6">
@@ -292,7 +292,7 @@ export const Component = () => {
               </p>
             </TableOfContents.Section>
             <TableOfContents.Section id={sections[1].id}>
-              <TableOfContents.Heading size="h3" className="mt-18 mb-6">
+              <TableOfContents.Heading className="mt-18 mb-6">
                 {sections[1].title}
               </TableOfContents.Heading>
               <p className="my-6">
@@ -487,7 +487,7 @@ export const Component = () => {
               </p>
             </TableOfContents.Section>
             <TableOfContents.Section id={sections[2].id}>
-              <TableOfContents.Heading size="h3" className="mt-18 mb-6">
+              <TableOfContents.Heading className="mt-18 mb-6">
                 {sections[2].title}
               </TableOfContents.Heading>
               <p className="my-3">
@@ -515,7 +515,7 @@ export const Component = () => {
               </p>
             </TableOfContents.Section>
             <TableOfContents.Section id={sections[3].id}>
-              <TableOfContents.Heading size="h3" className="mt-18 mb-6">
+              <TableOfContents.Heading className="mt-18 mb-6">
                 {sections[3].title}
               </TableOfContents.Heading>
               <p className="my-3">

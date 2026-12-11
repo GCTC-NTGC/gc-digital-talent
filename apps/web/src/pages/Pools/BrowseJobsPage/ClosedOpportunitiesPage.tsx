@@ -36,10 +36,9 @@ export const ClosedOpportunitiesPage = () => {
     <>
       <Heading
         rank="h2"
-        size="h3"
         icon={ArchiveBoxIcon}
         color="secondary"
-        className="mt-0 mb-6 font-normal"
+        className="mt-0 mb-6"
       >
         {intl.formatMessage(browseJobsMessages.closedOpportunities)}
       </Heading>
