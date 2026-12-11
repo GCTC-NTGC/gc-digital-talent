@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useIntl } from "react-intl";
-import { useLoaderData, useLocation } from "react-router";
+import { Await, useLoaderData, useLocation } from "react-router";
 import type { OperationContext } from "urql";
 import { useQuery } from "urql";
 
@@ -9,12 +9,22 @@ import { useFeatureFlags } from "@gc-digital-talent/env";
 import type { ApplicantDashboardQuery } from "@gc-digital-talent/graphql";
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
 import { NotFoundError } from "@gc-digital-talent/helpers";
-import { commonMessages, navigationMessages } from "@gc-digital-talent/i18n";
+import {
+  commonMessages,
+  navigationMessages,
+  uiMessages,
+} from "@gc-digital-talent/i18n";
 import {
   getFromLocalStorage,
   useLocalStorage,
 } from "@gc-digital-talent/storage";
-import { Pending, ResourceBlock, NotFound, Ul } from "@gc-digital-talent/ui";
+import {
+  Pending,
+  ResourceBlock,
+  NotFound,
+  Ul,
+  Loading,
+} from "@gc-digital-talent/ui";
 
 import Hero from "~/components/Hero";
 import MigrationNotPossibleNotice from "~/components/InAppMigration/MigrationNotPossibleNotice";
@@ -201,11 +211,9 @@ interface DashboardPageProps {
   canMigrateMyAccount: boolean;
 }
 
-export const clientLoader = async () => {
-  return await getUrl().catch(() => {
-    return null;
-  });
-};
+export const clientLoader = () => ({
+  pscQuestionnaireUrl: getUrl().catch(() => null),
+});
 
 export const DashboardPage = ({
   applicantDashboardQuery,
@@ -214,7 +222,7 @@ export const DashboardPage = ({
   const intl = useIntl();
   const paths = useRoutes();
   const featureFlags = useFeatureFlags();
-  const pscQuestionnaireUrl = useLoaderData<typeof clientLoader>();
+  const { pscQuestionnaireUrl } = useLoaderData<typeof clientLoader>();
 
   const crumbs = useBreadcrumbs({
     crumbs: [
@@ -515,27 +523,39 @@ export const DashboardPage = ({
                   description: "Card title for a 'resources' card",
                 })}
               >
-                {pscQuestionnaireUrl ? (
-                  <ResourceBlock.SingleLinkItem
-                    as="h3"
-                    title={intl.formatMessage({
-                      defaultMessage:
-                        "Public Service Commission (PSC) Diversity Questionnaire",
-                      id: "FsiL8t",
-                      description:
-                        "Link for the 'Public Service Commission Diversity Questionnaire' card",
-                    })}
-                    href={pscQuestionnaireUrl}
-                    description={intl.formatMessage({
-                      defaultMessage:
-                        "Help the PSC understand who applies to federal public service jobs and whether that reflects Canada’s diversity.",
-                      id: "4fuB22",
-                      description:
-                        "the 'Public Service Commission Diversity Questionnaire' tool description",
-                    })}
-                    external
-                  />
-                ) : null}
+                <Suspense
+                  fallback={
+                    <Loading inline={true}>
+                      {intl.formatMessage(uiMessages.loadingTitle)}
+                    </Loading>
+                  }
+                >
+                  <Await resolve={pscQuestionnaireUrl}>
+                    {(url) =>
+                      url ? (
+                        <ResourceBlock.SingleLinkItem
+                          as="h3"
+                          title={intl.formatMessage({
+                            defaultMessage:
+                              "Public Service Commission (PSC) Diversity Questionnaire",
+                            id: "FsiL8t",
+                            description:
+                              "Link for the 'Public Service Commission Diversity Questionnaire' card",
+                          })}
+                          href={url}
+                          description={intl.formatMessage({
+                            defaultMessage:
+                              "Help the PSC understand who applies to federal public service jobs and whether that reflects Canada’s diversity.",
+                            id: "4fuB22",
+                            description:
+                              "the 'Public Service Commission Diversity Questionnaire' tool description",
+                          })}
+                          external
+                        />
+                      ) : null
+                    }
+                  </Await>
+                </Suspense>
                 <ResourceBlock.SingleLinkItem
                   as="h3"
                   title={intl.formatMessage({
