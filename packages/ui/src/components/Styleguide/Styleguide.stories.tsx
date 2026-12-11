@@ -267,13 +267,13 @@ const TypeStyleRow = ({ figmaName, code, usage, sample }: TypeStyle) => {
 
 const typeStyles: TypeStyle[] = [
   {
-    figmaName: "Home Hero",
+    figmaName: "Hero Text",
     code: '<HomeHero title="…" />',
     usage:
       "Only for the title in a home page header (main, manager, executive). Use the HomeHero component, don't apply text-6xl yourself. Always an h1, always bold.",
     sample: (
       <Heading rank="h1" className="m-0 text-6xl">
-        Home Hero
+        Hero Text
       </Heading>
     ),
   },
@@ -295,7 +295,7 @@ const typeStyles: TypeStyle[] = [
     sample: <p className="text-xl">Page Subtitle</p>,
   },
   {
-    figmaName: "Section Title",
+    figmaName: "Page Section",
     code: '<Heading rank="h2" icon={…}>',
     usage:
       "First layer of sections on a page. Always an h2 with an icon, always regular weight.",
@@ -306,48 +306,48 @@ const typeStyles: TypeStyle[] = [
         color="secondary"
         className="m-0"
       >
-        Section Title
+        Page Section
       </Heading>
     ),
   },
   {
-    figmaName: "Subsection LG",
+    figmaName: "Subsection (LG)",
     code: '<Heading rank="h3" size="h3">',
     usage:
-      "Nested sections under a Section Title (h3 to h6, in semantic order). Regular or bold depending on context.",
+      "Nested sections under a Page Section (h3 to h6, in semantic order). Regular or bold depending on context.",
     sample: (
       <Heading rank="h3" className="m-0">
-        Subsection LG
+        Subsection (LG)
       </Heading>
     ),
   },
   {
-    figmaName: "Subsection MD",
+    figmaName: "Subsection (MD)",
     code: '<Heading rank="h4" size="h4">',
-    usage: "Same rules as Subsection LG.",
+    usage: "Same rules as Subsection (LG).",
     sample: (
       <Heading rank="h4" className="m-0">
-        Subsection MD
+        Subsection (MD)
       </Heading>
     ),
   },
   {
-    figmaName: "Subsection SM",
+    figmaName: "Subsection (SM)",
     code: '<Heading rank="h5" size="h5">',
-    usage: "Same rules as Subsection LG.",
+    usage: "Same rules as Subsection (LG).",
     sample: (
       <Heading rank="h5" className="m-0">
-        Subsection SM
+        Subsection (SM)
       </Heading>
     ),
   },
   {
-    figmaName: "Subsection XS",
+    figmaName: "Subsection (XS)",
     code: '<Heading rank="h6" size="h6">',
-    usage: "Same rules as Subsection LG. Bold by default.",
+    usage: "Same rules as Subsection (LG). Bold by default.",
     sample: (
       <Heading rank="h6" className="m-0">
-        Subsection XS
+        Subsection (XS)
       </Heading>
     ),
   },
@@ -388,7 +388,7 @@ export const Typography: StoryObj = {
       <ul className="mb-3 list-disc pl-6">
         <li>
           <strong>Figma</strong> uses functional names like &ldquo;Page
-          Title&rdquo; or &ldquo;Subsection MD&rdquo;. Designers may add or
+          Title&rdquo; or &ldquo;Subsection (MD)&rdquo;. Designers may add or
           rename these over time.
         </li>
         <li>
@@ -405,16 +405,18 @@ export const Typography: StoryObj = {
         of creating a new one.
       </p>
       <p className="mb-3">
-        On <code>Heading</code>, <code>rank</code> sets the HTML tag and should
-        follow the page&apos;s nesting (an h3 goes inside an h2).{" "}
+        On <code>Heading</code>, <code>rank</code> is required. It sets the HTML
+        tag and should follow the page&apos;s nesting (an h3 goes inside an h2).{" "}
         <code>size</code> sets the look and defaults to <code>rank</code>, so
         only pass it when the look should differ from the tag.
       </p>
       <p className="mb-6">
-        Sizes follow the Figma scale (each step is 1.125&times; the last). On
-        screens 1600px and wider the root font size goes from 16px to 18px,
-        which produces Figma&apos;s wide sizes automatically, so no responsive
-        text classes are needed.
+        Sizes follow the Figma scale (each step is 1.125&times; the last), and
+        line heights are multiples of the body line height (&times;1 to
+        &times;2). On screens 1600px and wider the root font size grows to
+        112.5% (18px at the default browser size, and it still follows the
+        user&apos;s browser font setting), which produces Figma&apos;s wide
+        sizes automatically, so no responsive text classes are needed.
       </p>
       <div className="flex flex-col gap-y-6">
         {typeStyles.map((typeStyle) => (
