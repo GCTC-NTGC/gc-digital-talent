@@ -16,6 +16,11 @@ const skillBrowserMessages = defineMessages({
     id: "+K/smr",
     description: "Label for the skill select field",
   },
+  skillSelection: {
+    defaultMessage: "Skill selection",
+    id: "J3o+Aq",
+    description: "Label for the multi-select skill field in the skill browser",
+  },
   nullSkill: {
     id: "HrRgTT",
     defaultMessage: "Please select a skill to continue.",

@@ -80,8 +80,8 @@ const ClaimVerification = ({ verificationQuery }: ClaimVerificationProps) => {
       <p className="mb-6">
         {intl.formatMessage({
           defaultMessage:
-            "Review the provided information to ensure it's accurate and up-to-date.",
-          id: "2sxe4b",
+            "Review the provided information to ensure it's accurate and up to date.",
+          id: "o2LvR+",
           description: "Lead-in text for verifying a candidates claims",
         })}
       </p>
