@@ -1027,20 +1027,22 @@ export const PoolPoster = ({
                 value={moreInfoValue}
                 onValueChange={setMoreInfoValue}
               >
-                <Accordion.Item value={moreInfoAccordions.whoCanApply}>
-                  <Accordion.Trigger as="h3">
-                    {intl.formatMessage({
-                      defaultMessage:
-                        "Who can apply to this recruitment process?",
-                      id: "Y63cqS",
-                      description:
-                        "Button text to toggle the accordion for who can apply",
-                    })}
-                  </Accordion.Trigger>
-                  <Accordion.Content>
-                    <WhoCanApplyText poolQuery={pool} />
-                  </Accordion.Content>
-                </Accordion.Item>
+                {!jobPosterPolicyCompliance && (
+                  <Accordion.Item value={moreInfoAccordions.whoCanApply}>
+                    <Accordion.Trigger as="h3">
+                      {intl.formatMessage({
+                        defaultMessage:
+                          "Who can apply to this recruitment process?",
+                        id: "Y63cqS",
+                        description:
+                          "Button text to toggle the accordion for who can apply",
+                      })}
+                    </Accordion.Trigger>
+                    <Accordion.Content>
+                      <WhoCanApplyText poolQuery={pool} />
+                    </Accordion.Content>
+                  </Accordion.Item>
+                )}
                 {genericJobTitles.length ? (
                   <>
                     {genericJobTitles.map((genericJobTitle) => (
