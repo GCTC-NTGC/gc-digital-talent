@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Exceptions\ApiTokenNotFoundException;
 use App\Exceptions\ExternalServiceException;
 use App\Support\PscQuestionnaire;
 use Illuminate\Support\Facades\App;
+use Throwable;
 
 class PscQuestionnaireController extends Controller
 {
@@ -26,7 +26,7 @@ class PscQuestionnaireController extends Controller
                 'serviceResponse' => 'error',
                 'errorDetail' => $error->getMessage(),
             ], 400);
-        } catch (ApiTokenNotFoundException $error) {
+        } catch (Throwable $error) {
             return response()->json([
                 'message' => $error->getMessage(),
             ], 500);
