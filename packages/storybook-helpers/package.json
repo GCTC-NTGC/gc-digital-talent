@@ -15,19 +15,19 @@
     "@gc-digital-talent/env": "workspace:*",
     "@gc-digital-talent/theme": "workspace:*",
     "@urql/core": "^6.0.3",
-    "chromatic": "^18.15.3",
+    "chromatic": "^18.15.6",
     "graphql": "^17.1.0",
     "lodash": "^4.18.1",
     "motion": "^14.14.0",
     "react-router": "^8.5.3",
-    "urql": "^5.0.4",
+    "urql": "^5.0.5",
     "wonka": "^6.3.6"
   },
   "devDependencies": {
-    "@storybook/addon-themes": "^10.6.9",
-    "@storybook/react-vite": "^10.6.9",
+    "@storybook/addon-themes": "^10.6.10",
+    "@storybook/react-vite": "^10.6.10",
     "react": "^19.3.1",
-    "storybook": "^10.6.9",
+    "storybook": "^10.6.10",
     "tsconfig": "workspace:*"
   }
 }

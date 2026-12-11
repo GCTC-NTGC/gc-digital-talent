@@ -33,6 +33,20 @@ class BladeHelpers
     }
 
     /**
+     * Render a localized rich text field as sanitized HTML
+     *
+     * @param  iterable<string, mixed>|null  $field  A localized field
+     */
+    public static function renderRichText(?iterable $field): string
+    {
+        if (is_null($field)) {
+            return '';
+        }
+
+        return Sanitizer::html(self::renderLocalized($field));
+    }
+
+    /**
      * Render the localized label of an enum value in the current locale
      *
      * @param  string|null  $value  The value of the enum

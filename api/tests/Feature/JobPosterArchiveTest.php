@@ -45,9 +45,19 @@ class JobPosterArchiveTest extends TestCase
 
         $this->seed(RolePermissionSeeder::class);
 
-        $this->user = User::factory()->asApplicant()->create();
+        $this->user = User::factory()->create();
 
-        $this->pool = Pool::factory()->closed()->create();
+        $this->pool = Pool::factory()->closed()->create([
+            'your_impact' => ['en' => '<p>Impact</p>', 'fr' => '<p>Impact</p>'],
+            'key_tasks' => ['en' => '<p>Tasks</p>', 'fr' => '<p>Tasks</p>'],
+            'about_us' => [
+                'en' => '<p>About<br><a href="https://example.com">link</a></p><ul><li>Item</li></ul><hr><dl><dt>Term</dt><dd>Details</dd></dl>',
+                'fr' => '<p>About<br><a href="https://example.com">link</a></p><ul><li>Item</li></ul><hr><dl><dt>Term</dt><dd>Details</dd></dl>',
+            ],
+            'what_to_expect' => ['en' => '<p>Expect</p>', 'fr' => '<p>Expect</p>'],
+            'what_to_expect_admission' => ['en' => '<p>Admission</p>', 'fr' => '<p>Admission</p>'],
+            'special_note' => ['en' => '<p>Note</p><script>alert(1)</script>', 'fr' => '<p>Note</p><script>alert(1)</script>'],
+        ]);
     }
 
     public function testRetrieveAllArchives()
@@ -80,6 +90,33 @@ class JobPosterArchiveTest extends TestCase
             ->assertJsonMissing(['type' => JobPosterArchiveType::PUBLISHED->name])
             ->assertJsonFragment(['type' => JobPosterArchiveType::CLOSED->name])
             ->assertJsonCount(1, 'data.pool.archives');
+    }
+
+    public function testReturnsLatestArchiveFirst()
+    {
+        $this->travel(1)->days();
+        $this->pool->update([
+            'your_impact' => ['en' => 'A reopened impact', 'fr' => 'Une incidence rouverte'],
+        ]);
+        $this->pool
+            ->load(JobPosterArchive::$generationEagerLoads)
+            ->storeArchive(JobPosterArchiveType::CLOSED);
+
+        $this->actingAs($this->user, 'api')
+            ->graphQL($this->query, [
+                'id' => $this->pool->id,
+                'type' => JobPosterArchiveType::CLOSED->name,
+            ])
+            ->assertJson([
+                'data' => [
+                    'pool' => [
+                        'archives' => [
+                            ['html' => ['en' => $this->pool->toJobPosterHtml('en')]],
+                        ],
+                    ],
+                ],
+            ])
+            ->assertJsonCount(2, 'data.pool.archives');
     }
 
     public function testRetrievesHtml()
@@ -136,6 +173,28 @@ class JobPosterArchiveTest extends TestCase
         $this->assertEquals($published->toJobPosterHtml('fr'), $archive->html['fr']);
     }
 
+    public function testRichTextFieldsRenderAsHtml()
+    {
+        $html = $this->pool->jobPosterArchives()
+            ->where('type', JobPosterArchiveType::CLOSED->name)
+            ->sole()
+            ->html['en'];
+
+        $this->assertStringNotContainsString('&lt;p&gt;', $html);
+        $this->assertStringContainsString('<p>Impact</p>', $html);
+        $this->assertStringContainsString('<p>Tasks</p>', $html);
+        $this->assertStringContainsString('<a href="https://example.com">link</a>', $html);
+        $this->assertStringContainsString('<ul><li>Item</li></ul>', $html);
+        $this->assertStringContainsString('<dl><dt>Term</dt><dd>Details</dd></dl>', $html);
+        $this->assertStringContainsString('<br', $html);
+        $this->assertStringContainsString('<hr', $html);
+        $this->assertStringContainsString('<p>Expect</p>', $html);
+        $this->assertStringContainsString('<p>Admission</p>', $html);
+        $this->assertStringContainsString('<p>Note</p>', $html);
+        $this->assertStringNotContainsString('<script>', $html);
+        $this->assertStringNotContainsString('alert(1)', $html);
+    }
+
     public function testCommandIsScheduledDailyAtFour()
     {
         $events = collect(app(Schedule::class)->events())
@@ -174,6 +233,34 @@ class JobPosterArchiveTest extends TestCase
             ->where('type', JobPosterArchiveType::CLOSED->name)
             ->sole()
             ->id);
+    }
+
+    public function testCommandStoresNewArchiveWhenReopenedPoolClosesAgain()
+    {
+        $firstHtml = $this->pool->jobPosterArchives()
+            ->where('type', JobPosterArchiveType::CLOSED->name)
+            ->sole()
+            ->html['en'];
+
+        $this->travel(1)->days();
+        $this->pool->update([
+            'closing_date' => now()->addDay(),
+            'your_impact' => ['en' => 'A reopened impact', 'fr' => 'Une incidence rouverte'],
+        ]);
+
+        $this->travel(3)->days();
+        Artisan::call(ArchiveClosedJobPosters::class);
+
+        $archives = $this->pool->jobPosterArchives()
+            ->where('type', JobPosterArchiveType::CLOSED->name)
+            ->get();
+        $reopened = Pool::with(JobPosterArchive::$generationEagerLoads)->find($this->pool->id);
+
+        $this->assertCount(2, $archives);
+        $this->assertEquals($reopened->toJobPosterHtml('en'), $archives->first()->html['en']);
+        $this->assertEquals($firstHtml, $archives->last()->html['en']);
+        $this->assertStringContainsString('A reopened impact', $archives->first()->html['en']);
+        $this->assertStringNotContainsString('A reopened impact', $archives->last()->html['en']);
     }
 
     public function testCommandDoesNotStoreArchiveForOpenPool()

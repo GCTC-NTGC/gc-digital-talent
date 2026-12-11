@@ -16,3 +16,4 @@ coverage
 .claude/settings.local.json
 CLAUDE.local.md
 .mcp.json
+.playwright-mcp

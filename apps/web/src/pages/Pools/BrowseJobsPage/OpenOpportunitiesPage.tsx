@@ -1,109 +1,36 @@
 import RocketLaunchIcon from "@heroicons/react/24/outline/RocketLaunchIcon";
-import { useIntl } from "react-intl";
-import { useQuery } from "urql";
+import { defineMessage, useIntl } from "react-intl";
 
-import {
-  graphql,
-  LanguageAbility,
-  PoolAreaOfSelection,
-  PoolPublishedRange,
-  PoolStatus,
-  SalaryRange,
-  PublishedPoolsSearchOrderByColumn,
-  SortOrder,
-  type PublishedPoolsSearchInput,
-  type QueryPublishedPoolsSearchOrderByOrderByClause,
-} from "@gc-digital-talent/graphql";
-import { isEnumValue, isUUID, unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
-import { Button, Heading, Notice, Pending } from "@gc-digital-talent/ui";
+import { useFeatureFlags } from "@gc-digital-talent/env";
+import { PoolStatus, SortOrder } from "@gc-digital-talent/graphql";
+import { Heading } from "@gc-digital-talent/ui";
 
 import browseJobsMessages from "./browseJobsMessages";
-import FilterBar from "./components/FilterBar/FilterBar";
-import OpportunityResults from "./components/OpportunityResults/OpportunityResults";
-import ResultsBar from "./components/ResultsBar/ResultsBar";
-import useBrowseJobsSearchParams from "./useBrowseJobsSearchParams";
+import OpportunitySearch from "./components/OpportunitySearch/OpportunitySearch";
+import OpenJobsPageDeprecated from "./OpenJobsPageDeprecated";
 
-const PAGE_SIZE = 20;
+const resultMessageWithNoFilters = defineMessage({
+  defaultMessage: `{resultCount, plural,
+                        =0 {0 open opportunities}
+                        one {# open opportunity}
+                        other {# open opportunities}
+                      }`,
+  id: "Efy/VY",
+  description: "Number of open job opportunities found",
+});
 
-const OpenOpportunitiesPage_Query = graphql(/* GraphQL */ `
-  query OpenOpportunitiesPage(
-    $where: PublishedPoolsSearchInput
-    $first: Int!
-    $orderBy: [QueryPublishedPoolsSearchOrderByOrderByClause!]
-  ) {
-    publishedPoolsSearch(where: $where, first: $first, orderBy: $orderBy) {
-      edges {
-        node {
-          id
-          ...JobCard
-        }
-      }
-      pageInfo {
-        hasNextPage
-        endCursor
-      }
-      totalCount
-    }
-
-    ...BrowseJobsFilterBarOptions
-  }
-`);
+const emptyMessage = defineMessage({
+  defaultMessage:
+    "There aren’t any open opportunities that match your search criteria. Try adjusting your filters or save the current ones as an alert and we'll notify you when a matching job is posted.",
+  id: "cmGYIE",
+  description: "Null state for opportunity search",
+});
 
 export const OpenOpportunitiesPage = () => {
   const intl = useIntl();
+  const featureFlags = useFeatureFlags();
 
-  const { sortBy, resetAllFilters, getFilterValue, getFilterValues } =
-    useBrowseJobsSearchParams();
-
-  const whereVariable: PublishedPoolsSearchInput = {
-    keywordSearch: getFilterValues("keywords"),
-    eligibility: getFilterValues("applicationEligibilities").filter(
-      isEnumValue(PoolAreaOfSelection),
-    ),
-    departments: getFilterValues("organizations").filter(isUUID),
-    classifications: getFilterValues("classifications").filter(isUUID),
-    publishedAtRange: getFilterValues("advertisementTimings").filter(
-      isEnumValue(PoolPublishedRange),
-    ),
-    languages: getFilterValues("languageRequirements").filter(
-      isEnumValue(LanguageAbility),
-    ),
-    salaryRange: getFilterValues("minimumSalary").find(
-      isEnumValue(SalaryRange),
-    ),
-    processNumber: getFilterValue("processNumber"),
-    poolStatuses: [PoolStatus.Published], // this page doesn't show closed pools
-  };
-
-  const orderByVariable: Record<
-    typeof sortBy,
-    QueryPublishedPoolsSearchOrderByOrderByClause
-  > = {
-    datePosted: {
-      column: PublishedPoolsSearchOrderByColumn.PublishedAt,
-      order: SortOrder.Desc,
-    },
-    deadline: {
-      column: PublishedPoolsSearchOrderByColumn.ClosingDate,
-      order: SortOrder.Asc,
-    },
-  };
-
-  const orderBy = [orderByVariable[sortBy]];
-
-  const [{ data, fetching, error }] = useQuery({
-    query: OpenOpportunitiesPage_Query,
-    variables: {
-      where: whereVariable,
-      first: PAGE_SIZE,
-      orderBy,
-    },
-  });
-
-  const pools = unpackMaybes(data?.publishedPoolsSearch?.edges).map(
-    (edge) => edge.node,
-  );
+  if (!featureFlags.jobAlerts) return <OpenJobsPageDeprecated />;
 
   return (
     <>
@@ -133,57 +60,13 @@ export const OpenOpportunitiesPage = () => {
             "Description of how the application process works, paragraph two",
         })}
       </p>
-      <Pending fetching={fetching} error={error}>
-        {data ? (
-          <div className="flex flex-col gap-6 xs:flex-row">
-            <FilterBar optionsFragment={data} />
-            <div className="flex w-full flex-col">
-              <ResultsBar
-                fetching={fetching}
-                resultCount={data.publishedPoolsSearch.totalCount}
-              />
-
-              {pools.length ? (
-                <OpportunityResults
-                  // start the list over when the filters or sort change, so cards loaded for the previous search don't stay below the new results
-                  key={JSON.stringify({ whereVariable, orderBy })}
-                  firstPage={data.publishedPoolsSearch}
-                  pageSize={PAGE_SIZE}
-                  where={whereVariable}
-                  orderBy={orderBy}
-                />
-              ) : (
-                <Notice.Root mode="card">
-                  <Notice.Content>
-                    {intl.formatMessage({
-                      defaultMessage:
-                        "There aren’t any active opportunities that match your search criteria. You can try a different set of filters, or you can save the current ones as an alert, which will notify you through email when a matching job is posted.",
-                      id: "yBV0YH",
-                      description: "Null state for opportunity search",
-                    })}
-                  </Notice.Content>
-                  <Notice.Actions>
-                    {/* Eventually there will be a "Create an alert" button here too */}
-                    <Button
-                      mode="inline"
-                      color="black"
-                      onClick={resetAllFilters}
-                    >
-                      {intl.formatMessage({
-                        defaultMessage: "Reset all filters",
-                        id: "0/jj1v",
-                        description: "Button text to reset a filter form",
-                      })}
-                    </Button>
-                  </Notice.Actions>
-                </Notice.Root>
-              )}
-            </div>
-          </div>
-        ) : (
-          <p>{intl.formatMessage(commonMessages.notFound)}</p>
-        )}
-      </Pending>
+      <OpportunitySearch
+        poolStatus={PoolStatus.Published}
+        showAlertButtons
+        resultMessageWithNoFilters={resultMessageWithNoFilters}
+        emptyMessage={emptyMessage}
+        deadlineOrder={SortOrder.Asc}
+      />
     </>
   );
 };

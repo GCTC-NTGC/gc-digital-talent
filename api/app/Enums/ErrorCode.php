@@ -81,6 +81,7 @@ enum ErrorCode
 
     // Notifications
     case CANNOT_ENABLE_NOTIFICATION_FAMILY;
+    case NEED_VERIFIED_WORK_EMAIL;
 
     // Pool
     case CLOSING_DATE_REQUIRED;
@@ -103,6 +104,8 @@ enum ErrorCode
     case UNARCHIVE_POOL_INVALID_STATUS;
     case ARCHIVE_POOL_INVALID_STATUS;
     case INVALID_COMMUNITY_DEPARTMENT_COMBO;
+    case MAIN_OFFICE_REQUIRED;
+    case MULTIPLE_MAIN_OFFICES;
 
     // Pool candidate
     case INVALID_STATUS_DISQUALIFICATION;

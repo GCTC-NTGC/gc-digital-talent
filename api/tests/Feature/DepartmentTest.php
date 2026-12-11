@@ -197,6 +197,10 @@ class DepartmentTest extends TestCase
                     'en' => 'New Name (EN)',
                     'fr' => 'New Name (FR)',
                 ],
+                'areaOfSelection' => [
+                    'en' => 'Area of selection (EN)',
+                    'fr' => 'Area of selection (FR)',
+                ],
                 'size' => DepartmentSize::MEDIUM->name,
                 'isCorePublicAdministration' => true,
                 'isCentralAgency' => true,
@@ -213,6 +217,10 @@ class DepartmentTest extends TestCase
                     departmentNumber
                     orgIdentifier
                     name {
+                        en
+                        fr
+                    }
+                    areaOfSelection {
                         en
                         fr
                     }
@@ -242,6 +250,7 @@ class DepartmentTest extends TestCase
             ->graphQL($mutation, $variables)
             ->assertJsonFragment([
                 'name' => $variables['department']['name'],
+                'areaOfSelection' => $variables['department']['areaOfSelection'],
                 'departmentNumber' => $variables['department']['departmentNumber'],
                 'orgIdentifier' => $variables['department']['orgIdentifier'],
                 'isScience' => $variables['department']['isScience'],

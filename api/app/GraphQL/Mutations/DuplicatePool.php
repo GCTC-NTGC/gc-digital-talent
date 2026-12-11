@@ -24,6 +24,7 @@ final class DuplicatePool
             ],
             'closing_date' => null,
             'published_at' => null,
+            'closing_reason' => null,
         ]);
         if (! is_null($args['department']['connect'])) {
             $newPool->department()->associate($args['department']['connect']);
