@@ -8,6 +8,11 @@ trigger:
   branches:
     include:
       - main
+  # Patch tags are made on release branches and never merged to main,
+  # so push them as soon as they're created
+  tags:
+    include:
+      - v*
 pr: none
 
 pool:
@@ -25,7 +30,7 @@ jobs:
 
       # Not forced, so commits made in the fallback repo during an outage are never overwritten.
       # The fallback repo's main is always GitHub's main, even when run from another branch.
-      # Runs from other branches also push to verify/<branch>, for testing before merge.
+      # Runs from other branches (not tags) also push to verify/<branch>, for testing before merge.
       - script: |
           fallback="$(System.CollectionUri)$(System.TeamProjectId)/_git/gc-digital-talent-fallback"
           push() {
@@ -33,6 +38,8 @@ jobs:
           }
 
           git fetch origin +refs/heads/main:refs/remotes/origin/main || exit 1
+          # All tags, including patch tags that aren't on main
+          git fetch origin '+refs/tags/*:refs/tags/*' || exit 1
 
           if ! push refs/remotes/origin/main:refs/heads/main; then
             echo "##vso[task.logissue type=error]Push of main to the fallback repo was rejected. If fixes were committed there during an outage, follow Troubleshooting in documentation/github-outage-fallback.md"
@@ -44,7 +51,7 @@ jobs:
             exit 1
           fi
 
-          if [ "$BRANCH" != "refs/heads/main" ]; then
+          if [ "$BRANCH" != "refs/heads/main" ] && [[ "$BRANCH" != refs/tags/* ]]; then
             push "HEAD:refs/heads/verify/${BRANCH#refs/heads/}" || exit 1
           fi
         displayName: Push main and tags
