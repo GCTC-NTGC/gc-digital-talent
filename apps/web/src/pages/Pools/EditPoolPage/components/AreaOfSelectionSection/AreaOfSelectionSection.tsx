@@ -13,6 +13,7 @@ import {
   RadioGroup,
   Select,
   Submit,
+  RichTextInput,
   localizedEnumToOptions,
 } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
@@ -44,8 +45,10 @@ import type { AreaOfSelectionSubmitData, FormValues } from "./utils";
 import {
   advertisementScopeLegend,
   applicantScopeLegend,
+  areaOfSelectionCriteriaLegend,
   areaOfSelectionLearnMore,
   atLevelOpportunityMessages,
+  customAreaOfSelectionLabel,
   dataToFormValues,
   departmentalAreaOfSelectionNotice,
   employmentLengthLegend,
@@ -57,6 +60,7 @@ import {
   positionDurationLabels,
   positionDurationLegend,
   selectionScopeDescriptions,
+  slidingAreaMessages,
   specifiedPeriodStaffingLegend,
   indeterminateStaffingLegend,
 } from "./utils";
@@ -131,6 +135,8 @@ const EditPoolAreaOfSelection_Fragment = graphql(/* GraphQL */ `
       }
     }
     customAreaOfSelection {
+      en
+      fr
       localized
     }
   }
@@ -154,6 +160,14 @@ const AreaOfSelectionOptions_Query = graphql(/* GraphQL */ `
     }
     areaOfSelectionExclusionReasons: localizedEnumStrings(
       enumName: "AreaOfSelectionExclusionReason"
+    ) {
+      value
+      label {
+        localized
+      }
+    }
+    areaOfSelectionCriteriaOptions: localizedEnumStrings(
+      enumName: "AreaOfSelectionCriteria"
     ) {
       value
       label {
@@ -209,6 +223,9 @@ const INTERNAL_SPECIFIC_STAFFING_VALUES: SpecificStaffingType[] = [
 
 const EMPLOYMENT_LENGTH_MAX_YEARS = 5; // check what max years should be allowed for employment length
 const EMPLOYMENT_LENGTH_MAX_MONTHS = 12;
+
+const TEXT_AREA_MAX_WORDS_EN = 60;
+const TEXT_AREA_MAX_WORDS_FR = TEXT_AREA_MAX_WORDS_EN + 30;
 
 type AreaOfSelectionSectionProps = SectionProps<
   AreaOfSelectionSubmitData,
@@ -277,6 +294,10 @@ const AreaOfSelectionSection = ({
     isExternal &&
     selectedAreaOfSelectionScope === AreaOfSelectionScope.Exception;
 
+  const showAreaOfSelectionCriteria =
+    selectedAreaOfSelectionScope === AreaOfSelectionScope.Exception ||
+    selectedAreaOfSelectionScope === AreaOfSelectionScope.Custom;
+
   const showIndeterminateNote = isPermanent && isExternal;
 
   const showIndeterminateStaffing = isPermanent && isInternal;
@@ -319,6 +340,11 @@ const AreaOfSelectionSection = ({
 
   const exclusionReasonItems = localizedEnumToOptions(
     data?.areaOfSelectionExclusionReasons,
+    intl,
+  );
+
+  const areaOfSelectionCriteriaItems = localizedEnumToOptions(
+    data?.areaOfSelectionCriteriaOptions,
     intl,
   );
 
@@ -369,6 +395,13 @@ const AreaOfSelectionSection = ({
     {
       value: "atLevelOpportunity",
       label: intl.formatMessage(atLevelOpportunityMessages.option),
+    },
+  ];
+
+  const slidingAreaItems: CheckboxOption[] = [
+    {
+      value: "includesSlidingArea",
+      label: intl.formatMessage(slidingAreaMessages.option),
     },
   ];
 
@@ -444,6 +477,89 @@ const AreaOfSelectionSection = ({
                       required: intl.formatMessage(errorMessages.required),
                     }}
                   />
+                )}
+                {showAreaOfSelectionCriteria && (
+                  <>
+                    <p>
+                      {intl.formatMessage({
+                        defaultMessage:
+                          "For more information on determining area of selection, visit the Spotlight on area of selection.",
+                        id: "Vx+WkK",
+                        description:
+                          "Text that provides more information on determining area of selection",
+                      })}
+                    </p>
+                    <p>
+                      {intl.formatMessage({
+                        defaultMessage:
+                          "Select which criteria are used to establish your area of selection:",
+                        id: "+DPoV5",
+                        description:
+                          "Text that provides more information on determining area of selection",
+                      })}
+                    </p>
+                    <Checklist
+                      id="areaOfSelectionCriteria"
+                      idPrefix="areaOfSelectionCriteria"
+                      name="areaOfSelectionCriteria"
+                      legend={intl.formatMessage(areaOfSelectionCriteriaLegend)}
+                      disabled={formDisabled}
+                      rules={{
+                        required: intl.formatMessage(errorMessages.required),
+                      }}
+                      items={areaOfSelectionCriteriaItems}
+                    />
+                    <p>
+                      {intl.formatMessage({
+                        defaultMessage:
+                          "Will this include a sliding area of selection?",
+                        id: "zDqywd",
+                        description:
+                          "Text that provides more information on determining area of selection",
+                      })}
+                    </p>
+                    <Checklist
+                      id="includesSlidingArea"
+                      idPrefix="includesSlidingArea"
+                      name="includesSlidingArea"
+                      legend={intl.formatMessage(slidingAreaMessages.legend)}
+                      disabled={formDisabled}
+                      items={slidingAreaItems}
+                    />
+                    <p>
+                      {intl.formatMessage({
+                        defaultMessage:
+                          "Use this field to write the text that will appear on the job advertisement.",
+                        id: "Kuwb+U",
+                        description:
+                          "Text that provides more information on determining area of selection",
+                      })}
+                    </p>
+                    <div className="mb-6 grid gap-6 sm:grid-cols-2">
+                      <RichTextInput
+                        id="customAreaOfSelectionEn"
+                        label={intl.formatMessage(customAreaOfSelectionLabel)}
+                        appendLanguageToLabel={"en"}
+                        name="customAreaOfSelectionEn"
+                        wordLimit={TEXT_AREA_MAX_WORDS_EN}
+                        readOnly={formDisabled}
+                        rules={{
+                          required: intl.formatMessage(errorMessages.required),
+                        }}
+                      />
+                      <RichTextInput
+                        id="customAreaOfSelectionFr"
+                        label={intl.formatMessage(customAreaOfSelectionLabel)}
+                        appendLanguageToLabel={"fr"}
+                        name="customAreaOfSelectionFr"
+                        wordLimit={TEXT_AREA_MAX_WORDS_FR}
+                        readOnly={formDisabled}
+                        rules={{
+                          required: intl.formatMessage(errorMessages.required),
+                        }}
+                      />
+                    </div>
+                  </>
                 )}
                 {showNationalAreaNotice && (
                   <Notice.Root color="gray">

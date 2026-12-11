@@ -2,6 +2,7 @@ import { defineMessage, defineMessages } from "react-intl";
 
 import type {
   EditPoolAreaOfSelectionFragment,
+  AreaOfSelectionCriteria,
   AreaOfSelectionExclusionReason,
   SpecificStaffingType,
   UpdateProcessAreaOfSelectionInput,
@@ -17,6 +18,10 @@ export interface FormValues {
   selectionScope?: SelectionScope | null;
   areaOfSelectionScope?: AreaOfSelectionScope | null;
   areaOfSelectionExclusionReason?: AreaOfSelectionExclusionReason | null;
+  areaOfSelectionCriteria?: AreaOfSelectionCriteria[] | null;
+  includesSlidingArea?: string[] | null;
+  customAreaOfSelectionEn?: string | null;
+  customAreaOfSelectionFr?: string | null;
   positionDuration?: PositionDuration[] | null;
   specificStaffingType?: SpecificStaffingType[] | null;
   indeterminateType?: IndeterminateType[] | null;
@@ -32,6 +37,10 @@ export const dataToFormValues = (
   areaOfSelectionScope: pool.areaOfSelectionScope?.value ?? undefined,
   areaOfSelectionExclusionReason:
     pool.areaOfSelectionExclusionReason?.value ?? undefined,
+  areaOfSelectionCriteria: [],
+  includesSlidingArea: [],
+  customAreaOfSelectionEn: pool.customAreaOfSelection?.en ?? "",
+  customAreaOfSelectionFr: pool.customAreaOfSelection?.fr ?? "",
   positionDuration: pool.positionDuration?.map((d) => d.value) ?? [],
   specificStaffingType: pool.specificStaffingType?.map((s) => s.value) ?? [],
   indeterminateType: pool.indeterminateType?.map((i) => i.value) ?? [],
@@ -51,6 +60,7 @@ export type AreaOfSelectionSubmitData = Pick<
   | "selectionScope"
   | "areaOfSelectionScope"
   | "areaOfSelectionExclusionReason"
+  | "customAreaOfSelection"
   | "positionDuration"
   | "indeterminateType"
   | "specificStaffingType"
@@ -86,6 +96,14 @@ export const formValuesToSubmitData = (
       formValues.areaOfSelectionScope === AreaOfSelectionScope.Exception
         ? (formValues.areaOfSelectionExclusionReason ?? undefined)
         : null,
+    customAreaOfSelection:
+      formValues.areaOfSelectionScope === AreaOfSelectionScope.Exception ||
+      formValues.areaOfSelectionScope === AreaOfSelectionScope.Custom
+        ? {
+            en: formValues.customAreaOfSelectionEn,
+            fr: formValues.customAreaOfSelectionFr,
+          }
+        : { en: null, fr: null },
     positionDuration: formValues.positionDuration ?? [],
     indeterminateType: getIndeterminateType(formValues),
     specificStaffingType: isTemporary
@@ -118,6 +136,31 @@ export const exclusionReasonLabel = defineMessage({
   defaultMessage: "Exclusion or exception reason",
   id: "yS3v4h",
   description: "Label for the exclusion or exception reason field",
+});
+
+export const areaOfSelectionCriteriaLegend = defineMessage({
+  defaultMessage: "Area of selection criteria",
+  id: "Y9/nPg",
+  description: "Legend for the area of selection criteria field",
+});
+
+export const customAreaOfSelectionLabel = defineMessage({
+  defaultMessage: "Area of selection",
+  id: "1xLaxG",
+  description: "Label for the custom area of selection text field",
+});
+
+export const slidingAreaMessages = defineMessages({
+  legend: {
+    defaultMessage: "Sliding area of selection",
+    id: "uvsHJU",
+    description: "Legend for the sliding area of selection field",
+  },
+  option: {
+    defaultMessage: "Yes, this includes a sliding area of selection.",
+    id: "Xm72RS",
+    description: "Checkbox option for including a sliding area of selection",
+  },
 });
 
 export const positionDurationLegend = defineMessage({
