@@ -25,7 +25,6 @@ import {
   ThrowNotFound,
 } from "@gc-digital-talent/ui";
 
-import SkillTree from "~/components/SkillTree/SkillTree";
 import useRoutes from "~/hooks/useRoutes";
 import applicationMessages from "~/messages/applicationMessages";
 import poolCandidateMessages from "~/messages/poolCandidateMessages";
@@ -39,6 +38,7 @@ import DeleteApplicationDialog from "../components/DeleteApplicationDialog/Delet
 import useApplication from "../useApplication";
 import useUpdateApplicationMutation from "../useUpdateApplicationMutation";
 import SkillDescriptionAccordion from "./components/SkillDescriptionAccordion";
+import SkillExperiencesCard from "./components/SkillExperiencesCard/SkillExperiencesCard";
 
 const careerTimelineLink = (children: ReactNode, href: string) => (
   <Link href={href}>{children}</Link>
@@ -79,7 +79,7 @@ export const getPageInfo: GetPageNavInfo = ({
 
 export const ApplicationSkillsExperience_Fragment = graphql(/** GraphQL */ `
   fragment ApplicationSkillsExperience on Experience {
-    ...SkillTreeExperience
+    ...SkillExperiencesCardExperience
     id
     skills {
       id
@@ -212,8 +212,8 @@ export const ApplicationSkills = ({
         {intl.formatMessage(
           {
             defaultMessage:
-              "Now let's link your experiences to the skills that are critical for this role. This is the most important step in the application process. To add or change an experience in your career timeline, go back to <careerTimelineLink>Review your career timeline</careerTimelineLink>.",
-            id: "6EzUZV",
+              "Now let's link your experiences to the skills that are critical for this role. This is the most important step in the application process. To add or change an experience, save your work and <careerTimelineLink>go back to the career experience step</careerTimelineLink>.",
+            id: "Hf4Vj8",
             description:
               "Lead in paragraph for adding experiences to a users skills",
           },
@@ -238,20 +238,19 @@ export const ApplicationSkills = ({
           <p>
             {intl.formatMessage({
               defaultMessage:
-                "Please ensure that you provide <strong>at least 1 career timeline experience</strong> for each required skill, along with a concise description of why that experience highlights your abilities in that skill.",
-              id: "N5qMql",
+                "Please ensure that you provide <strong>at least 1 career experience</strong> for each required skill, along with a concise description of why that experience highlights your abilities in that skill.",
+              id: "9TSIW3",
               description: "Instructions on requiring information for skills",
             })}
           </p>
           {categorizedEssentialSkills[SkillCategory.Technical]?.map(
             (requiredTechnicalSkill) => (
-              <SkillTree
+              <SkillExperiencesCard
                 key={requiredTechnicalSkill.id}
                 skill={requiredTechnicalSkill}
                 experiencesQuery={experiences}
                 showDisclaimer
-                hideEdit={applicationWasSubmitted}
-                hideConnectButton={applicationWasSubmitted}
+                readOnly={applicationWasSubmitted}
               />
             ),
           )}
@@ -269,12 +268,11 @@ export const ApplicationSkills = ({
           <p>{optionalDisclaimer}</p>
           {categorizedOptionalSkills[SkillCategory.Technical]?.map(
             (optionalTechnicalSkill) => (
-              <SkillTree
+              <SkillExperiencesCard
                 key={optionalTechnicalSkill.id}
                 skill={optionalTechnicalSkill}
                 experiencesQuery={unpackMaybes(experiences)}
-                hideEdit={applicationWasSubmitted}
-                hideConnectButton={applicationWasSubmitted}
+                readOnly={applicationWasSubmitted}
               />
             ),
           )}
