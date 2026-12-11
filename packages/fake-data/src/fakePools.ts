@@ -16,6 +16,9 @@ import {
   PoolAreaOfSelection,
   PoolSelectionLimitation,
   SelectionScope,
+  PositionDuration,
+  IndeterminateType,
+  SpecificStaffingType,
 } from "@gc-digital-talent/graphql/schema-types";
 
 import fakeAssessmentSteps from "./fakeAssessmentSteps";
@@ -146,6 +149,21 @@ const generatePool = (
     selectionScope: toLocalizedEnum(
       faker.helpers.arrayElement(Object.values(SelectionScope)),
       "LocalizedSelectionScope",
+    ),
+    positionDuration: faker.helpers.arrayElements(
+      Object.values(PositionDuration).map((duration) =>
+        toLocalizedEnum(duration, "LocalizedPositionDuration"),
+      ),
+    ),
+    indeterminateType: faker.helpers.arrayElements(
+      Object.values(IndeterminateType).map((type) =>
+        toLocalizedEnum(type, "LocalizedIndeterminateType"),
+      ),
+    ),
+    specificStaffingType: faker.helpers.arrayElements(
+      Object.values(SpecificStaffingType).map((type) =>
+        toLocalizedEnum(type, "LocalizedSpecificStaffingType"),
+      ),
     ),
     selectionLimitations:
       areaOfSelection.value == PoolAreaOfSelection.Employees

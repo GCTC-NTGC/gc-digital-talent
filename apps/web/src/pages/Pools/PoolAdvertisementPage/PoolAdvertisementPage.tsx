@@ -14,6 +14,7 @@ import { useQuery } from "urql";
 
 import { useAuthorization } from "@gc-digital-talent/auth";
 import { parseDateTimeUtc } from "@gc-digital-talent/date-helpers";
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import { RichTextRenderer, htmlToRichTextJSON } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
@@ -173,6 +174,24 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
         fr
       }
     }
+    positionDuration {
+      value
+      label {
+        localized
+      }
+    }
+    indeterminateType {
+      value
+      label {
+        localized
+      }
+    }
+    specificStaffingType {
+      value
+      label {
+        localized
+      }
+    }
     classification {
       id
       group
@@ -289,6 +308,7 @@ export const PoolPoster = ({
   const locale = getLocale(intl);
   const paths = useRoutes();
   const logger = getLogger();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const notAvailable = intl.formatMessage(commonMessages.notAvailable);
   const [moreInfoValue, setMoreInfoValue] = useState<string[]>([]);
   const [skillsValue, setSkillsValue] = useState<string[]>([]);
@@ -340,6 +360,24 @@ export const PoolPoster = ({
     intl,
     true,
   );
+
+  const positionDuration = pool.positionDuration?.length
+    ? pool.positionDuration
+        .map((duration) => duration.label?.localized)
+        .filter(notEmpty)
+        .join(", ")
+    : notAvailable;
+
+  const staffingMechanisms = [
+    ...unpackMaybes(pool.indeterminateType),
+    ...unpackMaybes(pool.specificStaffingType),
+  ];
+  const staffingMechanism = staffingMechanisms.length
+    ? staffingMechanisms
+        .map((mechanism) => mechanism.label?.localized)
+        .filter(notEmpty)
+        .join(", ")
+    : notAvailable;
 
   // Separate essential and asset skills, sort them by category, and confirm they include skill data
   const poolSkills = unpackMaybes(pool.poolSkills);
@@ -704,6 +742,32 @@ export const PoolPoster = ({
                     />
                   }
                 />
+                {jobPosterPolicyCompliance && (
+                  <>
+                    <DataRow
+                      label={
+                        intl.formatMessage({
+                          defaultMessage: "Position duration",
+                          id: "p9dFgO",
+                          description:
+                            "Label for pool advertisement position duration",
+                        }) + intl.formatMessage(commonMessages.dividingColon)
+                      }
+                      value={positionDuration}
+                    />
+                    <DataRow
+                      label={
+                        intl.formatMessage({
+                          defaultMessage: "Specified period staffing mechanism",
+                          id: "lIumSQ",
+                          description:
+                            "Label for pool advertisement staffing mechanism",
+                        }) + intl.formatMessage(commonMessages.dividingColon)
+                      }
+                      value={staffingMechanism}
+                    />
+                  </>
+                )}
                 <DataRow
                   label={
                     intl.formatMessage({
