@@ -6,7 +6,9 @@ import {
   type FragmentType,
   SelectionScope,
   AreaOfSelectionScope,
+  LandClaimAgreements,
 } from "@gc-digital-talent/graphql";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
 import { Card, Ul } from "@gc-digital-talent/ui";
 
 const WhoCanApplySection_Fragment = graphql(/** GraphQL */ `
@@ -25,6 +27,9 @@ const WhoCanApplySection_Fragment = graphql(/** GraphQL */ `
         localized
       }
     }
+    landClaimAgreements {
+      value
+    }
   }
 `);
 
@@ -36,6 +41,9 @@ const WhoCanApplySection = ({ query }: WhoCanApplySection) => {
   const intl = useIntl();
   const pool = getFragment(WhoCanApplySection_Fragment, query);
   const isInternal = pool.selectionScope?.value === SelectionScope.Internal;
+  const landClaimAgreements = unpackMaybes(pool.landClaimAgreements).flatMap(
+    (agreement) => agreement.value,
+  );
   let areaOfSelectionScopeMsg: string | null =
     pool.customAreaOfSelection?.localized ?? null;
 
@@ -87,6 +95,28 @@ const WhoCanApplySection = ({ query }: WhoCanApplySection) => {
                   "Message displayed for priority on an external job poster",
               })}
         </li>
+        {landClaimAgreements.includes(LandClaimAgreements.Yukon) && (
+          <li>
+            {intl.formatMessage({
+              defaultMessage:
+                "For positions located in the Yukon, qualified Yukon First Nations will be appointed first, followed by qualified Indigenous persons.",
+              id: "1OVeWT",
+              description:
+                "Message for a job poster that is within the Yukon land claim agreement",
+            })}
+          </li>
+        )}
+        {landClaimAgreements.includes(LandClaimAgreements.Nunavut) && (
+          <li>
+            {intl.formatMessage({
+              defaultMessage:
+                "For positions located in Nunavut, qualified Inuit enrolled under the Nunavut Agreement will be appointed first.",
+              id: "QnMWOg",
+              description:
+                "Message for a job poster that is within the Nunavut land claim agreement",
+            })}
+          </li>
+        )}
       </Ul>
     </Card>
   );
