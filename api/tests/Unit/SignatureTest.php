@@ -1,0 +1,77 @@
+<?php
+
+namespace Tests\Unit;
+
+use App\Support\Signature;
+use RuntimeException;
+use Tests\TestCase;
+
+class SignatureTest extends TestCase
+{
+    private const EMAIL = 'someone@example.org';
+
+    private const OTHER_EMAIL = 'someone-else@example.org';
+
+    public function testSignatureVerifiesForSameEmail()
+    {
+        $signature = Signature::signUnsubscribeEmail(self::EMAIL);
+
+        $this->assertTrue(Signature::verifyUnsubscribeEmail(self::EMAIL, $signature));
+    }
+
+    public function testSignatureIgnoresCaseAndSurroundingWhitespace()
+    {
+        $signature = Signature::signUnsubscribeEmail(self::EMAIL);
+
+        $this->assertTrue(Signature::verifyUnsubscribeEmail(' SomeOne@Example.ORG ', $signature));
+    }
+
+    public function testSignatureIsDeterministic()
+    {
+        $this->assertSame(
+            Signature::signUnsubscribeEmail(self::EMAIL),
+            Signature::signUnsubscribeEmail(self::EMAIL)
+        );
+    }
+
+    public function testSignatureDoesNotVerifyForAnotherEmail()
+    {
+        $signature = Signature::signUnsubscribeEmail(self::EMAIL);
+
+        $this->assertFalse(Signature::verifyUnsubscribeEmail(self::OTHER_EMAIL, $signature));
+    }
+
+    public function testTamperedSignatureDoesNotVerify()
+    {
+        $signature = Signature::signUnsubscribeEmail(self::EMAIL);
+        $tampered = substr($signature, 0, -1).($signature[-1] === 'a' ? 'b' : 'a');
+
+        $this->assertFalse(Signature::verifyUnsubscribeEmail(self::EMAIL, $tampered));
+        $this->assertFalse(Signature::verifyUnsubscribeEmail(self::EMAIL, ''));
+    }
+
+    public function testSignatureIsNotAPlainHashOfTheEmail()
+    {
+        $signature = Signature::signUnsubscribeEmail(self::EMAIL);
+
+        $this->assertNotSame(hash('sha256', self::EMAIL), $signature);
+        $this->assertNotSame(hash('sha256', 'unsubscribe-email|'.self::EMAIL), $signature);
+    }
+
+    public function testChangingAppKeyInvalidatesSignature()
+    {
+        $signature = Signature::signUnsubscribeEmail(self::EMAIL);
+
+        config(['app.key' => 'base64:'.base64_encode(random_bytes(32))]);
+
+        $this->assertFalse(Signature::verifyUnsubscribeEmail(self::EMAIL, $signature));
+    }
+
+    public function testMissingAppKeyThrows()
+    {
+        config(['app.key' => null]);
+
+        $this->expectException(RuntimeException::class);
+        Signature::signUnsubscribeEmail(self::EMAIL);
+    }
+}

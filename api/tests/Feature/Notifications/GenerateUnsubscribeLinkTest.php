@@ -3,7 +3,7 @@
 namespace Tests\Feature\Notifications;
 
 use App\Models\User;
-use App\Support\UnsubscribeSignature;
+use App\Support\Signature;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Console\Command;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -24,7 +24,7 @@ class GenerateUnsubscribeLinkTest extends TestCase
     {
         return config('app.url').'/'.$locale.'/notifications/unsubscribe?'.http_build_query([
             'email' => $email,
-            'signature' => UnsubscribeSignature::sign($email),
+            'signature' => Signature::signUnsubscribeEmail($email),
         ]);
     }
 

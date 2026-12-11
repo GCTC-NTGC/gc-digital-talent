@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use App\Enums\ErrorCode;
 use App\Enums\NotificationFamily;
 use App\Models\User;
-use App\Support\UnsubscribeSignature;
+use App\Support\Signature;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Nuwave\Lighthouse\Testing\MakesGraphQLRequests;
@@ -68,14 +68,14 @@ class UnsubscribeFromEmailNotificationsTest extends TestCase
     {
         return [
             'email' => $email,
-            'signature' => UnsubscribeSignature::sign($email),
+            'signature' => Signature::signUnsubscribeEmail($email),
             ...$extra,
         ];
     }
 
     private function invalidSignatureCases(): array
     {
-        $signature = UnsubscribeSignature::sign($this->user->email);
+        $signature = Signature::signUnsubscribeEmail($this->user->email);
 
         return [
             'tampered signature' => [
@@ -84,15 +84,15 @@ class UnsubscribeFromEmailNotificationsTest extends TestCase
             ],
             'signature for another email' => [
                 'email' => $this->user->email,
-                'signature' => UnsubscribeSignature::sign('someone-else@example.org'),
+                'signature' => Signature::signUnsubscribeEmail('someone-else@example.org'),
             ],
             'signature for the same user\'s work email' => [
                 'email' => $this->user->email,
-                'signature' => UnsubscribeSignature::sign($this->user->work_email),
+                'signature' => Signature::signUnsubscribeEmail($this->user->work_email),
             ],
             'email no user has' => [
                 'email' => 'nobody@example.org',
-                'signature' => UnsubscribeSignature::sign('nobody@example.org'),
+                'signature' => Signature::signUnsubscribeEmail('nobody@example.org'),
             ],
         ];
     }
