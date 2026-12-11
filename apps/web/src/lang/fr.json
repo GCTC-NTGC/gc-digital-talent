@@ -2722,6 +2722,10 @@
     "defaultMessage": "Vous avez ajouté {name} à vos signets.",
     "description": "Bookmarked a candidate"
   },
+  "9ENPbH": {
+    "defaultMessage": "Associer une expérience<hidden> à {skillName}</hidden>",
+    "description": "Button text to open form to link an experience to a skill"
+  },
   "9Eh1nm": {
     "defaultMessage": "Ce formulaire vous permet de modifier une expérience en particulier, ses détails et les compétences qui s’y rattachent. N’oubliez pas que dans vos expériences de travail, vous devez décrire vos expériences de travail à temps partiel, de travail à temps plein, de travailleur autonome, de travail en tant que boursier, de travail au sein d’un organisme sans but lucratif ou de stagiaire.",
     "description": "Instructions on how to add an experience to your career timeline"
@@ -2805,6 +2809,10 @@
   "9TIkDp": {
     "defaultMessage": "Ce programme ne m'intéresse pas",
     "description": "Message displayed when a user is not interested in a development program"
+  },
+  "9TSIW3": {
+    "defaultMessage": "Veillez à fournir <strong>au moins une expérience professionnelle</strong> pour chaque compétence requise, ainsi qu'une description concise des raisons pour lesquelles cette expérience met en évidence vos capacités dans cette compétence.",
+    "description": "Instructions on requiring information for skills"
   },
   "9VPBwR": {
     "defaultMessage": "Homme danseur en régalia traditionnelle.",
@@ -4828,6 +4836,10 @@
   "HeRHvS": {
     "defaultMessage": "Le sujet a été mis à jour avec succès!",
     "description": "Success message when updating a users subject"
+  },
+  "Hf4Vj8": {
+    "defaultMessage": "Faisons maintenant le lien entre vos expériences et les compétences essentielles pour ce poste. Il s'agit de l'étape la plus importante du processus de candidature. Pour ajouter ou modifier une expérience, enregistrer votre travail et revenez à <careerTimelineLink>l'étape de l'expérience professionnelle</careerTimelineLink>.",
+    "description": "Lead in paragraph for adding experiences to a users skills"
   },
   "HhL+EB": {
     "defaultMessage": "Une nomination pour un transfert latéral exige que le nominateur ou la nominatrice recommande un ou plusieurs types d'expérience pour le nominé ou la nominée.",
