@@ -242,33 +242,47 @@
 
   /**
    * Type scale from Figma: sm to 6xl step up by 1.125x from base.
-   * Line heights are not a scale: Figma rounds them to the
-   * nearest spacing increment, so they are spacing multiples.
-   * Kept in rem so the 18px root on wide screens (below)
+   * Line heights are not a scale: Figma rounds them to multiples
+   * of the body line height (its spacing increment).
+   * Kept in rem so the 112.5% root on wide screens (below)
    * gives Figma's wide sizes with no extra breakpoints.
-   * See the Styleguide "Typography" story for the Figma name of each.
+   * Comments give the Figma variable name for each size.
+   *
+   * --text-sm: …;      Figma: Small Text
+   * --text-base: …;    Figma: Body Text
+   * --text-lg: …;      Figma: Subsection (XS)
+   * --text-xl: …;      Figma: Subsection (SM), Page Subtitle
+   * --text-2xl: …;     Figma: Subsection (MD)
+   * --text-3xl: …;     Figma: Subsection (LG)
+   * --text-4xl: …;     Figma: Page Section
+   * --text-5xl: …;     Figma: Page Title
+   * --text-6xl: …;     Figma: Hero Text
+   *
+   * Figma properties link: https://www.figma.com/design/uwRa1kU6B0HISWLTTo2fbb/Properties?node-id=84-2&p=f&view=variables&var-set-id=3-17&m=dev
    */
   --text-2xs: 0.6rem;
   --text-2xs--line-height: calc(1 / 0.6);
   --text-xs: 0.75rem;
   --text-xs--line-height: calc(1 / 0.75);
-  --text-sm: calc(var(--text-base) / 1.125);
+  --text-sm: calc(var(--text-base) / 1.125); /* Figma: Small Text */
   --text-sm--line-height: calc(var(--text-base--line-height) * 1);
-  --text-base: 1rem;
+  --text-base: 1rem; /* Figma: Body Text */
   --text-base--line-height: calc(var(--spacing) * 6);
-  --text-lg: calc(var(--text-base) * 1.125);
+  --text-lg: calc(var(--text-base) * 1.125); /* Figma: Subsection (XS) */
   --text-lg--line-height: calc(var(--text-base--line-height) * 1);
-  --text-xl: calc(var(--text-lg) * 1.125);
+  --text-xl: calc(
+    var(--text-lg) * 1.125
+  ); /* Figma: Subsection (SM), Page Subtitle */
   --text-xl--line-height: calc(var(--text-base--line-height) * 1);
-  --text-2xl: calc(var(--text-xl) * 1.125);
+  --text-2xl: calc(var(--text-xl) * 1.125); /* Figma: Subsection (MD) */
   --text-2xl--line-height: calc(var(--text-base--line-height) * 1.25);
-  --text-3xl: calc(var(--text-2xl) * 1.125);
+  --text-3xl: calc(var(--text-2xl) * 1.125); /* Figma: Subsection (LG) */
   --text-3xl--line-height: calc(var(--text-base--line-height) * 1.5);
-  --text-4xl: calc(var(--text-3xl) * 1.125);
+  --text-4xl: calc(var(--text-3xl) * 1.125); /* Figma: Page Section */
   --text-4xl--line-height: calc(var(--text-base--line-height) * 1.5);
-  --text-5xl: calc(var(--text-4xl) * 1.125);
+  --text-5xl: calc(var(--text-4xl) * 1.125); /* Figma: Page Title */
   --text-5xl--line-height: calc(var(--text-base--line-height) * 1.75);
-  --text-6xl: calc(var(--text-5xl) * 1.125);
+  --text-6xl: calc(var(--text-5xl) * 1.125); /* Figma: Hero Text */
   --text-6xl--line-height: calc(var(--text-base--line-height) * 2);
 }
 
