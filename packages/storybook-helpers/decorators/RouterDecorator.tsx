@@ -1,13 +1,21 @@
 import type { Decorator } from "@storybook/react-vite";
 import type { JSX } from "react";
-import { createMemoryRouter, RouterProvider } from "react-router";
+import {
+  createMemoryRouter,
+  RouterProvider,
+  type LoaderFunction,
+} from "react-router";
 
 interface DefaultPath {
   path: string;
   initialEntries: string[];
 }
 
-const createRouter = (story: JSX.Element, defaultPath?: DefaultPath) =>
+const createRouter = (
+  story: JSX.Element,
+  defaultPath?: DefaultPath,
+  loader?: LoaderFunction,
+) =>
   createMemoryRouter(
     [
       {
@@ -16,6 +24,7 @@ const createRouter = (story: JSX.Element, defaultPath?: DefaultPath) =>
          */
         path: defaultPath ? defaultPath.path : "/*",
         element: story,
+        loader,
       },
     ],
     defaultPath
@@ -27,8 +36,12 @@ const createRouter = (story: JSX.Element, defaultPath?: DefaultPath) =>
   );
 
 const RouterDecorator: Decorator = (Story, context) => {
-  const { defaultPath }: { defaultPath?: DefaultPath } = context.parameters;
-  const router = createRouter(<Story />, defaultPath);
+  const {
+    defaultPath,
+    loader,
+  }: { defaultPath?: DefaultPath; loader?: LoaderFunction } =
+    context.parameters;
+  const router = createRouter(<Story />, defaultPath, loader);
   return <RouterProvider router={router} />;
 };
 

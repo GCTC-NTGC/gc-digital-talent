@@ -34,6 +34,9 @@ const meta: Meta<typeof ApplicantDashboardPage> = {
         dark: allModes.dark,
       },
     },
+    loader: () => ({
+      pscQuestionnaireUrl: "#",
+    }),
   },
 };
 
