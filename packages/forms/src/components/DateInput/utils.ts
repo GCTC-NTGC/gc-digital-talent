@@ -139,7 +139,12 @@ export const setComputedValue: SetComputedValueFunc = ({
     show: show.includes(DATE_SEGMENT.Day),
   });
 
-  if (!newYear && !newMonth && !newDay) {
+  const hasShownValue =
+    (show.includes(DATE_SEGMENT.Year) && !!newYear) ||
+    (show.includes(DATE_SEGMENT.Month) && !!newMonth) ||
+    (show.includes(DATE_SEGMENT.Day) && !!newDay);
+
+  if (!hasShownValue) {
     return "";
   }
 

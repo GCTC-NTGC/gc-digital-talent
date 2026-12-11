@@ -10,7 +10,7 @@ import Toolbar from "./Toolbar";
 
 const renderToolbar = () =>
   renderWithProviders(
-    <Toolbar.Root aria-label="Bulk actions">
+    <Toolbar.Root ariaLabel="Bulk actions">
       <Toolbar.Button>One</Toolbar.Button>
       <Toolbar.Button>Two</Toolbar.Button>
       <Toolbar.Button>Three</Toolbar.Button>

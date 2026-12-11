@@ -59,6 +59,7 @@ class SnapshotShapeTest extends TestCase
             'isCentralAgency',
             'isScience',
             'isRegulatory',
+            'areaOfSelection',
         ],
         OffPlatformRecruitmentProcess::class => [
             'userId',

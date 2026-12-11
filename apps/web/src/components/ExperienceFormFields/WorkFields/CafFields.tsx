@@ -4,29 +4,36 @@ import { useQuery } from "urql";
 import { localizedEnumToOptions, RadioGroup } from "@gc-digital-talent/forms";
 import type { CafFieldsOptionsQuery } from "@gc-digital-talent/graphql";
 import { graphql } from "@gc-digital-talent/graphql";
-import { errorMessages } from "@gc-digital-talent/i18n";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
+import { errorMessages, narrowEnumType } from "@gc-digital-talent/i18n";
 import { Loading } from "@gc-digital-talent/ui";
 
 import type { SubExperienceFormProps } from "~/types/experience";
 
 const CafFieldsOptions_Query = graphql(/* GraphQL */ `
   query CafFieldsOptions {
-    cafEmploymentTypes: localizedEnumStrings(enumName: "CafEmploymentType") {
-      value
-      label {
-        localized
+    cafEmploymentTypes: localizedEnumOptions(enumName: "CafEmploymentType") {
+      ... on LocalizedCafEmploymentType {
+        value
+        label {
+          localized
+        }
       }
     }
-    cafForces: localizedEnumStrings(enumName: "CafForce") {
-      value
-      label {
-        localized
+    cafForces: localizedEnumOptions(enumName: "CafForce") {
+      ... on LocalizedCafForce {
+        value
+        label {
+          localized
+        }
       }
     }
-    cafRanks: localizedEnumStrings(enumName: "CafRank") {
-      value
-      label {
-        localized
+    cafRanks: localizedEnumOptions(enumName: "CafRank") {
+      ... on LocalizedCafRank {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -48,7 +55,13 @@ const CafFields = ({ labels }: SubExperienceFormProps) => {
             idPrefix="cafEmploymentType"
             name="cafEmploymentType"
             legend={labels.cafEmploymentType}
-            items={localizedEnumToOptions(data?.cafEmploymentTypes, intl)}
+            items={localizedEnumToOptions(
+              narrowEnumType(
+                unpackMaybes(data?.cafEmploymentTypes),
+                "CafEmploymentType",
+              ),
+              intl,
+            )}
             rules={{ required: intl.formatMessage(errorMessages.required) }}
           />
           <RadioGroup
@@ -59,14 +72,20 @@ const CafFields = ({ labels }: SubExperienceFormProps) => {
               id: "kdXBAS",
               description: "Label for the military force radio group",
             })}
-            items={localizedEnumToOptions(data?.cafForces, intl)}
+            items={localizedEnumToOptions(
+              narrowEnumType(unpackMaybes(data?.cafForces), "CafForce"),
+              intl,
+            )}
             rules={{ required: intl.formatMessage(errorMessages.required) }}
           />
           <RadioGroup
             idPrefix="cafRank"
             name="cafRank"
             legend={labels.cafRank}
-            items={localizedEnumToOptions(data?.cafRanks, intl)}
+            items={localizedEnumToOptions(
+              narrowEnumType(unpackMaybes(data?.cafRanks), "CafRank"),
+              intl,
+            )}
             rules={{ required: intl.formatMessage(errorMessages.required) }}
           />
         </>

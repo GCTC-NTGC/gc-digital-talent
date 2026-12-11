@@ -39,6 +39,7 @@ interface FormValues {
   orgIdentifier: number;
   size: DepartmentSize;
   departmentType?: DepartmentType[] | boolean;
+  areaOfSelection: LocalizedStringInput;
 }
 
 export function formValuesToCreateInput({
@@ -47,12 +48,14 @@ export function formValuesToCreateInput({
   name,
   departmentNumber,
   orgIdentifier,
+  areaOfSelection,
 }: FormValues): CreateDepartmentInput {
   return {
     name,
     size,
     departmentNumber: Number(departmentNumber),
     orgIdentifier: Number(orgIdentifier),
+    areaOfSelection,
     ...departmentTypeToInput(departmentType),
   };
 }

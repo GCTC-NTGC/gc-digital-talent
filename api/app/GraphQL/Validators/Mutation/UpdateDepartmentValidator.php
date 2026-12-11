@@ -20,6 +20,8 @@ final class UpdateDepartmentValidator extends Validator
                 'sometimes',
                 Rule::unique('departments', 'department_number')->ignore($this->arg('id'), 'id'),
             ],
+            'department.areaOfSelection.en' => ['required_with:department.areaOfSelection.fr', 'string', 'nullable'],
+            'department.areaOfSelection.fr' => ['required_with:department.areaOfSelection.en', 'string', 'nullable'],
         ];
     }
 

@@ -16,7 +16,12 @@ import {
   getFragment,
   graphql,
 } from "@gc-digital-talent/graphql";
-import { errorMessages, getLocale } from "@gc-digital-talent/i18n";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
+import {
+  errorMessages,
+  getLocale,
+  narrowEnumType,
+} from "@gc-digital-talent/i18n";
 import { Heading } from "@gc-digital-talent/ui";
 
 import { FRENCH_WORDS_PER_ENGLISH_WORD } from "~/constants/talentSearchConstants";
@@ -30,20 +35,22 @@ const TEXT_AREA_MAX_WORDS_FR = Math.round(
 
 const AdditionalInformationOptions_Fragment = graphql(/* GraphQL */ `
   fragment AdditionalInformationOptions_Fragment on Query {
-    communityInterestAdditionalDuties: localizedEnumStrings(
+    communityInterestAdditionalDuties: localizedEnumOptions(
       enumName: "CommunityInterestAdditionalDuty"
     ) {
-      value
-      label {
-        en
-        fr
+      ... on LocalizedCommunityInterestAdditionalDuty {
+        value
+        label {
+          localized
+        }
       }
     }
-    financeChiefRoles: localizedEnumStrings(enumName: "FinanceChiefRole") {
-      value
-      label {
-        en
-        fr
+    financeChiefRoles: localizedEnumOptions(enumName: "FinanceChiefRole") {
+      ... on LocalizedFinanceChiefRole {
+        value
+        label {
+          localized
+        }
       }
     }
     communities {
@@ -208,7 +215,12 @@ const AdditionalInformation = ({
                       "Label for additional duties of a finance chief",
                   })}
                   items={localizedEnumToOptions(
-                    optionsData.communityInterestAdditionalDuties,
+                    narrowEnumType(
+                      unpackMaybes(
+                        optionsData.communityInterestAdditionalDuties,
+                      ),
+                      "CommunityInterestAdditionalDuty",
+                    ),
                     intl,
                   )}
                   disabled={formDisabled}
@@ -232,7 +244,10 @@ const AdditionalInformation = ({
                     description: "Label for other roles of a finance chief",
                   })}
                   items={localizedEnumToOptions(
-                    optionsData.financeChiefRoles,
+                    narrowEnumType(
+                      unpackMaybes(optionsData.financeChiefRoles),
+                      "FinanceChiefRole",
+                    ),
                     intl,
                   )}
                   disabled={formDisabled}
@@ -304,7 +319,12 @@ const AdditionalInformation = ({
                       "Label for additional duties of a finance chief",
                   })}
                   items={localizedEnumToOptions(
-                    optionsData.communityInterestAdditionalDuties,
+                    narrowEnumType(
+                      unpackMaybes(
+                        optionsData.communityInterestAdditionalDuties,
+                      ),
+                      "CommunityInterestAdditionalDuty",
+                    ),
                     intl,
                   )}
                   disabled={formDisabled}

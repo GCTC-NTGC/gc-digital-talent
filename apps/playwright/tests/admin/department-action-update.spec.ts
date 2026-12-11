@@ -9,12 +9,17 @@ import { generateUniqueNumber, generateUniqueTestId } from "~/utils/id";
 test("Update department", async ({ appPage }) => {
   const uniqueTestId = generateUniqueTestId();
   const DEPARTMENT_TITLE = `Test update department ${uniqueTestId}`;
+  const DEPARTMENT_AREA_OF_SELECTION = `Test update area of selection ${uniqueTestId}`;
 
   const adminCtx = await graphql.newContext();
   const { id } = await createDepartment(adminCtx, {
     name: {
       en: `${DEPARTMENT_TITLE} (EN)`,
       fr: `${DEPARTMENT_TITLE} (FR)`,
+    },
+    areaOfSelection: {
+      en: `${DEPARTMENT_AREA_OF_SELECTION}EN`,
+      fr: `${DEPARTMENT_AREA_OF_SELECTION}FR`,
     },
     departmentNumber: parseInt(generateUniqueNumber()),
     orgIdentifier: parseInt(generateUniqueNumber()),

@@ -1,13 +1,7 @@
 import { authExchange } from "@urql/exchange-auth";
 import type { IntlShape } from "react-intl";
 import type { Client } from "urql";
-import {
-  cacheExchange,
-  createClient,
-  fetchExchange,
-  mapExchange,
-  subscriptionExchange,
-} from "urql";
+import { cacheExchange, createClient, fetchExchange, mapExchange } from "urql";
 
 import type {
   LogoutReason,
@@ -28,7 +22,6 @@ import { toast } from "@gc-digital-talent/toast";
 import { apiHost, apiUri } from "../constants";
 import protectedEndpointExchange from "../exchanges/protectedEndpointExchange";
 import specialErrorExchange from "../exchanges/specialErrorExchange";
-import createPusher from "./createPusher";
 import {
   buildValidationErrorMessageNode,
   containsAuthenticationError,
@@ -41,19 +34,12 @@ import { isTokenProbablyExpired } from "./isTokenProbablyExpired";
 interface GetClientArgs {
   intl: IntlShape;
   authState?: AuthenticationState;
-  // Control if we connect to the websocket server
-  withSubscriptions?: boolean;
 }
 
-export function getClient({
-  intl,
-  authState,
-  withSubscriptions = false,
-}: GetClientArgs): Client {
+export function getClient({ intl, authState }: GetClientArgs): Client {
   const locale = getLocale(intl);
   const logger = getLogger();
   const auth = authState ?? getAuthenticationState({ locale });
-  const forwardSubscription = withSubscriptions ? createPusher() : null;
 
   return createClient({
     url: `${apiHost}${apiUri}`,
@@ -148,9 +134,6 @@ export function getClient({
           },
         };
       }),
-      ...(withSubscriptions && forwardSubscription
-        ? [subscriptionExchange({ forwardSubscription })]
-        : []),
       specialErrorExchange({ intl }),
       fetchExchange,
     ],

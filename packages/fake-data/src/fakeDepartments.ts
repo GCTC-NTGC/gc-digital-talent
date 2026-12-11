@@ -19,6 +19,7 @@ export default (preventFakerReset = false) => {
     __typename: "Department" as const,
     id: faker.string.uuid(),
     name: toLocalizedString(department.name),
+    areaOfSelection: toLocalizedString(faker.lorem.paragraph()),
     archivedAt: null,
     size: department.size
       ? toLocalizedEnum(

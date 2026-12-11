@@ -71,6 +71,9 @@ const WorkPreviewListItem = ({
   listLength,
   editPath,
   showEdit,
+  headingAs,
+  renderAction,
+  details,
 }: ExperienceItemProps<FragmentType<typeof WorkExperienceItem_Fragment>>) => {
   const intl = useIntl();
   const experience = getFragment(WorkExperienceItem_Fragment, experienceQuery);
@@ -128,20 +131,26 @@ const WorkPreviewListItem = ({
         },
       ]}
       action={
-        <WorkExperienceDialog
-          experienceQuery={experience}
-          trigger={
-            <PreviewList.Button
-              label={intl.formatMessage(experienceMessages.showDetails, {
-                experienceName: title,
-              })}
-            />
-          }
-          editPath={editPath}
-          showEdit={showEdit}
-        />
+        renderAction ? (
+          renderAction(title)
+        ) : (
+          <WorkExperienceDialog
+            experienceQuery={experience}
+            trigger={
+              <PreviewList.Button
+                label={intl.formatMessage(experienceMessages.showDetails, {
+                  experienceName: title,
+                })}
+              />
+            }
+            editPath={editPath}
+            showEdit={showEdit}
+          />
+        )
       }
       mode="experience"
+      headingAs={headingAs}
+      details={details}
       index={index}
       groupLength={listLength}
     >

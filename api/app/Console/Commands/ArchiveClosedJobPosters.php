@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Log;
 use Throwable;
 
 #[Signature('app:archive-closed-job-posters')]
-#[Description('Store the archived poster for all closed pools that do not have one.')]
+#[Description('Store the archived poster for all closed pools that have not been archived since their closing date.')]
 class ArchiveClosedJobPosters extends Command
 {
     /**
@@ -26,7 +26,7 @@ class ArchiveClosedJobPosters extends Command
 
         Pool::with(JobPosterArchive::$generationEagerLoads)
             ->whereClosed()
-            ->whereDoesNotHaveArchive(JobPosterArchiveType::CLOSED)
+            ->whereDoesNotHaveArchiveSinceClosing(JobPosterArchiveType::CLOSED)
             ->chunkById(200, function ($pools) use (&$successCount, &$failureCount) {
                 foreach ($pools as $pool) {
                     Log::withContext([

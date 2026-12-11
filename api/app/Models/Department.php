@@ -25,6 +25,7 @@ use Staudenmeir\EloquentJsonRelations\Relations\Postgres\HasManyThrough;
  * @property bool $is_science
  * @property bool $is_regulatory
  * @property string $size
+ * @property array $area_of_selection
  * @property Carbon $created_at
  * @property ?Carbon $updated_at
  * @property ?Carbon $deleted_at
@@ -48,6 +49,7 @@ class Department extends Model
         'is_central_agency' => 'boolean',
         'is_science' => 'boolean',
         'is_regulatory' => 'boolean',
+        'area_of_selection' => LocalizedString::class,
     ];
 
     /**
