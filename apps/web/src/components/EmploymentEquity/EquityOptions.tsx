@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useIntl } from "react-intl";
 
 import type {
@@ -6,14 +6,21 @@ import type {
   UpdateUserAsUserInput,
 } from "@gc-digital-talent/graphql";
 import { notEmpty } from "@gc-digital-talent/helpers";
-import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
+import type { GenericLocalizedEnum, Locales } from "@gc-digital-talent/i18n";
 import {
   commonMessages,
-  getEmploymentEquityGroup,
   getEmploymentEquityStatement,
+  getLocale,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
-import { Notice, Heading, Accordion, Loading } from "@gc-digital-talent/ui";
+import {
+  Notice,
+  Heading,
+  Accordion,
+  Loading,
+  Link,
+  Ol,
+} from "@gc-digital-talent/ui";
 
 import profileMessages from "~/messages/profileMessages";
 
@@ -45,6 +52,20 @@ const resolveMaybeArray = <T,>(
 
 type AccordionItems = "available_options" | "";
 
+const employmentEquityActLink = (locale: Locales, chunks: ReactNode) => (
+  <Link
+    external
+    newTab
+    href={
+      locale === "en"
+        ? "https://laws-lois.justice.gc.ca/eng/acts/e-5.401/page-1.html"
+        : "https://laws-lois.justice.gc.ca/fra/lois/e-5.401/page-1.html"
+    }
+  >
+    {chunks}
+  </Link>
+);
+
 const EquityOptions = ({
   hasDisability,
   indigenousCommunities,
@@ -58,6 +79,7 @@ const EquityOptions = ({
   inApplication,
 }: EquityOptionsProps) => {
   const intl = useIntl();
+  const locale = getLocale(intl);
   const [accordionOpen, setAccordionOpen] = useState<AccordionItems>(""); // Start with accordion closed
 
   const resolvedDisability = resolveMaybe(hasDisability);
@@ -248,15 +270,16 @@ const EquityOptions = ({
                     indigenousCommunities={resolvedIndigenousCommunities}
                     signature={indigenousDeclarationSignature ?? undefined}
                     onSave={(newValues) => handleMultipleFieldSave(newValues)}
-                    title={intl.formatMessage(
-                      getEmploymentEquityGroup("indigenous"),
-                    )}
+                    title={intl.formatMessage({
+                      defaultMessage: "Indigenous Peoples",
+                      id: "HB7Pty",
+                      description: "Title of Indigenous identity",
+                    })}
                     description={intl.formatMessage({
                       defaultMessage:
-                        '"Indigenous identity refers to whether the person identified with the Indigenous peoples of Canada. This includes those who identify as First Nations (North American Indian), Métis and/or Inuk (Inuit), and/or those who report being Registered or Treaty Indians (that is, registered under the Indian Act of Canada), and/or those who have membership in a First Nation or Indian band. Aboriginal peoples of Canada (referred to here as Indigenous peoples) are defined in the Constitution Act, 1982, Section 35 (2) as including the Indian, Inuit and Métis peoples of Canada."',
-                      id: "Is1RHA",
-                      description:
-                        "Definition of Indigenous identity from the StatsCan 'Indigenous identity of person' page.",
+                        "An Indigenous person is a North American Indian or a member of a First Nation, Métis or Inuit. North American Indians or members of a First Nation include status, treaty or registered Indians, as well as non-status and non-registered Indians.",
+                      id: "eMijB0",
+                      description: "Definition of Indigenous identity",
                     })}
                   />
                 ) : null}
@@ -268,16 +291,49 @@ const EquityOptions = ({
                     onSave={(newValue) =>
                       handleOptionSave("hasDisability", newValue)
                     }
-                    title={intl.formatMessage(
-                      getEmploymentEquityGroup("disability"),
-                    )}
-                    description={intl.formatMessage({
-                      defaultMessage:
-                        '"Refers to a person whose daily activities are limited as a result of an impairment or difficulty with particular tasks. The only exception to this is for developmental disabilities where a person is considered to be disabled if the respondent has been diagnosed with this condition."',
-                      id: "aK5Oop",
-                      description:
-                        "Definition of Person with a disability from the StatsCan 'Classification of Status of Disability' page.",
+                    title={intl.formatMessage({
+                      defaultMessage: "Persons with disabilities",
+                      id: "hnu0R3",
+                      description: "Title of Person with a disability",
                     })}
+                    description={
+                      <>
+                        {intl.formatMessage({
+                          defaultMessage:
+                            "A person with a disability has a long-term or recurring physical, mental, sensory, psychiatric or learning impairment, and:",
+                          id: "GHQxHc",
+                          description:
+                            "Definition of Person with a disability 1",
+                        })}
+                        <Ol>
+                          <li>
+                            {intl.formatMessage({
+                              defaultMessage:
+                                "considers himself or herself to be disadvantaged in employment by reason of that impairment; or",
+                              id: "SlFceh",
+                              description:
+                                "Definition of Person with a disability 2",
+                            })}
+                          </li>
+                          <li>
+                            {intl.formatMessage({
+                              defaultMessage:
+                                "believes that an employer or potential employer is likely to consider him or her to be disadvantaged in employment by reason of that impairment,",
+                              id: "/QfyI9",
+                              description:
+                                "Definition of Person with a disability 3",
+                            })}
+                          </li>
+                        </Ol>
+                        {intl.formatMessage({
+                          defaultMessage:
+                            "and includes persons whose functional limitations owing to their impairment have been accommodated in their current job or workplace.",
+                          id: "mWijX9",
+                          description:
+                            "Definition of Person with a disability 4",
+                        })}
+                      </>
+                    }
                   />
                 )}
                 {!resolvedMinority && (
@@ -288,15 +344,16 @@ const EquityOptions = ({
                     onSave={(newValue) =>
                       handleOptionSave("isVisibleMinority", newValue)
                     }
-                    title={intl.formatMessage(
-                      getEmploymentEquityGroup("minority"),
-                    )}
+                    title={intl.formatMessage({
+                      defaultMessage: "Members of visible minorities",
+                      id: "BbAuZH",
+                      description: "Title of Visible minority",
+                    })}
                     description={intl.formatMessage({
                       defaultMessage:
-                        '"Visible minority refers to whether a person is a visible minority or not, as defined by the Employment Equity Act. The Employment Equity Act defines visible minorities as "persons, other than Aboriginal peoples, who are non-Caucasian in race or non-white in colour". The visible minority population consists mainly of the following groups: South Asian, Chinese, Black, Filipino, Arab, Latin American, Southeast Asian, West Asian, Korean and Japanese."',
-                      id: "BDrP1l",
-                      description:
-                        "Definition of Visible minority from the StatsCan 'Visible minority of person' page.",
+                        "A person in a visible minority group in Canada is someone (other than an Indigenous person) who is non-Caucasian in race or non-white in colour, regardless of place of birth.",
+                      id: "NwAmEl",
+                      description: "Definition of Visible minority",
                     })}
                   />
                 )}
@@ -306,16 +363,23 @@ const EquityOptions = ({
                     option="woman"
                     isAdded={resolvedWoman}
                     onSave={(newValue) => handleOptionSave("isWoman", newValue)}
-                    title={intl.formatMessage(
-                      getEmploymentEquityGroup("woman"),
-                    )}
-                    description={intl.formatMessage({
-                      defaultMessage:
-                        '"This category includes persons whose reported gender is female. It includes cisgender (cis) and transgender (trans) women."',
-                      id: "4rI0Yj",
-                      description:
-                        "Definition of the Woman category from the StatsCan 'Classification of gender' page.",
+                    title={intl.formatMessage({
+                      defaultMessage: "Women",
+                      id: "QDlA9t",
+                      description: "Title of the Woman category",
                     })}
+                    description={intl.formatMessage(
+                      {
+                        defaultMessage:
+                          "Women are members of a designated group under the <link>Employment Equity Act</link>.",
+                        id: "T2HUOB",
+                        description: "Definition of the Woman category",
+                      },
+                      {
+                        link: (chunks: ReactNode) =>
+                          employmentEquityActLink(locale, chunks),
+                      },
+                    )}
                   />
                 )}
               </div>

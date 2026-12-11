@@ -327,6 +327,10 @@
     "defaultMessage": "Votre nomination pour un transfert latéral signifie qu’il pourrait être avantageux pour vous de diversifier votre expérience en occupant des postes similaires au vôtre, ce qui vous permettra d’approfondir votre connaissance du gouvernement, et de ses programmes et services. Les mutations latérales peuvent vous aider à atteindre vos objectifs professionnels : elles vous permettent de connaître de nouvelles perspectives, de renforcer vos compétences et d’acquérir toute l’expérience nécessaire en vue de futures promotions.",
     "description": "Description for lateral movement nomination meaning"
   },
+  "/QfyI9": {
+    "defaultMessage": "Elle pense qu’elle risque d’être classée dans cette catégorie par son employeur ou par d’éventuels employeurs en raison d’une telle déficience.",
+    "description": "Definition of Person with a disability 3"
+  },
   "/SLyVF": {
     "defaultMessage": "Les analystes (<abbreviation>IT-02</abbreviation>) fournissent des services techniques, des conseils, des analyses et de la recherche dans leur domaine d'expertise pour appuyer la prestation de services aux clients et aux intervenants. Les analystes de la <abbreviation>TI</abbreviation> se retrouvent dans tous les volets de travail.",
     "description": "blurb describing IT-02"
@@ -1470,10 +1474,6 @@
     "defaultMessage": "Il s'agit d'un rôle de cadre supérieur.",
     "description": "Label text for employee profile, is c-suite"
   },
-  "3tu/Mv": {
-    "defaultMessage": "« réfère au fait qu'une personne est ou non une minorité visible, tel que défini dans la Loi sur l'équité en matière d'emploi. Dans le cadre de la Loi sur l'équité en matière d'emploi, les minorités visibles sont définies comme « les personnes, autres que les Autochtones, qui ne sont pas de race blanche ou qui n'ont pas la peau blanche ».  La population des minorités visibles est principalement composée des groupes suivants : Sud-Asiatique, Chinois, Noir, Philippin, Arabe, Latino-Américain, Asiatique du Sud-Est, Asiatique occidental, Coréen et Japonais. »",
-    "description": "Definition of Visible minority from the StatsCan 'Visible minority of person' page."
-  },
   "3uD9Sb": {
     "defaultMessage": "Télécharger la demande d'emploi",
     "description": "Button label for downloading an application snapshots"
@@ -1713,10 +1713,6 @@
   "4r+taV": {
     "defaultMessage": "Par compétences comportementales, on entend les attributs interpersonnels et personnels clés qui sont nécessaires pour certains emplois au sein de l'organisation. Ces compétences ont habituellement trait à la manière dont une personne agit, communique et interagit avec les autres. Elles comprennent les niveaux suivants",
     "description": "Lead-in text for the skills level definitions of behavioural skills"
-  },
-  "4rI0Yj": {
-    "defaultMessage": "« Cette catégorie comprend les personnes dont le genre déclaré est féminin. Elle comprend les femmes cisgenres (cis) et les femmes transgenres (trans). »",
-    "description": "Definition of the Woman category from the StatsCan 'Classification of gender' page."
   },
   "4rkX89": {
     "defaultMessage": "La nomination doit inclure les trois principales compétences de leadership de la personne nominée.",
@@ -3326,10 +3322,6 @@
     "defaultMessage": "Recommandée",
     "description": "Status item in a nomination list, true"
   },
-  "BDrP1l": {
-    "defaultMessage": "« Minorité visible réfère au fait qu'une personne est ou non une minorité visible, tel que défini dans la Loi sur l'équité en matière d'emploi. Dans le cadre de la Loi sur l'équité en matière d'emploi, les minorités visibles sont définies comme « les personnes, autres que les Autochtones, qui ne sont pas de race blanche ou qui n'ont pas la peau blanche ». La population des minorités visibles est principalement composée des groupes suivants : Sud-Asiatique, Chinois, Noir, Philippin, Arabe, Latino-Américain, Asiatique du Sud-Est, Asiatique occidental, Coréen et Japonais. »",
-    "description": "Definition of Visible minority from the StatsCan 'Visible minority of person' page."
-  },
   "BGC19+": {
     "defaultMessage": "Je suis à la recherche de cadres préqualifiés",
     "description": "Subject line for contact email to find pre-qualified executive talent"
@@ -3405,6 +3397,10 @@
   "Bb9Pe0": {
     "defaultMessage": "Veuillez sélectionner l'évaluation de cette nomination pour continuer.",
     "description": "Prompt for the user to evaluate the nomination before continuing"
+  },
+  "BbAuZH": {
+    "defaultMessage": "Membres d’une minorité visible",
+    "description": "Title of Visible minority"
   },
   "BbI16K": {
     "defaultMessage": "L'ajout du membre a échoué",
@@ -4554,6 +4550,10 @@
     "defaultMessage": "Autres commentaires",
     "description": "Title for the additional comments block for a search request"
   },
+  "GHQxHc": {
+    "defaultMessage": "Une personne en situation de handicap est une personne qui a une déficience durable ou récurrente soit de sa capacité physique, mentale ou sensorielle, soit d’ordre psychiatrique ou en matière d’apprentissage et :",
+    "description": "Definition of Person with a disability 1"
+  },
   "GHlK/f": {
     "defaultMessage": "Handicap",
     "description": "Message for disability option in the employment equity section of the request page."
@@ -4752,6 +4752,10 @@
   "H6seW1": {
     "defaultMessage": "Numéro du processus de sélection",
     "description": "Label for pool advertisement selection process number"
+  },
+  "HB7Pty": {
+    "defaultMessage": "Autochtones",
+    "description": "Title of Indigenous identity"
   },
   "HBmwNb": {
     "defaultMessage": "Messages du système",
@@ -5196,10 +5200,6 @@
     "defaultMessage": "Ajoutons une nouvelle expérience professionnelle à votre profil. Au moment de décrire une expérience, il est important de garder à l'esprit les questions classiques de qui, quand, où, quoi, pourquoi et comment. Vous répondrez d'abord à quelques questions générales sur l'emploi, puis vous décrirez vos tâches et la façon dont vous avez mis différentes compétences à profit.",
     "description": "Introduction for the work experience form"
   },
-  "Is1RHA": {
-    "defaultMessage": "« Identité autochtone désigne les personnes s'identifiant aux peuples autochtones du Canada. Cela comprend les personnes qui s'identifient à titre de membres des Premières Nations (Indiens de l'Amérique du Nord), Métis et/ou Inuits, et/ou les personnes qui déclarent être des Indiens inscrits ou des Indiens des traités (aux termes de la Loi sur les Indiens du Canada), et/ou les personnes qui sont membres d'une Première Nation ou d'une bande indienne. Le paragraphe 35 (2) de la Loi constitutionnelle de 1982 précise que l'expression « peuples autochtones du Canada » s'entend notamment des Indiens, des Inuits et des Métis du Canada. »",
-    "description": "Definition of Indigenous identity from the StatsCan 'Indigenous identity of person' page."
-  },
   "Iu55iw": {
     "defaultMessage": "Enregistrer les exigences fondamentales",
     "description": "Text on a button to save core requirements"
@@ -5387,10 +5387,6 @@
   "JamdKo": {
     "defaultMessage": "Premières Nations non inscrites",
     "description": "The indigenous community for non-status First Nations"
-  },
-  "JbSK7q": {
-    "defaultMessage": "« réfère à une personne dont les activités quotidiennes sont limitées en raison d'un trouble ou d'une difficulté à accomplir certaines tâches. La seule exception à cet égard concerne les troubles du développement, le répondant qui a reçu un tel diagnostic étant considéré comme ayant une incapacité. »",
-    "description": "Definition of Person with a disability from the StatsCan 'Classification of Status of Disability' page."
   },
   "Jc9FDx": {
     "defaultMessage": "Rôles ajoutés avec succès",
@@ -6439,6 +6435,10 @@
     "defaultMessage": "Vous pouvez également associer une formation ou une certification de votre parcours professionnel afin d'aider les recruteurs et les gestionnaires d'embauche à valider votre participation ou votre certification.",
     "description": "Description before linked experience buttons."
   },
+  "NwAmEl": {
+    "defaultMessage": "Un membre d’une minorité visible au Canada est une personne (autre qu’un Autochtone) qui n’est pas de race blanche ou de peau blanche, quel que soit le lieu de naissance.",
+    "description": "Definition of Visible minority"
+  },
   "NxIPbD": {
     "defaultMessage": "Gérer les collectivités",
     "description": "Link to manage the users community interests"
@@ -7045,6 +7045,10 @@
   "QDDnVO": {
     "defaultMessage": "Femme autochtone qui échange virtuellement avec un apprentis par l'entremise d'un portable.",
     "description": "Description of a decorative image of a woman and a laptop"
+  },
+  "QDlA9t": {
+    "defaultMessage": "Femmes",
+    "description": "Title of the Woman category"
   },
   "QEwqmf": {
     "defaultMessage": "Abréviation",
@@ -7685,6 +7689,10 @@
     "defaultMessage": "Numéro de suivi",
     "description": "Alternate name for ID column header"
   },
+  "SlFceh": {
+    "defaultMessage": "Elle considère qu’elle a des aptitudes réduites pour exercer un emploi;",
+    "description": "Definition of Person with a disability 2"
+  },
   "SlSHQo": {
     "defaultMessage": "Ces renseignements seront utilisés pour établir une correspondance entre votre profil et des emplois qui donnent la préférence aux personnes candidates issues des groupes visés par l'équité en matière d'emploi.",
     "description": "Explanation on how employment equity information will be used, item two"
@@ -7736,6 +7744,10 @@
   "T29e79": {
     "defaultMessage": "Statut de ce rôle",
     "description": "Label for status of this role experience field"
+  },
+  "T2HUOB": {
+    "defaultMessage": "En vertu de la <link>Loi sur l’équité en matière d’emploi</link>, les femmes font partie d’un groupe désigné.",
+    "description": "Definition of the Woman category"
   },
   "T2nOMo": {
     "defaultMessage": "Réduire toutes<hidden> les sections</hidden> des outils d’assistance",
@@ -8708,10 +8720,6 @@
     "defaultMessage": "Ce poste exige le bilinguisme et une évaluation en langue seconde. On approfondit ces sujets dans la section suivante sur les postes bilingues.",
     "description": "Bilingual advanced language requirement description"
   },
-  "X3pHUD": {
-    "defaultMessage": "Selon la <link>définition de Statistique Canada</link>, ce groupe ",
-    "description": "Link to Statistics Canada's employment equity definitions"
-  },
   "X3puDA": {
     "defaultMessage": "Durée",
     "description": "Heading for how long an experience lasted"
@@ -9495,10 +9503,6 @@
   "aIMh6f": {
     "defaultMessage": "Cinq compétences techniques que vous aimeriez perfectionner",
     "description": "Page title for the improve technical skills page"
-  },
-  "aK5Oop": {
-    "defaultMessage": "« Réfère à une personne dont les activités quotidiennes sont limitées en raison d'un trouble ou d'une difficulté à accomplir certaines tâches. La seule exception à cet égard concerne les troubles du développement, le répondant qui a reçu un tel diagnostic étant considéré comme ayant une incapacité. »",
-    "description": "Definition of Person with a disability from the StatsCan 'Classification of Status of Disability' page."
   },
   "aLAl+r": {
     "defaultMessage": "Autre raison",
@@ -10375,10 +10379,6 @@
     "defaultMessage": "Autres filtres",
     "description": "Legend for uncategorized filters"
   },
-  "dycByE": {
-    "defaultMessage": "« inclut les personnes dont le genre déclaré est celui de femme. Cela inclut les femmes cisgenres (cis) et les femmes transgenres (trans). »",
-    "description": "Definition of the Woman category from the StatsCan 'Classification of gender' page."
-  },
   "dyzeVv": {
     "defaultMessage": "Sauvegarder l’annonce à l’échelle du site",
     "description": "Text on a button to save the sitewide announcement"
@@ -10502,6 +10502,10 @@
     "defaultMessage": "Votre session va bientôt se terminer en raison de l'inactivité",
     "description": "Title for the inactivity dialog"
   },
+  "eMijB0": {
+    "defaultMessage": "Un Autochtone est une personne faisant partie du groupe des Indiens de l’Amérique du Nord ou d’une Première Nation ou qui est Métis ou Inuit. Les termes « Indien de l’Amérique du Nord » et « Première Nation » désignent les Indiens inscrits, les Indiens non-inscrits et les Indiens visés par un traité.",
+    "description": "Definition of Indigenous identity"
+  },
   "eMrYDr": {
     "defaultMessage": "Compte d'utilisateur supprimé",
     "description": "Title for the alert displayed after a user signs into a deleted account"
@@ -10553,10 +10557,6 @@
   "eWVgyx": {
     "defaultMessage": "Objet de la demande",
     "description": "Talent request - request purpose title"
-  },
-  "eX+V6c": {
-    "defaultMessage": "« désigne les personnes s'identifiant aux peuples autochtones du Canada. Cela comprend les personnes qui s'identifient à titre de membres des Premières Nations (Indiens de l'Amérique du Nord), Métis et/ou Inuits, et/ou les personnes qui déclarent être des Indiens inscrits ou des Indiens des traités (aux termes de la Loi sur les Indiens du Canada), et/ou les personnes qui sont membres d'une Première Nation ou d'une bande indienne. Le paragraphe 35(2) de la Loi constitutionnelle de 1982 précise que l'expression « peuples autochtones du Canada » s'entend notamment des Indiens, des Inuits et des Métis du Canada. »",
-    "description": "Definition of Indigenous identity from the StatsCan 'Indigenous identity of person' page."
   },
   "eXBqXJ": {
     "defaultMessage": "Sélectionnez un processus de recrutement",
@@ -11449,6 +11449,10 @@
   "hml0gm": {
     "defaultMessage": "Êtes-vous un(e) dirigeant(E) qui cherche à attirer ou à promouvoir des talents à fort potentiel au sein de la collectivité du numérique (domaines de la GI, de la TI ou des données)? Y a-t-il des employés talentueux que vous souhaitez nominer au niveau EX moins un vers le groupe et le niveau EX-03? Vous faites partie de la collectivité des ressources humaines et vous voulez créer des possibilités interministérielles pour votre main-d’œuvre numérique?",
     "description": "Paragraph one, about who is eligible for exposition"
+  },
+  "hnu0R3": {
+    "defaultMessage": "Personnes en situation de handicap",
+    "description": "Title of Person with a disability"
   },
   "hq5u5/": {
     "defaultMessage": "Votre relation avec le nominateur ou la nominatrice",
@@ -12608,6 +12612,10 @@
   "mVeDxD": {
     "defaultMessage": "Archiver le processus",
     "description": "Title to archive a process"
+  },
+  "mWijX9": {
+    "defaultMessage": "La présente définition vise également une personne dont les limitations fonctionnelles liées à leur déficience font l’objet de mesures d’adaptation pour leur emploi ou dans leur lieu de travail.",
+    "description": "Definition of Person with a disability 4"
   },
   "mXwAfu": {
     "defaultMessage": "Mémoire ou thèse",

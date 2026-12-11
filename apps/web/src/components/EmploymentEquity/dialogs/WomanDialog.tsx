@@ -1,22 +1,32 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { FormProvider, useForm, type SubmitHandler } from "react-hook-form";
 import { useIntl } from "react-intl";
 
 import { Checklist } from "@gc-digital-talent/forms";
-import {
-  formMessages,
-  getEmploymentEquityGroup,
-} from "@gc-digital-talent/i18n";
-import { Dialog } from "@gc-digital-talent/ui";
+import { formMessages, getLocale, type Locales } from "@gc-digital-talent/i18n";
+import { Dialog, Link, Notice } from "@gc-digital-talent/ui";
 
 import type { EquityDialogProps } from "../types";
-import Definition from "./Definition";
 import DialogFooter from "./DialogFooter";
 import UnderReview from "./UnderReview";
 
 interface FormValues {
   isWoman: boolean;
 }
+
+const employmentEquityActLink = (locale: Locales, chunks: ReactNode) => (
+  <Link
+    external
+    newTab
+    href={
+      locale === "en"
+        ? "https://laws-lois.justice.gc.ca/eng/acts/e-5.401/page-1.html"
+        : "https://laws-lois.justice.gc.ca/fra/lois/e-5.401/page-1.html"
+    }
+  >
+    {chunks}
+  </Link>
+);
 
 const WomanDialog = ({
   isAdded,
@@ -25,6 +35,7 @@ const WomanDialog = ({
   disabled,
 }: EquityDialogProps) => {
   const intl = useIntl();
+  const locale = getLocale(intl);
   const [isOpen, setOpen] = useState<boolean>(false);
   const methods = useForm<FormValues>({
     defaultValues: {
@@ -50,26 +61,32 @@ const WomanDialog = ({
                 "Heading for the add employment equity option to profile dialogs",
             },
             {
-              title: intl.formatMessage(getEmploymentEquityGroup("woman")),
+              title: intl.formatMessage({
+                defaultMessage: "Women",
+                id: "QDlA9t",
+                description: "Title of the Woman category",
+              }),
             },
           )}
         </Dialog.Header>
         <Dialog.Body>
           <UnderReview />
-          <Definition
-            url={
-              intl.locale === "en"
-                ? "https://www23.statcan.gc.ca/imdb/p3VD.pl?Function=getVD&TVD=1326727&CVD=1326727&CLV=0&MLV=1&D=1"
-                : "https://www23.statcan.gc.ca/imdb/p3VD_f.pl?Function=getVD&TVD=1326727&CVD=1326727&CLV=0&MLV=1&D=1"
-            }
-            quotedDefinition={intl.formatMessage({
-              defaultMessage:
-                '"includes persons whose reported gender is female. It includes cisgender (cis) and transgender (trans) women."',
-              id: "dycByE",
-              description:
-                "Definition of the Woman category from the StatsCan 'Classification of gender' page.",
-            })}
-          />
+          <Notice.Root>
+            <Notice.Content>
+              {intl.formatMessage(
+                {
+                  defaultMessage:
+                    "Women are members of a designated group under the <link>Employment Equity Act</link>.",
+                  id: "T2HUOB",
+                  description: "Definition of the Woman category",
+                },
+                {
+                  link: (chunks: ReactNode) =>
+                    employmentEquityActLink(locale, chunks),
+                },
+              )}
+            </Notice.Content>
+          </Notice.Root>
           <FormProvider {...methods}>
             <form onSubmit={handleSubmit(submitHandler)}>
               <div className="mt-6">
