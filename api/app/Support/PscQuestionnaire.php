@@ -48,30 +48,35 @@ class PscQuestionnaire
      */
     public static function generateUrl(string $locale): ?string
     {
-        $response = Http::withToken(self::getApiToken())->post(self::getApiEndpoint().'/api/admin/campaign-tokens', ['body' => true]); // external API requires body.
+        try {
+            $response = Http::withToken(self::getApiToken())->post(self::getApiEndpoint().'/api/admin/campaign-tokens', ['body' => true]); // external API requires body.
 
-        assert($response instanceof Response);
+            assert($response instanceof Response);
 
-        if ($response->created()) {
-            $body = [
-                'campaign_token' => $response->json('token'),
-                'external_applicant_id' => Auth::guard('api')->id(),
-                'lang' => $locale,
-                'return_url' => config('oauth.post_login_redirect'),
-            ];
-            $sessionResponse = Http::withToken(self::getApiToken())->post(self::getApiEndpoint().'/api/admin/launch-sessions', $body);
+            if ($response->created()) {
+                $body = [
+                    'campaign_token' => $response->json('token'),
+                    'external_applicant_id' => Auth::guard('api')->id(),
+                    'lang' => $locale,
+                    'return_url' => config('oauth.post_login_redirect'),
+                ];
+                $sessionResponse = Http::withToken(self::getApiToken())->post(self::getApiEndpoint().'/api/admin/launch-sessions', $body);
 
-            assert($sessionResponse instanceof Response);
+                assert($sessionResponse instanceof Response);
 
-            if ($sessionResponse->created()) {
-                return $sessionResponse->json('state');
+                if ($sessionResponse->created()) {
+                    return $sessionResponse->json('state');
+                } else {
+                    Log::error('Error when trying to create a url (launch-sessions): '.$sessionResponse->body());
+                }
             } else {
-                Log::error('Error when trying to create a url (launch-sessions): '.$sessionResponse->body());
+                Log::error('Error when trying to create a url (campaign-tokens): '.$response->body());
             }
-        } else {
-            Log::error('Error when trying to create a url (campaign-tokens): '.$response->body());
-        }
 
+        } catch (\Throwable $th) {
+            Log::error($th->getMessage());
+            throw $th;
+        }
         // we don't recognize an error so don't add a message
         throw new ExternalServiceException();
     }
