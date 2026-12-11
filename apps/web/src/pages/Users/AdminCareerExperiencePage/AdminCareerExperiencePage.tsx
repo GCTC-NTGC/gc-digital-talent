@@ -15,7 +15,7 @@ import {
   TableOfContents,
 } from "@gc-digital-talent/ui";
 
-import CareerTimelineSection from "~/components/CareerTimelineSection/CareerTimelineSection";
+import ExperienceAccordionDisplay from "~/components/ExperienceAccordionDisplay/ExperienceAccordionDisplay";
 import RequireAuth from "~/components/RequireAuth/RequireAuth";
 import useRequiredParams from "~/hooks/useRequiredParams";
 import profileMessages from "~/messages/profileMessages";
@@ -24,7 +24,7 @@ import DownloadButton from "../DownloadButton";
 
 const AdminCareerExperience_Fragment = graphql(/** GraphQL */ `
   fragment AdminCareerExperience on Experience {
-    ...CareerTimelineSectionExperience
+    ...ExperienceAccordionDisplay
   }
 `);
 
@@ -56,24 +56,19 @@ const AdminCareerExperience = ({
         </TableOfContents.Navigation>
         <TableOfContents.Content>
           <TableOfContents.Section id="career-experience">
-            <TableOfContents.Heading
-              icon={NewspaperIcon}
-              color="secondary"
-              className="mt-0 mb-6"
-            >
-              {intl.formatMessage(navigationMessages.careerExperience)}
-            </TableOfContents.Heading>
-            <p className="my-6">
-              {intl.formatMessage({
+            <ExperienceAccordionDisplay
+              headingProps={{
+                icon: NewspaperIcon,
+                color: "secondary",
+              }}
+              heading={intl.formatMessage(navigationMessages.careerExperience)}
+              description={intl.formatMessage({
                 defaultMessage:
-                  "This section allows you to browse the user’s complete career experience.",
-                id: "E+LRKs",
+                  "This section allows you to browse the nominee's complete career experience. By default, experience is organized by type, however you can choose to see how much experience the nominee has in a particular work stream or type of department using the options provided.",
+                id: "xWaE+/",
                 description: "Description of a users career experiences",
               })}
-            </p>
-            <CareerTimelineSection
-              experiencesQuery={unpackMaybes(experiences)}
-              showEdit={false}
+              experiencesQuery={experiences}
             />
           </TableOfContents.Section>
         </TableOfContents.Content>
