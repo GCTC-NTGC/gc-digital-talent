@@ -9,5 +9,7 @@
 <h3>@lang('job_poster.about_role.label_about_us')</h3>
 @richtext($pool->about_us)
 
-<h3>@lang('job_poster.about_role.label_additional_information')</h3>
-@richtext($pool->additional_information)
+@if ($policyCompliance)
+    <h3>@lang('job_poster.about_role.label_additional_information')</h3>
+    @richtext($pool->additional_information)
+@endif
