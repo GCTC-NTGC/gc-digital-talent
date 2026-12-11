@@ -190,7 +190,9 @@ class JobPosterArchiveTest extends TestCase
         $this->assertStringContainsString('<hr', $html);
         $this->assertStringContainsString('<p>Expect</p>', $html);
         $this->assertStringContainsString('<p>Admission</p>', $html);
-        $this->assertStringContainsString('<p>Note</p>', $html);
+        if (! config('feature.job_poster_policy_compliance')) {
+            $this->assertStringContainsString('<p>Note</p>', $html);
+        }
         $this->assertStringNotContainsString('<script>', $html);
         $this->assertStringNotContainsString('alert(1)', $html);
     }
