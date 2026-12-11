@@ -27,6 +27,9 @@ import {
   PoolPublishedRange,
   LanguageAbility,
   SalaryRange,
+  ProcessIntent,
+  NumberOfPositions,
+  OfficePresence,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 
@@ -188,10 +191,19 @@ export const ENUM_SORT_ORDER = {
     FlexibleWorkLocation.Hybrid,
     FlexibleWorkLocation.Onsite,
   ],
+  KNOWN_NUMBER_OF_POSITIONS: [
+    NumberOfPositions.Specified,
+    NumberOfPositions.Unspecified,
+  ],
   LANGUAGE_ABILITY: [
     LanguageAbility.English,
     LanguageAbility.French,
     LanguageAbility.Bilingual,
+  ],
+  OFFICE_PRESENCE: [
+    OfficePresence.OnSite,
+    OfficePresence.Hybrid,
+    OfficePresence.Remote,
   ],
   PLACEMENT_TYPE: [
     PlacementType.NotPlaced,
@@ -206,6 +218,14 @@ export const ENUM_SORT_ORDER = {
     PoolAreaOfSelection.Public,
     PoolAreaOfSelection.Employees,
   ],
+  POOL_LANGUAGE: [
+    PoolLanguage.Various,
+    PoolLanguage.English,
+    PoolLanguage.French,
+    PoolLanguage.VariousBilingual,
+    PoolLanguage.BilingualIntermediate,
+    PoolLanguage.BilingualAdvanced,
+  ],
   POOL_PUBLISHED_RANGE: [
     PoolPublishedRange.Under_48Hours,
     PoolPublishedRange.Under_30Days,
@@ -216,6 +236,11 @@ export const ENUM_SORT_ORDER = {
     PriorityWeight.Veteran,
     PriorityWeight.CitizenOrPermanentResident,
     PriorityWeight.Other,
+  ],
+  PROCESS_INTENT: [
+    ProcessIntent.SpecificPositions,
+    ProcessIntent.PoolCandidates,
+    ProcessIntent.Anticipatory,
   ],
   REMOVAL_REASON: [
     CandidateRemovalReason.RequestedToBeWithdrawn,
@@ -230,6 +255,11 @@ export const ENUM_SORT_ORDER = {
     SalaryRange.Between_80000_99999,
     SalaryRange.Between_100000_119999,
     SalaryRange.Over_120000,
+  ],
+  SECURITY_STATUS: [
+    SecurityStatus.Reliability,
+    SecurityStatus.Secret,
+    SecurityStatus.TopSecret,
   ],
   SCREENING_STAGE: [
     ScreeningStage.NewApplication,
@@ -392,20 +422,6 @@ export function sortTalentRequestReason(
   );
 }
 
-export function sortPoolLanguage(poolLanguages?: MaybeLocalizedEnums) {
-  return sortLocalizedEnums(
-    [
-      PoolLanguage.Various,
-      PoolLanguage.English,
-      PoolLanguage.French,
-      PoolLanguage.VariousBilingual,
-      PoolLanguage.BilingualIntermediate,
-      PoolLanguage.BilingualAdvanced,
-    ],
-    poolLanguages,
-  );
-}
-
 export function sortPriorityWeight(priorityWeights?: MaybeLocalizedEnums) {
   return sortLocalizedEnums(
     [
@@ -415,17 +431,6 @@ export function sortPriorityWeight(priorityWeights?: MaybeLocalizedEnums) {
       PriorityWeight.Other,
     ],
     priorityWeights,
-  );
-}
-
-export function sortSecurityStatus(securityStatuses?: MaybeLocalizedEnums) {
-  return sortLocalizedEnums(
-    [
-      SecurityStatus.Reliability,
-      SecurityStatus.Secret,
-      SecurityStatus.TopSecret,
-    ],
-    securityStatuses,
   );
 }
 

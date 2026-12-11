@@ -7,6 +7,7 @@ import type {
   Pool,
   PoolSkill,
   UpdatePoolInput,
+  UpdateProcessCoreRequirementsInput,
 } from "@gc-digital-talent/graphql/schema-types";
 import {
   AssessmentStepType,
@@ -14,6 +15,7 @@ import {
   PoolLanguage,
   PoolOpportunityLength,
   PoolSkillType,
+  ProcessIntent,
   SecurityStatus,
   SkillCategory,
   SkillLevel,
@@ -143,6 +145,42 @@ export const updatePool: GraphQLRequestFunc<Pool, UpdatePoolArgs> = async (
     )
     .then((res) => {
       return res.updatePool;
+    });
+};
+
+const Test_UpdateProcessCoreRequirementsMutationDocument = /* GraphQL */ `
+  mutation Test_UpdateProcessCoreRequirements(
+    $poolId: UUID!
+    $pool: UpdateProcessCoreRequirementsInput!
+  ) {
+    updateProcessCoreRequirements(id: $poolId, pool: $pool) {
+      id
+    }
+  }
+`;
+
+interface UpdateProcessCoreRequirementsArgs {
+  poolId: string;
+  pool: UpdateProcessCoreRequirementsInput;
+}
+
+export const updateProcessCoreRequirements: GraphQLRequestFunc<
+  Pool,
+  UpdateProcessCoreRequirementsArgs
+> = async (ctx, { poolId, pool }) => {
+  return ctx
+    .post<GraphQLResponse<"updateProcessCoreRequirements", Pool>>(
+      Test_UpdateProcessCoreRequirementsMutationDocument,
+      {
+        isPrivileged: true,
+        variables: {
+          poolId,
+          pool,
+        },
+      },
+    )
+    .then((res) => {
+      return res.updateProcessCoreRequirements;
     });
 };
 
@@ -353,6 +391,11 @@ export const createAndPublishPool: GraphQLRequestFunc<
         ...input,
         workStream: { connect: selectedWorkStreamId },
       },
+    });
+
+    await updateProcessCoreRequirements(ctx, {
+      poolId: pool.id,
+      pool: { processIntent: ProcessIntent.PoolCandidates },
     });
 
     if (skillIds) {

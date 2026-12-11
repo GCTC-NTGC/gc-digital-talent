@@ -639,6 +639,17 @@ type Query {
     "The offset from which items are returned."
     page: Int
   ): PoolCandidateAdminViewWithSkillCountPaginator!
+  locations(
+    excludeIds: [UUID!]
+    includeIds: [UUID!]
+    whereGeneralSearch: String
+
+    "Limits number of fetched items. Maximum allowed value: 1000."
+    first: Int! = 10
+
+    "The offset from which items are returned."
+    page: Int
+  ): LocationPaginator!
   talentRequests(
     where: TalentRequestInput
     orderBy: [AdvancedOrderByInput!]
@@ -2413,6 +2424,13 @@ type Location {
   provinceTerritory: LocalizedProvinceOrTerritory
 }
 
+type PoolLocation {
+  id: UUID!
+  name: LocalizedString
+  provinceTerritory: LocalizedProvinceOrTerritory
+  isMainOffice: Boolean
+}
+
 type Pool implements HasRoleAssignments {
   id: ID!
   community: Community
@@ -2475,8 +2493,8 @@ type Pool implements HasRoleAssignments {
   exceedsLocationLimit: Boolean
   landClaimAgreements: [LocalizedLandClaimAgreements!]
   officePresence: [LocalizedOfficePresence!]
-  locations: [Location!]
-  mainOffice: [Location!]
+  locations: [PoolLocation!]
+  mainOffice: Location
   archives(type: JobPosterArchiveType): [JobPosterArchive!]
   applicantsCount: Int
   isHidden: Boolean
@@ -4423,6 +4441,8 @@ input UpdateProcessCoreRequirementsInput {
   landClaimAgreements: [LandClaimAgreements]
   officePresence: [OfficePresence!]
   locations: LocationBelongsToManyWithPivot
+  language: PoolLanguage
+  securityClearance: SecurityStatus
 }
 
 input LocationBelongsToManyWithPivot {
@@ -4800,6 +4820,15 @@ type PoolCandidateAdminViewWithSkillCountPaginator {
 
   "A list of PoolCandidateAdminViewWithSkillCount items."
   data: [PoolCandidateAdminViewWithSkillCount!]!
+}
+
+"A paginated list of Location items."
+type LocationPaginator {
+  "Pagination information about the list of items."
+  paginatorInfo: PaginatorInfo!
+
+  "A list of Location items."
+  data: [Location!]!
 }
 
 "A paginated list of TalentRequest items."

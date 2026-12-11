@@ -22,6 +22,7 @@ import {
   PoolStatus,
   PoolSkillType,
   getFragment,
+  ProcessIntent,
 } from "@gc-digital-talent/graphql";
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
 import type { Locales } from "@gc-digital-talent/i18n";
@@ -64,6 +65,7 @@ import { isClassificationGroup } from "~/types/classificationGroup";
 import {
   contactEmailTag,
   getFullPoolTitleLabel,
+  getLocationName,
   getShortPoolTitleLabel,
   isAdvertisementVisible,
 } from "~/utils/poolUtils";
@@ -246,6 +248,36 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
     }
     contactEmail
 
+    processIntent {
+      value
+      label {
+        localized
+      }
+    }
+    knownNumberOfPositions {
+      label {
+        localized
+      }
+    }
+    numberOfPositions
+    officePresence {
+      label {
+        localized
+      }
+    }
+    exceedsLocationLimit
+    locations {
+      isMainOffice
+      name {
+        localized
+      }
+      provinceTerritory {
+        label {
+          localized
+        }
+      }
+    }
+
     ...AreaOfSelectionNote
     ...WhoCanApplyText
   }
@@ -343,6 +375,26 @@ export const PoolPoster = ({
 
   const contactEmail =
     pool.contactEmail ?? intl.formatMessage(commonMessages.notFound);
+
+  const isForPoolCandidates =
+    pool.processIntent?.value === ProcessIntent.PoolCandidates;
+
+  const variousLocations = intl.formatMessage({
+    defaultMessage: "Various locations.",
+    id: "pEo8FD",
+    description:
+      "Message for a hiring process with an unspecified or unknown number of office locations",
+  });
+  let locations = unpackMaybes(pool.locations)
+    .sort((a, b) => Number(b.isMainOffice) - Number(a.isMainOffice))
+    .map(({ name, provinceTerritory }) =>
+      getLocationName(name?.localized, provinceTerritory?.label.localized),
+    );
+  if (pool.exceedsLocationLimit) {
+    locations = [...locations, variousLocations];
+  } else if (isForPoolCandidates) {
+    locations = [variousLocations];
+  }
 
   const canApply = !!(pool?.status?.value === PoolStatus.Published);
 
@@ -695,18 +747,91 @@ export const PoolPoster = ({
                     />
                   }
                 />
-                <DataRow
-                  label={
-                    intl.formatMessage({
-                      defaultMessage: "Work location",
-                      id: "2aE/gp",
-                      description:
-                        "Label for pool advertisement location requirement",
-                    }) + intl.formatMessage(commonMessages.dividingColon)
-                  }
-                  value={workLocation}
-                  suffix={<WorkLocationDialog workLocation={workLocation} />}
-                />
+
+                {jobPosterPolicyCompliance ? (
+                  <>
+                    <DataRow
+                      label={
+                        intl.formatMessage({
+                          defaultMessage: "Intent of this process",
+                          id: "g7UUvf",
+                          description:
+                            "Label for the intent of a hiring process",
+                        }) + intl.formatMessage(commonMessages.dividingColon)
+                      }
+                      value={
+                        pool.processIntent?.label.localized ?? notAvailable
+                      }
+                    />
+
+                    {!isForPoolCandidates && (
+                      <DataRow
+                        label={
+                          intl.formatMessage({
+                            defaultMessage: "Number of positions",
+                            id: "NrzN6s",
+                            description:
+                              "Label for the number of positions for a hiring process",
+                          }) + intl.formatMessage(commonMessages.dividingColon)
+                        }
+                        value={
+                          pool.numberOfPositions ??
+                          pool.knownNumberOfPositions?.label.localized ??
+                          notAvailable
+                        }
+                      />
+                    )}
+
+                    <DataRow
+                      label={
+                        intl.formatMessage({
+                          defaultMessage: "Office locations",
+                          id: "7Blclj",
+                          description:
+                            "Label for the locations of a hiring process",
+                        }) + intl.formatMessage(commonMessages.dividingColon)
+                      }
+                      className="xs:items-start"
+                      value={
+                        locations.length > 0
+                          ? locations.join(". ")
+                          : notAvailable
+                      }
+                    />
+
+                    {!isForPoolCandidates && (
+                      <DataRow
+                        label={
+                          intl.formatMessage({
+                            defaultMessage: "In-office presence",
+                            id: "aUIayD",
+                            description:
+                              "Label for the on-site office presence required by a hiring process",
+                          }) + intl.formatMessage(commonMessages.dividingColon)
+                        }
+                        value={unpackMaybes(pool.officePresence)
+                          .flatMap(
+                            (presence) =>
+                              presence.label.localized ?? notAvailable,
+                          )
+                          .join(", ")}
+                      />
+                    )}
+                  </>
+                ) : (
+                  <DataRow
+                    label={
+                      intl.formatMessage({
+                        defaultMessage: "Work location",
+                        id: "2aE/gp",
+                        description:
+                          "Label for pool advertisement location requirement",
+                      }) + intl.formatMessage(commonMessages.dividingColon)
+                    }
+                    value={workLocation}
+                    suffix={<WorkLocationDialog workLocation={workLocation} />}
+                  />
+                )}
 
                 <DataRow
                   label={

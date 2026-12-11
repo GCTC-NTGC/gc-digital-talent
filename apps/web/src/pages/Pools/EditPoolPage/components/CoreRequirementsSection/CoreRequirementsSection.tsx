@@ -2,23 +2,22 @@ import InboxStackIcon from "@heroicons/react/24/outline/InboxStackIcon";
 import isEmpty from "lodash/isEmpty";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { useIntl } from "react-intl";
-import { useQuery } from "urql";
+import { useMutation, useQuery } from "urql";
 
-import {
-  Input,
-  RadioGroup,
-  Select,
-  Submit,
-  localizedEnumToOptions,
-} from "@gc-digital-talent/forms";
+import { useFeatureFlags } from "@gc-digital-talent/env";
+import { Input, RadioGroup, Select, Submit } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { PoolStatus, graphql, getFragment } from "@gc-digital-talent/graphql";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
   commonMessages,
   formMessages,
-  sortPoolLanguage,
-  sortSecurityStatus,
+  ENUM_SORT_ORDER,
+  sortLocalizedEnumOptions,
+  narrowEnumType,
+  errorMessages,
 } from "@gc-digital-talent/i18n";
+import { toast } from "@gc-digital-talent/toast";
 import { Button, ToggleSection } from "@gc-digital-talent/ui";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
@@ -26,17 +25,21 @@ import useToggleSectionInfo from "~/hooks/useToggleSectionInfo";
 import processMessages from "~/messages/processMessages";
 import {
   hasAllEmptyFields,
+  hasAllEmptyFieldsDeprecated,
   hasEmptyRequiredFields,
+  hasEmptyRequiredFieldsDeprecated,
 } from "~/validators/process/coreRequirements";
 
 import type { SectionProps } from "../../types";
 import ActionWrapper from "../ActionWrapper";
 import { useEditPoolContext } from "../EditPoolContext";
+import ConditionalCoreRequirements from "./ConditionalCoreRequirements";
 import Display from "./Display";
 import type { FormValues, CoreRequirementsSubmitData } from "./utils";
 import {
   LocationOption,
-  dataToFormValues,
+  dataToFormValuesDeprecated,
+  formValuesToProcessCoreRequirements,
   formValuesToSubmitData,
 } from "./utils";
 
@@ -45,48 +48,119 @@ const EditPoolCoreRequirements_Fragment = graphql(/* GraphQL */ `
     id
     status {
       value
+    }
+    processIntent {
+      value
       label {
-        en
-        fr
+        localized
+      }
+    }
+    knownNumberOfPositions {
+      value
+      label {
+        localized
+      }
+    }
+    numberOfPositions
+    exceedsLocationLimit
+    mainOffice {
+      id
+      name {
+        localized
+      }
+      provinceTerritory {
+        value
+        label {
+          localized
+        }
+      }
+    }
+    locations {
+      id
+      isMainOffice
+      name {
+        localized
+      }
+      provinceTerritory {
+        value
+        label {
+          localized
+        }
+      }
+    }
+    landClaimAgreements {
+      value
+      label {
+        localized
+      }
+    }
+    officePresence {
+      value
+      label {
+        localized
       }
     }
     language {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     securityClearance {
       value
       label {
-        en
-        fr
+        localized
       }
     }
+
+    # Deprecated fields
     isRemote
     location {
       en
       fr
+      localized
     }
   }
 `);
 
 const CoreRequirementOptions_Query = graphql(/* GraphQL */ `
   query CoreRequirementOptions {
-    languages: localizedEnumStrings(enumName: "PoolLanguage") {
-      value
-      label {
-        en
-        fr
+    ...ConditionalCoreRequirementsOptions
+
+    languages: localizedEnumOptions(enumName: "PoolLanguage") {
+      ... on LocalizedPoolLanguage {
+        value
+        label {
+          localized
+        }
       }
     }
-    securityStatuses: localizedEnumStrings(enumName: "SecurityStatus") {
-      value
-      label {
-        en
-        fr
+    processIntents: localizedEnumOptions(enumName: "ProcessIntent") {
+      ... on LocalizedProcessIntent {
+        value
+        label {
+          localized
+        }
       }
+    }
+    securityStatuses: localizedEnumOptions(enumName: "SecurityStatus") {
+      ... on LocalizedSecurityStatus {
+        value
+        label {
+          localized
+        }
+      }
+    }
+  }
+`);
+
+const UpdateProcessCoreRequirements_Mutation = graphql(/* GraphQL */ `
+  mutation UpdateProcessCoreRequirements(
+    $id: UUID!
+    $pool: UpdateProcessCoreRequirementsInput!
+  ) {
+    updateProcessCoreRequirements(id: $id, pool: $pool) {
+      id
     }
   }
 `);
@@ -102,11 +176,19 @@ const CoreRequirementsSection = ({
   onSave,
 }: CoreRequirementsSectionProps) => {
   const intl = useIntl();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const [{ data }] = useQuery({ query: CoreRequirementOptions_Query });
   const pool = getFragment(EditPoolCoreRequirements_Fragment, poolQuery);
-  const isNull = hasAllEmptyFields(pool);
-  const emptyRequired = hasEmptyRequiredFields(pool);
+  const isNull = jobPosterPolicyCompliance
+    ? hasAllEmptyFields(pool)
+    : hasAllEmptyFieldsDeprecated(pool);
+  const emptyRequired = jobPosterPolicyCompliance
+    ? hasEmptyRequiredFields(pool)
+    : hasEmptyRequiredFieldsDeprecated(pool);
   const { isSubmitting } = useEditPoolContext();
+  const [{ fetching: updating }, executeUpdateMutation] = useMutation(
+    UpdateProcessCoreRequirements_Mutation,
+  );
   const { isEditing, setIsEditing, icon } = useToggleSectionInfo({
     isNull,
     emptyRequired,
@@ -114,12 +196,32 @@ const CoreRequirementsSection = ({
   });
 
   const methods = useForm<FormValues>({
-    defaultValues: dataToFormValues(
-      pool.language?.value,
-      pool.securityClearance?.value,
-      pool.isRemote,
-      pool.location,
-    ),
+    resetOptions: { keepDirtyValues: true },
+    values: jobPosterPolicyCompliance
+      ? {
+          processIntent: pool.processIntent?.value,
+          knownNumberOfPositions: pool.knownNumberOfPositions?.value,
+          numberOfPositions: pool.numberOfPositions ?? undefined,
+          mainOffice: pool.mainOffice?.id,
+          locations: unpackMaybes(pool.locations)
+            .filter((location) => !location.isMainOffice)
+            .flatMap((location) => location.id),
+          exceedsLocationLimit: pool.exceedsLocationLimit ?? false,
+          landClaimAgreements: unpackMaybes(pool.landClaimAgreements).flatMap(
+            (agreement) => agreement.value,
+          ),
+          officePresence: unpackMaybes(pool.officePresence).flatMap(
+            (presence) => presence.value,
+          ),
+          language: pool.language?.value,
+          securityClearance: pool.securityClearance?.value,
+        }
+      : dataToFormValuesDeprecated(
+          pool.language?.value,
+          pool.securityClearance?.value,
+          pool.isRemote,
+          pool.location,
+        ),
   });
   const { handleSubmit, control, watch } = methods;
   const locationOption = useWatch<FormValues>({
@@ -130,8 +232,42 @@ const CoreRequirementsSection = ({
   const watchSpecificLocationEn = watch("specificLocationEn");
   const watchSpecificLocationFr = watch("specificLocationFr");
 
+  const updateCoreRequirements = async (formValues: FormValues) => {
+    return executeUpdateMutation({
+      id: pool.id,
+      pool: formValuesToProcessCoreRequirements(formValues),
+    }).then((result) => {
+      if (result.data?.updateProcessCoreRequirements) {
+        toast.success(
+          intl.formatMessage({
+            defaultMessage: "Process updated successfully!",
+            id: "/ZlzNi",
+            description: "Message displayed to user after pool is updated",
+          }),
+        );
+
+        return;
+      }
+
+      toast.error(
+        intl.formatMessage({
+          defaultMessage: "Error: process update failed",
+          id: "xnlBSd",
+          description:
+            "Message displayed to user after pool fails to get updated.",
+        }),
+      );
+
+      throw new Error("Failed to update core requirements");
+    });
+  };
+
   const handleSave = async (formValues: FormValues) => {
-    return onSave(formValuesToSubmitData(formValues))
+    const save = jobPosterPolicyCompliance
+      ? updateCoreRequirements(formValues)
+      : onSave(formValuesToSubmitData(formValues));
+
+    return save
       .then(() => {
         methods.reset(formValues, {
           keepDirty: false,
@@ -143,6 +279,8 @@ const CoreRequirementsSection = ({
 
   // disabled unless status is draft
   const formDisabled = pool.status?.value !== PoolStatus.Draft;
+
+  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
 
   const subtitle = intl.formatMessage({
     defaultMessage:
@@ -180,105 +318,141 @@ const CoreRequirementsSection = ({
           <FormProvider {...methods}>
             <form onSubmit={handleSubmit(handleSave)}>
               <div className="mb-6 flex flex-col gap-y-6">
-                <RadioGroup
-                  idPrefix="locationOption"
-                  legend={intl.formatMessage(processMessages.location)}
-                  name="locationOption"
-                  id="locationOption"
-                  items={[
-                    {
-                      value: LocationOption.RemoteOptional,
-                      label: intl.formatMessage({
-                        defaultMessage: "Remote optional (Recommended)",
-                        id: "jphtnM",
-                        description:
-                          "Label displayed for 'remote optional' option",
-                      }),
-                    },
-                    {
-                      value: LocationOption.SpecificLocation,
-                      label: intl.formatMessage({
-                        defaultMessage: "Specific location (Specify below)",
-                        id: "j3m2Ca",
-                        description:
-                          "Label displayed for 'specific location' option",
-                      }),
-                    },
-                  ]}
-                  disabled={formDisabled}
-                />
-                {locationOption === LocationOption.SpecificLocation ? (
+                {jobPosterPolicyCompliance ? (
                   <>
-                    <Input
-                      id="specificLocationEn"
-                      name="specificLocationEn"
-                      type="text"
-                      label={intl.formatMessage({
-                        defaultMessage: "Specific location",
-                        id: "nCfeIa",
-                        description:
-                          "Label for a pool advertisement specific location",
-                      })}
-                      appendLanguageToLabel={"en"}
-                      disabled={formDisabled}
-                      maxLength={1023}
+                    <RadioGroup
+                      idPrefix="processIntent"
+                      name="processIntent"
+                      id="processIntent"
+                      legend={intl.formatMessage(processMessages.processIntent)}
                       rules={{
-                        validate: () => {
-                          if (
-                            watchSpecificLocationFr &&
-                            isEmpty(watchSpecificLocationEn)
-                          ) {
-                            return false;
-                          }
-
-                          return true;
-                        },
+                        required: intl.formatMessage(errorMessages.required),
                       }}
+                      items={sortLocalizedEnumOptions(
+                        ENUM_SORT_ORDER.PROCESS_INTENT,
+                        narrowEnumType(
+                          unpackMaybes(data?.processIntents),
+                          "ProcessIntent",
+                        ),
+                      ).map((processIntent) => ({
+                        value: processIntent.value,
+                        label: processIntent.label?.localized ?? notAvailable,
+                      }))}
                     />
-                    <Input
-                      id="specificLocationFr"
-                      name="specificLocationFr"
-                      type="text"
-                      label={intl.formatMessage({
-                        defaultMessage: "Specific location",
-                        id: "nCfeIa",
-                        description:
-                          "Label for a pool advertisement specific location",
-                      })}
-                      appendLanguageToLabel={"fr"}
-                      disabled={formDisabled}
-                      maxLength={1023}
-                      rules={{
-                        validate: () => {
-                          if (
-                            watchSpecificLocationEn &&
-                            isEmpty(watchSpecificLocationFr)
-                          ) {
-                            return false;
-                          }
-
-                          return true;
-                        },
-                      }}
-                    />
+                    <ConditionalCoreRequirements query={data} />
                   </>
-                ) : undefined}
+                ) : (
+                  <>
+                    <RadioGroup
+                      idPrefix="locationOption"
+                      legend={intl.formatMessage(processMessages.location)}
+                      name="locationOption"
+                      id="locationOption"
+                      items={[
+                        {
+                          value: LocationOption.RemoteOptional,
+                          label: intl.formatMessage({
+                            defaultMessage: "Remote optional (Recommended)",
+                            id: "jphtnM",
+                            description:
+                              "Label displayed for 'remote optional' option",
+                          }),
+                        },
+                        {
+                          value: LocationOption.SpecificLocation,
+                          label: intl.formatMessage({
+                            defaultMessage: "Specific location (Specify below)",
+                            id: "j3m2Ca",
+                            description:
+                              "Label displayed for 'specific location' option",
+                          }),
+                        },
+                      ]}
+                      disabled={formDisabled}
+                    />
+                    {locationOption === LocationOption.SpecificLocation ? (
+                      <>
+                        <Input
+                          id="specificLocationEn"
+                          name="specificLocationEn"
+                          type="text"
+                          label={intl.formatMessage({
+                            defaultMessage: "Specific location",
+                            id: "nCfeIa",
+                            description:
+                              "Label for a pool advertisement specific location",
+                          })}
+                          appendLanguageToLabel={"en"}
+                          disabled={formDisabled}
+                          maxLength={1023}
+                          rules={{
+                            validate: () => {
+                              if (
+                                watchSpecificLocationFr &&
+                                isEmpty(watchSpecificLocationEn)
+                              ) {
+                                return false;
+                              }
+
+                              return true;
+                            },
+                          }}
+                        />
+                        <Input
+                          id="specificLocationFr"
+                          name="specificLocationFr"
+                          type="text"
+                          label={intl.formatMessage({
+                            defaultMessage: "Specific location",
+                            id: "nCfeIa",
+                            description:
+                              "Label for a pool advertisement specific location",
+                          })}
+                          appendLanguageToLabel={"fr"}
+                          disabled={formDisabled}
+                          maxLength={1023}
+                          rules={{
+                            validate: () => {
+                              if (
+                                watchSpecificLocationEn &&
+                                isEmpty(watchSpecificLocationFr)
+                              ) {
+                                return false;
+                              }
+
+                              return true;
+                            },
+                          }}
+                        />
+                      </>
+                    ) : undefined}
+                  </>
+                )}
                 <div className="grid gap-6 sm:grid-cols-2">
                   <Select
                     id="languageRequirement"
                     label={intl.formatMessage(
                       processMessages.languageRequirement,
                     )}
-                    name="languageRequirement"
+                    name="language"
                     nullSelection={intl.formatMessage({
                       defaultMessage: "Select a language requirement",
                       id: "7pCluO",
                       description: "Placeholder for language requirement field",
                     })}
-                    options={localizedEnumToOptions(
-                      sortPoolLanguage(data?.languages),
-                      intl,
-                    )}
+                    options={sortLocalizedEnumOptions(
+                      ENUM_SORT_ORDER.POOL_LANGUAGE,
+                      narrowEnumType(
+                        unpackMaybes(data?.languages),
+                        "PoolLanguage",
+                      ),
+                    ).map((language) => ({
+                      value: language.value,
+                      label: language.label?.localized ?? notAvailable,
+                    }))}
+                    rules={{
+                      required: intl.formatMessage(errorMessages.required),
+                    }}
                     disabled={formDisabled}
                     className="w-full"
                   />
@@ -287,16 +461,25 @@ const CoreRequirementsSection = ({
                     label={intl.formatMessage(
                       processMessages.securityRequirement,
                     )}
-                    name="securityRequirement"
+                    name="securityClearance"
                     nullSelection={intl.formatMessage({
                       defaultMessage: "Select a security requirement",
                       id: "PVo1xK",
                       description: "Placeholder for security requirement field",
                     })}
-                    options={localizedEnumToOptions(
-                      sortSecurityStatus(data?.securityStatuses),
-                      intl,
-                    )}
+                    options={sortLocalizedEnumOptions(
+                      ENUM_SORT_ORDER.SECURITY_STATUS,
+                      narrowEnumType(
+                        unpackMaybes(data?.securityStatuses),
+                        "SecurityStatus",
+                      ),
+                    ).map((securityStatus) => ({
+                      value: securityStatus.value,
+                      label: securityStatus.label?.localized ?? notAvailable,
+                    }))}
+                    rules={{
+                      required: intl.formatMessage(errorMessages.required),
+                    }}
                     disabled={formDisabled}
                     className="w-full"
                   />
@@ -313,7 +496,7 @@ const CoreRequirementsSection = ({
                     })}
                     color="secondary"
                     mode="solid"
-                    isSubmitting={isSubmitting}
+                    isSubmitting={isSubmitting || updating}
                   />
                 )}
                 <ToggleSection.Close>

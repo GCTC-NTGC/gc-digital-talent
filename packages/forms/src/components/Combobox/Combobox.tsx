@@ -27,6 +27,8 @@ export interface ComboboxProps extends BaseHTMLProps, CommonInputProps {
   options: BaseProps["options"];
   /** Optional: Callback ran when the user types in the input */
   onSearch?: (term: string) => void;
+  /** Optional: Callback ran with the new value when the user changes the selection */
+  onSelectedChange?: (value: string[]) => void;
   /** Optional: Control the options through external search (API, etc.) */
   isExternalSearch?: BaseProps["isExternalSearch"];
   /** Button text to clear the current text from the input (optional) */
@@ -57,6 +59,7 @@ const Combobox = ({
   total,
   trackUnsaved = true,
   onSearch,
+  onSelectedChange,
   fetching = false,
   isExternalSearch = false,
   isMulti = false,
@@ -160,11 +163,12 @@ const Combobox = ({
               onInputChange={onSearch}
               hasSelection={hasSelection}
               onSelectedChange={(items) => {
-                setValue(
-                  name,
-                  items?.map((item) => String(item.value)),
-                  { shouldDirty: true, shouldValidate: isSubmitted },
-                );
+                const newValue = items?.map((item) => String(item.value)) ?? [];
+                setValue(name, newValue, {
+                  shouldDirty: true,
+                  shouldValidate: isSubmitted,
+                });
+                onSelectedChange?.(newValue);
               }}
               value={getMultiDefaultValue(
                 optionsModified,
@@ -176,12 +180,15 @@ const Combobox = ({
           ) : (
             <Single
               onInputChange={onSearch}
-              onSelectedChange={(item) =>
-                setValue(name, item?.value ? String(item.value) : undefined, {
+              hasSelection={hasSelection}
+              onSelectedChange={(item) => {
+                const newValue = item?.value ? String(item.value) : undefined;
+                setValue(name, newValue, {
                   shouldDirty: true,
                   shouldValidate: isSubmitted,
-                })
-              }
+                });
+                onSelectedChange?.(newValue ? [newValue] : []);
+              }}
               value={getSingleDefaultValue(
                 optionsModified,
                 Array.isArray(defaultValue)

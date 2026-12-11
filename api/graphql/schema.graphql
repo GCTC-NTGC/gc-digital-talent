@@ -473,6 +473,14 @@ type Location {
     @rename(attribute: "province_territory")
 }
 
+type PoolLocation {
+  id: UUID!
+  name: LocalizedString
+  provinceTerritory: LocalizedProvinceOrTerritory
+    @rename(attribute: "province_territory")
+  isMainOffice: Boolean @rename(attribute: "pivot.is_main_office")
+}
+
 type Pool implements HasRoleAssignments {
   id: ID!
   community: Community @belongsTo(relation: "community")
@@ -575,8 +583,8 @@ type Pool implements HasRoleAssignments {
     @rename(attribute: "land_claim_agreements")
   officePresence: [LocalizedOfficePresence!]
     @rename(attribute: "office_presence")
-  locations: [Location!] @belongsToMany
-  mainOffice: [Location!] @belongsToMany
+  locations: [PoolLocation!] @belongsToMany(relation: "locations")
+  mainOffice: Location @with(relation: "locations")
   archives(type: JobPosterArchiveType @where): [JobPosterArchive!]
     @hasMany(relation: "jobPosterArchives")
   activities(
@@ -1936,6 +1944,13 @@ type Query {
     @find
     @canModel(ability: "view")
   developmentPrograms: [DevelopmentProgram]! @all @canModel(ability: "viewAny")
+  locations(
+    excludeIds: [UUID!] @notIn(key: "id")
+    includeIds: [UUID!] @in(key: "id")
+    whereGeneralSearch: String @scope
+  ): [Location!]!
+    @paginate(defaultCount: 10, maxCount: 1000)
+    @canModel(ability: "viewAny")
   jobPosterTemplate(id: UUID! @eq): JobPosterTemplate
     @find
     @canFind(ability: "view", find: "id")
@@ -3232,6 +3247,8 @@ input UpdateProcessCoreRequirementsInput @validator {
     @rename(attribute: "land_claim_agreements")
   officePresence: [OfficePresence!] @rename(attribute: "office_presence")
   locations: LocationBelongsToManyWithPivot
+  language: PoolLanguage @rename(attribute: "advertisement_language")
+  securityClearance: SecurityStatus @rename(attribute: "security_clearance")
 }
 
 input LocationBelongsToManyWithPivot {

@@ -1903,6 +1903,15 @@ type PoolCandidateAdminViewWithSkillCountPaginator {
   data: [PoolCandidateAdminViewWithSkillCount!]!
 }
 
+"A paginated list of Location items."
+type LocationPaginator {
+  "Pagination information about the list of items."
+  paginatorInfo: PaginatorInfo!
+
+  "A list of Location items."
+  data: [Location!]!
+}
+
 "A paginated list of TalentRequest items."
 type TalentRequestPaginator {
   "Pagination information about the list of items."

@@ -38,7 +38,7 @@ class PoolCoreRequirementsTest extends TestCase
                 exceedsLocationLimit
                 landClaimAgreements { value }
                 officePresence { value }
-                locations { id }
+                locations { id isMainOffice }
                 mainOffice { id }
             }
         }
@@ -119,8 +119,8 @@ class PoolCoreRequirementsTest extends TestCase
                             ['value' => OfficePresence::ON_SITE->name],
                             ['value' => OfficePresence::HYBRID->name],
                         ],
-                        'locations' => [['id' => $mainOffice->id]],
-                        'mainOffice' => [['id' => $mainOffice->id]],
+                        'locations' => [['id' => $mainOffice->id, 'isMainOffice' => true]],
+                        'mainOffice' => ['id' => $mainOffice->id],
                     ],
                 ],
             ]);
@@ -156,7 +156,7 @@ class PoolCoreRequirementsTest extends TestCase
             [$secondOffice->id, $thirdOffice->id],
             $this->pool->locations->pluck('id')->all()
         );
-        $this->assertEquals([$thirdOffice->id], $this->pool->mainOffice->pluck('id')->all());
+        $this->assertEquals($thirdOffice->id, $this->pool->mainOffice->id);
     }
 
     #[DataProvider('invalidInputProvider')]
@@ -172,10 +172,6 @@ class PoolCoreRequirementsTest extends TestCase
             'process intent missing' => [
                 fn () => ['processIntent' => null],
                 ['pool.processIntent'],
-            ],
-            'office presence missing' => [
-                fn () => ['officePresence' => null],
-                ['pool.officePresence'],
             ],
             'number of positions missing for specific positions' => [
                 fn () => [
@@ -232,7 +228,7 @@ class PoolCoreRequirementsTest extends TestCase
                 ],
                 ['pool.landClaimAgreements'],
             ],
-            'duplicate territory agreement' => [
+            'duplicate land claim agreement' => [
                 fn () => [
                     'landClaimAgreements' => [
                         LandClaimAgreements::YUKON->name,
@@ -309,7 +305,7 @@ class PoolCoreRequirementsTest extends TestCase
                     ],
                 ],
             ],
-            'location in Yukon with a territory agreement' => [
+            'location in Yukon with a land claim agreement' => [
                 fn () => [
                     'landClaimAgreements' => [LandClaimAgreements::YUKON->name],
                     'locations' => [

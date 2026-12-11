@@ -58,4 +58,17 @@ class BladeHelpers
             'localized' => LanguageHelpers::localizeEnum($value, $enum, app()->getLocale()),
         ]);
     }
+
+    /**
+     * Render the localized labels of a list of enum values in the current locale
+     *
+     * @param  ?array<string>  $values  The values of the enum
+     * @param  class-string  $enum  The enum class
+     */
+    public static function renderEnums(?array $values, string $enum): string
+    {
+        return collect($values ?? [])
+            ->map(fn (string $value) => LanguageHelpers::localizeEnum($value, $enum, app()->getLocale()))
+            ->join(', ');
+    }
 }
