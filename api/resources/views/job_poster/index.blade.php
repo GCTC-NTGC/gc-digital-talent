@@ -40,9 +40,13 @@
 
         <li>
             @if ($isInternal)
-                @lang('job_poster.who_can_apply_section.internal_veterans')
+                @lang('job_poster.who_can_apply_section.internal_veterans', [
+                    'url' => __('job_poster.who_can_apply_section.veterans_url'),
+                ])
             @else
-                @lang('job_poster.who_can_apply_section.external_veterans')
+                @lang('job_poster.who_can_apply_section.external_veterans', [
+                    'url' => __('job_poster.who_can_apply_section.veterans_url'),
+                ])
             @endif
         </li>
 
