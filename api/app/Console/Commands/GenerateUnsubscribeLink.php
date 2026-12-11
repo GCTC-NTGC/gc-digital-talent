@@ -3,7 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\User;
-use App\Support\UnsubscribeSignature;
+use App\Support\Signature;
 use Illuminate\Console\Command;
 
 class GenerateUnsubscribeLink extends Command
@@ -29,7 +29,7 @@ class GenerateUnsubscribeLink extends Command
      */
     public function handle(): int
     {
-        $email = UnsubscribeSignature::normalize((string) $this->argument('email'));
+        $email = Signature::normalizeEmail((string) $this->argument('email'));
 
         // Only needed for the link's language, and to refuse addresses that no one has.
         $user = User::whereRaw('lower(email) = ?', [$email])
@@ -44,7 +44,7 @@ class GenerateUnsubscribeLink extends Command
 
         $query = http_build_query([
             'email' => $email,
-            'signature' => UnsubscribeSignature::sign($email),
+            'signature' => Signature::signUnsubscribeEmail($email),
         ]);
 
         $this->line(config('app.url').'/'.$user->preferredLocale().'/notifications/unsubscribe?'.$query);

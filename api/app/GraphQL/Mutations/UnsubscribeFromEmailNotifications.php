@@ -4,7 +4,7 @@ namespace App\GraphQL\Mutations;
 
 use App\Enums\ErrorCode;
 use App\Models\User;
-use App\Support\UnsubscribeSignature;
+use App\Support\Signature;
 use Illuminate\Validation\ValidationException;
 
 final class UnsubscribeFromEmailNotifications
@@ -21,11 +21,11 @@ final class UnsubscribeFromEmailNotifications
     {
         // Verify before the lookup so a bad signature and an unknown address look the same,
         // and a link reveals nothing about which addresses exist.
-        if (! UnsubscribeSignature::verify($args['email'], $args['signature'])) {
+        if (! Signature::verifyUnsubscribeEmail($args['email'], $args['signature'])) {
             throw self::invalidLink();
         }
 
-        $email = UnsubscribeSignature::normalize($args['email']);
+        $email = Signature::normalizeEmail($args['email']);
         $families = $args['families'];
 
         $user = User::whereRaw('lower(email) = ?', [$email])
