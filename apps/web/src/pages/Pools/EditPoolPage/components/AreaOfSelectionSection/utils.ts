@@ -37,7 +37,8 @@ export const dataToFormValues = (
   areaOfSelectionScope: pool.areaOfSelectionScope?.value ?? undefined,
   areaOfSelectionExclusionReason:
     pool.areaOfSelectionExclusionReason?.value ?? undefined,
-  areaOfSelectionCriteria: [],
+  areaOfSelectionCriteria:
+    pool.areaOfSelectionCriteria?.map((c) => c.value) ?? [],
   includesSlidingArea: [],
   customAreaOfSelectionEn: pool.customAreaOfSelection?.en ?? "",
   customAreaOfSelectionFr: pool.customAreaOfSelection?.fr ?? "",
@@ -60,6 +61,7 @@ export type AreaOfSelectionSubmitData = Pick<
   | "selectionScope"
   | "areaOfSelectionScope"
   | "areaOfSelectionExclusionReason"
+  | "areaOfSelectionCriteria"
   | "customAreaOfSelection"
   | "positionDuration"
   | "indeterminateType"
@@ -96,6 +98,11 @@ export const formValuesToSubmitData = (
       formValues.areaOfSelectionScope === AreaOfSelectionScope.Exception
         ? (formValues.areaOfSelectionExclusionReason ?? undefined)
         : null,
+    areaOfSelectionCriteria:
+      formValues.areaOfSelectionScope === AreaOfSelectionScope.Exception ||
+      formValues.areaOfSelectionScope === AreaOfSelectionScope.Custom
+        ? (formValues.areaOfSelectionCriteria ?? [])
+        : [],
     customAreaOfSelection:
       formValues.areaOfSelectionScope === AreaOfSelectionScope.Exception ||
       formValues.areaOfSelectionScope === AreaOfSelectionScope.Custom
