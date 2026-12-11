@@ -57,7 +57,7 @@ const ApplicationQuestionsIntroduction = ({
 
   return (
     <>
-      <Heading rank="h2" className="mt-0 mb-6 font-normal" size="h3">
+      <Heading rank="h2" className="mt-0 mb-6">
         {pageInfo.title}
       </Heading>
       <p className="mb-3">

@@ -221,7 +221,7 @@ const ApplicationReview = ({ application }: ApplicationPageProps) => {
   const classificationGroup = application.pool.classification?.group;
   return (
     <section>
-      <Heading rank="h2" className="mt-0 mb-6 font-normal" size="h3">
+      <Heading rank="h2" className="mt-0 mb-6">
         {pageInfo.title}
       </Heading>
       <div className="mb-12">

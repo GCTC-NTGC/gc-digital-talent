@@ -93,7 +93,6 @@ export const Component = () => {
           <TableOfContents.Content>
             <TableOfContents.Section id={sections[0].id}>
               <TableOfContents.Heading
-                size="h3"
                 icon={MegaphoneOutlineIcon}
                 color="primary"
                 className="mt-0"

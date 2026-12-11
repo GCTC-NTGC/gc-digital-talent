@@ -231,7 +231,7 @@ const TrainingOpportunityPage = ({ query }: TrainingOpportunityProps) => {
         </Card>
         {trainingOpportunity?.description?.localized ? (
           <>
-            <Heading rank="h2" size="h3" className="mt-18 mb-6">
+            <Heading rank="h2" className="mt-18 mb-6">
               {intl.formatMessage({
                 defaultMessage: "Course description",
                 id: "IFTwDy",

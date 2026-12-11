@@ -94,7 +94,7 @@ const ApplicationCareerTimelineEdit = ({
 
   return (
     <>
-      <Heading rank="h2" size="h3" className="mt-0 font-normal">
+      <Heading rank="h2" className="mt-0">
         {pageInfo.title}
       </Heading>
       <p className="mt-6">

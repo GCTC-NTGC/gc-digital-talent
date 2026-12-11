@@ -31,7 +31,6 @@ const AccountAndContactInformation = ({
   return (
     <Card space="lg">
       <TableOfContents.Heading
-        size="h3"
         icon={UserCircleIcon}
         color="primary"
         className="mt-0 mb-6"
