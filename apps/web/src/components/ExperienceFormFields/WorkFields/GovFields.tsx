@@ -80,18 +80,22 @@ const GovFieldOptions_Query = graphql(/* GraphQL */ `
         }
       }
     }
-    govContractorRoleSeniorities: localizedEnumStrings(
+    govContractorRoleSeniorities: localizedEnumOptions(
       enumName: "GovContractorRoleSeniority"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedGovContractorRoleSeniority {
+        value
+        label {
+          localized
+        }
       }
     }
-    govContractorTypes: localizedEnumStrings(enumName: "GovContractorType") {
-      value
-      label {
-        localized
+    govContractorTypes: localizedEnumOptions(enumName: "GovContractorType") {
+      ... on LocalizedGovContractorType {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -398,7 +402,10 @@ const GovFields = ({ labels }: SubExperienceFormProps) => {
                 name="govContractorRoleSeniority"
                 legend={labels.govContractorRoleSeniority}
                 items={localizedEnumToOptions(
-                  data?.govContractorRoleSeniorities,
+                  narrowEnumType(
+                    unpackMaybes(data?.govContractorRoleSeniorities),
+                    "GovContractorRoleSeniority",
+                  ),
                   intl,
                 )}
                 rules={{
@@ -409,7 +416,13 @@ const GovFields = ({ labels }: SubExperienceFormProps) => {
                 idPrefix="govContractorType"
                 name="govContractorType"
                 legend={labels.govContractorType}
-                items={localizedEnumToOptions(data?.govContractorTypes, intl)}
+                items={localizedEnumToOptions(
+                  narrowEnumType(
+                    unpackMaybes(data?.govContractorTypes),
+                    "GovContractorType",
+                  ),
+                  intl,
+                )}
                 rules={{
                   required: intl.formatMessage(errorMessages.required),
                 }}

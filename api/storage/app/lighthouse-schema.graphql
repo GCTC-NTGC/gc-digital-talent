@@ -575,7 +575,6 @@ type Query {
   talentNominationGroup(id: UUID!): TalentNominationGroup
   talentNominationGroupsByNominee(nomineeUserId: UUID!): [TalentNominationGroup!]!
   trainingOpportunity(id: UUID!): TrainingOpportunity
-  localizedEnumStrings(enumName: String!): [LocalizedEnumString!] @deprecated(reason: "Replaced by localizedEnumOptions")
   localizedEnumOptions(enumName: String!): [LocalizedEnumOption!]
   canMigrateMyAccount: Boolean!
   usersPaginated(
@@ -2078,11 +2077,6 @@ scalar UUID
 
 "A signed integer, not limited to the 32-bit range of the built-in `Int` scalar, but capped to JavaScript's safe integer range (±2^53 - 1)."
 scalar BigInt
-
-type LocalizedEnumString {
-  value: String!
-  label: LocalizedString!
-}
 
 type Definition {
   term: String!

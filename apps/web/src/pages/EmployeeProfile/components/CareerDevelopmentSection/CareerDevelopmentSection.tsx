@@ -39,8 +39,8 @@ import {
   getLearningOpportunitiesInterest,
   getMentorshipInterest,
   getMentorshipStatus,
-  localizedEnumArrayToInput,
   MentorshipStatus,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import {
@@ -165,17 +165,17 @@ const CareerDevelopmentSection = ({
     defaultValues: {
       lateralMoveInterest: boolToYesNo(employeeProfile.lateralMoveInterest),
       lateralMoveTimeFrame: employeeProfile.lateralMoveTimeFrame?.value,
-      lateralMoveOrganizationType: localizedEnumArrayToInput(
+      lateralMoveOrganizationType: unpackMaybes(
         employeeProfile.lateralMoveOrganizationType,
-      ),
+      ).map((option) => option.value),
       promotionMoveInterest: boolToYesNo(employeeProfile.promotionMoveInterest),
       promotionMoveTimeFrame: employeeProfile.promotionMoveTimeFrame?.value,
-      promotionMoveOrganizationType: localizedEnumArrayToInput(
+      promotionMoveOrganizationType: unpackMaybes(
         employeeProfile.promotionMoveOrganizationType,
-      ),
-      learningOpportunitiesInterest: localizedEnumArrayToInput(
+      ).map((option) => option.value),
+      learningOpportunitiesInterest: unpackMaybes(
         employeeProfile.learningOpportunitiesInterest,
-      ),
+      ).map((option) => option.value),
       eligibleRetirementYearKnown: boolToYesNo(
         employeeProfile.eligibleRetirementYearKnown,
       ),
@@ -183,16 +183,16 @@ const CareerDevelopmentSection = ({
       mentorshipStatus: mentorshipStatusToFormValues(
         employeeProfile.mentorshipStatus,
       ),
-      mentorshipInterest: localizedEnumArrayToInput(
-        employeeProfile.mentorshipInterest,
+      mentorshipInterest: unpackMaybes(employeeProfile.mentorshipInterest).map(
+        (option) => option.value,
       ),
       execInterest: boolToYesNo(employeeProfile.execInterest),
       execCoachingStatus: execCoachingStatusToFormValues(
         employeeProfile.execCoachingStatus,
       ),
-      execCoachingInterest: localizedEnumArrayToInput(
+      execCoachingInterest: unpackMaybes(
         employeeProfile.execCoachingInterest,
-      ),
+      ).map((option) => option.value),
     },
   });
   const { watch, resetField, handleSubmit } = methods;
@@ -402,7 +402,10 @@ const CareerDevelopmentSection = ({
                             careerDevelopmentMessages.lateralMoveTimeFrame
                           }
                           items={localizedEnumToOptions(
-                            careerDevelopmentOptions?.timeFrame,
+                            narrowEnumType(
+                              unpackMaybes(careerDevelopmentOptions?.timeFrame),
+                              "TimeFrame",
+                            ),
                             intl,
                           )}
                           rules={{
@@ -418,7 +421,12 @@ const CareerDevelopmentSection = ({
                             careerDevelopmentMessages.lateralMoveOrganizationType
                           }
                           items={localizedEnumToOptions(
-                            careerDevelopmentOptions?.organizationTypeInterest,
+                            narrowEnumType(
+                              unpackMaybes(
+                                careerDevelopmentOptions?.organizationTypeInterest,
+                              ),
+                              "OrganizationTypeInterest",
+                            ),
                             intl,
                           )}
                           rules={{
@@ -470,7 +478,10 @@ const CareerDevelopmentSection = ({
                             careerDevelopmentMessages.promotionMoveTimeFrame
                           }
                           items={localizedEnumToOptions(
-                            careerDevelopmentOptions?.timeFrame,
+                            narrowEnumType(
+                              unpackMaybes(careerDevelopmentOptions?.timeFrame),
+                              "TimeFrame",
+                            ),
                             intl,
                           )}
                           rules={{
@@ -486,7 +497,12 @@ const CareerDevelopmentSection = ({
                             careerDevelopmentMessages.promotionMoveOrganizationType
                           }
                           items={localizedEnumToOptions(
-                            careerDevelopmentOptions?.organizationTypeInterest,
+                            narrowEnumType(
+                              unpackMaybes(
+                                careerDevelopmentOptions?.organizationTypeInterest,
+                              ),
+                              "OrganizationTypeInterest",
+                            ),
                             intl,
                           )}
                           rules={{
@@ -506,7 +522,12 @@ const CareerDevelopmentSection = ({
                         careerDevelopmentMessages.learningOpportunitiesInterest
                       }
                       items={unpackMaybes(
-                        careerDevelopmentOptions?.learningOpportunitiesInterest,
+                        narrowEnumType(
+                          unpackMaybes(
+                            careerDevelopmentOptions?.learningOpportunitiesInterest,
+                          ),
+                          "LearningOpportunitiesInterest",
+                        ),
                       ).map(({ value }) => ({
                         value,
                         label: intl.formatMessage(
@@ -582,7 +603,10 @@ const CareerDevelopmentSection = ({
                       legend={careerDevelopmentMessages.mentorshipStatus}
                       items={[
                         { value: MentorshipStatus.NOT_PARTICIPATING },
-                        ...unpackMaybes(careerDevelopmentOptions?.mentorship),
+                        ...narrowEnumType(
+                          unpackMaybes(careerDevelopmentOptions?.mentorship),
+                          "Mentorship",
+                        ),
                         { value: MentorshipStatus.MENTEE_AND_MENTOR },
                       ].map(({ value }) => ({
                         value,
@@ -597,7 +621,10 @@ const CareerDevelopmentSection = ({
                       name="mentorshipInterest"
                       legend={careerDevelopmentMessages.mentorshipInterest}
                       items={unpackMaybes(
-                        careerDevelopmentOptions?.mentorship,
+                        narrowEnumType(
+                          unpackMaybes(careerDevelopmentOptions?.mentorship),
+                          "Mentorship",
+                        ),
                       ).map(({ value }) => ({
                         value,
                         label: intl.formatMessage(getMentorshipInterest(value)),
@@ -640,7 +667,10 @@ const CareerDevelopmentSection = ({
                       legend={careerDevelopmentMessages.execCoachingStatus}
                       items={[
                         { value: ExecCoachingStatus.NOT_PARTICIPATING },
-                        ...unpackMaybes(careerDevelopmentOptions?.execCoaching),
+                        ...narrowEnumType(
+                          unpackMaybes(careerDevelopmentOptions?.execCoaching),
+                          "ExecCoaching",
+                        ),
                         { value: ExecCoachingStatus.LEARNING_AND_COACHING },
                       ].map(({ value }) => ({
                         value,
@@ -655,7 +685,10 @@ const CareerDevelopmentSection = ({
                       name="execCoachingInterest"
                       legend={careerDevelopmentMessages.execCoachingInterest}
                       items={unpackMaybes(
-                        careerDevelopmentOptions?.execCoaching,
+                        narrowEnumType(
+                          unpackMaybes(careerDevelopmentOptions?.execCoaching),
+                          "ExecCoaching",
+                        ),
                       ).map(({ value }) => ({
                         value,
                         label: intl.formatMessage(

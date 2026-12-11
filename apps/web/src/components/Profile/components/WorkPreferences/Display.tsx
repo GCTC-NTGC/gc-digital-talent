@@ -12,6 +12,7 @@ import {
   commonMessages,
   getOperationalRequirement,
   getWorkRegionsDetailed,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { Ul } from "@gc-digital-talent/ui";
 
@@ -87,9 +88,12 @@ const Display = ({ query, labels, optionsQuery }: DisplayProps) => {
       : profileMessages.permanentDuration,
   );
 
-  const locationOptions = unpackMaybes(
-    getFragment(FlexibleWorkLocationOptions_Fragment, optionsQuery)
-      ?.flexibleWorkLocation,
+  const locationOptions = narrowEnumType(
+    unpackMaybes(
+      getFragment(FlexibleWorkLocationOptions_Fragment, optionsQuery)
+        ?.flexibleWorkLocation,
+    ),
+    "FlexibleWorkLocation",
   );
 
   return (

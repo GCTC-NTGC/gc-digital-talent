@@ -18,8 +18,9 @@ import { unpackMaybes } from "@gc-digital-talent/helpers";
 import type { Locales } from "@gc-digital-talent/i18n";
 import {
   errorMessages,
-  sortAwardedTo,
-  sortAwardedScope,
+  ENUM_SORT_ORDER,
+  narrowEnumType,
+  sortLocalizedEnumOptions,
   getLocale,
 } from "@gc-digital-talent/i18n";
 import { Loading } from "@gc-digital-talent/ui";
@@ -38,16 +39,20 @@ import {
 
 const AwardOptions_Query = graphql(/* GraphQL */ `
   query AwardOptions {
-    awardedTo: localizedEnumStrings(enumName: "AwardedTo") {
-      value
-      label {
-        localized
+    awardedTo: localizedEnumOptions(enumName: "AwardedTo") {
+      ... on LocalizedAwardedTo {
+        value
+        label {
+          localized
+        }
       }
     }
-    awardedScopes: localizedEnumStrings(enumName: "AwardedScope") {
-      value
-      label {
-        localized
+    awardedScopes: localizedEnumOptions(enumName: "AwardedScope") {
+      ... on LocalizedAwardedScope {
+        value
+        label {
+          localized
+        }
       }
     }
     me {
@@ -244,7 +249,10 @@ const AwardFields = ({
               name="awardedTo"
               legend={labels.awardedTo}
               items={localizedEnumToOptions(
-                sortAwardedTo(data?.awardedTo),
+                sortLocalizedEnumOptions(
+                  ENUM_SORT_ORDER.AWARDED_TO,
+                  narrowEnumType(unpackMaybes(data?.awardedTo), "AwardedTo"),
+                ),
                 intl,
               )}
               rules={{
@@ -266,7 +274,13 @@ const AwardFields = ({
               name="awardedScope"
               legend={labels.awardedScope}
               items={localizedEnumToOptions(
-                sortAwardedScope(data?.awardedScopes),
+                sortLocalizedEnumOptions(
+                  ENUM_SORT_ORDER.AWARDED_SCOPE,
+                  narrowEnumType(
+                    unpackMaybes(data?.awardedScopes),
+                    "AwardedScope",
+                  ),
+                ),
                 intl,
               ).map(({ value, label }) => {
                 return {

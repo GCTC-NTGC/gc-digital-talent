@@ -14,6 +14,7 @@ import {
   errorMessages,
   formMessages,
   uiMessages,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Button, Dialog } from "@gc-digital-talent/ui";
@@ -25,12 +26,14 @@ import StatusDialogLayout from "./StatusDialogLayout";
 
 const InboxNotReferReasons_Query = graphql(/* GraphQL */ `
   query InboxNotReferReasons {
-    reasons: localizedEnumStrings(
+    reasons: localizedEnumOptions(
       enumName: "TalentRequestTrackedUserNotReferredReason"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedTalentRequestTrackedUserNotReferredReason {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -71,7 +74,10 @@ const NotReferTrackedUsersDialog = ({
     id: "pIbTze",
     description: "Label for the not referred reason select field",
   });
-  const reasonOptions = unpackMaybes(data?.reasons).map((reason) => ({
+  const reasonOptions = narrowEnumType(
+    unpackMaybes(data?.reasons),
+    "TalentRequestTrackedUserNotReferredReason",
+  ).map((reason) => ({
     value: reason.value,
     label: reason.label?.localized ?? reason.value,
   }));

@@ -8,48 +8,48 @@ import type { FormValues } from "./CareerDevelopmentSection";
 export const EmployeeProfileCareerDevelopmentOptions_Fragment = graphql(
   /* GraphQL */ `
     fragment EmployeeProfileCareerDevelopmentOptions on Query {
-      organizationTypeInterest: localizedEnumStrings(
+      organizationTypeInterest: localizedEnumOptions(
         enumName: "OrganizationTypeInterest"
       ) {
-        value
-        label {
-          en
-          fr
-          localized
+        ... on LocalizedOrganizationTypeInterest {
+          value
+          label {
+            localized
+          }
         }
       }
-      timeFrame: localizedEnumStrings(enumName: "TimeFrame") {
-        value
-        label {
-          en
-          fr
-          localized
+      timeFrame: localizedEnumOptions(enumName: "TimeFrame") {
+        ... on LocalizedTimeFrame {
+          value
+          label {
+            localized
+          }
         }
       }
-      mentorship: localizedEnumStrings(enumName: "Mentorship") {
-        value
-        label {
-          en
-          fr
-          localized
+      mentorship: localizedEnumOptions(enumName: "Mentorship") {
+        ... on LocalizedMentorship {
+          value
+          label {
+            localized
+          }
         }
       }
-      execCoaching: localizedEnumStrings(enumName: "ExecCoaching") {
-        value
-        label {
-          en
-          fr
-          localized
+      execCoaching: localizedEnumOptions(enumName: "ExecCoaching") {
+        ... on LocalizedExecCoaching {
+          value
+          label {
+            localized
+          }
         }
       }
-      learningOpportunitiesInterest: localizedEnumStrings(
+      learningOpportunitiesInterest: localizedEnumOptions(
         enumName: "LearningOpportunitiesInterest"
       ) {
-        value
-        label {
-          en
-          fr
-          localized
+        ... on LocalizedLearningOpportunitiesInterest {
+          value
+          label {
+            localized
+          }
         }
       }
     }

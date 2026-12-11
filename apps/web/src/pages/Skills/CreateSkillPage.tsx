@@ -25,7 +25,11 @@ import {
   sortAlphaBy,
   unpackMaybes,
 } from "@gc-digital-talent/helpers";
-import { errorMessages, commonMessages } from "@gc-digital-talent/i18n";
+import {
+  errorMessages,
+  commonMessages,
+  narrowEnumType,
+} from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import {
   Card,
@@ -243,7 +247,13 @@ export const CreateSkillForm = ({
                 rules={{
                   required: intl.formatMessage(errorMessages.required),
                 }}
-                options={localizedEnumToOptions(data?.categories, intl)}
+                options={localizedEnumToOptions(
+                  narrowEnumType(
+                    unpackMaybes(data?.categories),
+                    "SkillCategory",
+                  ),
+                  intl,
+                )}
               />
             </div>
             <div className="xs:col-span-2">

@@ -22,7 +22,7 @@ class MaxFieldAliases extends ValidationRule
     public const MAX_ALIASES = 3;
 
     // Enum label lookups: no database work, and one page requests 13 at once.
-    public const MAX_ALIASES_BY_FIELD = ['localizedEnumOptions' => 50, 'localizedEnumStrings' => 50];
+    public const MAX_ALIASES_BY_FIELD = ['localizedEnumOptions' => 50];
 
     public function getVisitor(QueryValidationContext $context): array
     {
