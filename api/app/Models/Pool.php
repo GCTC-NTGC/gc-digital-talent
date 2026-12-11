@@ -64,7 +64,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property array $selection_limitations
  * @property bool $is_remote
  * @property ?string $area_of_selection_scope
- * @property ?string $area_of_selection_criteria
+ * @property ?array $area_of_selection_criteria
  * @property ?string $area_of_selection_exclusion_reason
  * @property ?array $indeterminate_staffing_type
  * @property ?array $specific_staffing_type
@@ -117,6 +117,7 @@ class Pool extends Model
         'selection_limitations' => 'array',
         'is_hidden' => 'boolean',
         'custom_area_of_selection' => LocalizedString::class,
+        'area_of_selection_criteria' => 'array',
         'office_presence' => 'array',
         'land_claim_agreements' => 'array',
         'position_duration' => 'array',
