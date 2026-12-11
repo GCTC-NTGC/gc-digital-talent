@@ -31,7 +31,7 @@ export async function getUrl(): Promise<string> {
     return body.url;
   } else {
     const errorCode = `${response.status} - ${response.statusText}`;
-    let error = new UnknownError(errorCode);
+    const error = new UnknownError(errorCode);
     return Promise.reject(error);
   }
 }
