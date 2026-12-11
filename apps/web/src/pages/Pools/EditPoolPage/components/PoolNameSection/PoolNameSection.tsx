@@ -485,7 +485,7 @@ const PoolNameSection = ({
                   )}
                   options={localizedEnumToOptions(
                     sortLocalizedEnumOptions(
-                      ENUM_SORT_ORDER.OPPORTUNITY_LENGTH,
+                      ENUM_SORT_ORDER.POOL_OPPORTUNITY_LENGTH,
                       narrowEnumType(
                         unpackMaybes(data?.opportunityLengths),
                         "PoolOpportunityLength",

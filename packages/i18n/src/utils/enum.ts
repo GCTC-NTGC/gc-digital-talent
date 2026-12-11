@@ -102,7 +102,7 @@ export const ENUM_SORT_ORDER = {
     LanguageAbility.French,
     LanguageAbility.Bilingual,
   ],
-  OPPORTUNITY_LENGTH: [
+  POOL_OPPORTUNITY_LENGTH: [
     PoolOpportunityLength.TermSixMonths,
     PoolOpportunityLength.TermOneYear,
     PoolOpportunityLength.TermTwoYears,
