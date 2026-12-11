@@ -2,11 +2,12 @@ import { defineMessage, defineMessages } from "react-intl";
 
 import type {
   EditPoolAreaOfSelectionFragment,
-  AreaOfSelectionScope,
+  AreaOfSelectionExclusionReason,
   SpecificStaffingType,
   UpdateProcessAreaOfSelectionInput,
 } from "@gc-digital-talent/graphql";
 import {
+  AreaOfSelectionScope,
   IndeterminateType,
   PositionDuration,
   SelectionScope,
@@ -15,6 +16,7 @@ import {
 export interface FormValues {
   selectionScope?: SelectionScope | null;
   areaOfSelectionScope?: AreaOfSelectionScope | null;
+  areaOfSelectionExclusionReason?: AreaOfSelectionExclusionReason | null;
   positionDuration?: PositionDuration[] | null;
   specificStaffingType?: SpecificStaffingType[] | null;
   indeterminateType?: IndeterminateType[] | null;
@@ -28,6 +30,8 @@ export const dataToFormValues = (
 ): FormValues => ({
   selectionScope: pool.selectionScope?.value ?? undefined,
   areaOfSelectionScope: pool.areaOfSelectionScope?.value ?? undefined,
+  areaOfSelectionExclusionReason:
+    pool.areaOfSelectionExclusionReason?.value ?? undefined,
   positionDuration: pool.positionDuration?.map((d) => d.value) ?? [],
   specificStaffingType: pool.specificStaffingType?.map((s) => s.value) ?? [],
   indeterminateType: pool.indeterminateType?.map((i) => i.value) ?? [],
@@ -46,6 +50,7 @@ export type AreaOfSelectionSubmitData = Pick<
   UpdateProcessAreaOfSelectionInput,
   | "selectionScope"
   | "areaOfSelectionScope"
+  | "areaOfSelectionExclusionReason"
   | "positionDuration"
   | "indeterminateType"
   | "specificStaffingType"
@@ -77,6 +82,10 @@ export const formValuesToSubmitData = (
   return {
     selectionScope: formValues.selectionScope ?? undefined,
     areaOfSelectionScope: formValues.areaOfSelectionScope ?? undefined,
+    areaOfSelectionExclusionReason:
+      formValues.areaOfSelectionScope === AreaOfSelectionScope.Exception
+        ? (formValues.areaOfSelectionExclusionReason ?? undefined)
+        : null,
     positionDuration: formValues.positionDuration ?? [],
     indeterminateType: getIndeterminateType(formValues),
     specificStaffingType: isTemporary
@@ -103,6 +112,12 @@ export const applicantScopeLegend = defineMessage({
   defaultMessage: "Applicant scope",
   id: "3cRPuk",
   description: "Legend for the applicant scope field",
+});
+
+export const exclusionReasonLabel = defineMessage({
+  defaultMessage: "Exclusion or exception reason",
+  id: "yS3v4h",
+  description: "Label for the exclusion or exception reason field",
 });
 
 export const positionDurationLegend = defineMessage({

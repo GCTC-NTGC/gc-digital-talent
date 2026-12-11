@@ -49,6 +49,7 @@ import {
   dataToFormValues,
   departmentalAreaOfSelectionNotice,
   employmentLengthLegend,
+  exclusionReasonLabel,
   employmentLengthMessages,
   formValuesToSubmitData,
   indeterminateAppointmentNote,
@@ -79,6 +80,22 @@ const EditPoolAreaOfSelection_Fragment = graphql(/* GraphQL */ `
       }
     }
     areaOfSelectionScope {
+      value
+      label {
+        en
+        fr
+        localized
+      }
+    }
+    areaOfSelectionExclusionReason {
+      value
+      label {
+        en
+        fr
+        localized
+      }
+    }
+    areaOfSelectionCriteria {
       value
       label {
         en
@@ -129,6 +146,14 @@ const AreaOfSelectionOptions_Query = graphql(/* GraphQL */ `
     }
     areaOfSelectionScopes: localizedEnumStrings(
       enumName: "AreaOfSelectionScope"
+    ) {
+      value
+      label {
+        localized
+      }
+    }
+    areaOfSelectionExclusionReasons: localizedEnumStrings(
+      enumName: "AreaOfSelectionExclusionReason"
     ) {
       value
       label {
@@ -248,6 +273,10 @@ const AreaOfSelectionSection = ({
     isInternal &&
     selectedAreaOfSelectionScope === AreaOfSelectionScope.Department;
 
+  const showExclusionReason =
+    isExternal &&
+    selectedAreaOfSelectionScope === AreaOfSelectionScope.Exception;
+
   const showIndeterminateNote = isPermanent && isExternal;
 
   const showIndeterminateStaffing = isPermanent && isInternal;
@@ -285,6 +314,11 @@ const AreaOfSelectionSection = ({
             scope.value as AreaOfSelectionScope,
           ),
         ),
+    intl,
+  );
+
+  const exclusionReasonItems = localizedEnumToOptions(
+    data?.areaOfSelectionExclusionReasons,
     intl,
   );
 
@@ -396,6 +430,21 @@ const AreaOfSelectionSection = ({
                   }}
                   items={applicantScopeItems}
                 />
+                {showExclusionReason && (
+                  <Select
+                    id="areaOfSelectionExclusionReason"
+                    name="areaOfSelectionExclusionReason"
+                    label={intl.formatMessage(exclusionReasonLabel)}
+                    nullSelection={intl.formatMessage(
+                      uiMessages.nullSelectionOption,
+                    )}
+                    options={exclusionReasonItems}
+                    disabled={formDisabled}
+                    rules={{
+                      required: intl.formatMessage(errorMessages.required),
+                    }}
+                  />
+                )}
                 {showNationalAreaNotice && (
                   <Notice.Root color="gray">
                     <Notice.Title icon={GlobeAmericasIcon} as="h4">
