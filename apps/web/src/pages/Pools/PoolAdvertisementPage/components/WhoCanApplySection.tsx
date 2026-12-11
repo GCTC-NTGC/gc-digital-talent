@@ -16,6 +16,7 @@ import { Card, Link, Ul } from "@gc-digital-talent/ui";
 const veteranMobilityLink = (locale: Locales, chunks: ReactNode) => (
   <Link
     external
+    newTab
     href={
       locale === "en"
         ? "https://www.canada.ca/en/public-service-commission/jobs/services/gc-jobs/canadian-armed-forces-members-veterans.html"
