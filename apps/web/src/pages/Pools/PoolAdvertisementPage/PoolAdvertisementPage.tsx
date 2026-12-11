@@ -3,6 +3,7 @@ import InformationCircleIcon from "@heroicons/react/20/solid/InformationCircleIc
 import AcademicCapIcon from "@heroicons/react/24/outline/AcademicCapIcon";
 import BoltIcon from "@heroicons/react/24/outline/BoltIcon";
 import ClipboardDocumentIcon from "@heroicons/react/24/outline/ClipboardDocumentIcon";
+import InformationCircleIconOutline from "@heroicons/react/24/outline/InformationCircleIcon";
 import MapIcon from "@heroicons/react/24/outline/MapIcon";
 import QuestionMarkCircleIcon from "@heroicons/react/24/outline/QuestionMarkCircleIcon";
 import RocketLaunchIcon from "@heroicons/react/24/outline/RocketLaunchIcon";
@@ -14,6 +15,7 @@ import { useQuery } from "urql";
 
 import { useAuthorization } from "@gc-digital-talent/auth";
 import { parseDateTimeUtc } from "@gc-digital-talent/date-helpers";
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import { RichTextRenderer, htmlToRichTextJSON } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
@@ -79,6 +81,7 @@ import SalaryRangeDialog from "./components/SalaryRangeDialog";
 import SecurityClearanceDialog from "./components/SecurityClearanceDialog";
 import SkillLevelDialog from "./components/SkillLevelDialog";
 import Text from "./components/Text";
+import WhoCanApplySection from "./components/WhoCanApplySection";
 import WhoCanApplyText from "./components/WhoCanApplyText";
 import WorkLocationDialog from "./components/WorkLocationDialog";
 
@@ -254,6 +257,7 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
 
     ...AreaOfSelectionNote
     ...WhoCanApplyText
+    ...WhoCanApplySection
   }
 `);
 
@@ -289,6 +293,7 @@ export const PoolPoster = ({
   const locale = getLocale(intl);
   const paths = useRoutes();
   const logger = getLogger();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const notAvailable = intl.formatMessage(commonMessages.notAvailable);
   const [moreInfoValue, setMoreInfoValue] = useState<string[]>([]);
   const [skillsValue, setSkillsValue] = useState<string[]>([]);
@@ -413,6 +418,14 @@ export const PoolPoster = ({
   });
 
   const sections: Record<string, SectionContent> = {
+    whoCanApply: {
+      id: "who-can-apply",
+      title: intl.formatMessage({
+        defaultMessage: "Who can apply",
+        id: "/lByjT",
+        description: "Label for pool advertisement area of selection",
+      }),
+    },
     employmentDetails: {
       id: "employment-details",
       title: intl.formatMessage({
@@ -476,6 +489,13 @@ export const PoolPoster = ({
         <TableOfContents.Wrapper>
           <TableOfContents.Navigation>
             <TableOfContents.List>
+              {jobPosterPolicyCompliance && (
+                <TableOfContents.ListItem>
+                  <TableOfContents.AnchorLink id={sections.whoCanApply.id}>
+                    {sections.whoCanApply.title}
+                  </TableOfContents.AnchorLink>
+                </TableOfContents.ListItem>
+              )}
               <TableOfContents.ListItem>
                 <TableOfContents.AnchorLink id={sections.employmentDetails.id}>
                   {sections.employmentDetails.title}
@@ -565,25 +585,60 @@ export const PoolPoster = ({
             </Text>
           </TableOfContents.Navigation>
           <TableOfContents.Content>
+            {jobPosterPolicyCompliance && (
+              <TableOfContents.Section id={sections.whoCanApply.id}>
+                <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
+                  <div className="grow">
+                    <TableOfContents.Heading
+                      size="h3"
+                      icon={InformationCircleIconOutline}
+                      color="primary"
+                      className="mt-0"
+                    >
+                      {sections.whoCanApply.title}
+                    </TableOfContents.Heading>
+                  </div>
+                  <div className="mt-4.5 shrink-0 xs:mt-0">
+                    <ApplicationLink
+                      {...applicationLinkProps}
+                      linkProps={{ mode: "inline", color: "primary" }}
+                    />
+                  </div>
+                </div>
+                <WhoCanApplySection query={pool} />
+              </TableOfContents.Section>
+            )}
+
             <TableOfContents.Section id={sections.employmentDetails.id}>
-              <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
-                <div className="grow">
-                  <TableOfContents.Heading
-                    size="h3"
-                    icon={MapIcon}
-                    color="primary"
-                    className="mt-0"
-                  >
-                    {sections.employmentDetails.title}
-                  </TableOfContents.Heading>
+              {jobPosterPolicyCompliance ? (
+                <TableOfContents.Heading
+                  size="h3"
+                  icon={MapIcon}
+                  color="primary"
+                >
+                  {sections.employmentDetails.title}
+                </TableOfContents.Heading>
+              ) : (
+                <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
+                  <div className="grow">
+                    <TableOfContents.Heading
+                      size="h3"
+                      icon={MapIcon}
+                      color="primary"
+                      className="mt-0"
+                    >
+                      {sections.employmentDetails.title}
+                    </TableOfContents.Heading>
+                  </div>
+                  <div className="mt-4.5 shrink-0 xs:mt-0">
+                    <ApplicationLink
+                      {...applicationLinkProps}
+                      linkProps={{ mode: "inline", color: "primary" }}
+                    />
+                  </div>
                 </div>
-                <div className="mt-4.5 shrink-0 xs:mt-0">
-                  <ApplicationLink
-                    {...applicationLinkProps}
-                    linkProps={{ mode: "inline", color: "primary" }}
-                  />
-                </div>
-              </div>
+              )}
+
               {showSpecialNote && (
                 <Notice.Root className="my-6">
                   <Notice.Title as="h3">
@@ -603,7 +658,10 @@ export const PoolPoster = ({
                   </Notice.Content>
                 </Notice.Root>
               )}
-              <AreaOfSelectionWell poolQuery={pool} />
+
+              {!jobPosterPolicyCompliance && (
+                <AreaOfSelectionWell poolQuery={pool} />
+              )}
 
               <Card>
                 <DataRow
