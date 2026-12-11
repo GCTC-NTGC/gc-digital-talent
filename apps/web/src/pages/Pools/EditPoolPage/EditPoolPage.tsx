@@ -54,6 +54,7 @@ import type { ContextType } from "../PoolLayout";
 import type { AboutUsSubmitData } from "./components/AboutUsSection/AboutUsSection";
 import AboutUsSection from "./components/AboutUsSection/AboutUsSection";
 import AreaOfSelectionSection from "./components/AreaOfSelectionSection/AreaOfSelectionSection";
+import type { AreaOfSelectionSubmitData } from "./components/AreaOfSelectionSection/utils";
 import AssetSkillsSection from "./components/AssetSkillsSection";
 import ClosingDateSection, {
   type ClosingDateSubmitData,
@@ -254,6 +255,9 @@ export interface EditPoolFormProps {
   classifications: FragmentType<typeof PoolClassification_Fragment>[];
   skills: FragmentType<typeof SkillTableSkill_Fragment>[];
   onSave: (submitData: PoolSubmitData) => Promise<void>;
+  onSaveAreaOfSelection: (
+    submitData: AreaOfSelectionSubmitData,
+  ) => Promise<void>;
   onUpdatePublished: (submitData: UpdatePublishedPoolInput) => Promise<void>;
   poolSkillMutations: PoolSkillMutationsType;
 }
@@ -263,6 +267,7 @@ export const EditPoolForm = ({
   classifications,
   skills,
   onSave,
+  onSaveAreaOfSelection,
   onUpdatePublished,
   poolSkillMutations,
 }: EditPoolFormProps): JSX.Element => {
@@ -577,6 +582,7 @@ export const EditPoolForm = ({
                     <AreaOfSelectionSection
                       poolQuery={pool}
                       sectionMetadata={sectionMetadata.areaOfSelection}
+                      onSave={onSaveAreaOfSelection}
                     />
                   )}
                   <PoolNameSection
@@ -820,6 +826,9 @@ export const EditPoolPage = () => {
             classifications={unpackMaybes(data.classifications)}
             skills={data.skills.filter(notEmpty)}
             onSave={(saveData) => mutations.update(poolId, saveData)}
+            onSaveAreaOfSelection={(saveData) =>
+              mutations.updateAreaOfSelection(poolId, saveData)
+            }
             onUpdatePublished={(updateData) =>
               mutations.updatePublished(poolId, updateData)
             }

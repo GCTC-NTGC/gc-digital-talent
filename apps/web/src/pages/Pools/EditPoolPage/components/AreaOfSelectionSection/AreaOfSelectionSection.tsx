@@ -12,6 +12,7 @@ import {
   Field,
   RadioGroup,
   Select,
+  Submit,
   localizedEnumToOptions,
 } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
@@ -27,17 +28,19 @@ import {
 import {
   commonMessages,
   errorMessages,
+  formMessages,
   uiMessages,
 } from "@gc-digital-talent/i18n";
 import { Button, Notice, ToggleSection } from "@gc-digital-talent/ui";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
 import useToggleSectionInfo from "~/hooks/useToggleSectionInfo";
-import type { EditPoolSectionMetadata } from "~/types/pool";
 
+import type { SectionProps } from "../../types";
 import ActionWrapper from "../ActionWrapper";
+import { useEditPoolContext } from "../EditPoolContext";
 import Display from "./Display";
-import type { FormValues } from "./utils";
+import type { AreaOfSelectionSubmitData, FormValues } from "./utils";
 import {
   advertisementScopeLegend,
   applicantScopeLegend,
@@ -47,6 +50,7 @@ import {
   departmentalAreaOfSelectionNotice,
   employmentLengthLegend,
   employmentLengthMessages,
+  formValuesToSubmitData,
   indeterminateAppointmentNote,
   nationalAreaOfSelectionNotice,
   positionDurationLabels,
@@ -181,14 +185,15 @@ const INTERNAL_SPECIFIC_STAFFING_VALUES: SpecificStaffingType[] = [
 const EMPLOYMENT_LENGTH_MAX_YEARS = 5; // check what max years should be allowed for employment length
 const EMPLOYMENT_LENGTH_MAX_MONTHS = 12;
 
-interface AreaOfSelectionSectionProps {
-  poolQuery: FragmentType<typeof EditPoolAreaOfSelection_Fragment>;
-  sectionMetadata: EditPoolSectionMetadata;
-}
+type AreaOfSelectionSectionProps = SectionProps<
+  AreaOfSelectionSubmitData,
+  FragmentType<typeof EditPoolAreaOfSelection_Fragment>
+>;
 
 const AreaOfSelectionSection = ({
   poolQuery,
   sectionMetadata,
+  onSave,
 }: AreaOfSelectionSectionProps): JSX.Element => {
   const intl = useIntl();
   const notProvided = intl.formatMessage(commonMessages.notProvided);
@@ -196,6 +201,7 @@ const AreaOfSelectionSection = ({
   const [{ data }] = useQuery({ query: AreaOfSelectionOptions_Query });
   const isNull = !pool.selectionScope;
   const emptyRequired = !pool.selectionScope;
+  const { isSubmitting } = useEditPoolContext();
   const { isEditing, setIsEditing, icon } = useToggleSectionInfo({
     isNull,
     emptyRequired,
@@ -205,6 +211,17 @@ const AreaOfSelectionSection = ({
   const methods = useForm<FormValues>({
     defaultValues: dataToFormValues(pool),
   });
+
+  const handleSave = async (formValues: FormValues) => {
+    return onSave(formValuesToSubmitData(formValues))
+      .then(() => {
+        methods.reset(formValues, {
+          keepDirty: false,
+        });
+        setIsEditing(false);
+      })
+      .catch(() => methods.reset(formValues));
+  };
 
   const [
     selectedSelectionScope,
@@ -355,166 +372,190 @@ const AreaOfSelectionSection = ({
         </ToggleSection.InitialContent>
         <ToggleSection.OpenContent>
           <FormProvider {...methods}>
-            <div className="mb-6 grid gap-6">
-              <RadioGroup
-                id="selectionScope"
-                idPrefix="selectionScope"
-                name="selectionScope"
-                legend={intl.formatMessage(advertisementScopeLegend)}
-                disabled={formDisabled}
-                rules={{ required: intl.formatMessage(errorMessages.required) }}
-                items={scopeItems}
-              />
-              <RadioGroup
-                id="areaOfSelectionScope"
-                idPrefix="areaOfSelectionScope"
-                name="areaOfSelectionScope"
-                legend={intl.formatMessage(applicantScopeLegend)}
-                disabled={formDisabled}
-                rules={{ required: intl.formatMessage(errorMessages.required) }}
-                items={applicantScopeItems}
-              />
-              {showNationalAreaNotice && (
-                <Notice.Root color="gray">
-                  <Notice.Title icon={GlobeAmericasIcon} as="h4">
-                    {intl.formatMessage(nationalAreaOfSelectionNotice.title)}
-                  </Notice.Title>
-                  <Notice.Content>
-                    <p>
-                      {intl.formatMessage(nationalAreaOfSelectionNotice.body)}
-                    </p>
-                  </Notice.Content>
-                  <Notice.Footer>
-                    <p>{intl.formatMessage(areaOfSelectionLearnMore)}</p>
-                  </Notice.Footer>
-                </Notice.Root>
-              )}
-              {showDepartmentalAreaNotice && (
-                <Notice.Root color="gray">
-                  <Notice.Title icon={BuildingIcon} as="h4">
-                    {intl.formatMessage(
-                      departmentalAreaOfSelectionNotice.title,
-                    )}
-                  </Notice.Title>
-                  <Notice.Content>
-                    <p>
+            <form onSubmit={methods.handleSubmit(handleSave)}>
+              <div className="mb-6 grid gap-6">
+                <RadioGroup
+                  id="selectionScope"
+                  idPrefix="selectionScope"
+                  name="selectionScope"
+                  legend={intl.formatMessage(advertisementScopeLegend)}
+                  disabled={formDisabled}
+                  rules={{
+                    required: intl.formatMessage(errorMessages.required),
+                  }}
+                  items={scopeItems}
+                />
+                <RadioGroup
+                  id="areaOfSelectionScope"
+                  idPrefix="areaOfSelectionScope"
+                  name="areaOfSelectionScope"
+                  legend={intl.formatMessage(applicantScopeLegend)}
+                  disabled={formDisabled}
+                  rules={{
+                    required: intl.formatMessage(errorMessages.required),
+                  }}
+                  items={applicantScopeItems}
+                />
+                {showNationalAreaNotice && (
+                  <Notice.Root color="gray">
+                    <Notice.Title icon={GlobeAmericasIcon} as="h4">
+                      {intl.formatMessage(nationalAreaOfSelectionNotice.title)}
+                    </Notice.Title>
+                    <Notice.Content>
+                      <p>
+                        {intl.formatMessage(nationalAreaOfSelectionNotice.body)}
+                      </p>
+                    </Notice.Content>
+                    <Notice.Footer>
+                      <p>{intl.formatMessage(areaOfSelectionLearnMore)}</p>
+                    </Notice.Footer>
+                  </Notice.Root>
+                )}
+                {showDepartmentalAreaNotice && (
+                  <Notice.Root color="gray">
+                    <Notice.Title icon={BuildingIcon} as="h4">
                       {intl.formatMessage(
-                        departmentalAreaOfSelectionNotice.body,
-                        {
-                          department:
-                            pool.department?.name?.localized ?? notProvided,
-                          area:
-                            pool.customAreaOfSelection?.localized ??
-                            notProvided,
-                        },
+                        departmentalAreaOfSelectionNotice.title,
                       )}
-                    </p>
-                  </Notice.Content>
-                  <Notice.Footer>
-                    <p>{intl.formatMessage(areaOfSelectionLearnMore)}</p>
-                  </Notice.Footer>
-                </Notice.Root>
-              )}
-              <Checklist
-                id="positionDuration"
-                idPrefix="positionDuration"
-                name="positionDuration"
-                legend={intl.formatMessage(positionDurationLegend)}
-                disabled={formDisabled}
-                rules={{ required: intl.formatMessage(errorMessages.required) }}
-                items={positionDurationItems}
-              />
-              {showIndeterminateNote && (
-                <Notice.Root color="gray">
-                  <Notice.Content>
-                    {intl.formatMessage(indeterminateAppointmentNote)}
-                  </Notice.Content>
-                </Notice.Root>
-              )}
-              {showIndeterminateStaffing && (
+                    </Notice.Title>
+                    <Notice.Content>
+                      <p>
+                        {intl.formatMessage(
+                          departmentalAreaOfSelectionNotice.body,
+                          {
+                            department:
+                              pool.department?.name?.localized ?? notProvided,
+                            area:
+                              pool.customAreaOfSelection?.localized ??
+                              notProvided,
+                          },
+                        )}
+                      </p>
+                    </Notice.Content>
+                    <Notice.Footer>
+                      <p>{intl.formatMessage(areaOfSelectionLearnMore)}</p>
+                    </Notice.Footer>
+                  </Notice.Root>
+                )}
                 <Checklist
-                  id="indeterminateType"
-                  idPrefix="indeterminateType"
-                  name="indeterminateType"
-                  legend={intl.formatMessage(indeterminateStaffingLegend)}
+                  id="positionDuration"
+                  idPrefix="positionDuration"
+                  name="positionDuration"
+                  legend={intl.formatMessage(positionDurationLegend)}
                   disabled={formDisabled}
                   rules={{
                     required: intl.formatMessage(errorMessages.required),
                   }}
-                  items={indeterminateTypeItems}
+                  items={positionDurationItems}
                 />
-              )}
-              {showSpecifiedPeriodStaffing && (
-                <Checklist
-                  id="specificStaffingType"
-                  idPrefix="specificStaffingType"
-                  name="specificStaffingType"
-                  legend={intl.formatMessage(specifiedPeriodStaffingLegend)}
-                  disabled={formDisabled}
-                  rules={{
-                    required: intl.formatMessage(errorMessages.required),
-                  }}
-                  items={specificStaffingItems}
-                />
-              )}
-              {showSpecifiedPeriodStaffing && (
-                <Field.Fieldset id="employmentLength">
-                  <Field.Legend>
-                    {intl.formatMessage(employmentLengthLegend)}
-                  </Field.Legend>
-                  <div className="mt-4 grid gap-6 sm:grid-cols-2">
-                    <Select
-                      id="employmentLengthYears"
-                      name="employmentLengthYears"
-                      label={intl.formatMessage(
-                        employmentLengthMessages.yearsLabel,
-                      )}
-                      nullSelection={intl.formatMessage(
-                        uiMessages.nullSelectionOption,
-                      )}
-                      options={yearOptions}
-                      disabled={formDisabled}
-                      doNotSort
-                      className="w-full"
-                    />
-                    <Select
-                      id="employmentLengthMonths"
-                      name="employmentLengthMonths"
-                      label={intl.formatMessage(
-                        employmentLengthMessages.monthsLabel,
-                      )}
-                      nullSelection={intl.formatMessage(
-                        uiMessages.nullSelectionOption,
-                      )}
-                      options={monthOptions}
-                      disabled={formDisabled}
-                      doNotSort
-                      className="w-full"
-                    />
-                  </div>
-                </Field.Fieldset>
-              )}
-              {isInternal && (
-                <Checklist
-                  id="atLevelOpportunity"
-                  idPrefix="atLevelOpportunity"
-                  name="atLevelOpportunity"
-                  legend={intl.formatMessage(atLevelOpportunityMessages.legend)}
-                  disabled={formDisabled}
-                  rules={{
-                    required: intl.formatMessage(errorMessages.required),
-                  }}
-                  items={atLevelOpportunityItems}
-                />
-              )}
-            </div>
-            <ActionWrapper>
-              <ToggleSection.Close>
-                <Button mode="inline" type="button" color="warning">
-                  {intl.formatMessage(commonMessages.cancel)}
-                </Button>
-              </ToggleSection.Close>
-            </ActionWrapper>
+                {showIndeterminateNote && (
+                  <Notice.Root color="gray">
+                    <Notice.Content>
+                      {intl.formatMessage(indeterminateAppointmentNote)}
+                    </Notice.Content>
+                  </Notice.Root>
+                )}
+                {showIndeterminateStaffing && (
+                  <Checklist
+                    id="indeterminateType"
+                    idPrefix="indeterminateType"
+                    name="indeterminateType"
+                    legend={intl.formatMessage(indeterminateStaffingLegend)}
+                    disabled={formDisabled}
+                    rules={{
+                      required: intl.formatMessage(errorMessages.required),
+                    }}
+                    items={indeterminateTypeItems}
+                  />
+                )}
+                {showSpecifiedPeriodStaffing && (
+                  <Checklist
+                    id="specificStaffingType"
+                    idPrefix="specificStaffingType"
+                    name="specificStaffingType"
+                    legend={intl.formatMessage(specifiedPeriodStaffingLegend)}
+                    disabled={formDisabled}
+                    rules={{
+                      required: intl.formatMessage(errorMessages.required),
+                    }}
+                    items={specificStaffingItems}
+                  />
+                )}
+                {showSpecifiedPeriodStaffing && (
+                  <Field.Fieldset id="employmentLength">
+                    <Field.Legend>
+                      {intl.formatMessage(employmentLengthLegend)}
+                    </Field.Legend>
+                    <div className="mt-4 grid gap-6 sm:grid-cols-2">
+                      <Select
+                        id="employmentLengthYears"
+                        name="employmentLengthYears"
+                        label={intl.formatMessage(
+                          employmentLengthMessages.yearsLabel,
+                        )}
+                        nullSelection={intl.formatMessage(
+                          uiMessages.nullSelectionOption,
+                        )}
+                        options={yearOptions}
+                        disabled={formDisabled}
+                        doNotSort
+                        className="w-full"
+                      />
+                      <Select
+                        id="employmentLengthMonths"
+                        name="employmentLengthMonths"
+                        label={intl.formatMessage(
+                          employmentLengthMessages.monthsLabel,
+                        )}
+                        nullSelection={intl.formatMessage(
+                          uiMessages.nullSelectionOption,
+                        )}
+                        options={monthOptions}
+                        disabled={formDisabled}
+                        doNotSort
+                        className="w-full"
+                      />
+                    </div>
+                  </Field.Fieldset>
+                )}
+                {isInternal && (
+                  <Checklist
+                    id="atLevelOpportunity"
+                    idPrefix="atLevelOpportunity"
+                    name="atLevelOpportunity"
+                    legend={intl.formatMessage(
+                      atLevelOpportunityMessages.legend,
+                    )}
+                    disabled={formDisabled}
+                    rules={{
+                      required: intl.formatMessage(errorMessages.required),
+                    }}
+                    items={atLevelOpportunityItems}
+                  />
+                )}
+              </div>
+              <ActionWrapper>
+                {!formDisabled && (
+                  <Submit
+                    text={intl.formatMessage(formMessages.saveChanges)}
+                    aria-label={intl.formatMessage({
+                      defaultMessage: "Save area of selection",
+                      id: "DXFGUv",
+                      description:
+                        "Text on a button to save the area of selection section of a process",
+                    })}
+                    color="secondary"
+                    mode="solid"
+                    isSubmitting={isSubmitting}
+                  />
+                )}
+                <ToggleSection.Close>
+                  <Button mode="inline" type="button" color="warning">
+                    {intl.formatMessage(commonMessages.cancel)}
+                  </Button>
+                </ToggleSection.Close>
+              </ActionWrapper>
+            </form>
           </FormProvider>
         </ToggleSection.OpenContent>
       </ToggleSection.Content>

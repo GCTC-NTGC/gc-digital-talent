@@ -5,9 +5,12 @@ import type {
   AreaOfSelectionScope,
   SpecificStaffingType,
   UpdateProcessAreaOfSelectionInput,
-  IndeterminateType,
 } from "@gc-digital-talent/graphql";
-import { PositionDuration, SelectionScope } from "@gc-digital-talent/graphql";
+import {
+  IndeterminateType,
+  PositionDuration,
+  SelectionScope,
+} from "@gc-digital-talent/graphql";
 
 export interface FormValues {
   selectionScope?: SelectionScope | null;
@@ -49,6 +52,46 @@ export type AreaOfSelectionSubmitData = Pick<
   | "employmentLengthYears"
   | "employmentLengthMonths"
 >;
+
+const getIndeterminateType = (formValues: FormValues): IndeterminateType[] => {
+  const isPermanent = !!formValues.positionDuration?.includes(
+    PositionDuration.Permanent,
+  );
+
+  if (!isPermanent) {
+    return [];
+  }
+
+  return formValues.selectionScope === SelectionScope.Internal
+    ? (formValues.indeterminateType ?? [])
+    : [IndeterminateType.Appointment];
+};
+
+export const formValuesToSubmitData = (
+  formValues: FormValues,
+): AreaOfSelectionSubmitData => {
+  const isTemporary = !!formValues.positionDuration?.includes(
+    PositionDuration.Temporary,
+  );
+
+  return {
+    selectionScope: formValues.selectionScope ?? undefined,
+    areaOfSelectionScope: formValues.areaOfSelectionScope ?? undefined,
+    positionDuration: formValues.positionDuration ?? [],
+    indeterminateType: getIndeterminateType(formValues),
+    specificStaffingType: isTemporary
+      ? (formValues.specificStaffingType ?? [])
+      : [],
+    employmentLengthYears:
+      isTemporary && formValues.employmentLengthYears
+        ? Number(formValues.employmentLengthYears)
+        : null,
+    employmentLengthMonths:
+      isTemporary && formValues.employmentLengthMonths
+        ? Number(formValues.employmentLengthMonths)
+        : null,
+  };
+};
 
 export const advertisementScopeLegend = defineMessage({
   defaultMessage: "Advertisement scope",
