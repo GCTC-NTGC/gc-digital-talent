@@ -23,7 +23,10 @@ Route::prefix('support')->controller(SupportController::class)->group(function (
 });
 
 Route::prefix('psc-questionnaire')->controller(PscQuestionnaireController::class)->group(function () {
-    Route::get('/url', 'generateUrl')->middleware(AcceptLanguageMiddleware::class);
+    Route::get('/url', 'generateUrl')->middleware([
+        AcceptLanguageMiddleware::class,
+        'auth:api',
+    ]);
 });
 
 Route::prefix('user-generated-files')
