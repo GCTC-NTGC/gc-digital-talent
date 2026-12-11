@@ -81,10 +81,7 @@ export const Component = () => {
     description: "Title for the form that unsubscribes a user from emails",
   });
 
-  // After signing in, land on the notification settings.
-  const signInHref = `${paths.login()}?${new URLSearchParams({
-    from: `${paths.accountSettings()}#notification-settings`,
-  }).toString()}`;
+  const notificationSettingsUrl = `${paths.accountSettings()}#notification-settings`;
 
   const crumbs = useBreadcrumbs({
     crumbs: [{ label: pageTitle, url: paths.unsubscribe() }],
@@ -116,7 +113,7 @@ export const Component = () => {
         description: "Title for job alerts checklist",
       }),
     },
-  ] satisfies (CheckboxOption & { label: string })[];
+  ] satisfies CheckboxOption[];
 
   const handleSubmit: SubmitHandler<FormValues> = async ({ families }) => {
     const result = await executeMutation({ email, signature, families });
@@ -210,7 +207,7 @@ export const Component = () => {
                 },
                 {
                   link: (chunks: ReactNode) => (
-                    <Link href={signInHref}>{chunks}</Link>
+                    <Link href={notificationSettingsUrl}>{chunks}</Link>
                   ),
                 },
               )}
@@ -283,6 +280,12 @@ export const Component = () => {
         centered
         overlap
       >
+        {/*
+          One of:
+          - error notice: link is missing the email or signature
+          - success notice: unsubscribe mutation succeeded
+          - unsubscribe form (shows an inline error notice if the mutation fails)
+        */}
         <div className="mb-18">{renderContent()}</div>
       </Hero>
     </>
