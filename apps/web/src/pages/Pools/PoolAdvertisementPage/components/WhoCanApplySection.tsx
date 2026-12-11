@@ -63,7 +63,7 @@ const WhoCanApplySection = ({ query }: WhoCanApplySection) => {
 
   return (
     <Card>
-      <Ul>
+      <Ul space="sm">
         <li>
           {isInternal
             ? intl.formatMessage({

@@ -615,6 +615,7 @@ export const PoolPoster = ({
                   size="h3"
                   icon={MapIcon}
                   color="primary"
+                  className="mt-18 mb-6"
                 >
                   {sections.employmentDetails.title}
                 </TableOfContents.Heading>
