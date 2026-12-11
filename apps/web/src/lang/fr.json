@@ -2098,10 +2098,6 @@
     "defaultMessage": "J'ai supervisé des employées et employés dans ce rôle.",
     "description": "Label displayed for supervised employees"
   },
-  "6UVZOY": {
-    "defaultMessage": "Laissez notre équipe vous épargner du temps et de l’énergie en associant vos besoins à des professionnels des <abbreviation>TI</abbreviation> préalablement sélectionnés et possédant les compétences requises pour le poste. Tous les talents de nos bassins de dotation ont été sélectionnés à l’issue d’un processus concurrentiel. Vous pouvez donc passer directement à l’entrevue et décider s’ils conviennent à votre équipe.",
-    "description": "Summary for to go to the search page on Browse IT jobs page"
-  },
   "6UgbrG": {
     "defaultMessage": "Exigences de poste acceptables",
     "description": "Legend for optional work preferences check list in work preferences form"
@@ -6339,10 +6335,6 @@
     "defaultMessage": "Vous avez ajouté un drapeau à {candidateName} pour {processTitle}. Les autres utilisateurs autorisés peuvent également voir ou retirer ce drapeau.",
     "description": "Alert displayed to the user when they mark a candidate as flagged."
   },
-  "NSHPIJ": {
-    "defaultMessage": "Inscrivez-vous<hidden> au Programme d’apprentissage en TI pour les personnes autochtones</hidden> maintenant",
-    "description": "Link text to go to IAP homepage on Browse IT jobs page"
-  },
   "NSowez": {
     "defaultMessage": "Filtrer les possibilités d'emploi selon les exigences linguistiques.",
     "description": "Subtitle for a language requirements filters dialog"
@@ -6657,10 +6649,6 @@
   "OtZDuZ": {
     "defaultMessage": "Programme de perfectionnement créé avec succès.",
     "description": "Message displayed to user after development program is created successfully."
-  },
-  "OvL68O": {
-    "defaultMessage": "Conçu par la communauté autochtone, avec elle et pour elle, le programme recrute des candidats des Premières Nations, inuits et métis qui se passionnent pour les TI, pour des emplois de niveau débutant, ainsi que pour des possibilités d’apprentissage et de perfectionnement.",
-    "description": "Summary for Indigenous community job opportunities on Browse IT jobs page"
   },
   "OvusdX": {
     "defaultMessage": "Confirmer une adresse courriel professionnelle",
@@ -10327,10 +10315,6 @@
     "defaultMessage": "Gérer la visibilité de cette candidature dans les demandes de talents.",
     "description": "Subtitle for the pause candidate's referral status"
   },
-  "drDPf3": {
-    "defaultMessage": "Parcourez les offres dans le domaine des <abbreviation>TI</abbreviation> pour la communauté autochtone",
-    "description": "Title for Indigenous community job opportunities on Browse IT jobs page"
-  },
   "dssZUt": {
     "defaultMessage": "Nom de famille",
     "description": "Label for surname field"
@@ -11912,10 +11896,6 @@
   "jT5w4o": {
     "defaultMessage": "L’employé dépasse constamment les attentes en matière de leadership. Il recherche activement les possibilités de croissance, s’adapte facilement aux défis complexes, inspire et guide les autres et montre un engagement ferme envers son perfectionnement et la réussite de l’organisation. Les gestionnaires affirment que l’employé a un fort potentiel d’avancement en matière de leadership et s’attendent à ce qu’il occupe des postes d’influence comportant d’importantes responsabilités.",
     "description": "label for high potential definition"
-  },
-  "jTN0bg": {
-    "defaultMessage": "Embauchez des talents pour votre équipe",
-    "description": "Title for to go to the search page on Browse IT jobs page"
   },
   "jUI9DU": {
     "defaultMessage": "Vous avez des questions? <link>Communiquez avec l'équipe responsable de l'événement.</link>",
