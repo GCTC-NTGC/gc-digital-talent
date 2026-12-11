@@ -6,10 +6,7 @@ import { useIntl } from "react-intl";
 import { useNavigate } from "react-router";
 import { useQuery } from "urql";
 
-import type {
-  ApplicantFilterInput,
-  FragmentType,
-} from "@gc-digital-talent/graphql";
+import type { ApplicantFilterInput } from "@gc-digital-talent/graphql";
 import { graphql, TalentRequestSource } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import { commonMessages } from "@gc-digital-talent/i18n";
@@ -22,7 +19,6 @@ import {
   Separator,
 } from "@gc-digital-talent/ui";
 
-import type { SkillBrowser_Fragment } from "~/components/SkillBrowser/SkillBrowser";
 import useRoutes from "~/hooks/useRoutes";
 import type {
   FormValues,
@@ -57,13 +53,11 @@ const submitOnlyFields: string[] = [
 
 interface SearchFormProps {
   classifications: TalentRequestClassification[];
-  skills: FragmentType<typeof SkillBrowser_Fragment>[];
   workStreams: TalentRequestWorkStream[];
 }
 
 export const SearchForm = ({
   classifications,
-  skills,
   workStreams,
 }: SearchFormProps) => {
   const intl = useIntl();
@@ -239,7 +233,6 @@ export const SearchForm = ({
                 })}
               </p>
               <FormFields
-                skills={skills}
                 classifications={classifications}
                 workStreams={workStreams}
               />
@@ -362,26 +355,18 @@ const SearchForm_Query = graphql(/* GraphQL */ `
         localized
       }
     }
-    skills {
-      ...SkillBrowser
-    }
   }
 `);
 
 const SearchFormAPI = () => {
   const [{ data, fetching, error }] = useQuery({ query: SearchForm_Query });
 
-  const skills = unpackMaybes(data?.skills);
   const classifications = unpackMaybes(data?.classifications);
   const workStreams = unpackMaybes(data?.workStreams);
 
   return (
     <Pending fetching={fetching} error={error}>
-      <SearchForm
-        skills={skills}
-        classifications={classifications}
-        workStreams={workStreams}
-      />
+      <SearchForm classifications={classifications} workStreams={workStreams} />
     </Pending>
   );
 };

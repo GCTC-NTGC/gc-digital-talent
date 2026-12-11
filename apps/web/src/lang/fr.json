@@ -27,6 +27,10 @@
     "defaultMessage": "Talents de la collectivité",
     "description": "Label for community talent"
   },
+  "+5Bi5p": {
+    "defaultMessage": "Ajouter ou supprimer des compétences",
+    "description": "Button and dialog title to add or remove skills in the talent search form"
+  },
   "+6syC7": {
     "defaultMessage": "Votre fichier est prêt à être téléchargé",
     "description": "Notification for when q requested download is ready"
@@ -5256,6 +5260,10 @@
     "defaultMessage": "Exigence de sélection : <strong>{educationRequirementOption}</strong>.",
     "description": "Application snapshot minimum experience section description"
   },
+  "J3o+Aq": {
+    "defaultMessage": "Sélection des compétences",
+    "description": "Label for the multi-select skill field in the skill browser"
+  },
   "J3yJhp": {
     "defaultMessage": "Votre lieu de résidence actuel",
     "description": "Legend for users current location"
@@ -7745,6 +7753,10 @@
     "defaultMessage": "– Darcy Pierlot, dirigeant principal de l’information et sous-ministre adjoint, Immigration, Réfugiés et Citoyenneté Canada",
     "description": "Quote attribution for Quote from Darcy Pierlot about working with apprentices"
   },
+  "T5cnR/": {
+    "defaultMessage": "Description des compétences",
+    "description": "Heading for the list of definitions of selected skills in the talent search skill dialog"
+  },
   "T5nYy9": {
     "defaultMessage": "Supervision des employées et employés",
     "description": "Label for employee supervision field"
@@ -9235,6 +9247,10 @@
   "Z7hiHy": {
     "defaultMessage": "L’option de formation et de certification dans votre expérience professionnelle vous permet d’ajouter des programmes, des certifications et des accréditations à votre parcours professionnel. En sélectionnant l’expérience qui représente ce perfectionnement professionnel dans votre profil, vous pouvez aider les recruteurs et les gestionnaires d’embauche à comprendre rapidement votre profil. Si ce programme, cette certification ou cette accréditation n’a pas encore été ajouté à votre expérience professionnelle, vous pouvez le faire à l’aide du bouton « Ajouter une nouvelle expérience ».",
     "description": "Body text in the link education experience dialog explaining how to link an education experience"
+  },
+  "Z8KScV": {
+    "defaultMessage": "Cliquez sur le bouton « Ajouter ou supprimer des compétences » pour sélectionner des compétences.",
+    "description": "Message for the null state when no skills are selected in the talent search form"
   },
   "Z8yKiP": {
     "defaultMessage": "Permis ou accréditation",
@@ -12109,10 +12125,6 @@
     "defaultMessage": "Historique des candidatures",
     "description": "Heading for all applications"
   },
-  "kLGIuJ": {
-    "defaultMessage": "<strong>Note :</strong> Les résultats tiendront compte de tout candidat qui correspond à <strong>l’une ou plusieurs</strong> des compétences ayant été sélectionnées",
-    "description": "Context for skills selection filter in search form."
-  },
   "kLl/xh": {
     "defaultMessage": "Votre expérience professionnelle",
     "description": "Name of career experience page"
@@ -12406,7 +12418,7 @@
     "description": "Heading for helping user if no candidates matched the filters chosen."
   },
   "lmD1ef": {
-    "defaultMessage": "Sélection de la compétence",
+    "defaultMessage": "Sélection des compétences",
     "description": "title of 'skill selection' section of the 'assessment details' dialog"
   },
   "loDwKe": {
@@ -14805,6 +14817,10 @@
     "defaultMessage": "Votre objectif de carrière",
     "description": "Title for the career objective section"
   },
+  "vvzwsP": {
+    "defaultMessage": "Vous n’avez pas encore sélectionné de compétences",
+    "description": "Title for the null state when no skills are selected in the talent search form"
+  },
   "w/qZsH": {
     "defaultMessage": "Classification",
     "description": "Label displayed on the pool form classification field."
@@ -15686,6 +15702,10 @@
   "zYSicn": {
     "defaultMessage": "Ajouter un drapeau à {candidateName} pour les utilisateurs autorisés.",
     "description": "Flag button label for applicant assessment tracking."
+  },
+  "zad4mO": {
+    "defaultMessage": "Les résultats comprendront tous les candidats qui possèdent une ou plusieurs des compétences sélectionnées. On y retrouvera aussi les personnes qui ont ajouté une de ces compétences à leur profil, mais qui n’ont peut-être pas encore été évaluées pour cette compétence précise dans le cadre d’un processus.",
+    "description": "Context for skills selection filter in search form."
   },
   "zahHKE": {
     "defaultMessage": "Non recommandée",
