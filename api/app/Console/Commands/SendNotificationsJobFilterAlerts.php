@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Builders\PoolBuilder;
 use App\Enums\NotificationFamily;
+use App\Models\JobAlertFilter;
 use App\Models\Pool;
 use App\Models\User;
 use App\Notifications\JobFilterAlert;
@@ -26,7 +27,7 @@ class SendNotificationsJobFilterAlerts extends Command
      *
      * @var string
      */
-    protected $description = 'Send notifications to users about that they have opted into by filter alerts.';
+    protected $description = 'Send notifications to users about new pools matching their job alerts.';
 
     /**
      * Execute the console command.
@@ -42,11 +43,8 @@ class SendNotificationsJobFilterAlerts extends Command
 
         $this->info('SendNotificationsJobFilterAlerts running at '.Carbon::now()->toDateTimeString().'.');
 
-        $successCount = 0;
-        $failureCount = 0;
-
         // assuming this command is running at 01:00 Vancouver PCT timezone or UTC-7
-        // converted to UTC because published_at is stored in UTC and queries bind dates without converting
+        // kept as UTC strings: published_at is stored in UTC, and dates passed to a query aren't converted
         $startOfSpan = Carbon::yesterday('America/Vancouver')->setTimezone('Etc/UTC')->toDateTimeString();
         $endOfSpan = Carbon::today('America/Vancouver')->setTimezone('Etc/UTC')->toDateTimeString(); // exclusive
 
@@ -67,16 +65,15 @@ class SendNotificationsJobFilterAlerts extends Command
             return Command::SUCCESS;
         }
 
-        // each pool's email entry is built once and shared by every user's email; matches refer to it by position
-        $newPoolIds = $newPools->pluck('id');
-        $poolPositions = $newPoolIds->flip()->all();
-        $poolEntries = $newPools->map(fn (Pool $pool) => [
+        // each pool's email entry is built once and shared by every user's email
+        $poolEntries = $newPools->mapWithKeys(fn (Pool $pool) => [$pool->id => [
             'poolId' => $pool->id,
             'poolNameEn' => $pool->name['en'],
             'poolNameFr' => $pool->name['fr'],
             'displayNameEn' => $pool->display_name['display']['en'],
             'displayNameFr' => $pool->display_name['display']['fr'],
-        ])->all();
+        ]])->all();
+        $newPoolIds = array_keys($poolEntries);
 
         // users in chunks, matching and sending as we go, so memory stays flat however many users match
         User::where(fn ($query) => $query
@@ -87,26 +84,13 @@ class SendNotificationsJobFilterAlerts extends Command
             ->with(['jobAlerts' => fn ($query) => $query
                 ->where('is_paused', false)
                 ->with(['jobAlertFilter.departments', 'jobAlertFilter.classifications'])])
-            ->chunkById(200, function (Collection $users) use ($newPoolIds, $poolPositions, $poolEntries, &$successCount, &$failureCount) {
+            ->chunkById(200, function (Collection $users) use ($newPoolIds, $poolEntries, &$successCount, &$failureCount) {
                 foreach ($users as $user) {
-                    // keyed by position, so a pool matched by several of the user's alerts is listed once
+                    // keyed by pool id, so a pool matched by several of the user's alerts is listed once
                     $matches = [];
                     foreach ($user->jobAlerts as $jobAlert) {
-                        $args = $jobAlert->jobAlertFilter->toSearchArgs();
-                        /** @var PoolBuilder $query */
-                        $query = Pool::query();
-                        $matchedIds = $query
-                            ->keywordSearch($args['keywordSearch'] ?? null)
-                            ->whereAreaOfSelectionIn($args['eligibility'] ?? null)
-                            ->whereDepartmentsIn($args['departments'] ?? null)
-                            ->whereClassificationsIn($args['classifications'] ?? null)
-                            ->whereLanguagesIn($args['languages'] ?? null)
-                            ->whereSalaryRangeIn($args['salaryRange'] ?? null)
-                            ->whereIn('id', $newPoolIds)
-                            ->pluck('id');
-
-                        foreach ($matchedIds as $poolId) {
-                            $matches[$poolPositions[$poolId]] = true;
+                        foreach ($this->matchingPoolIds($jobAlert->jobAlertFilter, $newPoolIds) as $poolId) {
+                            $matches[$poolId] = true;
                         }
                     }
 
@@ -115,7 +99,7 @@ class SendNotificationsJobFilterAlerts extends Command
                     }
 
                     try {
-                        $user->notify(new JobFilterAlert(array_map(fn ($position) => $poolEntries[$position], array_keys($matches))));
+                        $user->notify(new JobFilterAlert(array_values(array_intersect_key($poolEntries, $matches))));
                         $successCount++;
                     } catch (Throwable $e) {
                         // best-effort: log and continue
@@ -131,5 +115,29 @@ class SendNotificationsJobFilterAlerts extends Command
         } else {
             return Command::SUCCESS;
         }
+    }
+
+    /**
+     * The ids of the given pools that match the filter, using the same scopes as publishedPoolsSearch.
+     *
+     * @param  array<int, string>  $poolIds
+     * @return Collection<int, string>
+     */
+    private function matchingPoolIds(JobAlertFilter $filter, array $poolIds): Collection
+    {
+        $args = $filter->toSearchArgs();
+
+        /** @var PoolBuilder $query */
+        $query = Pool::query();
+
+        return $query
+            ->keywordSearch($args['keywordSearch'] ?? null)
+            ->whereAreaOfSelectionIn($args['eligibility'] ?? null)
+            ->whereDepartmentsIn($args['departments'] ?? null)
+            ->whereClassificationsIn($args['classifications'] ?? null)
+            ->whereLanguagesIn($args['languages'] ?? null)
+            ->whereSalaryRangeIn($args['salaryRange'] ?? null)
+            ->whereIn('id', $poolIds)
+            ->pluck('id');
     }
 }
