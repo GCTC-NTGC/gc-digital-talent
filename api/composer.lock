@@ -3748,16 +3748,16 @@
         },
         {
             "name": "nuwave/lighthouse",
-            "version": "v6.74.1",
+            "version": "v6.77.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nuwave/lighthouse.git",
-                "reference": "0c0a21abeb75eb82ff117ffc5063f733e0dfe5e6"
+                "reference": "66fcd2d85abd64891ffed227ab884c2ce174ed7f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nuwave/lighthouse/zipball/0c0a21abeb75eb82ff117ffc5063f733e0dfe5e6",
-                "reference": "0c0a21abeb75eb82ff117ffc5063f733e0dfe5e6",
+                "url": "https://api.github.com/repos/nuwave/lighthouse/zipball/66fcd2d85abd64891ffed227ab884c2ce174ed7f",
+                "reference": "66fcd2d85abd64891ffed227ab884c2ce174ed7f",
                 "shasum": ""
             },
             "require": {
@@ -3795,7 +3795,6 @@
                 "mockery/mockery": "^1.5",
                 "nesbot/carbon": "^2.62.1 || ^3.8.4",
                 "orchestra/testbench": "^7.50 || ^8.32 || ^9.10 || ^10.1 || ^11",
-                "phpbench/phpbench": "^1.2.6",
                 "phpstan/extension-installer": "^1",
                 "phpstan/phpstan": "^1.12.18 || ^2",
                 "phpstan/phpstan-mockery": "^1.1.3 || ^2",
@@ -3874,7 +3873,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-11-18T10:00:21+00:00"
+            "time": "2026-12-01T15:59:09+00:00"
         },
         {
             "name": "openspout/openspout",
@@ -8966,16 +8965,16 @@
         },
         {
             "name": "thecodingmachine/safe",
-            "version": "v3.4.0",
+            "version": "v3.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thecodingmachine/safe.git",
-                "reference": "705683a25bacf0d4860c7dea4d7947bfd09eea19"
+                "reference": "3ac56348fcbaadf7547057320e2795c41e6e0c6d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thecodingmachine/safe/zipball/705683a25bacf0d4860c7dea4d7947bfd09eea19",
-                "reference": "705683a25bacf0d4860c7dea4d7947bfd09eea19",
+                "url": "https://api.github.com/repos/thecodingmachine/safe/zipball/3ac56348fcbaadf7547057320e2795c41e6e0c6d",
+                "reference": "3ac56348fcbaadf7547057320e2795c41e6e0c6d",
                 "shasum": ""
             },
             "require": {
@@ -9025,6 +9024,7 @@
                     "generated/json.php",
                     "generated/ldap.php",
                     "generated/libxml.php",
+                    "generated/litespeed.php",
                     "generated/lzf.php",
                     "generated/mailparse.php",
                     "generated/mbstring.php",
@@ -9085,7 +9085,7 @@
             "description": "PHP core functions that throw exceptions instead of returning FALSE on error",
             "support": {
                 "issues": "https://github.com/thecodingmachine/safe/issues",
-                "source": "https://github.com/thecodingmachine/safe/tree/v3.4.0"
+                "source": "https://github.com/thecodingmachine/safe/tree/v3.5.0"
             },
             "funding": [
                 {
@@ -9105,7 +9105,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-02-04T18:08:13+00:00"
+            "time": "2026-11-26T14:19:01+00:00"
         },
         {
             "name": "tijsverkoyen/css-to-inline-styles",
@@ -9411,16 +9411,16 @@
         },
         {
             "name": "webonyx/graphql-php",
-            "version": "v15.39.0",
+            "version": "v15.52.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webonyx/graphql-php.git",
-                "reference": "efa6b239d48f9ebe37ac0407d04a091b3685a869"
+                "reference": "d34974c6b35d9dd8117866ff6f25cafae9c6fdcf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webonyx/graphql-php/zipball/efa6b239d48f9ebe37ac0407d04a091b3685a869",
-                "reference": "efa6b239d48f9ebe37ac0407d04a091b3685a869",
+                "url": "https://api.github.com/repos/webonyx/graphql-php/zipball/d34974c6b35d9dd8117866ff6f25cafae9c6fdcf",
+                "reference": "d34974c6b35d9dd8117866ff6f25cafae9c6fdcf",
                 "shasum": ""
             },
             "require": {
@@ -9433,19 +9433,17 @@
                 "amphp/http-server": "^2.1 || ^3",
                 "dms/phpunit-arraysubset-asserts": "dev-master",
                 "ergebnis/composer-normalize": "^2.28",
-                "friendsofphp/php-cs-fixer": "3.95.27",
-                "mll-lab/php-cs-fixer-config": "5.13.0",
                 "nyholm/psr7": "^1.5",
-                "phpbench/phpbench": "^1.2",
                 "phpstan/extension-installer": "^1.1",
-                "phpstan/phpstan": "2.2.17",
-                "phpstan/phpstan-phpunit": "2.0.21",
-                "phpstan/phpstan-strict-rules": "2.0.12",
+                "phpstan/phpstan": "2.3.7",
+                "phpstan/phpstan-phpunit": "2.1.5",
+                "phpstan/phpstan-strict-rules": "2.1.2",
                 "phpunit/phpunit": "^9.5 || ^10.5.21 || ^11",
                 "psr/http-message": "^1 || ^2",
                 "react/http": "^1.6",
                 "react/promise": "^2.0 || ^3.0",
-                "rector/rector": "^2.0",
+                "rector/rector": "^2.9",
+                "symfony/polyfill-php80": "^1.23",
                 "symfony/polyfill-php81": "^1.23",
                 "symfony/var-exporter": "^5 || ^6 || ^7 || ^8",
                 "thecodingmachine/safe": "^1.3 || ^2 || ^3",
@@ -9475,7 +9473,7 @@
             ],
             "support": {
                 "issues": "https://github.com/webonyx/graphql-php/issues",
-                "source": "https://github.com/webonyx/graphql-php/tree/v15.39.0"
+                "source": "https://github.com/webonyx/graphql-php/tree/v15.52.5"
             },
             "funding": [
                 {
@@ -9487,7 +9485,7 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-10-25T16:45:38+00:00"
+            "time": "2026-12-08T15:48:48+00:00"
         }
     ],
     "packages-dev": [
