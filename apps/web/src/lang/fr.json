@@ -27,6 +27,10 @@
     "defaultMessage": "Talents de la collectivité",
     "description": "Label for community talent"
   },
+  "+5Bi5p": {
+    "defaultMessage": "Ajouter ou supprimer des compétences",
+    "description": "Button and dialog title to add or remove skills in the talent search form"
+  },
   "+6syC7": {
     "defaultMessage": "Votre fichier est prêt à être téléchargé",
     "description": "Notification for when q requested download is ready"
@@ -702,10 +706,6 @@
     "defaultMessage": "Examinez le profil du nominé ou de la nominée et approuver ou rejeter sa nomination.",
     "description": "Description of a talent nomination group"
   },
-  "0m3FMH": {
-    "defaultMessage": "La présente section ressemble à votre cv traditionnel. Il s’agit de l’endroit où vous pouvez décrire vos expériences, au travail, à l’école et dans la vie. Vous pourrez réutiliser ces informations pour chaque candidature que vous soumettrez sur la plateforme, ce qui accélérera le processus et garantira que vos informations sont toujours à jour.",
-    "description": "Descriptive paragraph for the career timeline page."
-  },
   "0oeDL5": {
     "defaultMessage": "{count, plural, =0 {# sélectionné} one {# sélectionné} other {# sélectionnés}}",
     "description": "Count of selected tracked users in the inbox"
@@ -1229,10 +1229,6 @@
   "2r9tuE": {
     "defaultMessage": "Paramètres du compte",
     "description": "Title for the account settings page"
-  },
-  "2sxe4b": {
-    "defaultMessage": "Passez en revue les renseignements fournis pour vous assurer qu’ils sont exacts et à jour.",
-    "description": "Lead-in text for verifying a candidates claims"
   },
   "2tAqF/": {
     "defaultMessage": "Je souhaite recevoir des offres de promotion et d'avancement.",
@@ -2182,6 +2178,10 @@
     "defaultMessage": "<red>Cette annonce a été fermée prématurément.</red>",
     "description": "Message on advertisement poster that it was closed early."
   },
+  "6rWDB4": {
+    "defaultMessage": "Cette possibilité d'emploi est réservée aux employés actuels du gouvernement du Canada ou aux personnes employées par une agence du gouvernement du Canada. En postulant, vous confirmez que vous êtes un employé en service et que les informations sur l'employé que vous fournissez dans votre profil sont à jour.",
+    "description": "Body of a note describing that a pool is only open to employees"
+  },
   "6tqGpT": {
     "defaultMessage": "En savoir plus<hidden> le Programme d’apprentissage en TI pour les populations autochtones</hidden>",
     "description": "Link text to the IT Apprenticeship Program for Indigenous Peoples"
@@ -3014,6 +3014,10 @@
     "defaultMessage": "Masquer tout<hidden>es les sections de perfectionnement de carrière</hidden>",
     "description": "Button text to hide all career development sections"
   },
+  "A64qmR": {
+    "defaultMessage": "La présente section sert de curriculum vitæ : vous pouvez y décrire votre parcours professionnel, vos antécédents scolaires et votre vécu. Vous pourrez réutiliser ces renseignements chaque fois que vous soumettez une demande, ce qui accélérera le processus et garantira que vos renseignements demeurent à jour.",
+    "description": "Descriptive paragraph for the career experience page."
+  },
   "A8pdNo": {
     "defaultMessage": "Compétences comportementales essentielles",
     "description": "The essential behavioural skills of a job poster template"
@@ -3489,10 +3493,6 @@
   "C4OW6h": {
     "defaultMessage": "Rendement modéré",
     "description": "Option for a moderate performance rating on the details step"
-  },
-  "C780XI": {
-    "defaultMessage": "L’étape suivante consiste à s’assurer que votre parcours professionnel est aussi à jour que possible.",
-    "description": "Application step to begin working on career timeline, paragraph one"
   },
   "C7sYnb": {
     "defaultMessage": "Cette plateforme vous permet de postuler à des processus de recrutement qui permettront aux gestionnaires qui embauchent de vous trouver facilement. Cette page donne un aperçu de nos processus de recrutement ouverts. Revenez-y et consultez cette page fréquemment!",
@@ -4406,10 +4406,6 @@
     "defaultMessage": "Lien avec l’expérience supprimé!",
     "description": "Success message displayed after unlinking an experience to a skill"
   },
-  "FrQmN+": {
-    "defaultMessage": "Cette possibilité d'emploi est réservée aux employés actuels du gouvernement du Canada ou aux personnes employées par une agence du gouvernement du Canada. En postulant, vous confirmez que vous êtes un employé en service et que les informations sur l'employé que vous fournissez dans votre profil sont à jour.",
-    "description": "Body of a note describing that a pool is only open to employees"
-  },
   "Fs444j": {
     "defaultMessage": "Définir les évaluations utilisées pour évaluer chaque compétence dans l'annonce.",
     "description": "Information about what an assessment plan represents"
@@ -5256,6 +5252,10 @@
     "defaultMessage": "Exigence de sélection : <strong>{educationRequirementOption}</strong>.",
     "description": "Application snapshot minimum experience section description"
   },
+  "J3o+Aq": {
+    "defaultMessage": "Sélection des compétences",
+    "description": "Label for the multi-select skill field in the skill browser"
+  },
   "J3yJhp": {
     "defaultMessage": "Votre lieu de résidence actuel",
     "description": "Legend for users current location"
@@ -5351,10 +5351,6 @@
   "JSE20b": {
     "defaultMessage": "Quelles contributions le candidat retenu devra-t-il ou la candidate retenue devra-t-elle apporter?",
     "description": "list item for job poster template key tasks section, paragraph 2"
-  },
-  "JT8Azd": {
-    "defaultMessage": "Cette liste est mise à jour automatiquement et présente les candidatures correspondant à cette demande.",
-    "description": "Description of the table showing users who match talent request criteria"
   },
   "JUejJU": {
     "defaultMessage": "Le bureau de gestion de la collectivité du numérique souhaite vous aider à trouver le bon talent.",
@@ -6934,6 +6930,10 @@
     "defaultMessage": "Allons-y!",
     "description": "Action button to move to the next step"
   },
+  "PoDhRP": {
+    "defaultMessage": "L’étape suivante consiste à s’assurer que votre parcours professionnel est aussi à jour que possible.",
+    "description": "Application step to begin working on career timeline, paragraph one"
+  },
   "PpivFz": {
     "defaultMessage": "Un aperçu chronologique de l'ensemble de votre expérience dans les cinq types, regroupée par organisation.",
     "description": "Description of experience timeline card"
@@ -7097,10 +7097,6 @@
   "QVG8Bz": {
     "defaultMessage": "D’autres groupes d’employés travaillant dans la fonction de contrôleur, tels que les cadres travaillant actuellement dans l’audit interne, la gestion du matériel, les biens immobiliers et la gestion de projet, pourront participer à cet exercice à l’avenir.",
     "description": "List item two other"
-  },
-  "QXB3EX": {
-    "defaultMessage": "Cette possibilité d'emploi est réservée aux employés actuels du gouvernement du Canada ou aux personnes employées par une agence du gouvernement du Canada qui sont présentement classés comme {classification} ou un équivalent organisationnel. En postulant, vous confirmez que vous êtes un employé en service et que les informations sur l'employé que vous fournissez dans votre profil sont à jour.",
-    "description": "Body of a note describing that a pool is only open to employees at-level"
   },
   "QXIC/M": {
     "defaultMessage": "Précisions sur les activités",
@@ -7745,6 +7741,10 @@
     "defaultMessage": "– Darcy Pierlot, dirigeant principal de l’information et sous-ministre adjoint, Immigration, Réfugiés et Citoyenneté Canada",
     "description": "Quote attribution for Quote from Darcy Pierlot about working with apprentices"
   },
+  "T5cnR/": {
+    "defaultMessage": "Description des compétences",
+    "description": "Heading for the list of definitions of selected skills in the talent search skill dialog"
+  },
   "T5nYy9": {
     "defaultMessage": "Supervision des employées et employés",
     "description": "Label for employee supervision field"
@@ -8215,10 +8215,6 @@
   "V4W5oL": {
     "defaultMessage": "Possibilités de formation dirigées par un instructeur ou une instructrice",
     "description": "Title for the instructor led training page"
-  },
-  "V4oTbX": {
-    "defaultMessage": "La présente section sert de curriculum vitæ : vous pouvez y décrire votre parcours professionnel, vos antécédents scolaires et votre vécu. Vous pourrez réutiliser ces renseignements chaque fois que vous soumettez une demande, ce qui accélérera le processus et garantira que vos renseignements demeurent à jour.",
-    "description": "Descriptive paragraph for the career experience page."
   },
   "V6Y2Np": {
     "defaultMessage": "Réduire toutes les sections d'informations complémentaires",
@@ -9235,6 +9231,10 @@
   "Z7hiHy": {
     "defaultMessage": "L’option de formation et de certification dans votre expérience professionnelle vous permet d’ajouter des programmes, des certifications et des accréditations à votre parcours professionnel. En sélectionnant l’expérience qui représente ce perfectionnement professionnel dans votre profil, vous pouvez aider les recruteurs et les gestionnaires d’embauche à comprendre rapidement votre profil. Si ce programme, cette certification ou cette accréditation n’a pas encore été ajouté à votre expérience professionnelle, vous pouvez le faire à l’aide du bouton « Ajouter une nouvelle expérience ».",
     "description": "Body text in the link education experience dialog explaining how to link an education experience"
+  },
+  "Z8KScV": {
+    "defaultMessage": "Cliquez sur le bouton « Ajouter ou supprimer des compétences » pour sélectionner des compétences.",
+    "description": "Message for the null state when no skills are selected in the talent search form"
   },
   "Z8yKiP": {
     "defaultMessage": "Permis ou accréditation",
@@ -12109,10 +12109,6 @@
     "defaultMessage": "Historique des candidatures",
     "description": "Heading for all applications"
   },
-  "kLGIuJ": {
-    "defaultMessage": "<strong>Note :</strong> Les résultats tiendront compte de tout candidat qui correspond à <strong>l’une ou plusieurs</strong> des compétences ayant été sélectionnées",
-    "description": "Context for skills selection filter in search form."
-  },
   "kLl/xh": {
     "defaultMessage": "Votre expérience professionnelle",
     "description": "Name of career experience page"
@@ -12406,7 +12402,7 @@
     "description": "Heading for helping user if no candidates matched the filters chosen."
   },
   "lmD1ef": {
-    "defaultMessage": "Sélection de la compétence",
+    "defaultMessage": "Sélection des compétences",
     "description": "title of 'skill selection' section of the 'assessment details' dialog"
   },
   "loDwKe": {
@@ -12805,6 +12801,10 @@
     "defaultMessage": "Voulez-vous vraiment supprimer la {communityName} de votre profil?",
     "description": "Title for the deletion confirmation dialog of a community interest"
   },
+  "nNAF7c": {
+    "defaultMessage": "Cette possibilité d'emploi est réservée aux employés actuels du gouvernement du Canada ou aux personnes employées par une agence du gouvernement du Canada qui sont présentement classés comme {classification} ou un équivalent organisationnel. En postulant, vous confirmez que vous êtes un employé en service et que les informations sur l'employé que vous fournissez dans votre profil sont à jour.",
+    "description": "Body of a note describing that a pool is only open to employees at-level"
+  },
   "nPBGRJ": {
     "defaultMessage": "Le statut de la candidature a été mis à jour avec succès.",
     "description": "Success message when updating application status"
@@ -12964,6 +12964,10 @@
   "o1qvlP": {
     "defaultMessage": "Modifier la justification",
     "description": "Link text to edit a nominations rationale"
+  },
+  "o2LvR+": {
+    "defaultMessage": "Passez en revue les renseignements fournis pour vous assurer qu’ils sont exacts et à jour.",
+    "description": "Lead-in text for verifying a candidates claims"
   },
   "o3wN8Q": {
     "defaultMessage": "Principales limites",
@@ -13360,6 +13364,10 @@
   "paTLlJ": {
     "defaultMessage": "Rechercher les rôles",
     "description": "Label for the roles table search input"
+  },
+  "pce/F/": {
+    "defaultMessage": "La présente section ressemble à votre cv traditionnel. Il s’agit de l’endroit où vous pouvez décrire vos expériences, au travail, à l’école et dans la vie. Vous pourrez réutiliser ces informations pour chaque candidature que vous soumettrez sur la plateforme, ce qui accélérera le processus et garantira que vos informations sont toujours à jour.",
+    "description": "Descriptive paragraph for the career timeline page."
   },
   "pfCFQ+": {
     "defaultMessage": "Les compétences techniques essentielles devraient couvrir les compétences de base du rôle. Le nombre de compétences techniques sélectionnées ici, combiné aux compétences comportementales essentielles dans la section suivante, contribue au nombre total de compétences essentielles ",
@@ -14249,6 +14257,10 @@
     "defaultMessage": "À quoi s’attendre",
     "description": "Label for a process what to expect after applying"
   },
+  "tRhhLu": {
+    "defaultMessage": "Cette liste est mise à jour automatiquement et présente les candidatures correspondant à cette demande.",
+    "description": "Description of the table showing users who match talent request criteria"
+  },
   "tS5VSg": {
     "defaultMessage": "Agrandir toutes les sections<hidden> relatives au profil et au plan de carrière</hidden>",
     "description": "Button text to open all profile and career plan accordions"
@@ -14804,6 +14816,10 @@
   "vvnsjr": {
     "defaultMessage": "Votre objectif de carrière",
     "description": "Title for the career objective section"
+  },
+  "vvzwsP": {
+    "defaultMessage": "Vous n’avez pas encore sélectionné de compétences",
+    "description": "Title for the null state when no skills are selected in the talent search form"
   },
   "w/qZsH": {
     "defaultMessage": "Classification",
@@ -15686,6 +15702,10 @@
   "zYSicn": {
     "defaultMessage": "Ajouter un drapeau à {candidateName} pour les utilisateurs autorisés.",
     "description": "Flag button label for applicant assessment tracking."
+  },
+  "zad4mO": {
+    "defaultMessage": "Les résultats comprendront tous les candidats qui possèdent une ou plusieurs des compétences sélectionnées. On y retrouvera aussi les personnes qui ont ajouté une de ces compétences à leur profil, mais qui n’ont peut-être pas encore été évaluées pour cette compétence précise dans le cadre d’un processus.",
+    "description": "Context for skills selection filter in search form."
   },
   "zahHKE": {
     "defaultMessage": "Non recommandée",

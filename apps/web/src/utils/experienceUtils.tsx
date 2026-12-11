@@ -1494,6 +1494,7 @@ export interface ExperienceDate extends SimpleAnyExperience {
   endDate?: string | null;
   prospectiveEndDate?: string | null;
   status?: LocalizedEnumValue<EducationStatus> | null;
+  educationType?: Partial<GenericLocalizedEnum<EducationType>> | string | null;
   govEmploymentType?: LocalizedEnumValue<GovEmployeeType> | null;
   govPositionType?: LocalizedEnumValue<GovPositionType> | null;
 }
@@ -1559,19 +1560,36 @@ export const getExperienceDate = (
       });
     }
 
-    if (experience.status?.value === EducationStatus.InProgress) {
-      return experience.prospectiveEndDate
-        ? `${getDateRange({ startDate, endDate: experience.prospectiveEndDate, intl })} (${getExperienceFormLabels(intl, "education").expectedEndDate})`
-        : intl.formatMessage(experienceMessages.dateRangeMissingEndDate, {
-            startDate,
-          });
-    } else {
-      return endDate
-        ? getDateRange({ startDate, endDate, intl })
+    const educationType =
+      typeof experience.educationType === "string"
+        ? experience.educationType
+        : experience.educationType?.value;
+    const endDateOptional =
+      educationType === EducationType.LicenseAccreditation ||
+      educationType === EducationType.ProfessionalCertification;
+
+    const inProgress = experience.status?.value === EducationStatus.InProgress;
+    const educationEndDate = inProgress
+      ? experience.prospectiveEndDate
+      : endDate;
+
+    if (!educationEndDate) {
+      return endDateOptional
+        ? formattedDate(startDate, intl)
         : intl.formatMessage(experienceMessages.dateRangeMissingEndDate, {
             startDate,
           });
     }
+
+    const dateRange = getDateRange({
+      startDate,
+      endDate: educationEndDate,
+      intl,
+    });
+
+    return inProgress
+      ? `${dateRange} (${getExperienceFormLabels(intl, "education").expectedEndDate})`
+      : dateRange;
   }
 
   return getDateRange({ startDate, endDate, intl });
