@@ -49,7 +49,7 @@ class PscQuestionnaire
     public static function generateUrl(string $locale): ?string
     {
         try {
-            $response = Http::withToken(self::getApiToken())->post(self::getApiEndpoint().'/api/admin/campaign-tokens', ['body' => true])->timeout(10); // external API requires body.
+            $response = Http::withToken(self::getApiToken())->timeout(10)->post(self::getApiEndpoint().'/api/admin/campaign-tokens', ['body' => true]); // external API requires body.
 
             assert($response instanceof Response);
 
@@ -60,7 +60,7 @@ class PscQuestionnaire
                     'lang' => $locale,
                     'return_url' => config('oauth.post_login_redirect'),
                 ];
-                $sessionResponse = Http::withToken(self::getApiToken())->post(self::getApiEndpoint().'/api/admin/launch-sessions', $body)->timeout(10);
+                $sessionResponse = Http::withToken(self::getApiToken())->timeout(10)->post(self::getApiEndpoint().'/api/admin/launch-sessions', $body);
 
                 assert($sessionResponse instanceof Response);
 
