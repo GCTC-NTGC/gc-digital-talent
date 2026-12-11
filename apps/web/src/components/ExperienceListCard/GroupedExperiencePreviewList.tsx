@@ -129,7 +129,7 @@ const GroupedExperiencePreviewList = ({
       {index > 0 && <CardSeparator space="sm" />}
       <p className="mb-6 font-bold">{organization}</p>
       <PreviewList.Root>
-        {groupedExperiences[organization].map((experience, i) => {
+        {groupedExperiences[organization].flatMap((experience, i) => {
           if (isAwardExperience(experience)) {
             return (
               <AwardPreviewListItem
@@ -196,7 +196,7 @@ const GroupedExperiencePreviewList = ({
               />
             );
           }
-          return <></>;
+          return [];
         })}
       </PreviewList.Root>
     </Fragment>
