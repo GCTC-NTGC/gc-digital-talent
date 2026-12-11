@@ -82,8 +82,8 @@ const Details = ({
         })}
         subtitle={intl.formatMessage({
           defaultMessage:
-            "This list is always up-to-date, find new candidates that match to this talent request.",
-          id: "JT8Azd",
+            "This list is always up to date, find new candidates that match to this talent request.",
+          id: "tRhhLu",
           description:
             "Description of the table showing users who match talent request criteria",
         })}
