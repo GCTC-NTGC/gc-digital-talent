@@ -355,7 +355,7 @@ export const RequestForm = ({
           equity: applicantFilter?.equity,
           languageAbility: applicantFilter?.languageAbility,
           operationalRequirements: applicantFilter?.operationalRequirements,
-          talentSources: applicantFilter?.talentSources,
+          talentSources: unpackMaybes(applicantFilter?.talentSources),
           qualifiedInWorkStreams: {
             sync: applicantFilter?.qualifiedInWorkStreams
               ? applicantFilter?.qualifiedInWorkStreams
