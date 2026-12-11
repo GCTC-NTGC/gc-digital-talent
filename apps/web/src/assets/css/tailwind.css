@@ -253,23 +253,23 @@
   --text-xs: 0.75rem;
   --text-xs--line-height: calc(1 / 0.75);
   --text-sm: calc(var(--text-base) / 1.125);
-  --text-sm--line-height: calc(var(--spacing) * 6);
+  --text-sm--line-height: calc(var(--text-base--line-height) * 1);
   --text-base: 1rem;
   --text-base--line-height: calc(var(--spacing) * 6);
   --text-lg: calc(var(--text-base) * 1.125);
-  --text-lg--line-height: calc(var(--spacing) * 6);
+  --text-lg--line-height: calc(var(--text-base--line-height) * 1);
   --text-xl: calc(var(--text-lg) * 1.125);
-  --text-xl--line-height: calc(var(--spacing) * 6);
+  --text-xl--line-height: calc(var(--text-base--line-height) * 1);
   --text-2xl: calc(var(--text-xl) * 1.125);
-  --text-2xl--line-height: calc(var(--spacing) * 7.5);
+  --text-2xl--line-height: calc(var(--text-base--line-height) * 1.25);
   --text-3xl: calc(var(--text-2xl) * 1.125);
-  --text-3xl--line-height: calc(var(--spacing) * 9);
+  --text-3xl--line-height: calc(var(--text-base--line-height) * 1.5);
   --text-4xl: calc(var(--text-3xl) * 1.125);
-  --text-4xl--line-height: calc(var(--spacing) * 9);
+  --text-4xl--line-height: calc(var(--text-base--line-height) * 1.5);
   --text-5xl: calc(var(--text-4xl) * 1.125);
-  --text-5xl--line-height: calc(var(--spacing) * 10.5);
+  --text-5xl--line-height: calc(var(--text-base--line-height) * 1.75);
   --text-6xl: calc(var(--text-5xl) * 1.125);
-  --text-6xl--line-height: calc(var(--spacing) * 12);
+  --text-6xl--line-height: calc(var(--text-base--line-height) * 2);
 }
 
 @media (min-width: 100rem) {
