@@ -46,6 +46,7 @@ const nullPool = {
   specialNote: null,
   whatToExpectAdmission: null,
   aboutUs: null,
+  additionalInformation: null,
   poolSkills: null,
   isRemote: null,
   location: null,
@@ -90,4 +91,12 @@ Null.args = {
 export const ClosedEarly = Template.bind({});
 ClosedEarly.args = {
   poolQuery: makeFragmentData(closedEarlyPool, PoolAdvertisement_Fragment),
+};
+
+export const JobPosterPolicyCompliance = Template.bind({});
+JobPosterPolicyCompliance.args = {
+  poolQuery: makeFragmentData(openPool, PoolAdvertisement_Fragment),
+};
+JobPosterPolicyCompliance.parameters = {
+  featureFlags: { jobPosterPolicyCompliance: true },
 };

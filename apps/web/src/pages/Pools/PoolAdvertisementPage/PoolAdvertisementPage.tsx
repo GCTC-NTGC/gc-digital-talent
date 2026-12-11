@@ -14,6 +14,7 @@ import { useQuery } from "urql";
 
 import { useAuthorization } from "@gc-digital-talent/auth";
 import { parseDateTimeUtc } from "@gc-digital-talent/date-helpers";
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import { RichTextRenderer, htmlToRichTextJSON } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
@@ -28,7 +29,6 @@ import {
   getLocale,
   localizeSalaryRange,
   commonMessages,
-  getLocalizedName,
   navigationMessages,
   uiMessages,
 } from "@gc-digital-talent/i18n";
@@ -135,6 +135,7 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
       name {
         en
         fr
+        localized
       }
     }
     closingDate
@@ -149,28 +150,24 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
     language {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     securityClearance {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     department {
       name {
-        en
-        fr
+        localized
       }
     }
     opportunityLength {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     classification {
@@ -185,28 +182,25 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
       }
     }
     yourImpact {
-      en
-      fr
+      localized
     }
     keyTasks {
-      en
-      fr
+      localized
     }
     whatToExpect {
-      en
-      fr
+      localized
     }
     specialNote {
-      en
-      fr
+      localized
     }
     whatToExpectAdmission {
-      en
-      fr
+      localized
     }
     aboutUs {
-      en
-      fr
+      localized
+    }
+    additionalInformation {
+      localized
     }
     poolSkills {
       id
@@ -236,14 +230,14 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
     }
     isRemote
     location {
-      en
-      fr
+      localized
     }
     workStream {
       id
       name {
         en
         fr
+        localized
       }
     }
     processNumber
@@ -289,13 +283,14 @@ export const PoolPoster = ({
   const locale = getLocale(intl);
   const paths = useRoutes();
   const logger = getLogger();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const notAvailable = intl.formatMessage(commonMessages.notAvailable);
   const [moreInfoValue, setMoreInfoValue] = useState<string[]>([]);
   const [skillsValue, setSkillsValue] = useState<string[]>([]);
   const [linkCopied, setLinkCopied] = useState<boolean>(false);
   const pool = getFragment(PoolAdvertisement_Fragment, poolQuery);
 
-  const departmentName = getLocalizedName(pool.department?.name, intl, true);
+  const departmentName = pool.department?.name?.localized ?? "";
 
   const { classification } = pool;
   const genericJobTitles = unpackMaybes(classification?.genericJobTitles);
@@ -316,30 +311,22 @@ export const PoolPoster = ({
   const formattedSubTitle = intl.formatMessage(subTitle);
   const workLocation = pool.isRemote
     ? intl.formatMessage(commonMessages.remote)
-    : getLocalizedName(pool.location, intl);
+    : (pool.location?.localized ??
+      intl.formatMessage(commonMessages.notAvailable));
 
-  const showAboutUs = !!pool.aboutUs?.[locale];
-  const showSpecialNote = !!pool.specialNote?.[locale];
-  const showWhatToExpect = !!pool.whatToExpect?.[locale];
-  const showWhatToExpectAdmission = !!pool.whatToExpectAdmission?.[locale];
+  const showAboutUs = !!pool.aboutUs?.localized;
+  const showAdditionalInformation =
+    jobPosterPolicyCompliance && !!pool.additionalInformation?.localized;
+  const showSpecialNote =
+    !jobPosterPolicyCompliance && !!pool.specialNote?.localized;
+  const showWhatToExpect = !!pool.whatToExpect?.localized;
+  const showWhatToExpectAdmission = !!pool.whatToExpectAdmission?.localized;
 
-  const opportunityLength = getLocalizedName(
-    pool.opportunityLength?.label,
-    intl,
-    true,
-  );
+  const opportunityLength = pool.opportunityLength?.label?.localized ?? "";
 
-  const languageRequirement = getLocalizedName(
-    pool.language?.label,
-    intl,
-    true,
-  );
+  const languageRequirement = pool.language?.label?.localized ?? "";
 
-  const securityClearance = getLocalizedName(
-    pool.securityClearance?.label,
-    intl,
-    true,
-  );
+  const securityClearance = pool.securityClearance?.label?.localized ?? "";
 
   // Separate essential and asset skills, sort them by category, and confirm they include skill data
   const poolSkills = unpackMaybes(pool.poolSkills);
@@ -597,7 +584,8 @@ export const PoolPoster = ({
                   <Notice.Content>
                     <RichTextRenderer
                       node={htmlToRichTextJSON(
-                        getLocalizedName(pool.specialNote, intl),
+                        pool.specialNote?.localized ??
+                          intl.formatMessage(commonMessages.notAvailable),
                       )}
                     />
                   </Notice.Content>
@@ -615,7 +603,10 @@ export const PoolPoster = ({
                       description: "Label for pool advertisement stream",
                     }) + intl.formatMessage(commonMessages.dividingColon)
                   }
-                  value={getLocalizedName(pool?.workStream?.name, intl)}
+                  value={
+                    pool?.workStream?.name?.localized ??
+                    intl.formatMessage(commonMessages.notAvailable)
+                  }
                   suffix={
                     classification?.group === "IT" ? (
                       <IconLink
@@ -883,7 +874,8 @@ export const PoolPoster = ({
                   </Heading>
                   <RichTextRenderer
                     node={htmlToRichTextJSON(
-                      getLocalizedName(pool.yourImpact, intl),
+                      pool.yourImpact?.localized ??
+                        intl.formatMessage(commonMessages.notAvailable),
                     )}
                   />
                 </>
@@ -895,7 +887,8 @@ export const PoolPoster = ({
                   </Heading>
                   <RichTextRenderer
                     node={htmlToRichTextJSON(
-                      getLocalizedName(pool.keyTasks, intl),
+                      pool.keyTasks?.localized ??
+                        intl.formatMessage(commonMessages.notAvailable),
                     )}
                   />
                 </>
@@ -912,7 +905,21 @@ export const PoolPoster = ({
                   </Heading>
                   <RichTextRenderer
                     node={htmlToRichTextJSON(
-                      getLocalizedName(pool.aboutUs, intl),
+                      pool.aboutUs?.localized ??
+                        intl.formatMessage(commonMessages.notAvailable),
+                    )}
+                  />
+                </>
+              )}
+              {showAdditionalInformation && (
+                <>
+                  <Heading rank="h3" size="h4" className="mb-6 font-bold">
+                    {intl.formatMessage(processMessages.additionalInformation)}
+                  </Heading>
+                  <RichTextRenderer
+                    node={htmlToRichTextJSON(
+                      pool.additionalInformation?.localized ??
+                        intl.formatMessage(commonMessages.notAvailable),
                     )}
                   />
                 </>
@@ -1082,7 +1089,8 @@ export const PoolPoster = ({
                     <Accordion.Content>
                       <RichTextRenderer
                         node={htmlToRichTextJSON(
-                          getLocalizedName(pool.whatToExpect, intl),
+                          pool.whatToExpect?.localized ??
+                            intl.formatMessage(commonMessages.notAvailable),
                         )}
                       />
                     </Accordion.Content>
@@ -1105,7 +1113,8 @@ export const PoolPoster = ({
                     <Accordion.Content>
                       <RichTextRenderer
                         node={htmlToRichTextJSON(
-                          getLocalizedName(pool.whatToExpectAdmission, intl),
+                          pool.whatToExpectAdmission?.localized ??
+                            intl.formatMessage(commonMessages.notAvailable),
                         )}
                       />
                     </Accordion.Content>
