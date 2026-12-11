@@ -192,9 +192,16 @@ const ConditionalCoreRequirements = ({
           id="numberOfPositions"
           name="numberOfPositions"
           type="number"
+          min="1"
           label={intl.formatMessage(processMessages.numberOfPositions)}
           rules={{
             required: intl.formatMessage(errorMessages.required),
+            min: {
+              value: 1,
+              message: intl.formatMessage(errorMessages.mustBeGreater, {
+                value: 1,
+              }),
+            },
           }}
         />
       )}
