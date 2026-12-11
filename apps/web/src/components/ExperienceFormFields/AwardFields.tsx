@@ -277,10 +277,7 @@ const AwardFields = ({
                 sortLocalizedEnumOptions(
                   ENUM_SORT_ORDER.AWARDED_SCOPE,
                   narrowEnumType(
-                    narrowEnumType(
-                      unpackMaybes(data?.awardedScopes),
-                      "AwardedScope",
-                    ),
+                    unpackMaybes(data?.awardedScopes),
                     "AwardedScope",
                   ),
                 ),

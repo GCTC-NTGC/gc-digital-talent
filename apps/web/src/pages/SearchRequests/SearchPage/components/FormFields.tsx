@@ -173,7 +173,7 @@ const FormFields = ({
   });
 
   const talentSourceOptionsData = narrowEnumType(
-    narrowEnumType(unpackMaybes(data?.talentSources), "TalentRequestSource"),
+    unpackMaybes(data?.talentSources),
     "TalentRequestSource",
   );
 

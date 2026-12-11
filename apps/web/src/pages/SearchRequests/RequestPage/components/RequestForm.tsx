@@ -292,10 +292,7 @@ export const RequestForm = ({
     applicantFilter?.community?.id ?? selectedStream?.community?.id;
 
   const talentSourceOptionsData = narrowEnumType(
-    narrowEnumType(
-      unpackMaybes(optionsData?.talentSources),
-      "TalentRequestSource",
-    ),
+    unpackMaybes(optionsData?.talentSources),
     "TalentRequestSource",
   );
 

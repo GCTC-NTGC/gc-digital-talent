@@ -165,7 +165,7 @@ const GovFields = ({ labels }: SubExperienceFormProps) => {
     GovEmployeeType.Contractor,
   ];
   const govEmploymentTypeOptions: Radio[] = narrowEnumType(
-    narrowEnumType(unpackMaybes(data?.govEmploymentTypes), "GovEmployeeType"),
+    unpackMaybes(data?.govEmploymentTypes),
     "GovEmployeeType",
   )
     .sort((a, b) => {
@@ -193,7 +193,7 @@ const GovFields = ({ labels }: SubExperienceFormProps) => {
     });
 
   const govPositionTypeOptions: Radio[] = narrowEnumType(
-    narrowEnumType(unpackMaybes(data?.govPositionTypes), "GovPositionType"),
+    unpackMaybes(data?.govPositionTypes),
     "GovPositionType",
   ).map(({ value, label }) => {
     const contentBelow = govPositionTypeDescriptions[value];
