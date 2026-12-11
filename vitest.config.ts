@@ -31,7 +31,6 @@ export default mergeConfig(
         reporter: ["text", "lcov"],
         exclude: [
           "**/node_modules/**",
-          "./tc-report/**",
           "./.storybook/**",
           "**/*.stories.{ts,tsx}",
           "./apps/playwright/**",

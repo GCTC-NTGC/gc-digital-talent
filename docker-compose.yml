@@ -69,7 +69,6 @@ services:
       - ./api:/var/www/html/api
       - ./apps:/var/www/html/apps
       - ./packages:/var/www/html/packages
-      - ./tc-report:/var/www/html/tc-report
       - ./package.json:/var/www/html/package.json
       - ./pnpm-lock.yaml:/var/www/html/pnpm-lock.yaml
       - ./pnpm-workspace.yaml:/var/www/html/pnpm-workspace.yaml
