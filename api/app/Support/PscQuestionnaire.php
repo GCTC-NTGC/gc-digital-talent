@@ -61,11 +61,18 @@ class PscQuestionnaire
             ];
             $sessionResponse = Http::withToken(self::getApiToken())->post(self::getApiEndpoint().'/api/admin/launch-sessions', $body);
 
-            return $sessionResponse->json('state');
+            assert($sessionResponse instanceof Response);
+
+            if ($sessionResponse->created()) {
+                return $sessionResponse->json('state');
+            } else {
+                Log::error('Error when trying to create a url (launch-sessions): '.$sessionResponse->body());
+            }
+        } else {
+            Log::error('Error when trying to create a url (campaign-tokens): '.$response->body());
         }
 
         // we don't recognize an error so don't add a message
-        Log::error('Error when trying to create a url: '.$response->body());
         throw new ExternalServiceException();
     }
 }
