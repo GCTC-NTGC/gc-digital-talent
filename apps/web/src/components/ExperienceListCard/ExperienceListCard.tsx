@@ -6,16 +6,12 @@ import StarIcon from "@heroicons/react/24/outline/StarIcon";
 import UserGroupIcon from "@heroicons/react/24/outline/UserGroupIcon";
 import PlusCircleIcon from "@heroicons/react/24/solid/PlusCircleIcon";
 import { useIntl } from "react-intl";
-import { Fragment } from "react/jsx-runtime";
 
 import {
-  EmploymentCategory,
   getFragment,
   graphql,
   type FragmentType,
 } from "@gc-digital-talent/graphql";
-import { groupBy } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
 import {
   Button,
   Card,
@@ -23,7 +19,6 @@ import {
   Heading,
   Link,
   Notice,
-  PreviewList,
   type IconType,
 } from "@gc-digital-talent/ui";
 
@@ -31,7 +26,6 @@ import useRoutes from "~/hooks/useRoutes";
 import experienceMessages from "~/messages/experienceMessages";
 import type { ExperienceType } from "~/types/experience";
 import {
-  compareByDate,
   isAwardExperience,
   isCommunityExperience,
   isEducationExperience,
@@ -41,50 +35,11 @@ import {
 } from "~/utils/experienceUtils";
 
 import AddExperienceDialog from "../ExperienceDialog/AddExperienceDialog";
-import AwardPreviewListItem from "./AwardPreviewListItem";
-import CommunityPreviewListItem from "./CommunityPreviewListItem";
-import EducationPreviewListItem from "./EducationPreviewListItem";
-import PersonalPreviewListItem from "./PersonalPreviewListItem";
-import WorkPreviewListItem from "./WorkPreviewListItem";
+import GroupedExperiencePreviewList from "./GroupedExperiencePreviewList";
 
 export const ExperienceListCard_Fragment = graphql(/* GraphQL */ `
   fragment ExperienceListCard on Experience {
-    id
-    ... on AwardExperience {
-      issuedBy
-      ...AwardExperienceItem
-    }
-    ... on PersonalExperience {
-      organization
-      ...PersonalExperienceItem
-    }
-    ... on CommunityExperience {
-      organization
-      ...CommunityExperienceItem
-    }
-    ... on EducationExperience {
-      institution
-      ...EducationExperienceItem
-    }
-    ... on WorkExperience {
-      organization
-      employmentCategory {
-        value
-      }
-      department {
-        name {
-          en
-          fr
-        }
-      }
-      cafForce {
-        label {
-          en
-          fr
-        }
-      }
-      ...WorkExperienceItem
-    }
+    ...GroupedExperiencePreviewList
   }
 `);
 
@@ -186,41 +141,7 @@ const ExperienceListCard = ({
     filterFunction,
   } = typeData[type];
 
-  const sortedAndFilteredExperiences =
-    experiences?.filter(filterFunction).sort(compareByDate) ?? [];
-  const groupedExperiences = groupBy(sortedAndFilteredExperiences, (exp) => {
-    if (isAwardExperience(exp)) {
-      return exp.issuedBy ?? intl.formatMessage(commonMessages.notAvailable);
-    }
-    if (isCommunityExperience(exp)) {
-      return (
-        exp.organization ?? intl.formatMessage(commonMessages.notAvailable)
-      );
-    }
-    if (isEducationExperience(exp)) {
-      return exp.institution ?? intl.formatMessage(commonMessages.notAvailable);
-    }
-    if (isPersonalExperience(exp)) {
-      return (
-        exp.organization ?? intl.formatMessage(commonMessages.notAvailable)
-      );
-    }
-    if (isWorkExperience(exp)) {
-      switch (exp.employmentCategory?.value) {
-        case EmploymentCategory.ExternalOrganization:
-          return (
-            exp.organization ?? intl.formatMessage(commonMessages.notAvailable)
-          );
-        case EmploymentCategory.GovernmentOfCanada:
-          return getLocalizedName(exp.department?.name, intl);
-        case EmploymentCategory.CanadianArmedForces:
-          return getLocalizedName(exp.cafForce?.label, intl);
-      }
-    }
-
-    // This should be impossible
-    return intl.formatMessage(commonMessages.notAvailable);
-  });
+  const filteredExperiences = experiences?.filter(filterFunction) ?? [];
 
   return (
     <Card space="md" className="relative">
@@ -262,91 +183,19 @@ const ExperienceListCard = ({
             applicationId={applicationId}
           />
         ))}
-      {Object.keys(groupedExperiences).length > 0 ? (
-        Object.keys(groupedExperiences).map((organization) => (
-          <Fragment key={organization}>
-            <CardSeparator space="sm" />
-            <p className="mb-6 font-bold">{organization}</p>
-            <PreviewList.Root>
-              {groupedExperiences[organization].map((experience, i) => {
-                if (isAwardExperience(experience)) {
-                  return (
-                    <AwardPreviewListItem
-                      key={experience.id}
-                      experienceQuery={experience}
-                      index={i}
-                      listLength={groupedExperiences[organization].length}
-                      editPath={paths.editExperience(experience.id, {
-                        applicationId,
-                      })}
-                      showEdit={showEdit}
-                    />
-                  );
-                } else if (isCommunityExperience(experience)) {
-                  return (
-                    <CommunityPreviewListItem
-                      key={experience.id}
-                      experienceQuery={experience}
-                      index={i}
-                      listLength={groupedExperiences[organization].length}
-                      editPath={paths.editExperience(experience.id, {
-                        applicationId,
-                      })}
-                      showEdit={showEdit}
-                    />
-                  );
-                } else if (isEducationExperience(experience)) {
-                  return (
-                    <EducationPreviewListItem
-                      key={experience.id}
-                      experienceQuery={experience}
-                      index={i}
-                      listLength={groupedExperiences[organization].length}
-                      editPath={paths.editExperience(experience.id, {
-                        applicationId,
-                      })}
-                      showEdit={showEdit}
-                    />
-                  );
-                } else if (isPersonalExperience(experience)) {
-                  return (
-                    <PersonalPreviewListItem
-                      key={experience.id}
-                      experienceQuery={experience}
-                      index={i}
-                      listLength={groupedExperiences[organization].length}
-                      editPath={paths.editExperience(experience.id, {
-                        applicationId,
-                      })}
-                      showEdit={showEdit}
-                    />
-                  );
-                } else
-                  return (
-                    <WorkPreviewListItem
-                      key={experience.id}
-                      experienceQuery={experience}
-                      index={i}
-                      listLength={groupedExperiences[organization].length}
-                      editPath={paths.editExperience(experience.id, {
-                        applicationId,
-                      })}
-                      showEdit={showEdit}
-                    />
-                  );
-              })}
-            </PreviewList.Root>
-          </Fragment>
-        ))
+      <CardSeparator space="sm" />
+      {filteredExperiences.length > 0 ? (
+        <GroupedExperiencePreviewList
+          experiencesQuery={filteredExperiences}
+          applicationId={applicationId}
+          showEdit={showEdit}
+        />
       ) : (
-        <>
-          <CardSeparator space="sm" />
-          <Notice.Root>
-            <Notice.Content>
-              <p className="text-center">{nullText}</p>
-            </Notice.Content>
-          </Notice.Root>
-        </>
+        <Notice.Root>
+          <Notice.Content>
+            <p className="text-center">{nullText}</p>
+          </Notice.Content>
+        </Notice.Root>
       )}
     </Card>
   );
