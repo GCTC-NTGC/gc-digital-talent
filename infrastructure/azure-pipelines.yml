@@ -7,6 +7,24 @@ parameters:
     values:
       - default
       - dev
+  # Only used by the fallback pipeline that builds from the Azure Repos mirror
+  # during a GitHub outage. See documentation/github-outage-fallback.md
+  - name: fallback
+    displayName: Fallback build (GitHub outage)
+    type: boolean
+    default: false
+  - name: blockGitHub
+    displayName: Block GitHub on the agent (fallback drill)
+    type: boolean
+    default: false
+  # "self" uses this pipeline's own latest run on the same branch, for testing before merge
+  - name: composerCacheSource
+    displayName: Composer cache source (fallback build)
+    type: string
+    default: main
+    values:
+      - main
+      - self
 trigger:
   branches:
     include:
@@ -32,7 +50,13 @@ jobs:
     steps:
       - checkout: self
         clean: true
-        fetchDepth: 1
+        # Fallback builds fetch history and tags, so the footer shows the release
+        # tag the patch is based on (gitVersionPlugin uses git describe)
+        ${{ if parameters.fallback }}:
+          fetchDepth: 0
+          fetchTags: true
+        ${{ else }}:
+          fetchDepth: 1
 
       # GitHub runner only includes one version of PHP that is not necessarily the value of the assigned therefore the Personal Package Archive (PPA) is necessary.
       - script: |
@@ -44,6 +68,55 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y php${{ variables.phpVersion }} php${{ variables.phpVersion }}-mbstring php${{ variables.phpVersion }}-xml php${{ variables.phpVersion }}-pgsql php${{ variables.phpVersion }}-zip php${{ variables.phpVersion }}-curl php${{ variables.phpVersion }}-bcmath php${{ variables.phpVersion }}-gd php${{ variables.phpVersion }}-dom php${{ variables.phpVersion }}-intl
         displayName: "Setup PHP"
+
+      - ${{ if parameters.blockGitHub }}:
+          - script: echo "0.0.0.0 github.com api.github.com codeload.github.com objects.githubusercontent.com raw.githubusercontent.com release-assets.githubusercontent.com" | sudo tee -a /etc/hosts
+            displayName: "Block GitHub"
+
+      # Composer downloads most packages from GitHub, so the fallback build
+      # installs from the cache published by the latest main build instead.
+      # Normal builds also cache the packages of the latest release tags, so the
+      # fallback build can patch what's in prod even when main has moved on.
+      - ${{ if not(parameters.fallback) }}:
+          - script: |
+              set -e
+              # Same composer version as Build Backend, so cache file names match
+              sudo composer selfupdate
+              # Azure Repos (fallback pipeline) needs a token, GitHub doesn't
+              auth=()
+              if [ "$(Build.Repository.Provider)" = "TfsGit" ]; then
+                auth=(-c "http.extraheader=AUTHORIZATION: bearer $(System.AccessToken)")
+              fi
+              # The last 3 cover what's in prod and a release that isn't deployed yet
+              tags=$(git "${auth[@]}" ls-remote --tags --refs origin 'v*' | sed 's|.*refs/tags/||' | sort -V | tail -3)
+              for tag in $tags; do
+                echo "Caching composer packages for $tag"
+                dir=$(Agent.TempDirectory)/composer-$tag
+                mkdir -p "$dir"
+                git "${auth[@]}" fetch --depth 1 origin "refs/tags/$tag"
+                git show FETCH_HEAD:api/composer.json > "$dir/composer.json"
+                git show FETCH_HEAD:api/composer.lock > "$dir/composer.lock"
+                composer install -d "$dir" --no-dev --no-scripts --no-plugins --no-autoloader --ignore-platform-reqs --no-interaction --no-progress
+              done
+            displayName: "Cache composer packages for releases"
+            env:
+              COMPOSER_CACHE_DIR: $(Pipeline.Workspace)/composer-cache
+
+      - ${{ if parameters.fallback }}:
+          - task: DownloadPipelineArtifact@2
+            displayName: "Download composer cache"
+            inputs:
+              buildType: specific
+              project: $(System.TeamProjectId)
+              buildVersionToDownload: latestFromBranch
+              ${{ if eq(parameters.composerCacheSource, 'self') }}:
+                definition: $(System.DefinitionId)
+                branchName: $(Build.SourceBranch)
+              ${{ else }}:
+                definition: $(mainPipelineDefinitionId)
+                branchName: refs/heads/main
+              artifactName: composer-cache
+              targetPath: $(Pipeline.Workspace)/composer-cache
 
       - script: |
           cd $(System.DefaultWorkingDirectory)/api
@@ -66,6 +139,14 @@ jobs:
         env:
           # Required for bootstrap during lighthouse schema printing
           BROADCAST_CONNECTION: "null"
+          COMPOSER_CACHE_DIR: $(Pipeline.Workspace)/composer-cache
+
+      # Fallback builds publish it too, so the latest run on a branch always has one
+      - task: PublishPipelineArtifact@1
+        displayName: "Publish composer cache"
+        inputs:
+          targetPath: $(Pipeline.Workspace)/composer-cache
+          artifact: composer-cache
 
       - script: |
           export NVM_DIR="$HOME/.nvm"
