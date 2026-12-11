@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useIntl } from "react-intl";
 
 import {
@@ -9,7 +10,21 @@ import {
   LandClaimAgreements,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { Card, Ul } from "@gc-digital-talent/ui";
+import { getLocale, type Locales } from "@gc-digital-talent/i18n";
+import { Card, Link, Ul } from "@gc-digital-talent/ui";
+
+const veteranMobilityLink = (locale: Locales, chunks: ReactNode) => (
+  <Link
+    external
+    href={
+      locale === "en"
+        ? "https://www.canada.ca/en/public-service-commission/jobs/services/gc-jobs/canadian-armed-forces-members-veterans.html"
+        : "https://www.canada.ca/fr/commission-fonction-publique/emplois/services/emplois-gc/anciens-combattants-militaires.html"
+    }
+  >
+    {chunks}
+  </Link>
+);
 
 const WhoCanApplySection_Fragment = graphql(/** GraphQL */ `
   fragment WhoCanApplySection on Pool {
@@ -39,6 +54,7 @@ interface WhoCanApplySection {
 
 const WhoCanApplySection = ({ query }: WhoCanApplySection) => {
   const intl = useIntl();
+  const locale = getLocale(intl);
   const pool = getFragment(WhoCanApplySection_Fragment, query);
   const isInternal = pool.selectionScope?.value === SelectionScope.Internal;
   const landClaimAgreements = unpackMaybes(pool.landClaimAgreements).flatMap(
@@ -81,19 +97,28 @@ const WhoCanApplySection = ({ query }: WhoCanApplySection) => {
         {areaOfSelectionScopeMsg && <li>{areaOfSelectionScopeMsg}</li>}
         <li>
           {isInternal
-            ? intl.formatMessage({
-                defaultMessage:
-                  "Eligible veterans and CAF members may apply. Learn more about mobility for veterans and CAF members.",
-                id: "4jh2wJ",
-                description: "Message for CAF mobility on internal job poster",
-              })
-            : intl.formatMessage({
-                defaultMessage:
-                  "Preference will be given to veterans first, followed by Canadian citizens and permanent residents. Learn more about preference to veterans.",
-                id: "L7ogRO",
-                description:
-                  "Message displayed for priority on an external job poster",
-              })}
+            ? intl.formatMessage(
+                {
+                  defaultMessage:
+                    "Eligible veterans and CAF members may apply. Learn more about <link>mobility for veterans and CAF members</link>.",
+                  id: "a1wxA1",
+                  description:
+                    "Message for CAF mobility on internal job poster",
+                },
+                { link: (chunks) => veteranMobilityLink(locale, chunks) },
+              )
+            : intl.formatMessage(
+                {
+                  defaultMessage:
+                    "Preference will be given to veterans first, followed by Canadian citizens and permanent residents. Learn more about <link>preference to veterans</link>.",
+                  id: "f0XpvH",
+                  description:
+                    "Message displayed for priority on an external job poster",
+                },
+                {
+                  link: (chunks) => veteranMobilityLink(locale, chunks),
+                },
+              )}
         </li>
         {landClaimAgreements.includes(LandClaimAgreements.Yukon) && (
           <li>
