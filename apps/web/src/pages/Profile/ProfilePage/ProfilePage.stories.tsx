@@ -9,6 +9,11 @@ const fakeUserData = fakeUsers(1)[0];
 
 export default {
   component: ProfilePage,
+  parameters: {
+    loader: () => ({
+      pscQuestionnaireUrl: "#",
+    }),
+  },
   args: {},
 } as Meta;
 

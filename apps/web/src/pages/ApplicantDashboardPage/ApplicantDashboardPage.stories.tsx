@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { createMemoryRouter } from "react-router";
 
 import { fakeUser } from "@gc-digital-talent/fake-data";
 import {
@@ -34,6 +35,9 @@ const meta: Meta<typeof ApplicantDashboardPage> = {
         dark: allModes.dark,
       },
     },
+    loader: () => ({
+      pscQuestionnaireUrl: "#",
+    }),
   },
 };
 
