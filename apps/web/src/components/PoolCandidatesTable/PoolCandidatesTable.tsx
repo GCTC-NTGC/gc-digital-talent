@@ -98,34 +98,38 @@ const columnHelper =
 const CandidatesTable_Query = graphql(/* GraphQL */ `
   query CandidatesTable_Query {
     ...PoolCandidateFilterDialog
-    suspendedStatuses: localizedEnumStrings(
+    suspendedStatuses: localizedEnumOptions(
       enumName: "CandidateSuspendedFilter"
     ) {
-      value
-      label {
-        en
-        fr
+      ... on LocalizedCandidateSuspendedFilter {
+        value
+        label {
+          localized
+        }
       }
     }
-    languages: localizedEnumStrings(enumName: "Language") {
-      value
-      label {
-        en
-        fr
+    languages: localizedEnumOptions(enumName: "Language") {
+      ... on LocalizedLanguage {
+        value
+        label {
+          localized
+        }
       }
     }
-    provinces: localizedEnumStrings(enumName: "ProvinceOrTerritory") {
-      value
-      label {
-        en
-        fr
+    provinces: localizedEnumOptions(enumName: "ProvinceOrTerritory") {
+      ... on LocalizedProvinceOrTerritory {
+        value
+        label {
+          localized
+        }
       }
     }
-    priorities: localizedEnumStrings(enumName: "PriorityWeight") {
-      value
-      label {
-        en
-        fr
+    priorities: localizedEnumOptions(enumName: "PriorityWeight") {
+      ... on LocalizedPriorityWeight {
+        value
+        label {
+          localized
+        }
       }
     }
     skills {

@@ -8,7 +8,8 @@ import {
 } from "@gc-digital-talent/forms";
 import type { ExternalWorkFieldOptionsQuery } from "@gc-digital-talent/graphql";
 import { graphql } from "@gc-digital-talent/graphql";
-import { errorMessages } from "@gc-digital-talent/i18n";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
+import { errorMessages, narrowEnumType } from "@gc-digital-talent/i18n";
 import { Loading } from "@gc-digital-talent/ui";
 
 import type { SubExperienceFormProps } from "~/types/experience";
@@ -17,20 +18,24 @@ import SupervisoryFields from "./SupervisoryFields";
 
 const ExternalWorkFieldOptions_Query = graphql(/* GraphQL */ `
   query ExternalWorkFieldOptions {
-    extSizeOfOrganizations: localizedEnumStrings(
+    extSizeOfOrganizations: localizedEnumOptions(
       enumName: "ExternalSizeOfOrganization"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedExternalSizeOfOrganization {
+        value
+        label {
+          localized
+        }
       }
     }
-    extRoleSeniorities: localizedEnumStrings(
+    extRoleSeniorities: localizedEnumOptions(
       enumName: "ExternalRoleSeniority"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedExternalRoleSeniority {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -92,14 +97,26 @@ const ExternalFields = ({
             idPrefix="extSizeOfOrganization"
             name="extSizeOfOrganization"
             legend={labels.extSizeOfOrganization}
-            items={localizedEnumToOptions(data?.extSizeOfOrganizations, intl)}
+            items={localizedEnumToOptions(
+              narrowEnumType(
+                unpackMaybes(data?.extSizeOfOrganizations),
+                "ExternalSizeOfOrganization",
+              ),
+              intl,
+            )}
             rules={{ required: intl.formatMessage(errorMessages.required) }}
           />
           <RadioGroup
             idPrefix="extRoleSeniority"
             name="extRoleSeniority"
             legend={labels.extRoleSeniority}
-            items={localizedEnumToOptions(data?.extRoleSeniorities, intl)}
+            items={localizedEnumToOptions(
+              narrowEnumType(
+                unpackMaybes(data?.extRoleSeniorities),
+                "ExternalRoleSeniority",
+              ),
+              intl,
+            )}
             rules={{ required: intl.formatMessage(errorMessages.required) }}
           />
           <SupervisoryFields labels={labels} />

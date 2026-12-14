@@ -58,6 +58,9 @@ const EducationPreviewListItem = ({
   listLength,
   editPath,
   showEdit,
+  headingAs,
+  renderAction,
+  details,
 }: ExperienceItemProps<
   FragmentType<typeof EducationExperienceItem_Fragment>
 >) => {
@@ -93,20 +96,26 @@ const EducationPreviewListItem = ({
         },
       ]}
       action={
-        <EducationExperienceDialog
-          experienceQuery={experience}
-          trigger={
-            <PreviewList.Button
-              label={intl.formatMessage(experienceMessages.showDetails, {
-                experienceName: title,
-              })}
-            />
-          }
-          editPath={editPath}
-          showEdit={showEdit}
-        />
+        renderAction ? (
+          renderAction(title)
+        ) : (
+          <EducationExperienceDialog
+            experienceQuery={experience}
+            trigger={
+              <PreviewList.Button
+                label={intl.formatMessage(experienceMessages.showDetails, {
+                  experienceName: title,
+                })}
+              />
+            }
+            editPath={editPath}
+            showEdit={showEdit}
+          />
+        )
       }
       mode="experience"
+      headingAs={headingAs}
+      details={details}
       index={index}
       groupLength={listLength}
     />

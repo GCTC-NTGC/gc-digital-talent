@@ -132,8 +132,8 @@ export const CareerExperience = ({
           <p className="mb-6">
             {intl.formatMessage({
               defaultMessage:
-                "This section of your profile acts as your resume, where you can describe your experience across work, school, and life. You'll be able to reuse this information on each application you submit, speeding up the process and ensuring that your information is always up-to-date.",
-              id: "V4oTbX",
+                "This section of your profile acts as your resume, where you can describe your experience across work, school, and life. You'll be able to reuse this information on each application you submit, speeding up the process and ensuring that your information is always up to date.",
+              id: "A64qmR",
               description:
                 "Descriptive paragraph for the career experience page.",
             })}
@@ -221,8 +221,8 @@ export const CareerTimeline = ({
       <p className="mb-6">
         {intl.formatMessage({
           defaultMessage:
-            "This section is similar to your traditional resume. This is where you can describe your experiences across work, school, and life. You'll be able to reuse this information on each application you submit on the platform, speeding up the process and ensuring that your information is always up-to-date.",
-          id: "0m3FMH",
+            "This section is similar to your traditional resume. This is where you can describe your experiences across work, school, and life. You'll be able to reuse this information on each application you submit on the platform, speeding up the process and ensuring that your information is always up to date.",
+          id: "pce/F/",
           description: "Descriptive paragraph for the career timeline page.",
         })}
       </p>

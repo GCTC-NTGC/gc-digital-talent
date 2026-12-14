@@ -47,7 +47,6 @@ export default {
     pools: mockPools,
     classifications: mockClassifications,
     workStreams: mockWorkStreams,
-    skills,
   },
 } as Meta<typeof SearchForm>;
 
@@ -81,6 +80,11 @@ Default.loaders = [requestStateLoader()];
 Default.parameters = {
   apiResponses: {
     SearchRequestOptions,
+    SkillPickerDialog: {
+      data: {
+        skills,
+      },
+    },
   },
   a11y: {
     context: {
