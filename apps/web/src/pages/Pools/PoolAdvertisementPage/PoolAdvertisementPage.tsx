@@ -745,6 +745,7 @@ export const PoolPoster = ({
                 {jobPosterPolicyCompliance && (
                   <>
                     <DataRow
+                      alignToTop
                       label={
                         intl.formatMessage({
                           defaultMessage: "Position duration",
@@ -756,6 +757,7 @@ export const PoolPoster = ({
                       value={positionDuration}
                     />
                     <DataRow
+                      alignToTop
                       label={
                         intl.formatMessage({
                           defaultMessage: "Specified period staffing mechanism",

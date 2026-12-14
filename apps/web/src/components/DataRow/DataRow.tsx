@@ -7,6 +7,7 @@ interface DataRowProps {
   value: ReactNode;
   suffix?: ReactNode;
   hideSeparator?: boolean;
+  alignToTop?: boolean;
 }
 
 const DataRow = ({
@@ -14,10 +15,15 @@ const DataRow = ({
   value,
   suffix,
   hideSeparator = false,
+  alignToTop = false,
 }: DataRowProps) => (
   <>
     {!hideSeparator && <Separator space="sm" />}
-    <div className="flex flex-col items-start gap-1.5 xs:flex-row xs:items-center">
+    <div
+      className={`flex flex-col items-start gap-1.5 xs:flex-row ${
+        alignToTop ? "xs:items-baseline" : "xs:items-center"
+      }`}
+    >
       <div className="shrink-0">
         <span className="font-bold">{label}</span>
       </div>
