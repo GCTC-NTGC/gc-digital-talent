@@ -127,8 +127,8 @@ const AdditionalInformation = ({
 
   const subtitle = intl.formatMessage({
     defaultMessage:
-      "Departments are encouraged not to use this section unless absolutely necessary. Information in this section is intended to be limited to important details about this specific process not captured elsewhere.",
-    id: "aPBuwn",
+      "Departments shouldn’t use this section unless absolutely necessary. Information in this section should be limited to important details about this specific process that are not captured elsewhere.",
+    id: "Jfsdrg",
     description:
       "Message explaining that the additional information section should only be used when necessary.",
   });
