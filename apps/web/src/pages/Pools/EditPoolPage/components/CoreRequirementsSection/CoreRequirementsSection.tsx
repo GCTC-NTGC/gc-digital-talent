@@ -13,11 +13,13 @@ import {
 } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { PoolStatus, graphql, getFragment } from "@gc-digital-talent/graphql";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
   commonMessages,
   formMessages,
-  sortPoolLanguage,
-  sortSecurityStatus,
+  ENUM_SORT_ORDER,
+  sortLocalizedEnumOptions,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { Button, ToggleSection } from "@gc-digital-talent/ui";
 
@@ -74,18 +76,20 @@ const EditPoolCoreRequirements_Fragment = graphql(/* GraphQL */ `
 
 const CoreRequirementOptions_Query = graphql(/* GraphQL */ `
   query CoreRequirementOptions {
-    languages: localizedEnumStrings(enumName: "PoolLanguage") {
-      value
-      label {
-        en
-        fr
+    languages: localizedEnumOptions(enumName: "PoolLanguage") {
+      ... on LocalizedPoolLanguage {
+        value
+        label {
+          localized
+        }
       }
     }
-    securityStatuses: localizedEnumStrings(enumName: "SecurityStatus") {
-      value
-      label {
-        en
-        fr
+    securityStatuses: localizedEnumOptions(enumName: "SecurityStatus") {
+      ... on LocalizedSecurityStatus {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -276,7 +280,13 @@ const CoreRequirementsSection = ({
                       description: "Placeholder for language requirement field",
                     })}
                     options={localizedEnumToOptions(
-                      sortPoolLanguage(data?.languages),
+                      sortLocalizedEnumOptions(
+                        ENUM_SORT_ORDER.POOL_LANGUAGE,
+                        narrowEnumType(
+                          unpackMaybes(data?.languages),
+                          "PoolLanguage",
+                        ),
+                      ),
                       intl,
                     )}
                     disabled={formDisabled}
@@ -294,7 +304,13 @@ const CoreRequirementsSection = ({
                       description: "Placeholder for security requirement field",
                     })}
                     options={localizedEnumToOptions(
-                      sortSecurityStatus(data?.securityStatuses),
+                      sortLocalizedEnumOptions(
+                        ENUM_SORT_ORDER.SECURITY_STATUS,
+                        narrowEnumType(
+                          unpackMaybes(data?.securityStatuses),
+                          "SecurityStatus",
+                        ),
+                      ),
                       intl,
                     )}
                     disabled={formDisabled}

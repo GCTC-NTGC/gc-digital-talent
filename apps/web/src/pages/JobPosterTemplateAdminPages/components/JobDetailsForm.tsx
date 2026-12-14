@@ -13,7 +13,11 @@ import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import type { Locales } from "@gc-digital-talent/i18n";
-import { errorMessages, uiMessages } from "@gc-digital-talent/i18n";
+import {
+  errorMessages,
+  uiMessages,
+  narrowEnumType,
+} from "@gc-digital-talent/i18n";
 
 import ClassificationInput from "~/components/ClassificationInput/ClassificationInput";
 import { FRENCH_WORDS_PER_ENGLISH_WORD } from "~/constants/talentSearchConstants";
@@ -31,10 +35,12 @@ const Options_Fragment = graphql(/* GraphQL */ `
     classifications {
       ...ClassificationInput
     }
-    supervisoryStatuses: localizedEnumStrings(enumName: "SupervisoryStatus") {
-      value
-      label {
-        localized
+    supervisoryStatuses: localizedEnumOptions(enumName: "SupervisoryStatus") {
+      ... on LocalizedSupervisoryStatus {
+        value
+        label {
+          localized
+        }
       }
     }
     workStreams {
@@ -135,7 +141,13 @@ const JobDetailsForm = ({ optionsQuery }: JobDetailsFormProps) => {
           rules={{
             required: intl.formatMessage(errorMessages.required),
           }}
-          items={localizedEnumToOptions(optionsData?.supervisoryStatuses, intl)}
+          items={localizedEnumToOptions(
+            narrowEnumType(
+              unpackMaybes(optionsData?.supervisoryStatuses),
+              "SupervisoryStatus",
+            ),
+            intl,
+          )}
         />
       </div>
       <div>

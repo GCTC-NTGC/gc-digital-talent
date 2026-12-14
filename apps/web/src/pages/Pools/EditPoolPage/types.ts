@@ -7,6 +7,7 @@ import type {
   EditPoolWhatToExpectAdmissionFragment,
   EditPoolAboutUsFragment,
   EditPoolAreaOfSelectionFragment,
+  EditPoolAdditionalInformationFragment,
   EditPoolClosingDateFragment,
   EditPoolCoreRequirementsFragment,
   EditPoolEducationRequirementsFragment,
@@ -25,6 +26,7 @@ import type { EditPoolSectionMetadata } from "~/types/pool";
 type PoolDisplayFragments =
   | EditPoolAboutUsFragment
   | EditPoolAreaOfSelectionFragment
+  | EditPoolAdditionalInformationFragment
   | EditPoolClosingDateFragment
   | EditPoolCoreRequirementsFragment
   | EditPoolEducationRequirementsFragment
@@ -69,6 +71,7 @@ export type SectionKey =
   | "yourImpact"
   | "workTasks"
   | "aboutUs"
+  | "additionalInformation"
   | "commonQuestions"
   | "whatToExpect"
   | "whatToExpectAdmission"

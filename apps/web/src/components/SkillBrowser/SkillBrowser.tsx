@@ -103,7 +103,7 @@ const SkillBrowser = ({
   const notAvailable = intl.formatMessage(commonMessages.notAvailable);
 
   return (
-    <div className="mb-6 grid gap-6 sm:grid-cols-3">
+    <div className="mb-6 flex flex-col gap-y-6">
       <Select
         id={inputNames.family}
         name={inputNames.family}
@@ -121,21 +121,19 @@ const SkillBrowser = ({
           })),
         ]}
       />
-      <div className="sm:col-span-2">
-        <Combobox
-          id="skill"
-          name={name}
-          isMulti={isMulti}
-          trackUnsaved={false}
-          total={filteredSkills.length}
-          rules={rules}
-          label={intl.formatMessage(skillBrowserMessages.skill)}
-          options={filteredSkills.map((currentSkill) => ({
-            value: currentSkill.id,
-            label: currentSkill.name?.localized ?? notAvailable,
-          }))}
-        />
-      </div>
+      <Combobox
+        id="skill"
+        name={name}
+        isMulti={isMulti}
+        trackUnsaved={false}
+        total={filteredSkills.length}
+        rules={rules}
+        label={intl.formatMessage(skillBrowserMessages.skillSelection)}
+        options={filteredSkills.map((currentSkill) => ({
+          value: currentSkill.id,
+          label: currentSkill.name?.localized ?? notAvailable,
+        }))}
+      />
     </div>
   );
 };

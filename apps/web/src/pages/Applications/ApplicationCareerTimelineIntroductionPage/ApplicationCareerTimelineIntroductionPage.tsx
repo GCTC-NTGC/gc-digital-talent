@@ -63,14 +63,14 @@ const ApplicationCareerTimelineIntroduction = ({
 
   return (
     <>
-      <Heading size="h3" className="mt-0 font-normal">
+      <Heading rank="h2" className="mt-0">
         {pageInfo.title}
       </Heading>
       <p className="my-6">
         {intl.formatMessage({
           defaultMessage:
-            "The next step is to make sure that your career timeline is as up-to-date as possible.",
-          id: "C780XI",
+            "The next step is to make sure that your career timeline is as up to date as possible.",
+          id: "PoDhRP",
           description:
             "Application step to begin working on career timeline, paragraph one",
         })}

@@ -20,6 +20,6 @@
     "graphql": "^17.1.0",
     "tsconfig": "workspace:*",
     "typescript": "^6.0.3",
-    "urql": "^5.0.4"
+    "urql": "^5.0.5"
   }
 }

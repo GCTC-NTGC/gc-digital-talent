@@ -120,8 +120,8 @@ const deriveAreaOfSelectionMessages = (
               {intl.formatMessage(
                 {
                   defaultMessage:
-                    "This job opportunity is reserved for existing employees of the Government of Canada or persons employed by a Government of Canada agency who are currently classified as {classification} or an organizational equivalent. By applying you are confirming that you are an active employee and that the employee information you provide as a part of your profile is up-to-date.",
-                  id: "QXB3EX",
+                    "This job opportunity is reserved for existing employees of the Government of Canada or persons employed by a Government of Canada agency who are currently classified as {classification} or an organizational equivalent. By applying you are confirming that you are an active employee and that the employee information you provide as a part of your profile is up to date.",
+                  id: "nNAF7c",
                   description:
                     "Body of a note describing that a pool is only open to employees at-level",
                 },
@@ -167,8 +167,8 @@ const deriveAreaOfSelectionMessages = (
               {intl.formatMessage(
                 {
                   defaultMessage:
-                    "This job opportunity is reserved for existing employees of the Government of Canada or persons employed by a Government of Canada agency who are currently classified as {classification} or an organizational equivalent. By applying you are confirming that you are an active employee and that the employee information you provide as a part of your profile is up-to-date.",
-                  id: "QXB3EX",
+                    "This job opportunity is reserved for existing employees of the Government of Canada or persons employed by a Government of Canada agency who are currently classified as {classification} or an organizational equivalent. By applying you are confirming that you are an active employee and that the employee information you provide as a part of your profile is up to date.",
+                  id: "nNAF7c",
                   description:
                     "Body of a note describing that a pool is only open to employees at-level",
                 },
@@ -201,8 +201,8 @@ const deriveAreaOfSelectionMessages = (
             <p>
               {intl.formatMessage({
                 defaultMessage:
-                  "This job opportunity is reserved for existing employees of the Government of Canada or persons employed by a Government of Canada agency. By applying you are confirming that you are an active employee and that the employee information you provide as a part of your profile is up-to-date.",
-                id: "FrQmN+",
+                  "This job opportunity is reserved for existing employees of the Government of Canada or persons employed by a Government of Canada agency. By applying you are confirming that you are an active employee and that the employee information you provide as a part of your profile is up to date.",
+                id: "6rWDB4",
                 description:
                   "Body of a note describing that a pool is only open to employees",
               })}
@@ -238,8 +238,8 @@ const deriveAreaOfSelectionMessages = (
           <p>
             {intl.formatMessage({
               defaultMessage:
-                "This job opportunity is reserved for existing employees of the Government of Canada or persons employed by a Government of Canada agency. By applying you are confirming that you are an active employee and that the employee information you provide as a part of your profile is up-to-date.",
-              id: "FrQmN+",
+                "This job opportunity is reserved for existing employees of the Government of Canada or persons employed by a Government of Canada agency. By applying you are confirming that you are an active employee and that the employee information you provide as a part of your profile is up to date.",
+              id: "6rWDB4",
               description:
                 "Body of a note describing that a pool is only open to employees",
             })}

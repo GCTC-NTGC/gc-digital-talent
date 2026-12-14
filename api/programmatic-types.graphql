@@ -562,439 +562,6 @@ values. Int can represent values between -(2^31) and 2^31 - 1.
 """
 scalar Int
 
-"Information about pagination using a fully featured paginator."
-type PaginatorInfo {
-  "Number of items in the current page."
-  count: Int!
-
-  "Index of the current page."
-  currentPage: Int!
-
-  "Index of the first item in the current page."
-  firstItem: Int
-
-  "Are there more pages after this one?"
-  hasMorePages: Boolean!
-
-  "Index of the last item in the current page."
-  lastItem: Int
-
-  "Index of the last available page."
-  lastPage: Int!
-
-  "Number of items per page."
-  perPage: Int!
-
-  "Number of total available items."
-  total: Int!
-}
-
-"A paginated list of Activity items."
-type ActivityPaginator {
-  "Pagination information about the list of items."
-  paginatorInfo: PaginatorInfo!
-
-  "A list of Activity items."
-  data: [Activity!]!
-}
-
-"A paginated list of User items."
-type UserPaginator {
-  "Pagination information about the list of items."
-  paginatorInfo: PaginatorInfo!
-
-  "A list of User items."
-  data: [User!]!
-}
-
-enum NullsOrder {
-  FIRST
-  LAST
-}
-
-input RelatedOrderInput {
-  name: String!
-  column: String!
-}
-
-input AdvancedOrderByInput {
-  column: String
-  scope: String
-  relation: RelatedOrderInput
-  direction: SortOrder = ASC
-  nulls: NullsOrder
-  accentInsensitive: Boolean
-  caseInsensitive: Boolean
-}
-
-"A paginated list of TalentRequestResult items."
-type TalentRequestResultPaginator {
-  "Pagination information about the list of items."
-  paginatorInfo: PaginatorInfo!
-
-  "A list of TalentRequestResult items."
-  data: [TalentRequestResult!]!
-}
-
-"A paginated list of Pool items."
-type PoolPaginator {
-  "Pagination information about the list of items."
-  paginatorInfo: PaginatorInfo!
-
-  "A list of Pool items."
-  data: [Pool!]!
-}
-
-"Information about pagination using a Relay style cursor connection."
-type PageInfo {
-  "When paginating forwards, are there more items?"
-  hasNextPage: Boolean!
-
-  "When paginating backwards, are there more items?"
-  hasPreviousPage: Boolean!
-
-  "The cursor to continue paginating backwards."
-  startCursor: String
-
-  "The cursor to continue paginating forwards."
-  endCursor: String
-}
-
-"A paginated list of Pool edges."
-type PoolConnection {
-  "Pagination information about the list of edges."
-  pageInfo: PageInfo!
-
-  "A list of Pool edges."
-  edges: [PoolEdge!]!
-
-  "The number of Pool items across all pages."
-  totalCount: Int!
-}
-
-"An edge that contains a node of type Pool and a cursor."
-type PoolEdge {
-  "The Pool node."
-  node: Pool!
-
-  "A unique cursor that can be used for forward pagination."
-  nextCursor: String!
-
-  "A unique cursor that can be used for reverse pagination."
-  previousCursor: String!
-}
-
-"A paginated list of PoolCandidateAdminViewWithSkillCount items."
-type PoolCandidateAdminViewWithSkillCountPaginator {
-  "Pagination information about the list of items."
-  paginatorInfo: PaginatorInfo!
-
-  "A list of PoolCandidateAdminViewWithSkillCount items."
-  data: [PoolCandidateAdminViewWithSkillCount!]!
-}
-
-"A paginated list of TalentRequest items."
-type TalentRequestPaginator {
-  "Pagination information about the list of items."
-  paginatorInfo: PaginatorInfo!
-
-  "A list of TalentRequest items."
-  data: [TalentRequest!]!
-}
-
-"A paginated list of TalentRequestTrackedUser items."
-type TalentRequestTrackedUserPaginator {
-  "Pagination information about the list of items."
-  paginatorInfo: PaginatorInfo!
-
-  "A list of TalentRequestTrackedUser items."
-  data: [TalentRequestTrackedUser!]!
-}
-
-"A paginated list of Notification items."
-type NotificationPaginator {
-  "Pagination information about the list of items."
-  paginatorInfo: PaginatorInfo!
-
-  "A list of Notification items."
-  data: [Notification!]!
-}
-
-"A paginated list of TrainingOpportunity items."
-type TrainingOpportunityPaginator {
-  "Pagination information about the list of items."
-  paginatorInfo: PaginatorInfo!
-
-  "A list of TrainingOpportunity items."
-  data: [TrainingOpportunity!]!
-}
-
-"A paginated list of CommunityInterestWithSkillCount items."
-type CommunityInterestWithSkillCountPaginator {
-  "Pagination information about the list of items."
-  paginatorInfo: PaginatorInfo!
-
-  "A list of CommunityInterestWithSkillCount items."
-  data: [CommunityInterestWithSkillCount!]!
-}
-
-"Order by clause for Pool.activities.orderBy."
-input PoolActivitiesOrderByOrderByClause {
-  "The column that is used for ordering."
-  column: ActivitiesOrderByColumn!
-
-  "The direction that is used for ordering."
-  order: SortOrder!
-}
-
-"Order by clause for Query.usersPaginated.orderBy."
-input QueryUsersPaginatedOrderByOrderByClause {
-  "The column that is used for ordering."
-  column: UsersOrderByColumn!
-
-  "The direction that is used for ordering."
-  order: SortOrder!
-}
-
-"Allowed column names for Query.poolsPaginated.orderBy."
-enum QueryPoolsPaginatedOrderByClassificationColumn {
-  GROUP
-  LEVEL
-}
-
-"Aggregate specification for Query.poolsPaginated.orderBy.classification."
-input QueryPoolsPaginatedOrderByClassification {
-  "The aggregate function to apply to the column."
-  aggregate: OrderByRelationWithColumnAggregateFunction!
-
-  "Name of the column to use."
-  column: QueryPoolsPaginatedOrderByClassificationColumn
-}
-
-"Order by clause for Query.poolsPaginated.orderBy."
-input QueryPoolsPaginatedOrderByRelationOrderByClause {
-  "The column that is used for ordering."
-  column: PoolsOrderByColumn
-
-  "The direction that is used for ordering."
-  order: SortOrder!
-
-  "Aggregate specification."
-  classification: QueryPoolsPaginatedOrderByClassification
-}
-
-"Order by clause for Query.publishedPoolsSearch.orderBy."
-input QueryPublishedPoolsSearchOrderByOrderByClause {
-  "The column that is used for ordering."
-  column: PublishedPoolsSearchOrderByColumn!
-
-  "The direction that is used for ordering."
-  order: SortOrder!
-}
-
-"Order by clause for Query.trainingOpportunitiesPaginated.orderBy."
-input QueryTrainingOpportunitiesPaginatedOrderByOrderByClause {
-  "The column that is used for ordering."
-  column: TrainingOpportunitiesOrderByColumn!
-
-  "The direction that is used for ordering."
-  order: SortOrder!
-}
-
-"Allowed column names for Query.communityInterestsPaginated.orderBy."
-enum QueryCommunityInterestsPaginatedOrderByUserColumn {
-  FIRST_NAME
-  WORK_EMAIL
-  PREFERRED_LANG
-}
-
-"Aggregate specification for Query.communityInterestsPaginated.orderBy.user."
-input QueryCommunityInterestsPaginatedOrderByUser {
-  "The aggregate function to apply to the column."
-  aggregate: OrderByRelationWithColumnAggregateFunction!
-
-  "Name of the column to use."
-  column: QueryCommunityInterestsPaginatedOrderByUserColumn
-}
-
-"Order by clause for Query.communityInterestsPaginated.orderBy."
-input QueryCommunityInterestsPaginatedOrderByRelationOrderByClause {
-  "The column that is used for ordering."
-  column: CommunityInterestsOrderByColumn
-
-  "The direction that is used for ordering."
-  order: SortOrder!
-
-  "Aggregate specification."
-  user: QueryCommunityInterestsPaginatedOrderByUser
-}
-
-"Directions for ordering a list of records."
-enum SortOrder {
-  "Sort records in ascending order."
-  ASC
-
-  "Sort records in descending order."
-  DESC
-}
-
-"Aggregate functions when ordering by a relation without specifying a column."
-enum OrderByRelationAggregateFunction {
-  "Amount of items."
-  COUNT
-}
-
-"Aggregate functions when ordering by a relation that may specify a column."
-enum OrderByRelationWithColumnAggregateFunction {
-  "Average."
-  AVG
-
-  "Minimum."
-  MIN
-
-  "Maximum."
-  MAX
-
-  "Sum."
-  SUM
-
-  "Amount of items."
-  COUNT
-}
-
-"Allows ordering a list of records."
-input OrderByClause {
-  "The column that is used for ordering."
-  column: String!
-
-  "The direction that is used for ordering."
-  order: SortOrder!
-}
-
-"Specify if you want to include or exclude trashed results from a query."
-enum Trashed {
-  "Only return trashed results."
-  ONLY
-
-  "Return both trashed and non-trashed results."
-  WITH
-
-  "Only return non-trashed results."
-  WITHOUT
-}
-
-"Dynamic WHERE conditions for queries."
-input WhereConditions {
-  "The column that is used for the condition."
-  column: String
-
-  "The operator that is used for the condition."
-  operator: SQLOperator = EQ
-
-  "The value that is used for the condition."
-  value: Mixed
-
-  "A set of conditions that requires all conditions to match."
-  AND: [WhereConditions!]
-
-  "A set of conditions that requires at least one condition to match."
-  OR: [WhereConditions!]
-
-  "Check whether a relation exists. Extra conditions or a minimum amount can be applied."
-  HAS: WhereConditionsRelation
-}
-
-"Dynamic WHERE conditions for HAS conditions."
-input WhereConditionsHasCondition {
-  "The column that is used for the condition."
-  column: String
-
-  "The operator that is used for the condition."
-  operator: SQLOperator = EQ
-
-  "The value that is used for the condition."
-  value: Mixed
-
-  "A set of conditions that requires all conditions to match."
-  AND: [WhereConditionsHasCondition!]
-
-  "A set of conditions that requires at least one condition to match."
-  OR: [WhereConditionsHasCondition!]
-
-  "Check whether a relation exists. Extra conditions or a minimum amount can be applied."
-  HAS: WhereConditionsRelation
-}
-
-"Dynamic HAS conditions for WHERE condition queries."
-input WhereConditionsRelation {
-  "The relation that is checked."
-  relation: String!
-
-  "The comparison operator to test against the amount."
-  operator: SQLOperator = GTE
-
-  "The amount to test."
-  amount: Int = 1
-
-  "Additional condition logic."
-  condition: WhereConditionsHasCondition
-}
-
-"The available SQL operators that are used to filter query results."
-enum SQLOperator {
-  "Equal operator (`=`)"
-  EQ
-
-  "Not equal operator (`!=`)"
-  NEQ
-
-  "Greater than operator (`>`)"
-  GT
-
-  "Greater than or equal operator (`>=`)"
-  GTE
-
-  "Less than operator (`<`)"
-  LT
-
-  "Less than or equal operator (`<=`)"
-  LTE
-
-  "Simple pattern matching (`LIKE`)"
-  LIKE
-
-  "Negation of simple pattern matching (`NOT LIKE`)"
-  NOT_LIKE
-
-  "Whether a value is within a set of values (`IN`)"
-  IN
-
-  "Whether a value is not within a set of values (`NOT IN`)"
-  NOT_IN
-
-  "Whether a value is within a range of values (`BETWEEN`)"
-  BETWEEN
-
-  "Whether a value is not within a range of values (`NOT BETWEEN`)"
-  NOT_BETWEEN
-
-  "Whether a value is null (`IS NULL`)"
-  IS_NULL
-
-  "Whether a value is not null (`IS NOT NULL`)"
-  IS_NOT_NULL
-
-  "Whether a set of values contains a value (`@>`)"
-  CONTAINS
-}
-
-"""
-Loose type that allows any value. Be careful when passing in large `Int` or `Float` literals,
-as they may not be parsed correctly on the server side. Use `String` literals if you are
-dealing with really large numbers to be on the safe side.
-"""
-scalar Mixed @specifiedBy(url: "https://github.com/mll-lab/graphql-php-scalars#mixed")
-
 enum NotificationType {
   UserFileGenerated
   UserFileGenerationError
@@ -2204,6 +1771,439 @@ enum WorkRegion {
   BRITISH_COLUMBIA
   NORTH
 }
+
+"Information about pagination using a fully featured paginator."
+type PaginatorInfo {
+  "Number of items in the current page."
+  count: Int!
+
+  "Index of the current page."
+  currentPage: Int!
+
+  "Index of the first item in the current page."
+  firstItem: Int
+
+  "Are there more pages after this one?"
+  hasMorePages: Boolean!
+
+  "Index of the last item in the current page."
+  lastItem: Int
+
+  "Index of the last available page."
+  lastPage: Int!
+
+  "Number of items per page."
+  perPage: Int!
+
+  "Number of total available items."
+  total: Int!
+}
+
+"A paginated list of Activity items."
+type ActivityPaginator {
+  "Pagination information about the list of items."
+  paginatorInfo: PaginatorInfo!
+
+  "A list of Activity items."
+  data: [Activity!]!
+}
+
+"A paginated list of User items."
+type UserPaginator {
+  "Pagination information about the list of items."
+  paginatorInfo: PaginatorInfo!
+
+  "A list of User items."
+  data: [User!]!
+}
+
+enum NullsOrder {
+  FIRST
+  LAST
+}
+
+input RelatedOrderInput {
+  name: String!
+  column: String!
+}
+
+input AdvancedOrderByInput {
+  column: String
+  scope: String
+  relation: RelatedOrderInput
+  direction: SortOrder = ASC
+  nulls: NullsOrder
+  accentInsensitive: Boolean
+  caseInsensitive: Boolean
+}
+
+"A paginated list of TalentRequestResult items."
+type TalentRequestResultPaginator {
+  "Pagination information about the list of items."
+  paginatorInfo: PaginatorInfo!
+
+  "A list of TalentRequestResult items."
+  data: [TalentRequestResult!]!
+}
+
+"A paginated list of Pool items."
+type PoolPaginator {
+  "Pagination information about the list of items."
+  paginatorInfo: PaginatorInfo!
+
+  "A list of Pool items."
+  data: [Pool!]!
+}
+
+"Information about pagination using a Relay style cursor connection."
+type PageInfo {
+  "When paginating forwards, are there more items?"
+  hasNextPage: Boolean!
+
+  "When paginating backwards, are there more items?"
+  hasPreviousPage: Boolean!
+
+  "The cursor to continue paginating backwards."
+  startCursor: String
+
+  "The cursor to continue paginating forwards."
+  endCursor: String
+}
+
+"A paginated list of Pool edges."
+type PoolConnection {
+  "Pagination information about the list of edges."
+  pageInfo: PageInfo!
+
+  "A list of Pool edges."
+  edges: [PoolEdge!]!
+
+  "The number of Pool items across all pages."
+  totalCount: Int!
+}
+
+"An edge that contains a node of type Pool and a cursor."
+type PoolEdge {
+  "The Pool node."
+  node: Pool!
+
+  "A unique cursor that can be used for forward pagination."
+  nextCursor: String!
+
+  "A unique cursor that can be used for reverse pagination."
+  previousCursor: String!
+}
+
+"A paginated list of PoolCandidateAdminViewWithSkillCount items."
+type PoolCandidateAdminViewWithSkillCountPaginator {
+  "Pagination information about the list of items."
+  paginatorInfo: PaginatorInfo!
+
+  "A list of PoolCandidateAdminViewWithSkillCount items."
+  data: [PoolCandidateAdminViewWithSkillCount!]!
+}
+
+"A paginated list of TalentRequest items."
+type TalentRequestPaginator {
+  "Pagination information about the list of items."
+  paginatorInfo: PaginatorInfo!
+
+  "A list of TalentRequest items."
+  data: [TalentRequest!]!
+}
+
+"A paginated list of TalentRequestTrackedUser items."
+type TalentRequestTrackedUserPaginator {
+  "Pagination information about the list of items."
+  paginatorInfo: PaginatorInfo!
+
+  "A list of TalentRequestTrackedUser items."
+  data: [TalentRequestTrackedUser!]!
+}
+
+"A paginated list of Notification items."
+type NotificationPaginator {
+  "Pagination information about the list of items."
+  paginatorInfo: PaginatorInfo!
+
+  "A list of Notification items."
+  data: [Notification!]!
+}
+
+"A paginated list of TrainingOpportunity items."
+type TrainingOpportunityPaginator {
+  "Pagination information about the list of items."
+  paginatorInfo: PaginatorInfo!
+
+  "A list of TrainingOpportunity items."
+  data: [TrainingOpportunity!]!
+}
+
+"A paginated list of CommunityInterestWithSkillCount items."
+type CommunityInterestWithSkillCountPaginator {
+  "Pagination information about the list of items."
+  paginatorInfo: PaginatorInfo!
+
+  "A list of CommunityInterestWithSkillCount items."
+  data: [CommunityInterestWithSkillCount!]!
+}
+
+"Order by clause for Pool.activities.orderBy."
+input PoolActivitiesOrderByOrderByClause {
+  "The column that is used for ordering."
+  column: ActivitiesOrderByColumn!
+
+  "The direction that is used for ordering."
+  order: SortOrder!
+}
+
+"Order by clause for Query.usersPaginated.orderBy."
+input QueryUsersPaginatedOrderByOrderByClause {
+  "The column that is used for ordering."
+  column: UsersOrderByColumn!
+
+  "The direction that is used for ordering."
+  order: SortOrder!
+}
+
+"Allowed column names for Query.poolsPaginated.orderBy."
+enum QueryPoolsPaginatedOrderByClassificationColumn {
+  GROUP
+  LEVEL
+}
+
+"Aggregate specification for Query.poolsPaginated.orderBy.classification."
+input QueryPoolsPaginatedOrderByClassification {
+  "The aggregate function to apply to the column."
+  aggregate: OrderByRelationWithColumnAggregateFunction!
+
+  "Name of the column to use."
+  column: QueryPoolsPaginatedOrderByClassificationColumn
+}
+
+"Order by clause for Query.poolsPaginated.orderBy."
+input QueryPoolsPaginatedOrderByRelationOrderByClause {
+  "The column that is used for ordering."
+  column: PoolsOrderByColumn
+
+  "The direction that is used for ordering."
+  order: SortOrder!
+
+  "Aggregate specification."
+  classification: QueryPoolsPaginatedOrderByClassification
+}
+
+"Order by clause for Query.publishedPoolsSearch.orderBy."
+input QueryPublishedPoolsSearchOrderByOrderByClause {
+  "The column that is used for ordering."
+  column: PublishedPoolsSearchOrderByColumn!
+
+  "The direction that is used for ordering."
+  order: SortOrder!
+}
+
+"Order by clause for Query.trainingOpportunitiesPaginated.orderBy."
+input QueryTrainingOpportunitiesPaginatedOrderByOrderByClause {
+  "The column that is used for ordering."
+  column: TrainingOpportunitiesOrderByColumn!
+
+  "The direction that is used for ordering."
+  order: SortOrder!
+}
+
+"Allowed column names for Query.communityInterestsPaginated.orderBy."
+enum QueryCommunityInterestsPaginatedOrderByUserColumn {
+  FIRST_NAME
+  WORK_EMAIL
+  PREFERRED_LANG
+}
+
+"Aggregate specification for Query.communityInterestsPaginated.orderBy.user."
+input QueryCommunityInterestsPaginatedOrderByUser {
+  "The aggregate function to apply to the column."
+  aggregate: OrderByRelationWithColumnAggregateFunction!
+
+  "Name of the column to use."
+  column: QueryCommunityInterestsPaginatedOrderByUserColumn
+}
+
+"Order by clause for Query.communityInterestsPaginated.orderBy."
+input QueryCommunityInterestsPaginatedOrderByRelationOrderByClause {
+  "The column that is used for ordering."
+  column: CommunityInterestsOrderByColumn
+
+  "The direction that is used for ordering."
+  order: SortOrder!
+
+  "Aggregate specification."
+  user: QueryCommunityInterestsPaginatedOrderByUser
+}
+
+"Directions for ordering a list of records."
+enum SortOrder {
+  "Sort records in ascending order."
+  ASC
+
+  "Sort records in descending order."
+  DESC
+}
+
+"Aggregate functions when ordering by a relation without specifying a column."
+enum OrderByRelationAggregateFunction {
+  "Amount of items."
+  COUNT
+}
+
+"Aggregate functions when ordering by a relation that may specify a column."
+enum OrderByRelationWithColumnAggregateFunction {
+  "Average."
+  AVG
+
+  "Minimum."
+  MIN
+
+  "Maximum."
+  MAX
+
+  "Sum."
+  SUM
+
+  "Amount of items."
+  COUNT
+}
+
+"Allows ordering a list of records."
+input OrderByClause {
+  "The column that is used for ordering."
+  column: String!
+
+  "The direction that is used for ordering."
+  order: SortOrder!
+}
+
+"Specify if you want to include or exclude trashed results from a query."
+enum Trashed {
+  "Only return trashed results."
+  ONLY
+
+  "Return both trashed and non-trashed results."
+  WITH
+
+  "Only return non-trashed results."
+  WITHOUT
+}
+
+"Dynamic WHERE conditions for queries."
+input WhereConditions {
+  "The column that is used for the condition."
+  column: String
+
+  "The operator that is used for the condition."
+  operator: SQLOperator = EQ
+
+  "The value that is used for the condition."
+  value: Mixed
+
+  "A set of conditions that requires all conditions to match."
+  AND: [WhereConditions!]
+
+  "A set of conditions that requires at least one condition to match."
+  OR: [WhereConditions!]
+
+  "Check whether a relation exists. Extra conditions or a minimum amount can be applied."
+  HAS: WhereConditionsRelation
+}
+
+"Dynamic WHERE conditions for HAS conditions."
+input WhereConditionsHasCondition {
+  "The column that is used for the condition."
+  column: String
+
+  "The operator that is used for the condition."
+  operator: SQLOperator = EQ
+
+  "The value that is used for the condition."
+  value: Mixed
+
+  "A set of conditions that requires all conditions to match."
+  AND: [WhereConditionsHasCondition!]
+
+  "A set of conditions that requires at least one condition to match."
+  OR: [WhereConditionsHasCondition!]
+
+  "Check whether a relation exists. Extra conditions or a minimum amount can be applied."
+  HAS: WhereConditionsRelation
+}
+
+"Dynamic HAS conditions for WHERE condition queries."
+input WhereConditionsRelation {
+  "The relation that is checked."
+  relation: String!
+
+  "The comparison operator to test against the amount."
+  operator: SQLOperator = GTE
+
+  "The amount to test."
+  amount: Int = 1
+
+  "Additional condition logic."
+  condition: WhereConditionsHasCondition
+}
+
+"The available SQL operators that are used to filter query results."
+enum SQLOperator {
+  "Equal operator (`=`)"
+  EQ
+
+  "Not equal operator (`!=`)"
+  NEQ
+
+  "Greater than operator (`>`)"
+  GT
+
+  "Greater than or equal operator (`>=`)"
+  GTE
+
+  "Less than operator (`<`)"
+  LT
+
+  "Less than or equal operator (`<=`)"
+  LTE
+
+  "Simple pattern matching (`LIKE`)"
+  LIKE
+
+  "Negation of simple pattern matching (`NOT LIKE`)"
+  NOT_LIKE
+
+  "Whether a value is within a set of values (`IN`)"
+  IN
+
+  "Whether a value is not within a set of values (`NOT IN`)"
+  NOT_IN
+
+  "Whether a value is within a range of values (`BETWEEN`)"
+  BETWEEN
+
+  "Whether a value is not within a range of values (`NOT BETWEEN`)"
+  NOT_BETWEEN
+
+  "Whether a value is null (`IS NULL`)"
+  IS_NULL
+
+  "Whether a value is not null (`IS NOT NULL`)"
+  IS_NOT_NULL
+
+  "Whether a set of values contains a value (`@>`)"
+  CONTAINS
+}
+
+"""
+Loose type that allows any value. Be careful when passing in large `Int` or `Float` literals,
+as they may not be parsed correctly on the server side. Use `String` literals if you are
+dealing with really large numbers to be on the safe side.
+"""
+scalar Mixed @specifiedBy(url: "https://github.com/mll-lab/graphql-php-scalars#mixed")
 
 "A GraphQL Schema defines the capabilities of a GraphQL server. It exposes all available types and directives on the server, as well as the entry points for query, mutation, and subscription operations."
 type __Schema {

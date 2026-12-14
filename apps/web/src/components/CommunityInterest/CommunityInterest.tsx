@@ -1,13 +1,13 @@
 import { useIntl } from "react-intl";
 
-import type {
-  CommunityInterestAdditionalDuty,
-  FinanceChiefRole,
-  FragmentType,
-} from "@gc-digital-talent/graphql";
+import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, uiMessages } from "@gc-digital-talent/i18n";
+import {
+  commonMessages,
+  uiMessages,
+  narrowEnumType,
+} from "@gc-digital-talent/i18n";
 import { Separator, Ul } from "@gc-digital-talent/ui";
 
 import BoolCheckIcon from "../BoolCheckIcon/BoolCheckIcon";
@@ -64,18 +64,22 @@ export const CommunityInterest_Fragment = graphql(/* GraphQL */ `
 
 export const CommunityInterestOptions_Fragment = graphql(/* GraphQL */ `
   fragment CommunityInterestOptions on Query {
-    communityInterestAdditionalDuties: localizedEnumStrings(
+    communityInterestAdditionalDuties: localizedEnumOptions(
       enumName: "CommunityInterestAdditionalDuty"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedCommunityInterestAdditionalDuty {
+        value
+        label {
+          localized
+        }
       }
     }
-    financeChiefRoles: localizedEnumStrings(enumName: "FinanceChiefRole") {
-      value
-      label {
-        localized
+    financeChiefRoles: localizedEnumOptions(enumName: "FinanceChiefRole") {
+      ... on LocalizedFinanceChiefRole {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -316,21 +320,22 @@ const CommunityInterest = ({
                   })}
                 </p>
                 <Ul unStyled space="md" className="mb-6">
-                  {communityInterestOptions.communityInterestAdditionalDuties?.map(
-                    (dutyOption) => (
-                      <li key={dutyOption.value}>
-                        <BoolCheckIcon
-                          value={communityInterest.communityInterestAdditionalDuties
-                            ?.map((selectedDuty) => selectedDuty.value)
-                            .includes(
-                              dutyOption.value as CommunityInterestAdditionalDuty,
-                            )}
-                        >
-                          {dutyOption.label.localized}
-                        </BoolCheckIcon>
-                      </li>
+                  {narrowEnumType(
+                    unpackMaybes(
+                      communityInterestOptions.communityInterestAdditionalDuties,
                     ),
-                  )}
+                    "CommunityInterestAdditionalDuty",
+                  )?.map((dutyOption) => (
+                    <li key={dutyOption.value}>
+                      <BoolCheckIcon
+                        value={communityInterest.communityInterestAdditionalDuties
+                          ?.map((selectedDuty) => selectedDuty.value)
+                          .includes(dutyOption.value)}
+                      >
+                        {dutyOption.label.localized}
+                      </BoolCheckIcon>
+                    </li>
+                  ))}
                 </Ul>
                 <p className="mb-1.5 font-bold">
                   {intl.formatMessage({
@@ -340,19 +345,20 @@ const CommunityInterest = ({
                   })}
                 </p>
                 <Ul unStyled space="md" className="mb-6">
-                  {communityInterestOptions.financeChiefRoles?.map(
-                    (roleOption) => (
-                      <li key={roleOption.value}>
-                        <BoolCheckIcon
-                          value={communityInterest.financeOtherRoles
-                            ?.map((selectedRole) => selectedRole.value)
-                            .includes(roleOption.value as FinanceChiefRole)}
-                        >
-                          {roleOption.label.localized}
-                        </BoolCheckIcon>
-                      </li>
-                    ),
-                  )}
+                  {narrowEnumType(
+                    unpackMaybes(communityInterestOptions.financeChiefRoles),
+                    "FinanceChiefRole",
+                  )?.map((roleOption) => (
+                    <li key={roleOption.value}>
+                      <BoolCheckIcon
+                        value={communityInterest.financeOtherRoles
+                          ?.map((selectedRole) => selectedRole.value)
+                          .includes(roleOption.value)}
+                      >
+                        {roleOption.label.localized}
+                      </BoolCheckIcon>
+                    </li>
+                  ))}
                 </Ul>
                 {communityInterest.financeOtherRolesOther ? (
                   <>
@@ -412,21 +418,22 @@ const CommunityInterest = ({
                 })}
               </p>
               <Ul unStyled space="md" className="mb-6">
-                {communityInterestOptions.communityInterestAdditionalDuties?.map(
-                  (dutyOption) => (
-                    <li key={dutyOption.value}>
-                      <BoolCheckIcon
-                        value={communityInterest.communityInterestAdditionalDuties
-                          ?.map((selectedDuty) => selectedDuty.value)
-                          .includes(
-                            dutyOption.value as CommunityInterestAdditionalDuty,
-                          )}
-                      >
-                        {dutyOption.label.localized}
-                      </BoolCheckIcon>
-                    </li>
+                {narrowEnumType(
+                  unpackMaybes(
+                    communityInterestOptions.communityInterestAdditionalDuties,
                   ),
-                )}
+                  "CommunityInterestAdditionalDuty",
+                )?.map((dutyOption) => (
+                  <li key={dutyOption.value}>
+                    <BoolCheckIcon
+                      value={communityInterest.communityInterestAdditionalDuties
+                        ?.map((selectedDuty) => selectedDuty.value)
+                        .includes(dutyOption.value)}
+                    >
+                      {dutyOption.label.localized}
+                    </BoolCheckIcon>
+                  </li>
+                ))}
               </Ul>
             </>
           ) : null}

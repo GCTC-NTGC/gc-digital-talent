@@ -29,7 +29,6 @@ import {
   getLocale,
   localizeSalaryRange,
   commonMessages,
-  getLocalizedName,
   navigationMessages,
   uiMessages,
 } from "@gc-digital-talent/i18n";
@@ -136,6 +135,7 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
       name {
         en
         fr
+        localized
       }
     }
     closingDate
@@ -150,28 +150,24 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
     language {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     securityClearance {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     department {
       name {
-        en
-        fr
+        localized
       }
     }
     opportunityLength {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     positionDuration {
@@ -206,28 +202,25 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
       }
     }
     yourImpact {
-      en
-      fr
+      localized
     }
     keyTasks {
-      en
-      fr
+      localized
     }
     whatToExpect {
-      en
-      fr
+      localized
     }
     specialNote {
-      en
-      fr
+      localized
     }
     whatToExpectAdmission {
-      en
-      fr
+      localized
     }
     aboutUs {
-      en
-      fr
+      localized
+    }
+    additionalInformation {
+      localized
     }
     poolSkills {
       id
@@ -257,14 +250,14 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
     }
     isRemote
     location {
-      en
-      fr
+      localized
     }
     workStream {
       id
       name {
         en
         fr
+        localized
       }
     }
     processNumber
@@ -317,7 +310,7 @@ export const PoolPoster = ({
   const [linkCopied, setLinkCopied] = useState<boolean>(false);
   const pool = getFragment(PoolAdvertisement_Fragment, poolQuery);
 
-  const departmentName = getLocalizedName(pool.department?.name, intl, true);
+  const departmentName = pool.department?.name?.localized ?? "";
 
   const { classification } = pool;
   const genericJobTitles = unpackMaybes(classification?.genericJobTitles);
@@ -338,30 +331,22 @@ export const PoolPoster = ({
   const formattedSubTitle = intl.formatMessage(subTitle);
   const workLocation = pool.isRemote
     ? intl.formatMessage(commonMessages.remote)
-    : getLocalizedName(pool.location, intl);
+    : (pool.location?.localized ??
+      intl.formatMessage(commonMessages.notAvailable));
 
-  const showAboutUs = !!pool.aboutUs?.[locale];
-  const showSpecialNote = !!pool.specialNote?.[locale];
-  const showWhatToExpect = !!pool.whatToExpect?.[locale];
-  const showWhatToExpectAdmission = !!pool.whatToExpectAdmission?.[locale];
+  const showAboutUs = !!pool.aboutUs?.localized;
+  const showAdditionalInformation =
+    jobPosterPolicyCompliance && !!pool.additionalInformation?.localized;
+  const showSpecialNote =
+    !jobPosterPolicyCompliance && !!pool.specialNote?.localized;
+  const showWhatToExpect = !!pool.whatToExpect?.localized;
+  const showWhatToExpectAdmission = !!pool.whatToExpectAdmission?.localized;
 
-  const opportunityLength = getLocalizedName(
-    pool.opportunityLength?.label,
-    intl,
-    true,
-  );
+  const opportunityLength = pool.opportunityLength?.label?.localized ?? "";
 
-  const languageRequirement = getLocalizedName(
-    pool.language?.label,
-    intl,
-    true,
-  );
+  const languageRequirement = pool.language?.label?.localized ?? "";
 
-  const securityClearance = getLocalizedName(
-    pool.securityClearance?.label,
-    intl,
-    true,
-  );
+  const securityClearance = pool.securityClearance?.label?.localized ?? "";
 
   const positionDuration = pool.positionDuration?.length
     ? pool.positionDuration
@@ -635,7 +620,6 @@ export const PoolPoster = ({
               <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
                 <div className="grow">
                   <TableOfContents.Heading
-                    size="h3"
                     icon={MapIcon}
                     color="primary"
                     className="mt-0"
@@ -663,7 +647,8 @@ export const PoolPoster = ({
                   <Notice.Content>
                     <RichTextRenderer
                       node={htmlToRichTextJSON(
-                        getLocalizedName(pool.specialNote, intl),
+                        pool.specialNote?.localized ??
+                          intl.formatMessage(commonMessages.notAvailable),
                       )}
                     />
                   </Notice.Content>
@@ -681,7 +666,10 @@ export const PoolPoster = ({
                       description: "Label for pool advertisement stream",
                     }) + intl.formatMessage(commonMessages.dividingColon)
                   }
-                  value={getLocalizedName(pool?.workStream?.name, intl)}
+                  value={
+                    pool?.workStream?.name?.localized ??
+                    intl.formatMessage(commonMessages.notAvailable)
+                  }
                   suffix={
                     classification?.group === "IT" ? (
                       <IconLink
@@ -886,7 +874,6 @@ export const PoolPoster = ({
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.minEducation.id}>
               <TableOfContents.Heading
-                size="h3"
                 icon={AcademicCapIcon}
                 color="secondary"
                 className="mt-18 mb-6"
@@ -915,7 +902,6 @@ export const PoolPoster = ({
               <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
                 <div className="grow">
                   <TableOfContents.Heading
-                    size="h3"
                     icon={BoltIcon}
                     color="warning"
                     className="mt-18 mb-0"
@@ -997,7 +983,6 @@ export const PoolPoster = ({
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.aboutRole.id}>
               <TableOfContents.Heading
-                size="h3"
                 icon={ClipboardDocumentIcon}
                 color="error"
                 className="mt-18 mb-6"
@@ -1011,7 +996,8 @@ export const PoolPoster = ({
                   </Heading>
                   <RichTextRenderer
                     node={htmlToRichTextJSON(
-                      getLocalizedName(pool.yourImpact, intl),
+                      pool.yourImpact?.localized ??
+                        intl.formatMessage(commonMessages.notAvailable),
                     )}
                   />
                 </>
@@ -1023,7 +1009,8 @@ export const PoolPoster = ({
                   </Heading>
                   <RichTextRenderer
                     node={htmlToRichTextJSON(
-                      getLocalizedName(pool.keyTasks, intl),
+                      pool.keyTasks?.localized ??
+                        intl.formatMessage(commonMessages.notAvailable),
                     )}
                   />
                 </>
@@ -1040,7 +1027,21 @@ export const PoolPoster = ({
                   </Heading>
                   <RichTextRenderer
                     node={htmlToRichTextJSON(
-                      getLocalizedName(pool.aboutUs, intl),
+                      pool.aboutUs?.localized ??
+                        intl.formatMessage(commonMessages.notAvailable),
+                    )}
+                  />
+                </>
+              )}
+              {showAdditionalInformation && (
+                <>
+                  <Heading rank="h3" size="h4" className="mb-6 font-bold">
+                    {intl.formatMessage(processMessages.additionalInformation)}
+                  </Heading>
+                  <RichTextRenderer
+                    node={htmlToRichTextJSON(
+                      pool.additionalInformation?.localized ??
+                        intl.formatMessage(commonMessages.notAvailable),
                     )}
                   />
                 </>
@@ -1050,7 +1051,6 @@ export const PoolPoster = ({
               <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
                 <div className="grow">
                   <TableOfContents.Heading
-                    size="h3"
                     icon={QuestionMarkCircleIcon}
                     color="success"
                     className="mb-0"
@@ -1210,7 +1210,8 @@ export const PoolPoster = ({
                     <Accordion.Content>
                       <RichTextRenderer
                         node={htmlToRichTextJSON(
-                          getLocalizedName(pool.whatToExpect, intl),
+                          pool.whatToExpect?.localized ??
+                            intl.formatMessage(commonMessages.notAvailable),
                         )}
                       />
                     </Accordion.Content>
@@ -1233,7 +1234,8 @@ export const PoolPoster = ({
                     <Accordion.Content>
                       <RichTextRenderer
                         node={htmlToRichTextJSON(
-                          getLocalizedName(pool.whatToExpectAdmission, intl),
+                          pool.whatToExpectAdmission?.localized ??
+                            intl.formatMessage(commonMessages.notAvailable),
                         )}
                       />
                     </Accordion.Content>
@@ -1359,7 +1361,6 @@ export const PoolPoster = ({
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.startAnApplication.id}>
               <TableOfContents.Heading
-                size="h3"
                 icon={RocketLaunchIcon}
                 color="primary"
                 className="mt-18 mb-6"

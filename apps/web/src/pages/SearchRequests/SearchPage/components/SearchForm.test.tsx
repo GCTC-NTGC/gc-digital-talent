@@ -71,7 +71,6 @@ describe("SearchForm", () => {
       <GraphqlProvider value={mockClient}>
         <SearchForm
           classifications={classifications}
-          skills={[]}
           workStreams={workStreams}
         />
       </GraphqlProvider>,
@@ -106,7 +105,6 @@ describe("SearchForm", () => {
       <GraphqlProvider value={{ executeQuery }}>
         <SearchForm
           classifications={classifications}
-          skills={[]}
           workStreams={workStreams}
         />
       </GraphqlProvider>,

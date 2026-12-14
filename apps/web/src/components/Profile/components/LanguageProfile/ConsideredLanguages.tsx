@@ -11,11 +11,14 @@ import {
 } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
 import type { Locales } from "@gc-digital-talent/i18n";
 import {
   errorMessages,
   getLocale,
-  sortEvaluatedLanguageAbility,
+  ENUM_SORT_ORDER,
+  sortLocalizedEnumOptions,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { Link } from "@gc-digital-talent/ui";
 
@@ -60,20 +63,22 @@ const selfAssessmentLink = (msg: ReactNode, locale: Locales) => {
 
 export const LanguageProfileOptions_Fragment = graphql(/* GraphQL */ `
   fragment LanguageProfileOptions on Query {
-    evaluatedLanguageAbilities: localizedEnumStrings(
+    evaluatedLanguageAbilities: localizedEnumOptions(
       enumName: "EvaluatedLanguageAbility"
     ) {
-      value
-      label {
-        en
-        fr
+      ... on LocalizedEvaluatedLanguageAbility {
+        value
+        label {
+          localized
+        }
       }
     }
-    languages: localizedEnumStrings(enumName: "Language") {
-      value
-      label {
-        en
-        fr
+    languages: localizedEnumOptions(enumName: "Language") {
+      ... on LocalizedLanguage {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -100,7 +105,13 @@ const ConsideredLanguages = ({
   ]);
 
   const evaluatedAbilityItems = localizedEnumToOptions(
-    sortEvaluatedLanguageAbility(data?.evaluatedLanguageAbilities),
+    sortLocalizedEnumOptions(
+      ENUM_SORT_ORDER.EVALUATED_LANGUAGE_ABILITY,
+      narrowEnumType(
+        unpackMaybes(data?.evaluatedLanguageAbilities),
+        "EvaluatedLanguageAbility",
+      ),
+    ),
     intl,
   );
 
@@ -168,7 +179,10 @@ const ConsideredLanguages = ({
         rules={{
           required: intl.formatMessage(errorMessages.required),
         }}
-        items={localizedEnumToOptions(data?.languages, intl)}
+        items={localizedEnumToOptions(
+          narrowEnumType(unpackMaybes(data?.languages), "Language"),
+          intl,
+        )}
       />
       <p>
         {intl.formatMessage({
