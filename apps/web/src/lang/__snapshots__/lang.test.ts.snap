@@ -137,19 +137,19 @@ exports[`message files > should have no changes to duplicate strings 1`] = `
     ]
   },
   {
+    "en": "Additional information",
+    "fr": [
+      "Renseignements supplémentaires",
+      "Autres renseignements"
+    ]
+  },
+  {
     "en": "Apply now",
     "fr": [
       "Postulez dès maintenant",
       "Présenter une demande"
     ]
   },
-  {
-    "en": "Additional information",
-    "fr": [
-      "Renseignements supplémentaires",
-      "Autres renseignements"
-    ]
-  }
   {
     "en": "Create training opportunity",
     "fr": [
