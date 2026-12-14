@@ -582,6 +582,7 @@ const Test_GetPoolsDocument = /* GraphQL */ `
         id
         name {
           en
+          fr
         }
         closingDate
         classification {
@@ -593,51 +594,63 @@ const Test_GetPoolsDocument = /* GraphQL */ `
         department {
           name {
             en
+            fr
           }
         }
         workStream {
           name {
             en
+            fr
           }
         }
         opportunityLength {
           label {
             en
+            fr
           }
         }
         isRemote
         location {
           en
+          fr
         }
         language {
           label {
             en
+            fr
           }
         }
         securityClearance {
           label {
             en
+            fr
           }
         }
         processNumber
         contactEmail
         specialNote {
           en
+          fr
         }
         yourImpact {
           en
+          fr
         }
         keyTasks {
           en
+          fr
         }
         aboutUs {
           en
+          fr
         }
         whatToExpect {
           en
+          fr
         }
         whatToExpectAdmission {
           en
+          fr
         }
         poolSkills {
           type {
@@ -647,9 +660,11 @@ const Test_GetPoolsDocument = /* GraphQL */ `
           skill {
             name {
               en
+              fr
             }
             description {
               en
+              fr
             }
             category {
               value

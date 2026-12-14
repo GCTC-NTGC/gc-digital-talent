@@ -34,4 +34,35 @@ test.describe("Job poster archive page", { tag: "@uat" }, () => {
 
     await jobPosterPage.validateArchiveSections(closedPool);
   });
+
+  test("Job poster archive matches snapshot (French)", async ({ appPage }) => {
+    const adminCtx = await graphql.newContext(
+      process.env.PLAYWRIGHT_COMMUNITY_ADMIN_SUB ?? "community@test.com",
+    );
+    const closedPool = await getClosedPool(adminCtx, {
+      classificationGroup: "IT",
+    });
+    const jobPosterPage = new JobPosterPage(appPage.page);
+    await jobPosterPage.goToArchived(closedPool.id, "fr");
+
+    await test.step("Breadcrumbs, notice and title", async () => {
+      await expect(jobPosterPage.locators.archive).toMatchAriaSnapshot(`
+        - navigation "Fils d’Ariane":
+          - list:
+            - listitem:
+              - link "Accueil":
+                - /url: /fr
+            - listitem:
+              - link "Parcourir les possibilités d'emploi":
+                - /url: /fr/jobs/closed
+            - listitem:
+              - 'link "Fermée : ${closedPool.name?.fr?.replaceAll("'", "''")}"':
+                - /url: /fr/jobs/closed/${closedPool.id}
+        - paragraph: Vous consultez une version archivée de cette offre d’emploi. Nous n’acceptons plus de candidatures.
+        - 'heading "${closedPool.classification?.groupAndLevel} : ${closedPool.name?.fr?.replaceAll("'", "''")}" [level=1]'
+      `);
+    });
+
+    await jobPosterPage.validateArchiveSections(closedPool, "fr");
+  });
 });
