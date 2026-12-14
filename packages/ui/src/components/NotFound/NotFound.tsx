@@ -10,7 +10,7 @@ interface NotFoundProps {
 const NotFound = ({ headingMessage, children }: NotFoundProps) => {
   return (
     <div className="my-18 text-center" aria-live="polite">
-      <Heading size="h4" className="mb-6 font-bold">
+      <Heading rank="h2" size="h4" className="mb-6 font-bold">
         {headingMessage}
       </Heading>
       {children}

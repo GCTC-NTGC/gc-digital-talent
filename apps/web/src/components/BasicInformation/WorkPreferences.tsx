@@ -11,6 +11,7 @@ import {
   commonMessages,
   EmploymentDuration,
   getEmploymentDuration,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { Caption, Ul } from "@gc-digital-talent/ui";
 
@@ -53,21 +54,25 @@ const WorkPreferences_Fragment = graphql(/* GraphQL */ `
 
 const WorkPreferencesOptions_Fragment = graphql(/* GraphQL */ `
   fragment WorkPreferencesOptions on Query {
-    operationalRequirements: localizedEnumStrings(
+    operationalRequirements: localizedEnumOptions(
       enumName: "OperationalRequirement"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedOperationalRequirement {
+        value
+        label {
+          localized
+        }
       }
     }
 
-    flexibleWorkLocation: localizedEnumStrings(
+    flexibleWorkLocation: localizedEnumOptions(
       enumName: "FlexibleWorkLocation"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedFlexibleWorkLocation {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -109,11 +114,13 @@ const WorkPreferences = ({
   const userLocations: string[] = unpackMaybes(flexibleWorkLocations).map(
     (loc) => loc.value as string,
   );
-  const operationalRequirements = unpackMaybes(
-    workPreferencesOptions.operationalRequirements,
+  const operationalRequirements = narrowEnumType(
+    unpackMaybes(workPreferencesOptions.operationalRequirements),
+    "OperationalRequirement",
   );
-  const locationOptions = unpackMaybes(
-    workPreferencesOptions.flexibleWorkLocation,
+  const locationOptions = narrowEnumType(
+    unpackMaybes(workPreferencesOptions.flexibleWorkLocation),
+    "FlexibleWorkLocation",
   );
   const acceptedRequirements = unpackMaybes(
     acceptedOperationalRequirements,

@@ -70,7 +70,7 @@ const ClaimVerification = ({ verificationQuery }: ClaimVerificationProps) => {
 
   return (
     <>
-      <Heading icon={InformationCircleIcon} color="warning" rank="h2" size="h3">
+      <Heading icon={InformationCircleIcon} color="warning" rank="h2">
         {intl.formatMessage({
           defaultMessage: "Other information",
           id: "blGYmQ",
@@ -80,8 +80,8 @@ const ClaimVerification = ({ verificationQuery }: ClaimVerificationProps) => {
       <p className="mb-6">
         {intl.formatMessage({
           defaultMessage:
-            "Review the provided information to ensure it's accurate and up-to-date.",
-          id: "2sxe4b",
+            "Review the provided information to ensure it's accurate and up to date.",
+          id: "o2LvR+",
           description: "Lead-in text for verifying a candidates claims",
         })}
       </p>

@@ -233,8 +233,8 @@ export const UpdateSkillFamily = ({
           <Card>
             <div className="flex justify-center xs:justify-start">
               <Heading
+                rank="h2"
                 color="secondary"
-                size="h2"
                 className="mt-0"
                 icon={IdentificationIcon}
               >

@@ -62,7 +62,9 @@ const Template: StoryFn<DefaultValueRichTextInputArgs> = (args) => {
           <Submit />
         </p>
       </Form>
-      <Heading size="h6">Preview</Heading>
+      <Heading rank="h2" size="h6">
+        Preview
+      </Heading>
       <div className="*:first-child:mt-0 rounded-sm bg-white p-6 shadow-lg dark:bg-gray-600">
         <RichTextRenderer node={htmlToRichTextJSON(output)} />
       </div>

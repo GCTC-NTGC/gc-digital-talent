@@ -31,6 +31,7 @@ import {
   commonMessages,
   getLocalizedName,
   formMessages,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import {
@@ -207,7 +208,7 @@ export const UpdateSkillForm = ({
             color="secondary"
             icon={IdentificationIcon}
             center
-            className="mt-0 mb-9 font-normal xs:justify-start xs:text-left"
+            className="mt-0 mb-9 xs:justify-start xs:text-left"
           >
             {intl.formatMessage({
               defaultMessage: "Skill information",
@@ -306,7 +307,13 @@ export const UpdateSkillForm = ({
                 rules={{
                   required: intl.formatMessage(errorMessages.required),
                 }}
-                options={localizedEnumToOptions(data?.categories, intl)}
+                options={localizedEnumToOptions(
+                  narrowEnumType(
+                    unpackMaybes(data?.categories),
+                    "SkillCategory",
+                  ),
+                  intl,
+                )}
               />
             </div>
             <div className="xs:grid-cols-2">

@@ -62,18 +62,15 @@ const CareerObjectiveDialog = ({
       description: "Subtitle for dialog viewing career objective info",
     });
 
-  return (
+  return careerObjective.employeeProfile ? (
     <Dialog.Root open={isOpen} onOpenChange={setOpen}>
       <Dialog.Trigger>{trigger || <Button>{title}</Button>}</Dialog.Trigger>
       <Dialog.Content hasSubtitle>
         <Dialog.Header subtitle={subtitle}>{title}</Dialog.Header>
         <Dialog.Body>
-          {/* TODO: Add well with null message if fragment is undefined? */}
-          {careerObjective.employeeProfile && (
-            <CareerObjective
-              careerObjectiveQuery={careerObjective.employeeProfile}
-            />
-          )}
+          <CareerObjective
+            careerObjectiveQuery={careerObjective.employeeProfile}
+          />
           <Dialog.Footer>
             <Dialog.Close>
               <Button mode="inline" color="warning">
@@ -84,7 +81,7 @@ const CareerObjectiveDialog = ({
         </Dialog.Body>
       </Dialog.Content>
     </Dialog.Root>
-  );
+  ) : null;
 };
 
 export default CareerObjectiveDialog;

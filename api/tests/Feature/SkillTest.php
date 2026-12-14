@@ -368,4 +368,39 @@ class SkillTest extends TestCase
                 )
             );
     }
+
+    public function testSkillsQueryFiltersByIds(): void
+    {
+        Skill::truncate();
+        $skill1 = Skill::factory()->create();
+        $skill2 = Skill::factory()->create();
+        Skill::factory()->create();
+        $query =
+            /** @lang GraphQL */
+            '
+            query skills($ids: [UUID!]) {
+                skills(ids: $ids) {
+                    id
+                }
+            }
+        ';
+
+        $this->graphQL($query, ['ids' => [$skill1->id, $skill2->id]])
+            ->assertJson(
+                fn (AssertableJson $json) => $json->has(
+                    'data.skills',
+                    2
+                )
+            )
+            ->assertJsonFragment(['id' => $skill1->id])
+            ->assertJsonFragment(['id' => $skill2->id]);
+
+        $this->graphQL($query)
+            ->assertJson(
+                fn (AssertableJson $json) => $json->has(
+                    'data.skills',
+                    3
+                )
+            );
+    }
 }
