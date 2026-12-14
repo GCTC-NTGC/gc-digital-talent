@@ -106,6 +106,7 @@ const PolicyCompliantDisplay = ({
   } = pool;
 
   const isConditional = hasConditionalRequirements(processIntent?.value);
+  const isAnticipatory = processIntent?.value === ProcessIntent.Anticipatory;
   const numberOfPositionsIsKnown = isNumberOfPositionsKnown(
     processIntent?.value,
     knownNumberOfPositions?.value,
@@ -115,15 +116,16 @@ const PolicyCompliantDisplay = ({
   );
 
   return (
-    <div className="grid gap-6 xs:grid-cols-2 sm:grid-cols-3">
+    <div className="grid gap-6 xs:grid-cols-2">
       <ToggleForm.FieldDisplay
         hasError={!processIntent}
         label={intl.formatMessage(processMessages.processIntent)}
+        className="xs:col-span-2"
       >
         {processIntent?.label?.localized ?? notProvided}
       </ToggleForm.FieldDisplay>
 
-      {processIntent?.value === ProcessIntent.Anticipatory && (
+      {isAnticipatory && (
         <ToggleForm.FieldDisplay
           hasError={!knownNumberOfPositions}
           label={intl.formatMessage(processMessages.knownNumberOfPositions)}
@@ -136,30 +138,18 @@ const PolicyCompliantDisplay = ({
         <ToggleForm.FieldDisplay
           hasError={!numberOfPositions}
           label={intl.formatMessage(processMessages.numberOfPositions)}
+          className={!isAnticipatory ? "col-span-2" : ""}
         >
           {numberOfPositions ?? notProvided}
         </ToggleForm.FieldDisplay>
       )}
-
-      <ToggleForm.FieldDisplay
-        hasError={!language}
-        label={intl.formatMessage(processMessages.languageRequirement)}
-      >
-        {language?.label?.localized ?? notProvided}
-      </ToggleForm.FieldDisplay>
-
-      <ToggleForm.FieldDisplay
-        hasError={!securityClearance}
-        label={intl.formatMessage(processMessages.securityRequirement)}
-      >
-        {securityClearance?.label?.localized ?? notProvided}
-      </ToggleForm.FieldDisplay>
 
       {isConditional && (
         <>
           <ToggleForm.FieldDisplay
             hasError={!mainOffice}
             label={intl.formatMessage(processMessages.mainOffice)}
+            className="xs:col-span-2"
           >
             {getLocationName(
               mainOffice?.name?.localized,
@@ -168,7 +158,7 @@ const PolicyCompliantDisplay = ({
           </ToggleForm.FieldDisplay>
 
           <ToggleForm.FieldDisplay
-            className="xs:col-span-2 sm:col-span-3"
+            className="xs:col-span-2"
             label={intl.formatMessage(processMessages.additionalLocations)}
           >
             {exceedsLocationLimit ? (
@@ -190,7 +180,7 @@ const PolicyCompliantDisplay = ({
           </ToggleForm.FieldDisplay>
 
           <ToggleForm.FieldDisplay
-            className="xs:col-span-2 sm:col-span-3"
+            className="xs:col-span-2"
             label={intl.formatMessage({
               defaultMessage: "Land claim agreements",
               id: "Ybn6+Q",
@@ -212,7 +202,7 @@ const PolicyCompliantDisplay = ({
           </ToggleForm.FieldDisplay>
 
           <ToggleForm.FieldDisplay
-            className="xs:col-span-2 sm:col-span-3"
+            className="xs:col-span-2"
             hasError={!officePresence?.length}
             label={intl.formatMessage(processMessages.officePresence)}
           >
@@ -228,6 +218,20 @@ const PolicyCompliantDisplay = ({
           </ToggleForm.FieldDisplay>
         </>
       )}
+
+      <ToggleForm.FieldDisplay
+        hasError={!language}
+        label={intl.formatMessage(processMessages.languageRequirement)}
+      >
+        {language?.label?.localized ?? notProvided}
+      </ToggleForm.FieldDisplay>
+
+      <ToggleForm.FieldDisplay
+        hasError={!securityClearance}
+        label={intl.formatMessage(processMessages.securityRequirement)}
+      >
+        {securityClearance?.label?.localized ?? notProvided}
+      </ToggleForm.FieldDisplay>
     </div>
   );
 };
