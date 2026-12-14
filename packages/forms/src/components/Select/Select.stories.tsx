@@ -1,10 +1,8 @@
 import type { StoryFn } from "@storybook/react-vite";
 import uniqueId from "lodash/uniqueId";
-import { useIntl } from "react-intl";
 import { action } from "storybook/actions";
 
 import { fakeDepartments, fakePools } from "@gc-digital-talent/fake-data";
-import { getLocalizedName } from "@gc-digital-talent/i18n";
 import { allModes } from "@gc-digital-talent/storybook-helpers";
 
 import type { OptGroup, Option } from "../../types";
@@ -24,11 +22,10 @@ export default {
 };
 
 const Template: StoryFn<SelectProps> = (args) => {
-  const intl = useIntl();
   const departments = fakeDepartments();
   const departmentOptions: Option[] = departments.map(({ id, name }) => ({
     value: id,
-    label: getLocalizedName(name, intl) || "",
+    label: name.localized ?? "",
   }));
   return (
     <Form
@@ -42,7 +39,6 @@ const Template: StoryFn<SelectProps> = (args) => {
 };
 
 const TemplateGroups: StoryFn<SelectProps> = (args) => {
-  const intl = useIntl();
   const departments = fakeDepartments();
   const pools = fakePools();
   const groups = [
@@ -52,6 +48,7 @@ const TemplateGroups: StoryFn<SelectProps> = (args) => {
         __typename: "LocalizedString" as const,
         en: "Things",
         fr: "Choses",
+        localized: "Things",
       },
       options: [],
     },
@@ -61,10 +58,11 @@ const TemplateGroups: StoryFn<SelectProps> = (args) => {
         __typename: "LocalizedString" as const,
         en: "Departments",
         fr: "Ministères",
+        localized: "Departments",
       },
       options: departments.map(({ id, name }) => ({
         value: id,
-        label: getLocalizedName(name, intl) || "",
+        label: name.localized ?? "",
       })),
     },
     {
@@ -73,16 +71,17 @@ const TemplateGroups: StoryFn<SelectProps> = (args) => {
         __typename: "LocalizedString" as const,
         en: "Processes",
         fr: "Processus",
+        localized: "Processes",
       },
       options: pools.map(({ id, name }) => ({
         value: id,
-        label: getLocalizedName(name, intl) || "",
+        label: name?.localized ?? "",
       })),
     },
   ];
   const groupOptions: OptGroup[] = groups.map((group) => ({
     value: group.id,
-    label: getLocalizedName(group.label, intl),
+    label: group.label.localized ?? "",
     options: group.options,
   }));
 
