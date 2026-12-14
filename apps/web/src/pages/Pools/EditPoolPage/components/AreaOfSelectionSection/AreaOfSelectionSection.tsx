@@ -445,7 +445,16 @@ const AreaOfSelectionSection = ({
       <p>{subtitle}</p>
       <ToggleSection.Content>
         <ToggleSection.InitialContent>
-          {isNull ? <ToggleForm.NullDisplay /> : <Display pool={pool} />}
+          {isNull ? (
+            <ToggleForm.NullDisplay />
+          ) : (
+            <Display
+              pool={pool}
+              positionDurationItems={positionDurationItems}
+              indeterminateTypeItems={indeterminateTypeItems}
+              specificStaffingItems={specificStaffingItems}
+            />
+          )}
         </ToggleSection.InitialContent>
         <ToggleSection.OpenContent>
           <FormProvider {...methods}>
