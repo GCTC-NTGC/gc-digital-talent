@@ -4437,6 +4437,7 @@ input UpdatePublishedPoolInput {
   specialNote: LocalizedStringInput
   whatToExpectAdmission: LocalizedStringInput
   aboutUs: LocalizedStringInput
+  additionalInformation: LocalizedStringInput
   contactEmail: String
 }
 

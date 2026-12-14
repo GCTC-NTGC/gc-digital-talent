@@ -5404,6 +5404,10 @@
     "defaultMessage": "les utilisateurs devront recevoir un lien menant directement à la page de l’offre d’emploi pour être en mesure d’y postuler",
     "description": "Hidden process description list item 3"
   },
+  "Jfsdrg": {
+    "defaultMessage": "Les ministères ne doivent utiliser la présente section qu’en cas d’absolue nécessité. Les renseignements fournis ici doivent se limiter aux éléments importants de ce processus particulier qui ne figurent pas ailleurs.",
+    "description": "Message explaining that the additional information section should only be used when necessary."
+  },
   "JgdijS": {
     "defaultMessage": "Afficher {pageSize}",
     "description": "Button text to change the number of items that show up on each page"
@@ -7544,6 +7548,10 @@
   "S6x9Sg": {
     "defaultMessage": "Catégorie",
     "description": "Title for category"
+  },
+  "S776oW": {
+    "defaultMessage": "Enregistrer les autres renseignements",
+    "description": "Text on a button to save the pool additional information"
   },
   "S7SOhy": {
     "defaultMessage": "Les collectivités fonctionnelles facilitent le recrutement et la gestion des talents pour une classification ou un domaine de travail. Si vous devenez membre d’une collectivité fonctionnelle, votre profil sera mis à la disposition des recruteurs et des coordonnateurs des talents afin qu’ils puissent l’examiner en vue d’éventuelles possibilités d’emploi et de formation.",
@@ -11869,6 +11877,10 @@
     "defaultMessage": "Mise à jour de la classification réussie!",
     "description": "Message displayed to user after classification is updated successfully."
   },
+  "jMeCzL": {
+    "defaultMessage": "Autres renseignements sur l’offre d’emploi",
+    "description": "Label for a process additional information"
+  },
   "jNDO+4": {
     "defaultMessage": "Erreur : la création du perfectionnement professionnel a échoué",
     "description": "Message displayed to user after professionalization fails to get created."
@@ -12540,6 +12552,10 @@
   "mN+Yf6": {
     "defaultMessage": "La participation au processus de gestion des talents est obligatoire pour tous les cadres de l’approvisionnement, y compris tous les cadres supérieurs désignés (CSD) de l’approvisionnement.",
     "description": "List item one procurement content"
+  },
+  "mNDsLc": {
+    "defaultMessage": "Autres renseignements",
+    "description": "Message displayed when a user is added to a community"
   },
   "mNNgEF": {
     "defaultMessage": "Êtes-vous sûr(e) de vouloir vous déconnecter?",
