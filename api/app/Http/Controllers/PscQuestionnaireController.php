@@ -13,7 +13,7 @@ class PscQuestionnaireController extends Controller
     {
         try {
             $locale = App::getLocale();
-            $state = PscQuestionnaire::generateUrl($locale);
+            $state = PscQuestionnaire::generateStateToken($locale);
 
             return response([
                 'url' => PscQuestionnaire::getApiEndpoint().'/?'.http_build_query([

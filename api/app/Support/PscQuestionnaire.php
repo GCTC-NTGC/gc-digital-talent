@@ -6,7 +6,9 @@ use App\Exceptions\ApiDomainNotFoundException;
 use App\Exceptions\ApiTokenNotFoundException;
 use App\Exceptions\ExternalServiceException;
 use Illuminate\Http\Client\Response;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -42,38 +44,54 @@ class PscQuestionnaire
     }
 
     /**
-     * Generate URL
+     * Generate state token
      *
-     * Generate a user-specific URL for the PSC Questionnaire.
+     * Generate a user-specific state token for the PSC Questionnaire.
      */
-    public static function generateUrl(string $locale): ?string
+    public static function generateStateToken(string $locale): ?string
     {
+        $userId = Auth::guard('api')->id();
+        $campaignTokenKey = 'psc_questionnaire_campaign_token_'.$userId;
+        $stateKey = 'psc_questionnaire_state_'.$userId;
         try {
-            $response = Http::withToken(self::getApiToken())->timeout(10)->post(self::getApiEndpoint().'/api/admin/campaign-tokens', ['body' => true]); // external API requires body.
-
-            assert($response instanceof Response);
-
-            if ($response->created()) {
+            $campaignToken = Cache::get($campaignTokenKey);
+            if (! $campaignToken) {
+                $response = Http::withToken(self::getApiToken())->timeout(10)->post(self::getApiEndpoint().'/api/admin/campaign-tokens', ['body' => true]); // external API requires body.
+                assert($response instanceof Response);
+                if ($response->created()) {
+                    $campaignToken = $response->json('token');
+                    Cache::put($campaignTokenKey, $campaignToken, Carbon::parse($response->json('expires_at')));
+                } else {
+                    Log::error('Error when trying to generate a state token (campaign-tokens): '.$response->body());
+                    throw new ExternalServiceException();
+                }
+            }
+            $state = Cache::get($stateKey);
+            if (! $state) {
                 $body = [
-                    'campaign_token' => $response->json('token'),
-                    'external_applicant_id' => Auth::guard('api')->id(),
+                    'campaign_token' => $campaignToken,
+                    'external_applicant_id' => $userId,
                     'lang' => $locale,
                     'return_url' => config('oauth.post_login_redirect'),
                 ];
                 $sessionResponse = Http::withToken(self::getApiToken())->timeout(10)->post(self::getApiEndpoint().'/api/admin/launch-sessions', $body);
-
                 assert($sessionResponse instanceof Response);
-
                 if ($sessionResponse->created()) {
-                    return $sessionResponse->json('state');
+                    $state = $sessionResponse->json('state');
+                    $expiresAt = $sessionResponse->json('expires_at');
+                    Cache::put($stateKey, $state, Carbon::parse($expiresAt));
+
                 } else {
-                    Log::error('Error when trying to create a url (launch-sessions): '.$sessionResponse->body());
+                    Log::error('Error when trying to create a state token (launch-sessions): '.$sessionResponse->body());
+                    throw new ExternalServiceException();
                 }
-            } else {
-                Log::error('Error when trying to create a url (campaign-tokens): '.$response->body());
             }
 
+            return $state;
+
         } catch (\Throwable $th) {
+            Cache::forget($campaignTokenKey);
+            Cache::forget($stateKey);
             Log::error($th->getMessage());
             throw $th;
         }
