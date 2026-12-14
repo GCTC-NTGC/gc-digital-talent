@@ -58,6 +58,12 @@ export const Component = () => {
   const signature = searchParams.get("signature") ?? "";
   const hasParams = !!email && !!signature;
 
+  const notificationsLink = (chunks: ReactNode) => (
+    <Link href={`${paths.accountSettings()}#notification-settings`}>
+      {chunks}
+    </Link>
+  );
+
   const [{ error: mutationError }, executeMutation] = useMutation(
     UnsubscribeFromEmailNotifications_Mutation,
   );
@@ -80,8 +86,6 @@ export const Component = () => {
     id: "wwwawk",
     description: "Title for the form that unsubscribes a user from emails",
   });
-
-  const notificationSettingsUrl = `${paths.accountSettings()}#notification-settings`;
 
   const crumbs = useBreadcrumbs({
     crumbs: [{ label: pageTitle, url: paths.unsubscribe() }],
@@ -125,7 +129,8 @@ export const Component = () => {
   const renderContent = () => {
     if (!hasParams) {
       return (
-        <Notice.Root color="error" mode="card">
+        // Big top margin so that the small card covers the hero fold
+        <Notice.Root color="error" mode="card" className="mt-18">
           <Notice.Title defaultIcon as="h2">
             {intl.formatMessage(
               tryFindMessageDescriptor("UNSUBSCRIBE_LINK_INVALID") ??
@@ -144,7 +149,8 @@ export const Component = () => {
         { type: "conjunction" },
       );
       return (
-        <Notice.Root color="success" mode="card">
+        // Big top margin so that the small card covers the hero fold
+        <Notice.Root color="success" mode="card" className="mt-18">
           <Notice.Title defaultIcon as="h2">
             {intl.formatMessage({
               defaultMessage: "You’ve successfully unsubscribed",
@@ -206,9 +212,7 @@ export const Component = () => {
                     "Explains how to resubscribe to email notifications or manage other email addresses",
                 },
                 {
-                  link: (chunks: ReactNode) => (
-                    <Link href={notificationSettingsUrl}>{chunks}</Link>
-                  ),
+                  link: notificationsLink,
                 },
               )}
             </p>
@@ -239,13 +243,18 @@ export const Component = () => {
                 </Notice.Title>
                 <Notice.Content>
                   <p>
-                    {intl.formatMessage({
-                      defaultMessage:
-                        "Your choices weren’t saved. Please try again, or sign in to your account to update your notification preferences.",
-                      id: "xHLahQ",
-                      description:
-                        "Message displayed when unsubscribing from email notifications fails",
-                    })}
+                    {intl.formatMessage(
+                      {
+                        defaultMessage:
+                          "Your choices weren’t saved. Please try again, or <link>sign in</link> to your account to update your notification preferences.",
+                        id: "nYnvKL",
+                        description:
+                          "Message displayed when unsubscribing from email notifications fails",
+                      },
+                      {
+                        link: notificationsLink,
+                      },
+                    )}
                   </p>
                 </Notice.Content>
               </Notice.Root>
