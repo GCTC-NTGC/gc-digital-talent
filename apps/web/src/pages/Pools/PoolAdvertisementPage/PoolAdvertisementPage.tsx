@@ -569,7 +569,6 @@ export const PoolPoster = ({
               <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
                 <div className="grow">
                   <TableOfContents.Heading
-                    size="h3"
                     icon={MapIcon}
                     color="primary"
                     className="mt-0"
@@ -758,7 +757,6 @@ export const PoolPoster = ({
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.minEducation.id}>
               <TableOfContents.Heading
-                size="h3"
                 icon={AcademicCapIcon}
                 color="secondary"
                 className="mt-18 mb-6"
@@ -787,7 +785,6 @@ export const PoolPoster = ({
               <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
                 <div className="grow">
                   <TableOfContents.Heading
-                    size="h3"
                     icon={BoltIcon}
                     color="warning"
                     className="mt-18 mb-0"
@@ -869,7 +866,6 @@ export const PoolPoster = ({
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.aboutRole.id}>
               <TableOfContents.Heading
-                size="h3"
                 icon={ClipboardDocumentIcon}
                 color="error"
                 className="mt-18 mb-6"
@@ -922,7 +918,6 @@ export const PoolPoster = ({
               <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
                 <div className="grow">
                   <TableOfContents.Heading
-                    size="h3"
                     icon={QuestionMarkCircleIcon}
                     color="success"
                     className="mb-0"
@@ -1231,7 +1226,6 @@ export const PoolPoster = ({
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.startAnApplication.id}>
               <TableOfContents.Heading
-                size="h3"
                 icon={RocketLaunchIcon}
                 color="primary"
                 className="mt-18 mb-6"

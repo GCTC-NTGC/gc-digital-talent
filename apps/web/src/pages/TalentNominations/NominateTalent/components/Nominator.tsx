@@ -476,7 +476,7 @@ const Nominator = ({ nominatorQuery, optionsQuery }: NominatorProps) => {
       }}
       isPastEvent={isPastEvent}
     >
-      <SubHeading icon={DocumentCheckIcon}>
+      <SubHeading rank="h2" icon={DocumentCheckIcon}>
         {intl.formatMessage(messages.nominatorInfo)}
       </SubHeading>
       <p className="my-6">

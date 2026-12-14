@@ -24,7 +24,7 @@ const meta = {
     },
   },
   args: {
-    headingProps: { icon: NewspaperIcon, color: "primary", size: "h3" },
+    headingProps: { rank: "h2", icon: NewspaperIcon, color: "primary" },
     heading: "Career experience",
     description: "This section allows you to...",
     experiencesQuery: [],

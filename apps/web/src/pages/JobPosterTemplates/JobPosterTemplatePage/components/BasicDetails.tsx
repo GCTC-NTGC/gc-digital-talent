@@ -67,8 +67,8 @@ const BasicDetails = ({ jobPosterTemplateQuery }: BasicDetailsProps) => {
   return (
     <>
       <Heading
+        rank="h2"
         icon={QueueListIcon}
-        size="h2"
         color="secondary"
         className="mt-0 mb-6"
       >
