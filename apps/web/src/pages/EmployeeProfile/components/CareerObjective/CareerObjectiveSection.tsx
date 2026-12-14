@@ -34,6 +34,7 @@ import {
   formMessages,
   getLocale,
   uiMessages,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Button, ToggleSection, Notice } from "@gc-digital-talent/ui";
@@ -58,17 +59,20 @@ const EmployeeProfileCareerObjectiveOptions_Fragment = graphql(/* GraphQL */ `
       groupAndLevel
       displayName
     }
-    targetRoles: localizedEnumStrings(enumName: "TargetRole") {
-      value
-      label {
-        en
-        fr
+    targetRoles: localizedEnumOptions(enumName: "TargetRole") {
+      ... on LocalizedTargetRole {
+        value
+        label {
+          localized
+        }
       }
     }
-    cSuiteRoleTitles: localizedEnumStrings(enumName: "CSuiteRoleTitle") {
-      value
-      label {
-        localized
+    cSuiteRoleTitles: localizedEnumOptions(enumName: "CSuiteRoleTitle") {
+      ... on LocalizedCSuiteRoleTitle {
+        value
+        label {
+          localized
+        }
       }
     }
     communities {
@@ -481,7 +485,10 @@ const CareerObjectiveSection = ({
     sortAlphaBy((department) => nodeToString(department.label)),
   );
   const cSuiteRoleTitleOptions: ComponentProps<typeof Select>["options"] =
-    unpackMaybes(options.cSuiteRoleTitles).map((cSuiteRoleTitle) => ({
+    narrowEnumType(
+      unpackMaybes(options.cSuiteRoleTitles),
+      "CSuiteRoleTitle",
+    ).map((cSuiteRoleTitle) => ({
       value: cSuiteRoleTitle.value,
       label:
         cSuiteRoleTitle?.label?.localized ??
@@ -578,7 +585,10 @@ const CareerObjectiveSection = ({
                         employeeProfileMessages.targetRole,
                       )}
                       items={localizedEnumToOptions(
-                        options?.targetRoles,
+                        narrowEnumType(
+                          unpackMaybes(options?.targetRoles),
+                          "TargetRole",
+                        ),
                         intl,
                         [
                           TargetRole.IndividualContributor,

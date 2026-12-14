@@ -148,6 +148,7 @@ interface ContentProps {
   metaData: MetaDataProps[];
   headingAs?: HeadingRank;
   children?: ReactNode;
+  details?: ReactNode;
   action?: ReactElement<ButtonProps> | ReactElement<LinkProps> | null;
   mode?: VariantProps<typeof heading>["mode"];
 }
@@ -159,35 +160,39 @@ const Content = ({
   metaData,
   action,
   children,
+  details,
   mode = "default",
 }: ContentProps) => {
   return (
-    <div className="relative flex items-start justify-between gap-3 xs:items-center">
-      <div className="flex flex-col gap-1.5">
-        <Heading rank={headingAs} className={heading({ mode })}>
-          {title}
-        </Heading>
-        {children && <div>{children}</div>}
-        <div className="flex flex-col flex-nowrap items-start gap-1.5 text-sm xs:flex-row xs:flex-wrap xs:items-center">
-          {metaData.map((data, index) => {
-            const { key, ...rest } = data;
-            return (
-              <Fragment key={data.key}>
-                {index > 0 && (
-                  <span
-                    className="hidden text-gray-300 xs:inline-block dark:text-gray-200"
-                    aria-hidden
-                  >
-                    {UNICODE_CHAR.BULLET}
-                  </span>
-                )}
-                <MetaData key={key} {...rest} />
-              </Fragment>
-            );
-          })}
+    <div className="relative">
+      <div className="flex items-start justify-between gap-3 xs:items-center">
+        <div className="flex flex-col gap-1.5">
+          <Heading rank={headingAs} className={heading({ mode })}>
+            {title}
+          </Heading>
+          {children && <div>{children}</div>}
+          <div className="flex flex-col flex-nowrap items-start gap-1.5 text-sm xs:flex-row xs:flex-wrap xs:items-center">
+            {metaData.map((data, index) => {
+              const { key, ...rest } = data;
+              return (
+                <Fragment key={data.key}>
+                  {index > 0 && (
+                    <span
+                      className="hidden text-gray-300 xs:inline-block dark:text-gray-200"
+                      aria-hidden
+                    >
+                      {UNICODE_CHAR.BULLET}
+                    </span>
+                  )}
+                  <MetaData key={key} {...rest} />
+                </Fragment>
+              );
+            })}
+          </div>
         </div>
+        {action}
       </div>
-      {action}
+      {details && <div className="mt-6">{details}</div>}
     </div>
   );
 };

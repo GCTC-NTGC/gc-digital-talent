@@ -321,7 +321,7 @@ export const Component = () => {
           </TableOfContents.Navigation>
           <TableOfContents.Content>
             <TableOfContents.Section id={sections.usingFiles.id}>
-              <TableOfContents.Heading size="h3" className="mt-0 mb-6">
+              <TableOfContents.Heading className="mt-0 mb-6">
                 {sections.usingFiles.title}
               </TableOfContents.Heading>
               <p className="my-6">
@@ -340,7 +340,7 @@ export const Component = () => {
               </p>
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.providingContent.id}>
-              <TableOfContents.Heading size="h3" className="mt-18 mb-6">
+              <TableOfContents.Heading className="mt-18 mb-6">
                 {sections.providingContent.title}
               </TableOfContents.Heading>
               <p className="my-6">
@@ -362,7 +362,7 @@ export const Component = () => {
               </p>
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.linkingToGov.id}>
-              <TableOfContents.Heading size="h3" className="mt-18 mb-6">
+              <TableOfContents.Heading className="mt-18 mb-6">
                 {sections.linkingToGov.title}
               </TableOfContents.Heading>
               <p className="my-3">
@@ -392,7 +392,7 @@ export const Component = () => {
               </p>
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.ownershipAndUsage.id}>
-              <TableOfContents.Heading size="h3" className="mt-18 mb-6">
+              <TableOfContents.Heading className="mt-18 mb-6">
                 {sections.ownershipAndUsage.title}
               </TableOfContents.Heading>
               <p className="my-3">
@@ -511,7 +511,7 @@ export const Component = () => {
               </Ul>
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.trademarkNotice.id}>
-              <TableOfContents.Heading size="h3" className="mt-18 mb-6">
+              <TableOfContents.Heading className="mt-18 mb-6">
                 {sections.trademarkNotice.title}
               </TableOfContents.Heading>
               <p className="my-6">
@@ -531,7 +531,7 @@ export const Component = () => {
               </p>
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.accessibilityCommitment.id}>
-              <TableOfContents.Heading size="h3" className="mt-18 mb-6">
+              <TableOfContents.Heading className="mt-18 mb-6">
                 {sections.accessibilityCommitment.title}
               </TableOfContents.Heading>
               <p className="my-6">
@@ -553,7 +553,7 @@ export const Component = () => {
               </p>
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.socialMedia.id}>
-              <TableOfContents.Heading size="h3" className="mt-18 mb-6">
+              <TableOfContents.Heading className="mt-18 mb-6">
                 {sections.socialMedia.title}
               </TableOfContents.Heading>
               <p className="my-6">

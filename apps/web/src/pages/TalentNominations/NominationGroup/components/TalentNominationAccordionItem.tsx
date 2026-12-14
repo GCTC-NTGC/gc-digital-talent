@@ -10,7 +10,7 @@ import {
   TalentNominationLateralMovementOption,
 } from "@gc-digital-talent/graphql";
 import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { commonMessages, narrowEnumType } from "@gc-digital-talent/i18n";
 import { Accordion, Ul } from "@gc-digital-talent/ui";
 
 import BoolCheckIcon from "~/components/BoolCheckIcon/BoolCheckIcon";
@@ -35,12 +35,14 @@ const leadershipPotentialLabels: Record<NineBoxRating, MessageDescriptor> = {
 
 const TalentNominationAccordionItemOptions_Fragment = graphql(/* GraphQL */ `
   fragment TalentNominationAccordionItemOptions on Query {
-    talentNominationLateralMovementOptions: localizedEnumStrings(
+    talentNominationLateralMovementOptions: localizedEnumOptions(
       enumName: "TalentNominationLateralMovementOption"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedTalentNominationLateralMovementOption {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -222,7 +224,10 @@ const TalentNominationAccordionItem = ({
 
   // I don't actually need a set of options but the sort is handy
   const lateralMovementListItems = localizedEnumToOptions(
-    options?.talentNominationLateralMovementOptions,
+    narrowEnumType(
+      unpackMaybes(options?.talentNominationLateralMovementOptions),
+      "TalentNominationLateralMovementOption",
+    ),
     intl,
     [
       TalentNominationLateralMovementOption.SmallDepartment,

@@ -28,6 +28,7 @@ import {
   errorMessages,
   getLocalizedName,
   uiMessages,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Button, Chip, Chips, Dialog, Notice } from "@gc-digital-talent/ui";
@@ -120,11 +121,12 @@ const AssessmentDetailsDialogPoolSkill_Fragment = graphql(/* GraphQL */ `
 
 const AssessmentDetailsDialogOptions_Query = graphql(/* GraphQL */ `
   query AssessmentDetailsDialogOptions {
-    assessmentStepTypes: localizedEnumStrings(enumName: "AssessmentStepType") {
-      value
-      label {
-        en
-        fr
+    assessmentStepTypes: localizedEnumOptions(enumName: "AssessmentStepType") {
+      ... on LocalizedAssessmentStepType {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -450,8 +452,11 @@ const AssessmentDetailsDialog = ({
   );
 
   const assessmentStepTypeOptions = localizedEnumToOptions(
-    stringsData?.assessmentStepTypes?.filter((stepType) => {
-      const value = (stepType.value ?? "") as AssessmentStepType;
+    narrowEnumType(
+      unpackMaybes(stringsData?.assessmentStepTypes),
+      "AssessmentStepType",
+    ).filter((stepType) => {
+      const value = stepType.value;
       return (
         allowedStepTypes.includes(value) && !disallowStepTypes?.includes(value)
       );

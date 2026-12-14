@@ -195,13 +195,23 @@ class TalentSearch extends AppPage {
     }
 
     // Counts are cached by filter, so set the skill before checking one.
-    const skillFilter = this.page.getByRole("combobox", {
-      name: /^skill$/i,
+    await this.page
+      .getByRole("button", { name: /add or remove skills/i })
+      .click();
+    const skillDialog = this.page.getByRole("dialog");
+    const skillFilter = skillDialog.getByRole("combobox", {
+      name: /^skill selection$/i,
     });
 
     await skillFilter.fill(`${criteria.skill?.name.en}`);
     await skillFilter.press("ArrowDown");
     await skillFilter.press("Enter");
+    await skillDialog.getByRole("button", { name: /save changes/i }).click();
+    await expect(
+      this.page.getByRole("button", {
+        name: new RegExp(`${criteria.skill?.name.en}`, "i"),
+      }),
+    ).toBeVisible();
 
     const selectedClassification = classification.groupAndLevel;
     const classificationFilter = this.page.getByRole("combobox", {

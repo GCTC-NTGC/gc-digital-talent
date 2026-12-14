@@ -31,9 +31,9 @@ import type {
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
   errorMessages,
-  enumInputToLocalizedEnum,
   narrowEnumType,
-  sortTalentRequestReason,
+  ENUM_SORT_ORDER,
+  sortLocalizedEnumOptions,
   getLocale,
 } from "@gc-digital-talent/i18n";
 import { removeFromSessionStorage } from "@gc-digital-talent/storage";
@@ -156,42 +156,48 @@ const PoolsInFilter_Query = graphql(/* GraphQL */ `
 
 const RequestOptions_Query = graphql(/* GraphQL */ `
   query RequestOptions {
-    requestReasons: localizedEnumStrings(enumName: "TalentRequestReason") {
-      value
-      label {
-        en
-        fr
+    requestReasons: localizedEnumOptions(enumName: "TalentRequestReason") {
+      ... on LocalizedTalentRequestReason {
+        value
+        label {
+          localized
+        }
       }
     }
-    languageAbilities: localizedEnumStrings(enumName: "LanguageAbility") {
-      value
-      label {
-        en
-        fr
+    languageAbilities: localizedEnumOptions(enumName: "LanguageAbility") {
+      ... on LocalizedLanguageAbility {
+        value
+        label {
+          localized
+        }
       }
     }
-    workRegions: localizedEnumStrings(enumName: "WorkRegion") {
-      value
-      label {
-        en
-        fr
+    workRegions: localizedEnumOptions(enumName: "WorkRegion") {
+      ... on LocalizedWorkRegion {
+        value
+        label {
+          localized
+        }
       }
     }
-    flexibleWorkLocations: localizedEnumStrings(
+    flexibleWorkLocations: localizedEnumOptions(
       enumName: "FlexibleWorkLocation"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedFlexibleWorkLocation {
+        value
+        label {
+          localized
+        }
       }
     }
-    operationalRequirements: localizedEnumStrings(
+    operationalRequirements: localizedEnumOptions(
       enumName: "OperationalRequirement"
     ) {
-      value
-      label {
-        en
-        fr
+      ... on LocalizedOperationalRequirement {
+        value
+        label {
+          localized
+        }
       }
     }
     talentSources: localizedEnumOptions(enumName: "TalentRequestSource") {
@@ -438,26 +444,32 @@ export const RequestForm = ({
     id: "", // Set Id to empty string since the TalentRequest doesn't exist yet.
     ...applicantFilter,
     positionDuration: unpackMaybes(applicantFilter?.positionDuration),
-    languageAbility: enumInputToLocalizedEnum(
-      applicantFilter?.languageAbility,
-      optionsData?.languageAbilities,
-    ),
+    languageAbility: narrowEnumType(
+      unpackMaybes(optionsData?.languageAbilities),
+      "LanguageAbility",
+    ).find((option) => option.value === applicantFilter?.languageAbility),
     locationPreferences: unpackMaybes(
       applicantFilter?.locationPreferences?.map((workRegion) =>
-        enumInputToLocalizedEnum(workRegion, optionsData?.workRegions),
+        narrowEnumType(
+          unpackMaybes(optionsData?.workRegions),
+          "WorkRegion",
+        ).find((option) => option.value === workRegion),
       ),
     ),
     flexibleWorkLocations: unpackMaybes(
       applicantFilter?.flexibleWorkLocations?.map((loc) =>
-        enumInputToLocalizedEnum(loc, optionsData?.flexibleWorkLocations),
+        narrowEnumType(
+          unpackMaybes(optionsData?.flexibleWorkLocations),
+          "FlexibleWorkLocation",
+        ).find((option) => option.value === loc),
       ),
     ),
     operationalRequirements: unpackMaybes(
       applicantFilter?.operationalRequirements?.map((requirement) =>
-        enumInputToLocalizedEnum(
-          requirement,
-          optionsData?.operationalRequirements,
-        ),
+        narrowEnumType(
+          unpackMaybes(optionsData?.operationalRequirements),
+          "OperationalRequirement",
+        ).find((option) => option.value === requirement),
       ),
     ),
     talentSources: unpackMaybes(
@@ -597,7 +609,13 @@ export const RequestForm = ({
             })}
             rules={{ required: intl.formatMessage(errorMessages.required) }}
             items={localizedEnumToOptions(
-              sortTalentRequestReason(optionsData?.requestReasons),
+              sortLocalizedEnumOptions(
+                ENUM_SORT_ORDER.TALENT_REQUEST_REASON,
+                narrowEnumType(
+                  unpackMaybes(optionsData?.requestReasons),
+                  "TalentRequestReason",
+                ),
+              ),
               intl,
             )}
           />
@@ -694,8 +712,9 @@ export const RequestForm = ({
 
           <SearchRequestFilters
             filters={applicantFilterInputToType}
-            flexibleWorkLocationOptions={unpackMaybes(
-              optionsData?.flexibleWorkLocations,
+            flexibleWorkLocationOptions={narrowEnumType(
+              unpackMaybes(optionsData?.flexibleWorkLocations),
+              "FlexibleWorkLocation",
             )}
             talentSourceOptions={talentSourceOptionsData}
           />
