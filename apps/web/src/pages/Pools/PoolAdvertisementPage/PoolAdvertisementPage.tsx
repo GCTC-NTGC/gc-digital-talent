@@ -192,6 +192,8 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
         localized
       }
     }
+    employmentLengthYears
+    employmentLengthMonths
     classification {
       id
       group
@@ -378,6 +380,32 @@ export const PoolPoster = ({
         .filter(notEmpty)
         .join(", ")
     : notAvailable;
+
+  const employmentLength =
+    pool.employmentLengthYears != null || pool.employmentLengthMonths != null
+      ? [
+          pool.employmentLengthYears != null
+            ? `${intl.formatNumber(pool.employmentLengthYears)} ${intl.formatMessage(
+                {
+                  defaultMessage: "year(s)",
+                  id: "6e8dvY",
+                  description: "Label for the employment length years field",
+                },
+              )}`
+            : null,
+          pool.employmentLengthMonths != null
+            ? `${intl.formatNumber(pool.employmentLengthMonths)} ${intl.formatMessage(
+                {
+                  defaultMessage: "month(s)",
+                  id: "T7i6f7",
+                  description: "Label for the employment length months field",
+                },
+              )}`
+            : null,
+        ]
+          .filter(notEmpty)
+          .join(", ")
+      : notAvailable;
 
   // Separate essential and asset skills, sort them by category, and confirm they include skill data
   const poolSkills = unpackMaybes(pool.poolSkills);
@@ -715,33 +743,37 @@ export const PoolPoster = ({
                     />
                   }
                 />
-                <DataRow
-                  label={
-                    intl.formatMessage(commonMessages.employmentLength) +
-                    intl.formatMessage(commonMessages.dividingColon)
-                  }
-                  value={opportunityLength}
-                  suffix={
-                    <IconLink
-                      newTab
-                      external
-                      color="primary"
-                      icon={InformationCircleIcon}
-                      href={
-                        locale === "fr"
-                          ? "https://www.canada.ca/fr/services-publics-approvisionnement/services/paye-pension/communaute-remuneration/procedures-soutien-employeur/emploi-fonction-publique-federale.html#a4"
-                          : "https://www.canada.ca/en/public-services-procurement/services/pay-pension/compensation-community/employer-support-procedures/employment-federal-public-service.html#a4"
-                      }
-                      label={intl.formatMessage({
-                        defaultMessage:
-                          "Learn more about employment durations (opens in new tab)",
-                        id: "RuLbg4",
-                        description:
-                          "Link text for employment durations information",
-                      })}
-                    />
-                  }
-                />
+                {/* remove this employment length when the job poster policy
+                compliance feature flag is enabled */}
+                {!jobPosterPolicyCompliance && (
+                  <DataRow
+                    label={
+                      intl.formatMessage(commonMessages.employmentLength) +
+                      intl.formatMessage(commonMessages.dividingColon)
+                    }
+                    value={opportunityLength}
+                    suffix={
+                      <IconLink
+                        newTab
+                        external
+                        color="primary"
+                        icon={InformationCircleIcon}
+                        href={
+                          locale === "fr"
+                            ? "https://www.canada.ca/fr/services-publics-approvisionnement/services/paye-pension/communaute-remuneration/procedures-soutien-employeur/emploi-fonction-publique-federale.html#a4"
+                            : "https://www.canada.ca/en/public-services-procurement/services/pay-pension/compensation-community/employer-support-procedures/employment-federal-public-service.html#a4"
+                        }
+                        label={intl.formatMessage({
+                          defaultMessage:
+                            "Learn more about employment durations (opens in new tab)",
+                          id: "RuLbg4",
+                          description:
+                            "Link text for employment durations information",
+                        })}
+                      />
+                    }
+                  />
+                )}
                 {jobPosterPolicyCompliance && (
                   <>
                     <DataRow
@@ -768,6 +800,37 @@ export const PoolPoster = ({
                       }
                       value={staffingMechanism}
                     />
+                    <DataRow
+                      label={
+                        intl.formatMessage({
+                          defaultMessage: "Employment length",
+                          id: "EGNLD7",
+                          description:
+                            "Label for pool advertisement employment length",
+                        }) + intl.formatMessage(commonMessages.dividingColon)
+                      }
+                      value={employmentLength}
+                      suffix={
+                        <IconLink
+                          newTab
+                          external
+                          color="primary"
+                          icon={InformationCircleIcon}
+                          href={
+                            locale === "fr"
+                              ? "https://www.canada.ca/fr/services-publics-approvisionnement/services/paye-pension/communaute-remuneration/procedures-soutien-employeur/emploi-fonction-publique-federale.html#a4"
+                              : "https://www.canada.ca/en/public-services-procurement/services/pay-pension/compensation-community/employer-support-procedures/employment-federal-public-service.html#a4"
+                          }
+                          label={intl.formatMessage({
+                            defaultMessage:
+                              "Learn more about employment durations (opens in new tab)",
+                            id: "RuLbg4",
+                            description:
+                              "Link text for employment durations information",
+                          })}
+                        />
+                      }
+                    />
                   </>
                 )}
                 <DataRow
@@ -782,7 +845,6 @@ export const PoolPoster = ({
                   value={workLocation}
                   suffix={<WorkLocationDialog workLocation={workLocation} />}
                 />
-
                 <DataRow
                   label={
                     intl.formatMessage({

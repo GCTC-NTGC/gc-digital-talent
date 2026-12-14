@@ -165,6 +165,8 @@ const generatePool = (
         toLocalizedEnum(type, "LocalizedSpecificStaffingType"),
       ),
     ),
+    employmentLengthYears: faker.number.int({ min: 0, max: 5 }),
+    employmentLengthMonths: faker.number.int({ min: 0, max: 12 }),
     selectionLimitations:
       areaOfSelection.value == PoolAreaOfSelection.Employees
         ? faker.helpers.arrayElements(
