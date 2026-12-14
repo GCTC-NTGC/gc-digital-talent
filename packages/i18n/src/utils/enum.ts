@@ -172,11 +172,6 @@ export const ENUM_SORT_ORDER = {
     SalaryRange.Between_100000_119999,
     SalaryRange.Over_120000,
   ],
-  SECURITY_STATUS: [
-    SecurityStatus.Reliability,
-    SecurityStatus.Secret,
-    SecurityStatus.TopSecret,
-  ],
   SCREENING_STAGE: [
     ScreeningStage.NewApplication,
     ScreeningStage.ApplicationReview,
