@@ -50,6 +50,7 @@ body:
       placeholder: |
         - [ ] Criteria 1
         - [ ] Criteria 2
+        - [ ] Automated tests cover: (list specific cases, reviewed with QA)
   - type: markdown
     attributes:
       value: |
