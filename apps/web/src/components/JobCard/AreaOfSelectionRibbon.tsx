@@ -6,6 +6,7 @@ import {
   PoolAreaOfSelection,
   PoolSelectionLimitation,
 } from "@gc-digital-talent/graphql";
+import { useFeatureFlags } from "@gc-digital-talent/env";
 
 const ribbon = tv({
   slots: {
@@ -57,6 +58,7 @@ const whoCanApplyMessages = (
   areaOfSelection: PoolAreaOfSelection,
   selectionLimitations: PoolSelectionLimitation[],
   intl: IntlShape,
+  hideCanadianCitizens: boolean,
 ): string[] | null => {
   const whoCanApply = [];
 
@@ -70,6 +72,7 @@ const whoCanApplyMessages = (
     );
 
     if (
+      !hideCanadianCitizens &&
       selectionLimitations?.includes(PoolSelectionLimitation.CanadianCitizens)
     ) {
       whoCanApply.push(
@@ -131,10 +134,12 @@ const AreaOfSelectionRibbon = ({
   selectionLimitations: PoolSelectionLimitation[];
 }) => {
   const intl = useIntl();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const whoCanApply = whoCanApplyMessages(
     areaOfSelection,
     selectionLimitations,
     intl,
+    jobPosterPolicyCompliance,
   );
 
   const { base, label } = ribbon();
