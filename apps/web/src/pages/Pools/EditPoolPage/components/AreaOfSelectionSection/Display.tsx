@@ -2,6 +2,7 @@ import { useIntl } from "react-intl";
 
 import type { EditPoolAreaOfSelectionFragment } from "@gc-digital-talent/graphql";
 import { commonMessages } from "@gc-digital-talent/i18n";
+import { Ul } from "@gc-digital-talent/ui";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
 
@@ -29,28 +30,6 @@ const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
     employmentLengthYears,
     employmentLengthMonths,
   } = pool;
-
-  const positionDurationDisplay = positionDuration?.length
-    ? positionDuration
-        .map((duration) =>
-          intl.formatMessage(positionDurationLabels[duration.value]),
-        )
-        .join(", ")
-    : notProvided;
-
-  const specificStaffingDisplay = specificStaffingType?.length
-    ? specificStaffingType
-        .map((type) => type.label?.localized)
-        .filter(Boolean)
-        .join(", ")
-    : notProvided;
-
-  const indeterminateDisplay = indeterminateType?.length
-    ? indeterminateType
-        .map((type) => type.label?.localized)
-        .filter(Boolean)
-        .join(", ")
-    : notProvided;
 
   const employmentLengthDisplay =
     employmentLengthYears != null || employmentLengthMonths != null
@@ -87,21 +66,51 @@ const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
       <ToggleForm.FieldDisplay
         hasError={!positionDuration?.length}
         label={intl.formatMessage(positionDurationLegend)}
+        className="xs:col-span-2"
       >
-        {positionDurationDisplay}
+        {positionDuration?.length ? (
+          <Ul space="sm">
+            {positionDuration.map((duration) => (
+              <li key={duration.value}>
+                {intl.formatMessage(positionDurationLabels[duration.value])}
+              </li>
+            ))}
+          </Ul>
+        ) : (
+          notProvided
+        )}
       </ToggleForm.FieldDisplay>
       <ToggleForm.FieldDisplay
         label={intl.formatMessage(specifiedPeriodStaffingLegend)}
+        className="xs:col-span-2"
       >
-        {specificStaffingDisplay}
+        {specificStaffingType?.length ? (
+          <Ul space="sm">
+            {specificStaffingType.map((type) => (
+              <li key={type.value}>{type.label?.localized}</li>
+            ))}
+          </Ul>
+        ) : (
+          notProvided
+        )}
       </ToggleForm.FieldDisplay>
       <ToggleForm.FieldDisplay
         label={intl.formatMessage(indeterminateStaffingLegend)}
+        className="xs:col-span-2"
       >
-        {indeterminateDisplay}
+        {indeterminateType?.length ? (
+          <Ul space="sm">
+            {indeterminateType.map((type) => (
+              <li key={type.value}>{type.label?.localized}</li>
+            ))}
+          </Ul>
+        ) : (
+          notProvided
+        )}
       </ToggleForm.FieldDisplay>
       <ToggleForm.FieldDisplay
         label={intl.formatMessage(employmentLengthLegend)}
+        className="xs:col-span-2"
       >
         {employmentLengthDisplay}
       </ToggleForm.FieldDisplay>
