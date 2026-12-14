@@ -79,7 +79,7 @@ jobs:
       # fallback build can patch what's in prod even when main has moved on.
       - ${{ if not(parameters.fallback) }}:
           - script: |
-              set -e
+              set -eo pipefail
               # Same composer version as Build Backend, so cache file names match
               sudo composer selfupdate
               # Azure Repos (fallback pipeline) needs a token, GitHub doesn't
@@ -89,6 +89,11 @@ jobs:
               fi
               # The last 3 cover what's in prod and a release that isn't deployed yet
               tags=$(git "${auth[@]}" ls-remote --tags --refs origin 'v*' | sed 's|.*refs/tags/||' | sort -V | tail -3)
+              # An empty list would leave the cache without release packages, so fail loudly
+              if [ -z "$tags" ]; then
+                echo "##vso[task.logissue type=error]No release tags found on origin"
+                exit 1
+              fi
               for tag in $tags; do
                 echo "Caching composer packages for $tag"
                 dir=$(Agent.TempDirectory)/composer-$tag
