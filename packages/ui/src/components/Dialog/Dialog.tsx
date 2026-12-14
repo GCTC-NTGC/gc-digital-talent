@@ -159,26 +159,12 @@ const Trigger = forwardRef<
   <DialogPrimitive.Trigger ref={forwardedRef} asChild={asChild} {...rest} />
 ));
 
-const title = tv({
-  base: "text-2xl font-bold lg:text-3xl",
-  variants: {
-    hasSubtitle: {
-      true: "mb-3",
-    },
-  },
-});
-
-type TitleVariants = VariantProps<typeof title>;
-
-type StyledTitleProps = ComponentPropsWithoutRef<typeof DialogPrimitive.Title> &
-  TitleVariants;
-
 const StyledTitle = forwardRef<
   ComponentRef<typeof DialogPrimitive.Title>,
-  StyledTitleProps
->(({ hasSubtitle, ...props }, forwardedRef) => (
+  ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
+>((props, forwardedRef) => (
   <DialogPrimitive.Title
-    className={title({ hasSubtitle })}
+    className="text-2xl font-bold lg:text-3xl"
     ref={forwardedRef}
     {...props}
   />
@@ -188,7 +174,7 @@ const StyledDescription = forwardRef<
   ComponentRef<typeof DialogPrimitive.Description>,
   ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
 >((props, forwardedRef) => (
-  <DialogPrimitive.Description ref={forwardedRef} {...props} />
+  <DialogPrimitive.Description className="mt-3" ref={forwardedRef} {...props} />
 ));
 
 interface DialogHeaderProps {
@@ -200,7 +186,7 @@ const Header = ({ subtitle, children }: DialogHeaderProps) => (
   <>
     <div className="relative overflow-hidden rounded-t-md bg-black p-6 pr-18 text-white">
       <div className="relative">
-        <StyledTitle hasSubtitle={!!subtitle}>{children}</StyledTitle>
+        <StyledTitle>{children}</StyledTitle>
         {subtitle ? <StyledDescription>{subtitle}</StyledDescription> : ""}
       </div>
     </div>
