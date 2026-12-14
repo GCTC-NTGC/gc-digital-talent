@@ -7,7 +7,7 @@ const StepDisabledPage = ({ returnUrl }: { returnUrl: string | undefined }) => {
 
   return (
     <>
-      <Heading className="mt-0">
+      <Heading rank="h2" className="mt-0">
         {intl.formatMessage({
           id: "9vQj8o",
           defaultMessage: "Uh oh, it looks like you jumped ahead!",

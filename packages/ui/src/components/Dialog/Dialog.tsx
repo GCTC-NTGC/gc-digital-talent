@@ -164,7 +164,7 @@ const StyledTitle = forwardRef<
   ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
 >((props, forwardedRef) => (
   <DialogPrimitive.Title
-    className="mb-3 text-2xl font-bold lg:text-3xl"
+    className="text-2xl font-bold lg:text-3xl"
     ref={forwardedRef}
     {...props}
   />
@@ -174,7 +174,7 @@ const StyledDescription = forwardRef<
   ComponentRef<typeof DialogPrimitive.Description>,
   ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
 >((props, forwardedRef) => (
-  <DialogPrimitive.Description ref={forwardedRef} {...props} />
+  <DialogPrimitive.Description className="mt-3" ref={forwardedRef} {...props} />
 ));
 
 interface DialogHeaderProps {

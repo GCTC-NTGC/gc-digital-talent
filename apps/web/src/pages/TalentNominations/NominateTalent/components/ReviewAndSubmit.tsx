@@ -70,7 +70,7 @@ const ReviewAndSubmit = ({
     <Card>
       <FormProvider {...methods}>
         <form onSubmit={methods.handleSubmit(handleSubmit)}>
-          <SubHeading icon={DocumentMagnifyingGlassIcon}>
+          <SubHeading rank="h2" icon={DocumentMagnifyingGlassIcon}>
             {intl.formatMessage(pageTitles.reviewAndSubmit)}
           </SubHeading>
           <p className="my-6">
