@@ -1462,6 +1462,10 @@
     "defaultMessage": "Veuillez utiliser uniquement des lettres minuscules et des traits de soulignement.",
     "description": "Description for rule pattern on key field"
   },
+  "3q3mNy": {
+    "defaultMessage": "Cette personne n'a ajouté aucune expérience.",
+    "description": "Notice text when the viewed user has no experiences"
+  },
   "3qzYUJ": {
     "defaultMessage": "Il s'agit d'un rôle de cadre supérieur.",
     "description": "Label text for employee profile, is c-suite"
@@ -2054,10 +2058,6 @@
     "defaultMessage": "Bulletin d'information",
     "description": "Card title, newsletter"
   },
-  "6EzUZV": {
-    "defaultMessage": "Faisons maintenant le lien entre vos expériences et les compétences essentielles pour ce poste. Il s’agit de l’étape la plus importante du processus de candidature. Pour ajouter ou modifier une expérience dans votre parcours professionnel, revenez à la section <careerTimelineLink>Passez en revue votre parcours professionnel</careerTimelineLink>.",
-    "description": "Lead in paragraph for adding experiences to a users skills"
-  },
   "6Fbigo": {
     "defaultMessage": "Erreur : impossible de mettre à jour les notes",
     "description": "Error message when updating notes fails"
@@ -2097,10 +2097,6 @@
   "6RGluQ": {
     "defaultMessage": "J'ai supervisé des employées et employés dans ce rôle.",
     "description": "Label displayed for supervised employees"
-  },
-  "6UVZOY": {
-    "defaultMessage": "Laissez notre équipe vous épargner du temps et de l’énergie en associant vos besoins à des professionnels des <abbreviation>TI</abbreviation> préalablement sélectionnés et possédant les compétences requises pour le poste. Tous les talents de nos bassins de dotation ont été sélectionnés à l’issue d’un processus concurrentiel. Vous pouvez donc passer directement à l’entrevue et décider s’ils conviennent à votre équipe.",
-    "description": "Summary for to go to the search page on Browse IT jobs page"
   },
   "6UgbrG": {
     "defaultMessage": "Exigences de poste acceptables",
@@ -2726,6 +2722,10 @@
     "defaultMessage": "Vous avez ajouté {name} à vos signets.",
     "description": "Bookmarked a candidate"
   },
+  "9ENPbH": {
+    "defaultMessage": "Associer une expérience<hidden> à {skillName}</hidden>",
+    "description": "Button text to open form to link an experience to a skill"
+  },
   "9Eh1nm": {
     "defaultMessage": "Ce formulaire vous permet de modifier une expérience en particulier, ses détails et les compétences qui s’y rattachent. N’oubliez pas que dans vos expériences de travail, vous devez décrire vos expériences de travail à temps partiel, de travail à temps plein, de travailleur autonome, de travail en tant que boursier, de travail au sein d’un organisme sans but lucratif ou de stagiaire.",
     "description": "Instructions on how to add an experience to your career timeline"
@@ -2809,6 +2809,10 @@
   "9TIkDp": {
     "defaultMessage": "Ce programme ne m'intéresse pas",
     "description": "Message displayed when a user is not interested in a development program"
+  },
+  "9TSIW3": {
+    "defaultMessage": "Veillez à fournir <strong>au moins une expérience professionnelle</strong> pour chaque compétence requise, ainsi qu'une description concise des raisons pour lesquelles cette expérience met en évidence vos capacités dans cette compétence.",
+    "description": "Instructions on requiring information for skills"
   },
   "9VPBwR": {
     "defaultMessage": "Homme danseur en régalia traditionnelle.",
@@ -4833,6 +4837,10 @@
     "defaultMessage": "Le sujet a été mis à jour avec succès!",
     "description": "Success message when updating a users subject"
   },
+  "Hf4Vj8": {
+    "defaultMessage": "Faisons maintenant le lien entre vos expériences et les compétences essentielles pour ce poste. Il s'agit de l'étape la plus importante du processus de candidature. Pour ajouter ou modifier une expérience, enregistrer votre travail et revenez à <careerTimelineLink>l'étape de l'expérience professionnelle</careerTimelineLink>.",
+    "description": "Lead in paragraph for adding experiences to a users skills"
+  },
   "HhL+EB": {
     "defaultMessage": "Une nomination pour un transfert latéral exige que le nominateur ou la nominatrice recommande un ou plusieurs types d'expérience pour le nominé ou la nominée.",
     "description": "Trigger subtitle for lateral movement"
@@ -5152,6 +5160,10 @@
     "defaultMessage": "Êtes-vous certain de vouloir supprimer cette expérience de votre profil? Cette action ne peut être annulée.",
     "description": "Question displayed when a user attempts to delete an experience from their profile"
   },
+  "Iioy1F": {
+    "defaultMessage": "Réduire toutes les sections<hidden> de type d'expérience</hidden>",
+    "description": "Button text to close all experience type accordions"
+  },
   "IjlIde": {
     "defaultMessage": "Processus de mutation latérale",
     "description": "Label for the list of lateral movement nominations a user has been approved for"
@@ -5391,6 +5403,10 @@
   "JfpbJV": {
     "defaultMessage": "les utilisateurs devront recevoir un lien menant directement à la page de l’offre d’emploi pour être en mesure d’y postuler",
     "description": "Hidden process description list item 3"
+  },
+  "Jfsdrg": {
+    "defaultMessage": "Les ministères ne doivent utiliser la présente section qu’en cas d’absolue nécessité. Les renseignements fournis ici doivent se limiter aux éléments importants de ce processus particulier qui ne figurent pas ailleurs.",
+    "description": "Message explaining that the additional information section should only be used when necessary."
   },
   "JgdijS": {
     "defaultMessage": "Afficher {pageSize}",
@@ -6271,10 +6287,6 @@
     "defaultMessage": "Ce perfectionnement professionnel ne sera plus présenté aux personnes qui rejoignent votre collectivité",
     "description": "First list item in warning message before removing a professionalization"
   },
-  "N5qMql": {
-    "defaultMessage": "Veillez à fournir <strong>au moins une expérience de parcours professionnel</strong> pour chaque compétence requise, ainsi qu’une description concise des raisons pour lesquelles cette expérience met en évidence vos capacités dans cette compétence.",
-    "description": "Instructions on requiring information for skills"
-  },
   "N5swJ7": {
     "defaultMessage": "Nominateur ou nominatrice",
     "description": "Link text for nominator step of a talent nomination"
@@ -6338,10 +6350,6 @@
   "NRX2CA": {
     "defaultMessage": "Vous avez ajouté un drapeau à {candidateName} pour {processTitle}. Les autres utilisateurs autorisés peuvent également voir ou retirer ce drapeau.",
     "description": "Alert displayed to the user when they mark a candidate as flagged."
-  },
-  "NSHPIJ": {
-    "defaultMessage": "Inscrivez-vous<hidden> au Programme d’apprentissage en TI pour les personnes autochtones</hidden> maintenant",
-    "description": "Link text to go to IAP homepage on Browse IT jobs page"
   },
   "NSowez": {
     "defaultMessage": "Filtrer les possibilités d'emploi selon les exigences linguistiques.",
@@ -6657,10 +6665,6 @@
   "OtZDuZ": {
     "defaultMessage": "Programme de perfectionnement créé avec succès.",
     "description": "Message displayed to user after development program is created successfully."
-  },
-  "OvL68O": {
-    "defaultMessage": "Conçu par la communauté autochtone, avec elle et pour elle, le programme recrute des candidats des Premières Nations, inuits et métis qui se passionnent pour les TI, pour des emplois de niveau débutant, ainsi que pour des possibilités d’apprentissage et de perfectionnement.",
-    "description": "Summary for Indigenous community job opportunities on Browse IT jobs page"
   },
   "OvusdX": {
     "defaultMessage": "Confirmer une adresse courriel professionnelle",
@@ -7544,6 +7548,10 @@
   "S6x9Sg": {
     "defaultMessage": "Catégorie",
     "description": "Title for category"
+  },
+  "S776oW": {
+    "defaultMessage": "Enregistrer les autres renseignements",
+    "description": "Text on a button to save the pool additional information"
   },
   "S7SOhy": {
     "defaultMessage": "Les collectivités fonctionnelles facilitent le recrutement et la gestion des talents pour une classification ou un domaine de travail. Si vous devenez membre d’une collectivité fonctionnelle, votre profil sera mis à la disposition des recruteurs et des coordonnateurs des talents afin qu’ils puissent l’examiner en vue d’éventuelles possibilités d’emploi et de formation.",
@@ -10327,10 +10335,6 @@
     "defaultMessage": "Gérer la visibilité de cette candidature dans les demandes de talents.",
     "description": "Subtitle for the pause candidate's referral status"
   },
-  "drDPf3": {
-    "defaultMessage": "Parcourez les offres dans le domaine des <abbreviation>TI</abbreviation> pour la communauté autochtone",
-    "description": "Title for Indigenous community job opportunities on Browse IT jobs page"
-  },
   "dssZUt": {
     "defaultMessage": "Nom de famille",
     "description": "Label for surname field"
@@ -11873,6 +11877,10 @@
     "defaultMessage": "Mise à jour de la classification réussie!",
     "description": "Message displayed to user after classification is updated successfully."
   },
+  "jMeCzL": {
+    "defaultMessage": "Autres renseignements sur l’offre d’emploi",
+    "description": "Label for a process additional information"
+  },
   "jNDO+4": {
     "defaultMessage": "Erreur : la création du perfectionnement professionnel a échoué",
     "description": "Message displayed to user after professionalization fails to get created."
@@ -11912,10 +11920,6 @@
   "jT5w4o": {
     "defaultMessage": "L’employé dépasse constamment les attentes en matière de leadership. Il recherche activement les possibilités de croissance, s’adapte facilement aux défis complexes, inspire et guide les autres et montre un engagement ferme envers son perfectionnement et la réussite de l’organisation. Les gestionnaires affirment que l’employé a un fort potentiel d’avancement en matière de leadership et s’attendent à ce qu’il occupe des postes d’influence comportant d’importantes responsabilités.",
     "description": "label for high potential definition"
-  },
-  "jTN0bg": {
-    "defaultMessage": "Embauchez des talents pour votre équipe",
-    "description": "Title for to go to the search page on Browse IT jobs page"
   },
   "jUI9DU": {
     "defaultMessage": "Vous avez des questions? <link>Communiquez avec l'équipe responsable de l'événement.</link>",
@@ -12548,6 +12552,10 @@
   "mN+Yf6": {
     "defaultMessage": "La participation au processus de gestion des talents est obligatoire pour tous les cadres de l’approvisionnement, y compris tous les cadres supérieurs désignés (CSD) de l’approvisionnement.",
     "description": "List item one procurement content"
+  },
+  "mNDsLc": {
+    "defaultMessage": "Autres renseignements",
+    "description": "Message displayed when a user is added to a community"
   },
   "mNNgEF": {
     "defaultMessage": "Êtes-vous sûr(e) de vouloir vous déconnecter?",
@@ -15091,6 +15099,10 @@
   "x4HViJ": {
     "defaultMessage": "encouragent ou incitent toute activité illégale ou criminelle",
     "description": "Comments or contributions list item"
+  },
+  "x6AW/b": {
+    "defaultMessage": "Agrandir toutes les sections<hidden> de type d'expérience</hidden>",
+    "description": "Button text to open all experience type accordions"
   },
   "xA7XvK": {
     "defaultMessage": "Les sections suivantes peuvent être élargies pour fournir des renseignements sur le profil du nominé ou de la nominée, son intérêt pour cette collectivité et ses objectifs de carrière.",

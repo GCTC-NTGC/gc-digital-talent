@@ -29,8 +29,10 @@ import {
   commonMessages,
   formMessages,
   uiMessages,
-  sortOpportunityLength,
+  ENUM_SORT_ORDER,
+  sortLocalizedEnumOptions,
   getLocalizedName,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { Button, Notice, ToggleSection, Ul } from "@gc-digital-talent/ui";
 
@@ -133,22 +135,24 @@ const PoolNameOptions_Query = graphql(/* GraphQL */ `
         id
       }
     }
-    opportunityLengths: localizedEnumStrings(
+    opportunityLengths: localizedEnumOptions(
       enumName: "PoolOpportunityLength"
     ) {
-      value
-      label {
-        en
-        fr
+      ... on LocalizedPoolOpportunityLength {
+        value
+        label {
+          localized
+        }
       }
     }
-    allPoolAreaOfSelections: localizedEnumStrings(
+    allPoolAreaOfSelections: localizedEnumOptions(
       enumName: "PoolAreaOfSelection"
     ) {
-      value
-      label {
-        en
-        fr
+      ... on LocalizedPoolAreaOfSelection {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -373,7 +377,10 @@ const PoolNameSection = ({
                     name="areaOfSelection"
                     disabled={formDisabled}
                     items={localizedEnumToOptions(
-                      data?.allPoolAreaOfSelections,
+                      narrowEnumType(
+                        unpackMaybes(data?.allPoolAreaOfSelections),
+                        "PoolAreaOfSelection",
+                      ),
                       intl,
                       [
                         PoolAreaOfSelection.Public,
@@ -477,7 +484,13 @@ const PoolNameSection = ({
                     uiMessages.nullSelectionOption,
                   )}
                   options={localizedEnumToOptions(
-                    sortOpportunityLength(data?.opportunityLengths),
+                    sortLocalizedEnumOptions(
+                      ENUM_SORT_ORDER.POOL_OPPORTUNITY_LENGTH,
+                      narrowEnumType(
+                        unpackMaybes(data?.opportunityLengths),
+                        "PoolOpportunityLength",
+                      ),
+                    ),
                     intl,
                   )}
                   disabled={formDisabled}

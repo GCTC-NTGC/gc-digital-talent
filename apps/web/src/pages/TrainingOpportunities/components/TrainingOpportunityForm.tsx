@@ -13,25 +13,32 @@ import {
 } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages, errorMessages } from "@gc-digital-talent/i18n";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
+import {
+  commonMessages,
+  errorMessages,
+  narrowEnumType,
+} from "@gc-digital-talent/i18n";
 
 import type { FormValues } from "../apiUtils";
 import formLabels from "../formLabels";
 
 export const TrainingOpportunityFormOptions_Fragment = graphql(/* GraphQL */ `
   fragment TrainingOpportunityFormOptions on Query {
-    courseLanguages: localizedEnumStrings(enumName: "CourseLanguage") {
-      value
-      label {
-        en
-        fr
+    courseLanguages: localizedEnumOptions(enumName: "CourseLanguage") {
+      ... on LocalizedCourseLanguage {
+        value
+        label {
+          localized
+        }
       }
     }
-    courseFormats: localizedEnumStrings(enumName: "CourseFormat") {
-      value
-      label {
-        en
-        fr
+    courseFormats: localizedEnumOptions(enumName: "CourseFormat") {
+      ... on LocalizedCourseFormat {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -83,7 +90,10 @@ const TrainingOpportunityForm = ({ query }: TrainingOpportunityFormProps) => {
         rules={{
           required: intl.formatMessage(errorMessages.required),
         }}
-        options={localizedEnumToOptions(courseLanguages, intl)}
+        options={localizedEnumToOptions(
+          narrowEnumType(unpackMaybes(courseLanguages), "CourseLanguage"),
+          intl,
+        )}
       />
       <Select
         id="courseFormat"
@@ -97,7 +107,10 @@ const TrainingOpportunityForm = ({ query }: TrainingOpportunityFormProps) => {
         rules={{
           required: intl.formatMessage(errorMessages.required),
         }}
-        options={localizedEnumToOptions(courseFormats, intl)}
+        options={localizedEnumToOptions(
+          narrowEnumType(unpackMaybes(courseFormats), "CourseFormat"),
+          intl,
+        )}
       />
       <DateInput
         id="applicationDeadline"

@@ -225,10 +225,7 @@ test.describe("Application", () => {
     // Connect same experience to two different skills.
     await application.page
       .getByRole("button", {
-        name: new RegExp(
-          `connect a career timeline experience to ${skillOne.name.en}`,
-          "i",
-        ),
+        name: new RegExp(`link an experience to ${skillOne.name.en}`, "i"),
       })
       .click();
     await application.connectExperience(
@@ -237,10 +234,7 @@ test.describe("Application", () => {
 
     await application.page
       .getByRole("button", {
-        name: new RegExp(
-          `connect a career timeline experience to ${skillTwo.name.en}`,
-          "i",
-        ),
+        name: new RegExp(`link an experience to ${skillTwo.name.en}`, "i"),
       })
       .click();
     await application.connectExperience(
@@ -405,7 +399,7 @@ test.describe("Application", () => {
         ),
       ).toBeVisible();
       await application.page
-        .getByRole("button", { name: /connect a career timeline experience/i })
+        .getByRole("button", { name: /link an experience/i })
         .first()
         .click();
       await application.connectExperience(

@@ -180,7 +180,6 @@ export const AccountSettings = ({
               className="mt-12 xs:mt-18"
             >
               <TableOfContents.Heading
-                size="h3"
                 icon={Cog8ToothIcon}
                 color="secondary"
                 className="mt-0 mb-6"

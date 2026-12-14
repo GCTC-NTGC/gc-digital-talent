@@ -7,7 +7,8 @@ import {
   TalentNominationLateralMovementOption,
   type FragmentType,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
+import { commonMessages, narrowEnumType } from "@gc-digital-talent/i18n";
 import { Heading, Ul } from "@gc-digital-talent/ui";
 
 import BoolCheckIcon from "~/components/BoolCheckIcon/BoolCheckIcon";
@@ -87,12 +88,14 @@ const TalentNominationDetailsDialogNominationDetailsNominationGroup_Fragment =
 const TalentNominationDetailsDialogNominationDetailsOptions_Fragment = graphql(
   /* GraphQL */ `
     fragment TalentNominationDetailsDialogNominationDetailsOptions on Query {
-      talentNominationLateralMovementOptions: localizedEnumStrings(
+      talentNominationLateralMovementOptions: localizedEnumOptions(
         enumName: "TalentNominationLateralMovementOption"
       ) {
-        value
-        label {
-          localized
+        ... on LocalizedTalentNominationLateralMovementOption {
+          value
+          label {
+            localized
+          }
         }
       }
     }
@@ -155,7 +158,10 @@ const NominationDetailsSection = ({
 
   // I don't actually need a set of options but the sort is handy
   const lateralMovementListItems = localizedEnumToOptions(
-    options?.talentNominationLateralMovementOptions,
+    narrowEnumType(
+      unpackMaybes(options?.talentNominationLateralMovementOptions),
+      "TalentNominationLateralMovementOption",
+    ),
     intl,
     [
       TalentNominationLateralMovementOption.SmallDepartment,
