@@ -25,6 +25,7 @@ const createRouter = (
         path: defaultPath ? defaultPath.path : "/*",
         element: story,
         loader,
+        HydrateFallback: () => null
       },
     ],
     defaultPath
