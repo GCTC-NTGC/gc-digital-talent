@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly gctalent database export for PSC
+
+[Timer]
+# Sundays at 02:00. Change with: sudo systemctl edit gctalent-db-export.timer
+OnCalendar=Sun *-*-* 02:00:00
+# Runs on next boot if the VM was down at the scheduled time.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
