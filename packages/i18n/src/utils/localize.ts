@@ -2,9 +2,6 @@ import type { Path } from "history";
 import { createPath, parsePath } from "history";
 import type { IntlShape } from "react-intl";
 
-import type { LocalizedString } from "@gc-digital-talent/graphql";
-
-import { commonMessages } from "../messages";
 import type { Locales } from "../types";
 
 export function isLocale(locale?: string): locale is Locales {
@@ -58,27 +55,6 @@ export function localizePath(
 export function localeRedirect(locale: Locales) {
   window.location.replace(localizePath(window.location, locale));
 }
-
-/**
- * @deprecated Query for the localized property of localized strings and specify a context-specific fallback string.
- */
-export const getLocalizedName = (
-  name: LocalizedString | null | undefined,
-  intl: IntlShape,
-  emptyNotFound = false,
-): string => {
-  const locale = getLocale(intl);
-
-  const notAvailable = emptyNotFound
-    ? ""
-    : intl.formatMessage(commonMessages.notAvailable);
-
-  if (!name?.[locale]) {
-    return notAvailable;
-  }
-
-  return name[locale] ?? notAvailable;
-};
 
 export const localizeCurrency = (
   value: number,

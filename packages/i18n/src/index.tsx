@@ -58,7 +58,6 @@ import {
   changeLocale,
   localizePath,
   localeRedirect,
-  getLocalizedName,
   localizeCurrency,
   localizeSalaryRange,
 } from "./utils/localize";
@@ -78,7 +77,6 @@ export {
   getDesiredLocale,
   localizePath,
   localeRedirect,
-  getLocalizedName,
   localizeCurrency,
   localizeSalaryRange,
   apiMessages,
