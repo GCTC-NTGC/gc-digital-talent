@@ -39,7 +39,7 @@
     "react-csv-downloader": "^3.3.0",
     "react-router": "^8.5.3",
     "tailwind-merge": "^3.7.3",
-    "tailwind-variants": "^3.3.1",
+    "tailwind-variants": "^4.1.0",
     "urql": "^5.0.5"
   },
   "devDependencies": {
