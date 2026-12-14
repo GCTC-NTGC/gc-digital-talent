@@ -587,56 +587,35 @@ export const PoolPoster = ({
           <TableOfContents.Content>
             {jobPosterPolicyCompliance && (
               <TableOfContents.Section id={sections.whoCanApply.id}>
-                <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
-                  <div className="grow">
-                    <TableOfContents.Heading
-                      size="h3"
-                      icon={InformationCircleIconOutline}
-                      color="primary"
-                      className="mt-0"
-                    >
-                      {sections.whoCanApply.title}
-                    </TableOfContents.Heading>
-                  </div>
-                  <div className="mt-4.5 shrink-0 xs:mt-0">
-                    <ApplicationLink
-                      {...applicationLinkProps}
-                      linkProps={{ mode: "inline", color: "primary" }}
-                    />
-                  </div>
-                </div>
+                <TableOfContents.Heading
+                  icon={InformationCircleIconOutline}
+                  color="primary"
+                  className="mt-0"
+                >
+                  {sections.whoCanApply.title}
+                </TableOfContents.Heading>
                 <WhoCanApplySection query={pool} />
               </TableOfContents.Section>
             )}
 
             <TableOfContents.Section id={sections.employmentDetails.id}>
-              {jobPosterPolicyCompliance ? (
-                <TableOfContents.Heading
-                  icon={MapIcon}
-                  color="primary"
-                  className="mt-18 mb-6"
-                >
-                  {sections.employmentDetails.title}
-                </TableOfContents.Heading>
-              ) : (
-                <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
-                  <div className="grow">
-                    <TableOfContents.Heading
-                      icon={MapIcon}
-                      color="primary"
-                      className="mt-0"
-                    >
-                      {sections.employmentDetails.title}
-                    </TableOfContents.Heading>
-                  </div>
-                  <div className="mt-4.5 shrink-0 xs:mt-0">
-                    <ApplicationLink
-                      {...applicationLinkProps}
-                      linkProps={{ mode: "inline", color: "primary" }}
-                    />
-                  </div>
+              <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
+                <div className="grow">
+                  <TableOfContents.Heading
+                    icon={MapIcon}
+                    color="primary"
+                    className={jobPosterPolicyCompliance ? "mt-18" : "mt-0"}
+                  >
+                    {sections.employmentDetails.title}
+                  </TableOfContents.Heading>
                 </div>
-              )}
+                <div className="mt-4.5 shrink-0 xs:mt-0">
+                  <ApplicationLink
+                    {...applicationLinkProps}
+                    linkProps={{ mode: "inline", color: "primary" }}
+                  />
+                </div>
+              </div>
 
               {showSpecialNote && (
                 <Notice.Root className="my-6">
