@@ -26,10 +26,12 @@ import {
   SelectionScope,
   SpecificStaffingType,
 } from "@gc-digital-talent/graphql";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
   commonMessages,
   errorMessages,
   formMessages,
+  narrowEnumType,
   uiMessages,
 } from "@gc-digital-talent/i18n";
 import { Button, Notice, ToggleSection } from "@gc-digital-talent/ui";
@@ -144,48 +146,60 @@ const EditPoolAreaOfSelection_Fragment = graphql(/* GraphQL */ `
 
 const AreaOfSelectionOptions_Query = graphql(/* GraphQL */ `
   query AreaOfSelectionOptions {
-    selectionScopes: localizedEnumStrings(enumName: "SelectionScope") {
-      value
-      label {
-        localized
+    selectionScopes: localizedEnumOptions(enumName: "SelectionScope") {
+      ... on LocalizedSelectionScope {
+        value
+        label {
+          localized
+        }
       }
     }
-    areaOfSelectionScopes: localizedEnumStrings(
+    areaOfSelectionScopes: localizedEnumOptions(
       enumName: "AreaOfSelectionScope"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedAreaOfSelectionScope {
+        value
+        label {
+          localized
+        }
       }
     }
-    areaOfSelectionExclusionReasons: localizedEnumStrings(
+    areaOfSelectionExclusionReasons: localizedEnumOptions(
       enumName: "AreaOfSelectionExclusionReason"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedAreaOfSelectionExclusionReason {
+        value
+        label {
+          localized
+        }
       }
     }
-    areaOfSelectionCriteriaOptions: localizedEnumStrings(
+    areaOfSelectionCriteriaOptions: localizedEnumOptions(
       enumName: "AreaOfSelectionCriteria"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedAreaOfSelectionCriteria {
+        value
+        label {
+          localized
+        }
       }
     }
-    specificStaffingTypes: localizedEnumStrings(
+    specificStaffingTypes: localizedEnumOptions(
       enumName: "SpecificStaffingType"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedSpecificStaffingType {
+        value
+        label {
+          localized
+        }
       }
     }
-    indeterminateTypes: localizedEnumStrings(enumName: "IndeterminateType") {
-      value
-      label {
-        localized
+    indeterminateTypes: localizedEnumOptions(enumName: "IndeterminateType") {
+      ... on LocalizedIndeterminateType {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -312,10 +326,11 @@ const AreaOfSelectionSection = ({
 
   const formDisabled = pool.status?.value !== PoolStatus.Draft;
 
-  const scopeItems = localizedEnumToOptions(data?.selectionScopes, intl, [
-    SelectionScope.External,
-    SelectionScope.Internal,
-  ]).map((option) => ({
+  const scopeItems = localizedEnumToOptions(
+    narrowEnumType(unpackMaybes(data?.selectionScopes), "SelectionScope"),
+    intl,
+    [SelectionScope.External, SelectionScope.Internal],
+  ).map((option) => ({
     ...option,
     contentBelow:
       option.value in selectionScopeDescriptions
@@ -327,28 +342,34 @@ const AreaOfSelectionSection = ({
         : undefined,
   }));
 
+  const areaOfSelectionScopes = narrowEnumType(
+    unpackMaybes(data?.areaOfSelectionScopes),
+    "AreaOfSelectionScope",
+  );
   const applicantScopeItems = localizedEnumToOptions(
     isInternal
-      ? data?.areaOfSelectionScopes?.filter((scope) =>
-          INTERNAL_APPLICANT_SCOPE_VALUES.includes(
-            scope.value as AreaOfSelectionScope,
-          ),
+      ? areaOfSelectionScopes.filter((scope) =>
+          INTERNAL_APPLICANT_SCOPE_VALUES.includes(scope.value),
         )
-      : data?.areaOfSelectionScopes?.filter((scope) =>
-          EXTERNAL_APPLICANT_SCOPE_VALUES.includes(
-            scope.value as AreaOfSelectionScope,
-          ),
+      : areaOfSelectionScopes.filter((scope) =>
+          EXTERNAL_APPLICANT_SCOPE_VALUES.includes(scope.value),
         ),
     intl,
   );
 
   const exclusionReasonItems = localizedEnumToOptions(
-    data?.areaOfSelectionExclusionReasons,
+    narrowEnumType(
+      unpackMaybes(data?.areaOfSelectionExclusionReasons),
+      "AreaOfSelectionExclusionReason",
+    ),
     intl,
   );
 
   const areaOfSelectionCriteriaItems = localizedEnumToOptions(
-    data?.areaOfSelectionCriteriaOptions,
+    narrowEnumType(
+      unpackMaybes(data?.areaOfSelectionCriteriaOptions),
+      "AreaOfSelectionCriteria",
+    ),
     intl,
   );
 
@@ -359,23 +380,23 @@ const AreaOfSelectionSection = ({
     }),
   );
 
+  const specificStaffingTypes = narrowEnumType(
+    unpackMaybes(data?.specificStaffingTypes),
+    "SpecificStaffingType",
+  );
   const specificStaffingItems = localizedEnumToOptions(
     isInternal
-      ? data?.specificStaffingTypes?.filter((type) =>
-          INTERNAL_SPECIFIC_STAFFING_VALUES.includes(
-            type.value as SpecificStaffingType,
-          ),
+      ? specificStaffingTypes.filter((type) =>
+          INTERNAL_SPECIFIC_STAFFING_VALUES.includes(type.value),
         )
-      : data?.specificStaffingTypes?.filter((type) =>
-          EXTERNAL_SPECIFIC_STAFFING_VALUES.includes(
-            type.value as SpecificStaffingType,
-          ),
+      : specificStaffingTypes.filter((type) =>
+          EXTERNAL_SPECIFIC_STAFFING_VALUES.includes(type.value),
         ),
     intl,
   );
 
   const indeterminateTypeItems = localizedEnumToOptions(
-    data?.indeterminateTypes,
+    narrowEnumType(unpackMaybes(data?.indeterminateTypes), "IndeterminateType"),
     intl,
   );
 
@@ -445,16 +466,7 @@ const AreaOfSelectionSection = ({
       <p>{subtitle}</p>
       <ToggleSection.Content>
         <ToggleSection.InitialContent>
-          {isNull ? (
-            <ToggleForm.NullDisplay />
-          ) : (
-            <Display
-              pool={pool}
-              positionDurationItems={positionDurationItems}
-              indeterminateTypeItems={indeterminateTypeItems}
-              specificStaffingItems={specificStaffingItems}
-            />
-          )}
+          {isNull ? <ToggleForm.NullDisplay /> : <Display pool={pool} />}
         </ToggleSection.InitialContent>
         <ToggleSection.OpenContent>
           <FormProvider {...methods}>

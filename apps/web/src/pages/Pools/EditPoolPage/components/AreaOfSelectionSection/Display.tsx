@@ -1,41 +1,28 @@
 import { useIntl } from "react-intl";
 
-import type { CheckboxOption } from "@gc-digital-talent/forms";
 import type { EditPoolAreaOfSelectionFragment } from "@gc-digital-talent/graphql";
 import { commonMessages } from "@gc-digital-talent/i18n";
-import { Ul } from "@gc-digital-talent/ui";
 
-import BoolCheckIcon from "~/components/BoolCheckIcon/BoolCheckIcon";
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
 
 import type { DisplayProps } from "../../types";
 import {
   advertisementScopeLegend,
   applicantScopeLegend,
-  areaOfSelectionCriteriaLegend,
   employmentLengthLegend,
   employmentLengthMessages,
-  indeterminateStaffingLegend,
+  positionDurationLabels,
   positionDurationLegend,
   specifiedPeriodStaffingLegend,
+  indeterminateStaffingLegend,
 } from "./utils";
 
-const Display = ({
-  pool,
-  positionDurationItems,
-  indeterminateTypeItems,
-  specificStaffingItems,
-}: DisplayProps<EditPoolAreaOfSelectionFragment> & {
-  positionDurationItems: CheckboxOption[];
-  indeterminateTypeItems: CheckboxOption[];
-  specificStaffingItems: CheckboxOption[];
-}) => {
+const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
   const intl = useIntl();
   const notProvided = intl.formatMessage(commonMessages.notProvided);
   const {
     selectionScope,
     areaOfSelectionScope,
-    areaOfSelectionCriteria,
     positionDuration,
     specificStaffingType,
     indeterminateType,
@@ -43,42 +30,27 @@ const Display = ({
     employmentLengthMonths,
   } = pool;
 
-  const selectedLabel = intl.formatMessage({
-    defaultMessage: "Selected",
-    id: "W9zlhl",
-    description: "Label when an item is selected",
-  });
-  const notSelectedLabel = intl.formatMessage(commonMessages.notSelected);
+  const positionDurationDisplay = positionDuration?.length
+    ? positionDuration
+        .map((duration) =>
+          intl.formatMessage(positionDurationLabels[duration.value]),
+        )
+        .join(", ")
+    : notProvided;
 
-  const criteriaDisplay = areaOfSelectionCriteria?.length
-    ? areaOfSelectionCriteria
-        .map((criteria) => criteria.label?.localized)
+  const specificStaffingDisplay = specificStaffingType?.length
+    ? specificStaffingType
+        .map((type) => type.label?.localized)
         .filter(Boolean)
         .join(", ")
     : notProvided;
 
-  const selectedPositionDurations =
-    positionDuration?.map((duration) => String(duration.value)) ?? [];
-  const selectedIndeterminateTypes =
-    indeterminateType?.map((type) => String(type.value)) ?? [];
-  const selectedSpecificStaffingTypes =
-    specificStaffingType?.map((type) => String(type.value)) ?? [];
-
-  const selectionList = (items: CheckboxOption[], selectedValues: string[]) => (
-    <Ul unStyled space="md">
-      {items.map((item) => (
-        <li key={String(item.value)}>
-          <BoolCheckIcon
-            value={selectedValues.includes(String(item.value))}
-            trueLabel={selectedLabel}
-            falseLabel={notSelectedLabel}
-          >
-            {item.label}
-          </BoolCheckIcon>
-        </li>
-      ))}
-    </Ul>
-  );
+  const indeterminateDisplay = indeterminateType?.length
+    ? indeterminateType
+        .map((type) => type.label?.localized)
+        .filter(Boolean)
+        .join(", ")
+    : notProvided;
 
   const employmentLengthDisplay =
     employmentLengthYears != null || employmentLengthMonths != null
@@ -99,7 +71,7 @@ const Display = ({
       : notProvided;
 
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-6 xs:grid-cols-2">
       <ToggleForm.FieldDisplay
         hasError={!selectionScope}
         label={intl.formatMessage(advertisementScopeLegend)}
@@ -113,25 +85,20 @@ const Display = ({
         {areaOfSelectionScope?.label?.localized ?? notProvided}
       </ToggleForm.FieldDisplay>
       <ToggleForm.FieldDisplay
-        label={intl.formatMessage(areaOfSelectionCriteriaLegend)}
-      >
-        {criteriaDisplay}
-      </ToggleForm.FieldDisplay>
-      <ToggleForm.FieldDisplay
         hasError={!positionDuration?.length}
         label={intl.formatMessage(positionDurationLegend)}
       >
-        {selectionList(positionDurationItems, selectedPositionDurations)}
-      </ToggleForm.FieldDisplay>
-      <ToggleForm.FieldDisplay
-        label={intl.formatMessage(indeterminateStaffingLegend)}
-      >
-        {selectionList(indeterminateTypeItems, selectedIndeterminateTypes)}
+        {positionDurationDisplay}
       </ToggleForm.FieldDisplay>
       <ToggleForm.FieldDisplay
         label={intl.formatMessage(specifiedPeriodStaffingLegend)}
       >
-        {selectionList(specificStaffingItems, selectedSpecificStaffingTypes)}
+        {specificStaffingDisplay}
+      </ToggleForm.FieldDisplay>
+      <ToggleForm.FieldDisplay
+        label={intl.formatMessage(indeterminateStaffingLegend)}
+      >
+        {indeterminateDisplay}
       </ToggleForm.FieldDisplay>
       <ToggleForm.FieldDisplay
         label={intl.formatMessage(employmentLengthLegend)}
