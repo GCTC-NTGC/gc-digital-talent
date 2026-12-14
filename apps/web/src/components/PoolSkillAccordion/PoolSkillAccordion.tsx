@@ -7,11 +7,7 @@ import {
   getFragment,
   graphql,
 } from "@gc-digital-talent/graphql";
-import {
-  commonMessages,
-  getLocalizedName,
-  getSkillLevelMessages,
-} from "@gc-digital-talent/i18n";
+import { commonMessages, getSkillLevelMessages } from "@gc-digital-talent/i18n";
 import { Accordion, UNICODE_CHAR } from "@gc-digital-talent/ui";
 
 const context = tv({
@@ -81,12 +77,10 @@ export const PoolSkillAccordion_Fragment = graphql(/* GraphQL */ `
         value
       }
       name {
-        en
-        fr
+        localized
       }
       description {
-        en
-        fr
+        localized
       }
     }
   }
@@ -151,7 +145,8 @@ const PoolSkillAccordion = ({
           />
         }
       >
-        {getLocalizedName(poolSkill.skill.name, intl)}
+        {poolSkill.skill.name?.localized ??
+          intl.formatMessage(commonMessages.notAvailable)}
       </Accordion.Trigger>
       <Accordion.Content>
         {poolSkill.skill.description && (
@@ -163,7 +158,8 @@ const PoolSkillAccordion = ({
                 description: "Label for the definition of a specific skill",
               }) + intl.formatMessage(commonMessages.dividingColon)}
             </span>
-            {getLocalizedName(poolSkill.skill.description, intl)}
+            {poolSkill.skill.description?.localized ??
+              intl.formatMessage(commonMessages.notAvailable)}
           </p>
         )}
         {poolSkill.requiredLevel && (

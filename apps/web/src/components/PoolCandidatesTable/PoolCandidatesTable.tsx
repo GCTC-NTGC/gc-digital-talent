@@ -28,7 +28,6 @@ import {
   commonMessages,
   errorMessages,
   getLocale,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 
@@ -136,34 +135,29 @@ const CandidatesTable_Query = graphql(/* GraphQL */ `
       id
       key
       name {
-        en
-        fr
+        localized
       }
       keywords {
         en
         fr
       }
       description {
-        en
-        fr
+        localized
       }
       category {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       families {
         id
         key
         name {
-          en
-          fr
+          localized
         }
         description {
-          en
-          fr
+          localized
         }
       }
     }
@@ -213,16 +207,14 @@ const CandidatesTableCandidatesPaginated_Query = graphql(/* GraphQL */ `
           placedDepartment {
             id
             name {
-              en
-              fr
+              localized
             }
           }
           category {
             weight
             value
             label {
-              en
-              fr
+              localized
             }
           }
           screeningStage {
@@ -254,8 +246,7 @@ const CandidatesTableCandidatesPaginated_Query = graphql(/* GraphQL */ `
             id
             processNumber
             name {
-              en
-              fr
+              localized
             }
             classification {
               id
@@ -264,8 +255,7 @@ const CandidatesTableCandidatesPaginated_Query = graphql(/* GraphQL */ `
             workStream {
               id
               name {
-                en
-                fr
+                localized
               }
             }
             closingDate
@@ -286,8 +276,7 @@ const CandidatesTableCandidatesPaginated_Query = graphql(/* GraphQL */ `
             preferredLang {
               value
               label {
-                en
-                fr
+                localized
               }
             }
             lookingForEnglish
@@ -296,8 +285,7 @@ const CandidatesTableCandidatesPaginated_Query = graphql(/* GraphQL */ `
             flexibleWorkLocations {
               value
               label {
-                en
-                fr
+                localized
               }
             }
             currentCity
@@ -310,8 +298,7 @@ const CandidatesTableCandidatesPaginated_Query = graphql(/* GraphQL */ `
             currentProvince {
               value
               label {
-                en
-                fr
+                localized
               }
             }
           }
@@ -867,7 +854,8 @@ const PoolCandidatesTable = ({
         ]),
     columnHelper.accessor(
       ({ poolCandidate: { category } }) =>
-        getLocalizedName(category?.label, intl),
+        category?.label?.localized ??
+        intl.formatMessage(commonMessages.notAvailable),
       {
         id: "priority",
         header: intl.formatMessage(adminMessages.category),
@@ -933,7 +921,9 @@ const PoolCandidatesTable = ({
       },
     ),
     columnHelper.accessor(
-      ({ poolCandidate: { status } }) => getLocalizedName(status?.label, intl),
+      ({ poolCandidate: { status } }) =>
+        status?.label?.localized ??
+        intl.formatMessage(commonMessages.notAvailable),
       {
         id: "applicationStatus",
         header: intl.formatMessage(applicationMessages.applicationStatus),
@@ -983,8 +973,7 @@ const PoolCandidatesTable = ({
       },
     ),
     columnHelper.accessor(
-      (row) =>
-        getLocalizedName(row.poolCandidate.placedDepartment?.name, intl, true),
+      (row) => row.poolCandidate.placedDepartment?.name?.localized ?? "",
       {
         id: "placedDepartment",
         header: intl.formatMessage(tableMessages.placedDepartment),
@@ -1033,7 +1022,8 @@ const PoolCandidatesTable = ({
     }),
     columnHelper.accessor(
       ({ poolCandidate: { user } }) =>
-        getLocalizedName(user.preferredLang?.label, intl),
+        user.preferredLang?.label?.localized ??
+        intl.formatMessage(commonMessages.notAvailable),
       {
         id: "preferredLang",
         header: intl.formatMessage(
@@ -1100,7 +1090,10 @@ const PoolCandidatesTable = ({
       ({ poolCandidate: { user } }) =>
         user.flexibleWorkLocations
           ?.map((location) =>
-            location ? getLocalizedName(location.label, intl) : "",
+            location
+              ? (location.label?.localized ??
+                intl.formatMessage(commonMessages.notAvailable))
+              : "",
           )
           .filter((name) => name !== "")
           .join(", ") ?? null,

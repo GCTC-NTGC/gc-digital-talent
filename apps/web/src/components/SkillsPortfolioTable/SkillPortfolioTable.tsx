@@ -16,7 +16,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
-  getLocalizedName,
+  commonMessages,
   getSkillLevelName,
   navigationMessages,
 } from "@gc-digital-talent/i18n";
@@ -42,12 +42,10 @@ const CreateUserSkill_Mutation = graphql(/* GraphQL */ `
           value
         }
         name {
-          en
-          fr
+          localized
         }
         description {
-          en
-          fr
+          localized
         }
       }
     }
@@ -67,14 +65,12 @@ export const SkillPortfolioTable_UserSkillFragment = graphql(/* GraphQL */ `
     skill {
       id
       name {
-        en
-        fr
+        localized
       }
       category {
         value
         label {
-          en
-          fr
+          localized
         }
       }
     }
@@ -89,17 +85,14 @@ export const SkillPortfolioTable_SkillFragment = graphql(/* GraphQL */ `
     category {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     name {
-      en
-      fr
+      localized
     }
     description {
-      en
-      fr
+      localized
     }
     keywords {
       en
@@ -109,12 +102,10 @@ export const SkillPortfolioTable_SkillFragment = graphql(/* GraphQL */ `
       id
       key
       name {
-        en
-        fr
+        localized
       }
       description {
-        en
-        fr
+        localized
       }
     }
   }
@@ -180,31 +171,36 @@ const SkillPortfolioTable = ({
   );
 
   const columns = [
-    columnHelper.accessor((row) => getLocalizedName(row.skill.name, intl), {
-      id: "name",
-      header: intl.formatMessage({
-        defaultMessage: "Skill name",
-        id: "hjxxaQ",
-        description: "Skill name column header for the skill library table",
-      }),
-      sortingFn: normalizedText,
-      cell: ({
-        getValue,
-        row: {
-          original: { skill },
+    columnHelper.accessor(
+      (row) =>
+        row.skill.name?.localized ??
+        intl.formatMessage(commonMessages.notAvailable),
+      {
+        id: "name",
+        header: intl.formatMessage({
+          defaultMessage: "Skill name",
+          id: "hjxxaQ",
+          description: "Skill name column header for the skill library table",
+        }),
+        sortingFn: normalizedText,
+        cell: ({
+          getValue,
+          row: {
+            original: { skill },
+          },
+        }) =>
+          readOnly ? (
+            getValue()
+          ) : (
+            <Link href={paths.editUserSkill(skill.id)}>{getValue()}</Link>
+          ),
+        enableHiding: false,
+        enableColumnFilter: false,
+        meta: {
+          isRowTitle: true,
         },
-      }) =>
-        readOnly ? (
-          getValue()
-        ) : (
-          <Link href={paths.editUserSkill(skill.id)}>{getValue()}</Link>
-        ),
-      enableHiding: false,
-      enableColumnFilter: false,
-      meta: {
-        isRowTitle: true,
       },
-    }),
+    ),
     columnHelper.accessor((row) => row.experiences?.length ?? 0, {
       id: "experiences",
       header: intl.formatMessage(navigationMessages.careerExperience),

@@ -6,7 +6,7 @@ import {
   GovEmployeeType,
 } from "@gc-digital-talent/graphql";
 import { nodeToString } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import {
@@ -186,7 +186,9 @@ const ExperienceCardV1 = ({
                 description: "Heading for a single skill on an experience.",
               },
               {
-                skillName: getLocalizedName(singleSkill.name, intl),
+                skillName:
+                  singleSkill.name?.localized ??
+                  intl.formatMessage(commonMessages.notAvailable),
               },
             )}
           </Heading>
@@ -317,7 +319,8 @@ const ExperienceCardV1 = ({
                       {skills.map((skill) => (
                         <li key={skill.id}>
                           <span className="block font-bold">
-                            {getLocalizedName(skill.name, intl)}
+                            {skill.name?.localized ??
+                              intl.formatMessage(commonMessages.notAvailable)}
                           </span>
                           <span>
                             {skill.experienceSkillRecord?.details ??

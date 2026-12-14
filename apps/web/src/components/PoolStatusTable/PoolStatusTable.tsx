@@ -11,7 +11,7 @@ import {
   graphql,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
 
 import type { ChangeDateDialog_PoolCandidateFragment } from "~/components/CandidateDialog/ChangeDateDialog";
@@ -59,8 +59,7 @@ const PoolStatusTable_Fragment = graphql(/* GraphQL */ `
         id
         processNumber
         name {
-          en
-          fr
+          localized
         }
         classification {
           id
@@ -69,8 +68,7 @@ const PoolStatusTable_Fragment = graphql(/* GraphQL */ `
         workStream {
           id
           name {
-            en
-            fr
+            localized
           }
         }
       }
@@ -186,7 +184,9 @@ const PoolStatusTable = ({
       },
     ),
     columnHelper.accessor(
-      ({ pool: { workStream } }) => getLocalizedName(workStream?.name, intl),
+      ({ pool: { workStream } }) =>
+        workStream?.name?.localized ??
+        intl.formatMessage(commonMessages.notAvailable),
       {
         id: "application",
         enableHiding: false,

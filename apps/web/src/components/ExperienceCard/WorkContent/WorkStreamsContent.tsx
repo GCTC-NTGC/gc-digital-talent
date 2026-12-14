@@ -7,7 +7,7 @@ import {
   uniqueItems,
   unpackMaybes,
 } from "@gc-digital-talent/helpers";
-import { getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import { Separator, Ul } from "@gc-digital-talent/ui";
 
@@ -55,7 +55,11 @@ const WorkStreamContent = ({
     Object.keys(groupedWorkStreams).map((id) => {
       const community = communities.find((c) => c?.id === id);
       const streams = groupedWorkStreams[id].sort(
-        sortAlphaBy((workStream) => getLocalizedName(workStream?.name, intl)),
+        sortAlphaBy(
+          (workStream) =>
+            workStream?.name?.localized ??
+            intl.formatMessage(commonMessages.notAvailable),
+        ),
       );
       if (!community || !streams?.length) {
         return undefined;
@@ -67,8 +71,10 @@ const WorkStreamContent = ({
       };
     }),
   ).sort(
-    sortAlphaBy((workStream) =>
-      getLocalizedName(workStream.community.name, intl),
+    sortAlphaBy(
+      (workStream) =>
+        workStream.community.name?.localized ??
+        intl.formatMessage(commonMessages.notAvailable),
     ),
   );
 
@@ -82,12 +88,14 @@ const WorkStreamContent = ({
         <Ul>
           {workStreamsByCommunity.map((item) => (
             <li key={item.community.id} className="font-bold">
-              {getLocalizedName(item.community.name, intl)}
+              {item.community.name?.localized ??
+                intl.formatMessage(commonMessages.notAvailable)}
               <Ul unStyled className="mb-3 list-none! font-normal" space="md">
                 {item.workStreams.map((workStream) => (
                   <li key={workStream.id}>
                     <BoolCheckIcon value={true}>
-                      {getLocalizedName(workStream.name, intl)}
+                      {workStream.name?.localized ??
+                        intl.formatMessage(commonMessages.notAvailable)}
                     </BoolCheckIcon>
                   </li>
                 ))}

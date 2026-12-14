@@ -20,8 +20,7 @@ export const EducationExperienceItem_Fragment = graphql(/* GraphQL */ `
     educationType {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     areaOfStudy
@@ -29,15 +28,13 @@ export const EducationExperienceItem_Fragment = graphql(/* GraphQL */ `
     otherEducationType
     degreeType {
       label {
-        en
-        fr
+        localized
       }
     }
     fellowshipType {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     otherFellowshipType

@@ -5,7 +5,6 @@ import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
 import {
   commonMessages,
   getLocale,
-  getLocalizedName,
   localizeCurrency,
 } from "@gc-digital-talent/i18n";
 import { Separator } from "@gc-digital-talent/ui";
@@ -153,7 +152,8 @@ const SupervisoryContent = ({
                 headingRank={headingRank}
               >
                 {cSuiteRoleTitle
-                  ? getLocalizedName(cSuiteRoleTitle?.label, intl)
+                  ? (cSuiteRoleTitle?.label?.localized ??
+                    intl.formatMessage(commonMessages.notAvailable))
                   : intl.formatMessage(commonMessages.notApplicable)}
               </ContentSection>
               {cSuiteRoleTitle?.value === CSuiteRoleTitle.Other && (

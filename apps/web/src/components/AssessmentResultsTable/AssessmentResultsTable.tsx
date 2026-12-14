@@ -11,7 +11,7 @@ import {
   PoolSkillType,
 } from "@gc-digital-talent/graphql";
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
-import { getLocale, getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import { Notice } from "@gc-digital-talent/ui";
 
 import Table from "~/components/Table/ResponsiveTable/ResponsiveTable";
@@ -32,8 +32,7 @@ export const AssessmentResultsTable_Fragment = graphql(/* GraphQL */ `
     educationRequirementOption {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     educationRequirementExperiences {
@@ -45,8 +44,7 @@ export const AssessmentResultsTable_Fragment = graphql(/* GraphQL */ `
       screeningQuestion {
         id
         question {
-          en
-          fr
+          localized
         }
       }
     }
@@ -58,15 +56,13 @@ export const AssessmentResultsTable_Fragment = graphql(/* GraphQL */ `
       assessmentDecision {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       assessmentDecisionLevel {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       assessmentResultType
@@ -75,27 +71,23 @@ export const AssessmentResultsTable_Fragment = graphql(/* GraphQL */ `
         type {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         title {
-          en
-          fr
+          localized
         }
       }
       justifications {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       assessmentDecisionLevel {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       skillDecisionNotes
@@ -104,8 +96,7 @@ export const AssessmentResultsTable_Fragment = graphql(/* GraphQL */ `
         type {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         requiredLevel
@@ -114,18 +105,15 @@ export const AssessmentResultsTable_Fragment = graphql(/* GraphQL */ `
           category {
             value
             label {
-              en
-              fr
+              localized
             }
           }
           key
           name {
-            en
-            fr
+            localized
           }
           description {
-            en
-            fr
+            localized
           }
         }
       }
@@ -133,20 +121,17 @@ export const AssessmentResultsTable_Fragment = graphql(/* GraphQL */ `
     pool {
       id
       name {
-        en
-        fr
+        localized
       }
       assessmentSteps {
         id
         title {
-          en
-          fr
+          localized
         }
         type {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         sortOrder
@@ -159,8 +144,7 @@ export const AssessmentResultsTable_Fragment = graphql(/* GraphQL */ `
         type {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         skill {
@@ -168,14 +152,12 @@ export const AssessmentResultsTable_Fragment = graphql(/* GraphQL */ `
           category {
             value
             label {
-              en
-              fr
+              localized
             }
           }
           key
           name {
-            en
-            fr
+            localized
           }
         }
       }
@@ -192,7 +174,6 @@ const AssessmentResultsTable = ({
   poolCandidateQuery,
 }: AssessmentResultsTableProps) => {
   const intl = useIntl();
-  const locale = getLocale(intl);
   const poolCandidate = getFragment(
     AssessmentResultsTable_Fragment,
     poolCandidateQuery,
@@ -247,8 +228,8 @@ const AssessmentResultsTable = ({
       }
 
       return Intl.Collator().compare(
-        a.poolSkill.skill?.name?.[locale] ?? "",
-        b.poolSkill.skill?.name?.[locale] ?? "",
+        a.poolSkill.skill?.name?.localized ?? "",
+        b.poolSkill.skill?.name?.localized ?? "",
       );
     });
 
@@ -274,7 +255,9 @@ const AssessmentResultsTable = ({
         poolCandidate?.assessmentStatus,
       );
 
-      const typeName = getLocalizedName(assessmentStep.type?.label, intl);
+      const typeName =
+        assessmentStep.type?.label?.localized ??
+        intl.formatMessage(commonMessages.notAvailable);
       const header = columnHeader(typeName, status, type, intl);
 
       return [
@@ -296,7 +279,9 @@ const AssessmentResultsTable = ({
 
   // Insert skills header at top of columns order
   const requirementsColumn = columnHelper.accessor(
-    ({ poolSkill }) => getLocalizedName(poolSkill?.skill?.name, intl),
+    ({ poolSkill }) =>
+      poolSkill?.skill?.name?.localized ??
+      intl.formatMessage(commonMessages.notAvailable),
     {
       id: "requirement",
       header: intl.formatMessage({
@@ -317,14 +302,12 @@ const AssessmentResultsTable = ({
                     description: "Formatted skill name and type",
                   },
                   {
-                    skill: getLocalizedName(
-                      original.poolSkill?.skill?.name,
-                      intl,
-                    ),
-                    type: getLocalizedName(
-                      original.poolSkill.type?.label,
-                      intl,
-                    ),
+                    skill:
+                      original.poolSkill?.skill?.name?.localized ??
+                      intl.formatMessage(commonMessages.notAvailable),
+                    type:
+                      original.poolSkill.type?.label?.localized ??
+                      intl.formatMessage(commonMessages.notAvailable),
                   },
                 )}
               </>

@@ -20,11 +20,7 @@ import {
   graphql,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import {
-  getLocale,
-  getLocalizedName,
-  commonMessages,
-} from "@gc-digital-talent/i18n";
+import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import { Heading, Link, Chip, Chips, Card } from "@gc-digital-talent/ui";
 
@@ -42,14 +38,12 @@ export const PoolCard_Fragment = graphql(/* GraphQL */ `
     workStream {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     closingDate
     name {
-      en
-      fr
+      localized
     }
     classification {
       id
@@ -62,8 +56,7 @@ export const PoolCard_Fragment = graphql(/* GraphQL */ `
       type {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       skill {
@@ -71,14 +64,12 @@ export const PoolCard_Fragment = graphql(/* GraphQL */ `
         category {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         key
         name {
-          en
-          fr
+          localized
         }
       }
     }
@@ -302,7 +293,10 @@ const PoolCard = ({ poolQuery, headingRank = "h3" }: PoolCardProps) => {
           {essentialSkills.length ? (
             <Chips>
               {essentialSkills.map((skill) => (
-                <Chip key={skill.id}>{getLocalizedName(skill.name, intl)}</Chip>
+                <Chip key={skill.id}>
+                  {skill.name?.localized ??
+                    intl.formatMessage(commonMessages.notAvailable)}
+                </Chip>
               ))}
             </Chips>
           ) : (

@@ -10,10 +10,9 @@ import {
   unpackMaybes,
 } from "@gc-digital-talent/helpers";
 import {
+  commonMessages,
   getEmploymentDuration,
   getOperationalRequirement,
-  commonMessages,
-  getLocalizedName,
   type GenericLocalizedEnum,
 } from "@gc-digital-talent/i18n";
 import { Chip, Chips, Ul } from "@gc-digital-talent/ui";
@@ -107,10 +106,14 @@ const ApplicantFilters = ({
 
   const streams = unpackMaybes(
     applicantFilter?.qualifiedInWorkStreams?.flatMap((stream) => stream?.name),
-  ).map((label) => getLocalizedName(label, intl));
+  ).map(
+    (label) =>
+      label?.localized ?? intl.formatMessage(commonMessages.notAvailable),
+  );
 
   const communityName: string = applicantFilter?.community
-    ? getLocalizedName(applicantFilter.community.name, intl)
+    ? (applicantFilter.community.name?.localized ??
+      intl.formatMessage(commonMessages.notAvailable))
     : intl.formatMessage({
         defaultMessage: "(None selected)",
         id: "+O6J4u",

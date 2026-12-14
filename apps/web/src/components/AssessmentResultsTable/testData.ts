@@ -36,8 +36,7 @@ const makeTestPoolSkill = (type: PoolSkillType) => ({
     id: faker.string.uuid(),
     name: {
       __typename: "LocalizedString" as const,
-      en: `EN ${faker.lorem.word()}`,
-      fr: `FR ${faker.lorem.word()}`,
+      localized: `EN ${faker.lorem.word()}`,
     },
   },
 });

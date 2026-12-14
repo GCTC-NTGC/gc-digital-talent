@@ -8,7 +8,7 @@ import {
   graphql,
   type FragmentType,
 } from "@gc-digital-talent/graphql";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import { PreviewList } from "@gc-digital-talent/ui";
 
 import WorkExperienceDialog from "~/components/ExperienceDialog/WorkExperienceDialog";
@@ -28,20 +28,17 @@ export const WorkExperienceItem_Fragment = graphql(/* GraphQL */ `
     }
     department {
       name {
-        en
-        fr
+        localized
       }
     }
     cafRank {
       label {
-        en
-        fr
+        localized
       }
     }
     cafForce {
       label {
-        en
-        fr
+        localized
       }
     }
     govPositionType {
@@ -50,8 +47,7 @@ export const WorkExperienceItem_Fragment = graphql(/* GraphQL */ `
     govEmploymentType {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     classification {
@@ -165,11 +161,12 @@ const WorkPreviewListItem = ({
                 "Text about an experience with the government of Canada",
             },
             {
-              position: getLocalizedName(
-                experience.govEmploymentType?.label,
-                intl,
-              ),
-              department: getLocalizedName(experience.department?.name, intl),
+              position:
+                experience.govEmploymentType?.label?.localized ??
+                intl.formatMessage(commonMessages.notAvailable),
+              department:
+                experience.department?.name?.localized ??
+                intl.formatMessage(commonMessages.notAvailable),
             },
           )}
         </p>
@@ -178,8 +175,12 @@ const WorkPreviewListItem = ({
         EmploymentCategory.CanadianArmedForces && (
         <p>
           {intl.formatMessage(experienceMessages.workWith, {
-            role: getLocalizedName(experience.cafRank?.label, intl),
-            group: getLocalizedName(experience.cafForce?.label, intl),
+            role:
+              experience.cafRank?.label?.localized ??
+              intl.formatMessage(commonMessages.notAvailable),
+            group:
+              experience.cafForce?.label?.localized ??
+              intl.formatMessage(commonMessages.notAvailable),
           })}
         </p>
       )}

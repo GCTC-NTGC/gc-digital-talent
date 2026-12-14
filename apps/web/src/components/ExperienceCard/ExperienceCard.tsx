@@ -9,7 +9,7 @@ import {
   GovEmployeeType,
   graphql,
 } from "@gc-digital-talent/graphql";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import {
   Collapsible,
@@ -55,12 +55,10 @@ export const ExperienceCard_Fragment = graphql(/* GraphQL */ `
       id
       key
       name {
-        en
-        fr
+        localized
       }
       description {
-        en
-        fr
+        localized
       }
       keywords {
         en
@@ -69,8 +67,7 @@ export const ExperienceCard_Fragment = graphql(/* GraphQL */ `
       category {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       experienceSkillRecord {
@@ -85,15 +82,13 @@ export const ExperienceCard_Fragment = graphql(/* GraphQL */ `
       awardedTo {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       awardedScope {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       projectName
@@ -110,22 +105,19 @@ export const ExperienceCard_Fragment = graphql(/* GraphQL */ `
           educationType {
             value
             label {
-              en
-              fr
+              localized
             }
           }
           degreeType {
             value
             label {
-              en
-              fr
+              localized
             }
           }
           fellowshipType {
             value
             label {
-              en
-              fr
+              localized
             }
           }
           otherFellowshipType
@@ -148,23 +140,20 @@ export const ExperienceCard_Fragment = graphql(/* GraphQL */ `
           employmentCategory {
             value
             label {
-              en
-              fr
+              localized
             }
           }
           department {
             id
             name {
-              en
-              fr
+              localized
             }
             departmentNumber
           }
           cafForce {
             value
             label {
-              en
-              fr
+              localized
             }
           }
         }
@@ -190,8 +179,7 @@ export const ExperienceCard_Fragment = graphql(/* GraphQL */ `
       degreeType {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       licenseOrAccreditation
@@ -200,23 +188,20 @@ export const ExperienceCard_Fragment = graphql(/* GraphQL */ `
       fellowshipType {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       otherFellowshipType
       educationType {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       status {
         value
         label {
-          en
-          fr
+          localized
         }
       }
     }
@@ -239,72 +224,62 @@ export const ExperienceCard_Fragment = graphql(/* GraphQL */ `
       employmentCategory {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       extSizeOfOrganization {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       extRoleSeniority {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       govEmploymentType {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       govPositionType {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       govContractorRoleSeniority {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       govContractorType {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       contractorFirmAgencyName
       cafEmploymentType {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       cafForce {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       cafRank {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       supervisoryPosition
@@ -316,16 +291,14 @@ export const ExperienceCard_Fragment = graphql(/* GraphQL */ `
       cSuiteRoleTitle {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       otherCSuiteRoleTitle
       classification {
         id
         name {
-          en
-          fr
+          localized
         }
         group
         level
@@ -337,8 +310,7 @@ export const ExperienceCard_Fragment = graphql(/* GraphQL */ `
       department {
         id
         name {
-          en
-          fr
+          localized
         }
         departmentNumber
       }
@@ -346,15 +318,13 @@ export const ExperienceCard_Fragment = graphql(/* GraphQL */ `
         id
         key
         name {
-          en
-          fr
+          localized
         }
         community {
           id
           key
           name {
-            en
-            fr
+            localized
           }
         }
       }
@@ -364,13 +334,11 @@ export const ExperienceCard_Fragment = graphql(/* GraphQL */ `
         category {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         name {
-          en
-          fr
+          localized
         }
         experienceSkillRecord {
           details
@@ -565,7 +533,9 @@ const ExperienceCard = ({
                 description: "Heading for a single skill on an experience.",
               },
               {
-                skillName: getLocalizedName(singleSkill.name, intl),
+                skillName:
+                  singleSkill.name?.localized ??
+                  intl.formatMessage(commonMessages.notAvailable),
               },
             )}
           </Heading>
@@ -703,7 +673,8 @@ const ExperienceCard = ({
                       {skills.map((skill) => (
                         <li key={skill.id}>
                           <span className="block font-bold">
-                            {getLocalizedName(skill.name, intl)}
+                            {skill.name?.localized ??
+                              intl.formatMessage(commonMessages.notAvailable)}
                           </span>
                           <span>
                             {skill.experienceSkillRecord?.details ??

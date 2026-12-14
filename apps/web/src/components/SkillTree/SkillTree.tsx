@@ -3,7 +3,7 @@ import { useIntl } from "react-intl";
 
 import type { FragmentType, LocalizedString } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import {
   Button,
@@ -74,7 +74,8 @@ const SkillTree = ({
     experiencesQuery,
   );
 
-  const title = getLocalizedName(skill.name, intl);
+  const title =
+    skill.name?.localized ?? intl.formatMessage(commonMessages.notAvailable);
   const skillExperiences = getExperienceSkills(experiences, skill);
   const availableExperiences = experiences.filter(
     (exp) =>
@@ -111,7 +112,10 @@ const SkillTree = ({
             {title}
           </Heading>
           {skill.description && (
-            <p>{getLocalizedName(skill.description, intl)}</p>
+            <p>
+              {skill.description?.localized ??
+                intl.formatMessage(commonMessages.notAvailable)}
+            </p>
           )}
         </Card>
       </TreeView.Head>

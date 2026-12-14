@@ -2,7 +2,7 @@ import { useIntl } from "react-intl";
 
 import type { CafEmploymentType, CafRank } from "@gc-digital-talent/graphql";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
-import { getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import { Separator } from "@gc-digital-talent/ui";
 
 import { getExperienceFormLabels } from "~/utils/experienceUtils";
@@ -29,7 +29,8 @@ const CafContent = ({
         headingRank={headingRank}
         className="sm:border-r sm:border-gray-200 dark:border-gray-500"
       >
-        {getLocalizedName(cafEmploymentType?.label, intl)}
+        {cafEmploymentType?.label?.localized ??
+          intl.formatMessage(commonMessages.notAvailable)}
       </ContentSection>
       <Separator space="sm" decorative />
       <ContentSection
@@ -37,7 +38,8 @@ const CafContent = ({
         headingRank={headingRank}
         className="sm:border-r sm:border-gray-200 dark:border-gray-500"
       >
-        {getLocalizedName(cafRank?.label, intl)}
+        {cafRank?.label?.localized ??
+          intl.formatMessage(commonMessages.notAvailable)}
       </ContentSection>
     </>
   );
