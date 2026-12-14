@@ -19,11 +19,7 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import {
-  commonMessages,
-  getLocalizedName,
-  getLocale,
-} from "@gc-digital-talent/i18n";
+import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
 
 import accessors from "~/components/Table/accessors";
 import cells from "~/components/Table/cells";
@@ -72,24 +68,21 @@ const PoolTable_PoolFragment = graphql(/* GraphQL */ `
     workStream {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     processNumber
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     publishedAt
     createdDate
     updatedDate
     name {
-      en
-      fr
+      localized
     }
     classification {
       id
@@ -302,7 +295,9 @@ const PoolTable = ({ title, initialFilterInput }: PoolTableProps) => {
       },
     ),
     columnHelper.accessor(
-      ({ workStream }) => getLocalizedName(workStream?.name, intl),
+      ({ workStream }) =>
+        workStream?.name?.localized ??
+        intl.formatMessage(commonMessages.notAvailable),
       {
         id: "workStream",
         enableColumnFilter: false,
@@ -310,7 +305,9 @@ const PoolTable = ({ title, initialFilterInput }: PoolTableProps) => {
       },
     ),
     columnHelper.accessor(
-      ({ status }) => getLocalizedName(status?.label, intl),
+      ({ status }) =>
+        status?.label?.localized ??
+        intl.formatMessage(commonMessages.notAvailable),
       {
         id: "status",
         enableColumnFilter: false,

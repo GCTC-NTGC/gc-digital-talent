@@ -14,11 +14,7 @@ import type {
   UpdateDepartmentInput,
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import {
-  commonMessages,
-  formMessages,
-  getLocalizedName,
-} from "@gc-digital-talent/i18n";
+import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import {
   Pending,
@@ -212,8 +208,7 @@ const Department_Query = graphql(/* GraphQL */ `
   query Department($id: UUID!) {
     department(id: $id) {
       name {
-        en
-        fr
+        localized
       }
       ...DepartmentForm
     }
@@ -252,7 +247,9 @@ const UpdateDepartmentPage = () => {
       return Promise.reject(new Error(result.error?.toString()));
     });
 
-  const departmentName = getLocalizedName(data?.department?.name, intl);
+  const departmentName =
+    data?.department?.name?.localized ??
+    intl.formatMessage(commonMessages.notAvailable);
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [

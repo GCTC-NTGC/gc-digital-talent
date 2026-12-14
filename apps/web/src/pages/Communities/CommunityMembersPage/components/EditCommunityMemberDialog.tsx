@@ -10,11 +10,7 @@ import type {
   RoleInput,
   CommunityMembersPage_CommunityFragment as CommunityMembersPageCommunityFragmentType,
 } from "@gc-digital-talent/graphql";
-import {
-  commonMessages,
-  formMessages,
-  getLocalizedName,
-} from "@gc-digital-talent/i18n";
+import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Dialog, Button, DropdownMenu } from "@gc-digital-talent/ui";
 
@@ -150,7 +146,9 @@ const EditCommunityMemberDialog = forwardRef<
             },
             {
               userName,
-              communityName: getLocalizedName(community.name, intl),
+              communityName:
+                community.name?.localized ??
+                intl.formatMessage(commonMessages.notAvailable),
             },
           )}
         >

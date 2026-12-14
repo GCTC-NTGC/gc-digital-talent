@@ -14,7 +14,6 @@ import {
   commonMessages,
   errorMessages,
   formMessages,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Dialog, Button } from "@gc-digital-talent/ui";
@@ -99,7 +98,9 @@ const AddPoolMembershipDialog = ({ pool }: AddPoolMembershipDialogProps) => {
   }, 300);
 
   const roleOptions = roles.map((role) => ({
-    label: getLocalizedName(role.displayName, intl),
+    label:
+      role.displayName?.localized ??
+      intl.formatMessage(commonMessages.notAvailable),
     value: role.id,
   }));
 
@@ -129,7 +130,9 @@ const AddPoolMembershipDialog = ({ pool }: AddPoolMembershipDialogProps) => {
               description: "Subtitle for the add member to team form",
             },
             {
-              teamName: getLocalizedName(pool.name, intl),
+              teamName:
+                pool.name?.localized ??
+                intl.formatMessage(commonMessages.notAvailable),
             },
           )}
         >

@@ -727,8 +727,7 @@ const NominateTalentDetails_Fragment = graphql(/* GraphQL */ `
       developmentProgram {
         id
         name {
-          en
-          fr
+          localized
         }
       }
     }

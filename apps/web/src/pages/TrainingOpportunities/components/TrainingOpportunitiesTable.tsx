@@ -22,11 +22,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { notEmpty } from "@gc-digital-talent/helpers";
 import type { GenericLocalizedEnum, Locales } from "@gc-digital-talent/i18n";
-import {
-  commonMessages,
-  getLocale,
-  getLocalizedName,
-} from "@gc-digital-talent/i18n";
+import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
 import type { ChipProps } from "@gc-digital-talent/ui";
 import { Chip, Link } from "@gc-digital-talent/ui";
 
@@ -121,22 +117,19 @@ const TrainingOpportunitiesPaginated_Query = graphql(/* GraphQL */ `
       data {
         id
         title {
-          en
-          fr
+          localized
         }
         courseLanguage {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         registrationDeadline
         registrationDeadlineStatus {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         trainingStart
@@ -204,7 +197,9 @@ const TrainingOpportunitiesTable = ({
 
   const columns = [
     columnHelper.accessor(
-      (opportunity) => getLocalizedName(opportunity.title, intl),
+      (opportunity) =>
+        opportunity.title?.localized ??
+        intl.formatMessage(commonMessages.notAvailable),
       {
         id: "name",
         header: intl.formatMessage(commonMessages.name),
@@ -214,10 +209,12 @@ const TrainingOpportunitiesTable = ({
               href={paths.trainingOpportunityView(opportunity.id)}
               className="font-bold"
             >
-              {getLocalizedName(opportunity.title, intl)}
+              {opportunity.title?.localized ??
+                intl.formatMessage(commonMessages.notAvailable)}
             </Link>
           ) : (
-            getLocalizedName(opportunity.title, intl)
+            (opportunity.title?.localized ??
+            intl.formatMessage(commonMessages.notAvailable))
           ),
         meta: {
           isRowTitle: true,
@@ -226,7 +223,8 @@ const TrainingOpportunitiesTable = ({
     ),
     columnHelper.accessor(
       (opportunity) =>
-        getLocalizedName(opportunity.courseLanguage?.label, intl),
+        opportunity.courseLanguage?.label?.localized ??
+        intl.formatMessage(commonMessages.notAvailable),
       {
         id: "language",
         header: intl.formatMessage({
@@ -235,7 +233,8 @@ const TrainingOpportunitiesTable = ({
           description: "Legend for a language input or title",
         }),
         cell: ({ row: { original: opportunity } }) =>
-          getLocalizedName(opportunity.courseLanguage?.label, intl),
+          opportunity.courseLanguage?.label?.localized ??
+          intl.formatMessage(commonMessages.notAvailable),
       },
     ),
     columnHelper.accessor(
@@ -250,10 +249,8 @@ const TrainingOpportunitiesTable = ({
                 statusChipStyles[opportunity.registrationDeadlineStatus.value]
               }
             >
-              {getLocalizedName(
-                opportunity.registrationDeadlineStatus?.label,
-                intl,
-              )}
+              {opportunity.registrationDeadlineStatus?.label?.localized ??
+                intl.formatMessage(commonMessages.notAvailable)}
             </Chip>
           ) : (
             intl.formatMessage(adminMessages.noneProvided)

@@ -9,7 +9,7 @@ import {
   PoolSkillType,
   SkillCategory,
 } from "@gc-digital-talent/graphql";
-import { getLocalizedName, uiMessages } from "@gc-digital-talent/i18n";
+import { uiMessages } from "@gc-digital-talent/i18n";
 import { Accordion, Button, Card, Heading } from "@gc-digital-talent/ui";
 
 import PoolSkillAccordion from "~/components/PoolSkillAccordion/PoolSkillAccordion";
@@ -24,8 +24,7 @@ const JobPosterTemplateEssentialBehaviouralSkills_Fragment = graphql(
   /* GraphQL */ `
     fragment JobPosterTemplateEssentialBehaviouralSkills on JobPosterTemplate {
       essentialBehaviouralSkillsNotes {
-        en
-        fr
+        localized
       }
       ...JobPosterTemplateSkills
     }
@@ -48,11 +47,8 @@ const EssentialBehaviouralSkills = ({
     jobPosterTemplateQuery,
   );
 
-  const note = getLocalizedName(
-    jobPosterTemplate.essentialBehaviouralSkillsNotes,
-    intl,
-    true,
-  );
+  const note =
+    jobPosterTemplate.essentialBehaviouralSkillsNotes?.localized ?? "";
   const templateSkills =
     getFragment(
       JobPosterTemplateSkills_Fragment,

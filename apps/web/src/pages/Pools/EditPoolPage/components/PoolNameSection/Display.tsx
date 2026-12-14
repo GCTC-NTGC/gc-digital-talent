@@ -8,7 +8,7 @@ import {
   PoolAreaOfSelection,
   PoolSelectionLimitation,
 } from "@gc-digital-talent/graphql";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
 import processMessages from "~/messages/processMessages";
@@ -60,7 +60,7 @@ const Display = ({
           hasError={!areaOfSelection}
           label={intl.formatMessage(processMessages.areaOfSelection)}
         >
-          {getLocalizedName(areaOfSelection?.label, intl) || notProvided}
+          {areaOfSelection?.label.localized ?? notProvided}
         </ToggleForm.FieldDisplay>
         {areaOfSelection ? (
           <ToggleForm.FieldDisplay
@@ -117,7 +117,8 @@ const Display = ({
           hasError={!workStream}
           label={intl.formatMessage(processMessages.stream)}
         >
-          {getLocalizedName(workStream?.name, intl)}
+          {workStream?.name?.localized ??
+            intl.formatMessage(commonMessages.notAvailable)}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           hasError={!name?.en}
@@ -147,13 +148,17 @@ const Display = ({
           hasError={!department}
           label={intl.formatMessage(commonMessages.department)}
         >
-          {department ? getLocalizedName(department.name, intl) : notProvided}
+          {department
+            ? (department.name?.localized ??
+              intl.formatMessage(commonMessages.notAvailable))
+            : notProvided}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           hasError={!opportunityLength}
           label={intl.formatMessage(processMessages.employmentDuration)}
         >
-          {getLocalizedName(opportunityLength?.label, intl)}
+          {opportunityLength?.label?.localized ??
+            intl.formatMessage(commonMessages.notAvailable)}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           label={intl.formatMessage(processMessages.hiddenProcess)}

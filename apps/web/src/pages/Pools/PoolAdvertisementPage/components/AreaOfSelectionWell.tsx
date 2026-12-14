@@ -11,11 +11,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import type { Locales } from "@gc-digital-talent/i18n";
-import {
-  commonMessages,
-  getLocale,
-  getLocalizedName,
-} from "@gc-digital-talent/i18n";
+import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
 import { Link, Notice } from "@gc-digital-talent/ui";
 
 const pseaUrl: Record<Locales, string> = {
@@ -30,8 +26,7 @@ const PoolAreaOfSelectionNote_Fragment = graphql(/* GraphQL */ `
     }
     department {
       name {
-        en
-        fr
+        localized
       }
     }
     areaOfSelection {
@@ -320,7 +315,7 @@ const AreaOfSelectionWell = ({ poolQuery }: AreaOfSelectionNoticeProps) => {
     pool.classification?.groupAndLevel ??
     intl.formatMessage(commonMessages.notProvided);
 
-  const departmentString = getLocalizedName(pool.department?.name, intl, true);
+  const departmentString = pool.department?.name?.localized ?? "";
   if (!departmentString) {
     return null;
   }

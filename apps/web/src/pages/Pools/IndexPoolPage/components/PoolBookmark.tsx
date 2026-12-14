@@ -5,7 +5,7 @@ import { useMutation } from "urql";
 
 import type { FragmentType, LocalizedString } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { IconButton } from "@gc-digital-talent/ui";
 
@@ -107,7 +107,9 @@ const PoolBookmark = ({
                 description: "Un-bookmarking button label for an object",
               },
               {
-                name: getLocalizedName(poolName, intl),
+                name:
+                  poolName?.localized ??
+                  intl.formatMessage(commonMessages.notAvailable),
               },
             )
           : intl.formatMessage(
@@ -117,7 +119,9 @@ const PoolBookmark = ({
                 description: "Bookmarking button label for an object",
               },
               {
-                name: getLocalizedName(poolName, intl),
+                name:
+                  poolName?.localized ??
+                  intl.formatMessage(commonMessages.notAvailable),
               },
             )
       }

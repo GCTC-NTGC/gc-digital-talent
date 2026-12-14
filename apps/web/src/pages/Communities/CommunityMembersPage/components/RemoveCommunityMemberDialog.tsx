@@ -9,11 +9,7 @@ import type {
   RoleInput,
   CommunityMembersPage_CommunityFragment as CommunityMembersPageCommunityFragmentType,
 } from "@gc-digital-talent/graphql";
-import {
-  commonMessages,
-  formMessages,
-  getLocalizedName,
-} from "@gc-digital-talent/i18n";
+import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import {
   Dialog,
@@ -96,7 +92,9 @@ const RemoveCommunityMemberDialog = forwardRef<
   };
 
   const userName = getFullNameLabel(user.firstName, user.lastName, intl);
-  const communityName = getLocalizedName(community.name, intl);
+  const communityName =
+    community.name?.localized ??
+    intl.formatMessage(commonMessages.notAvailable);
 
   const label = intl.formatMessage({
     defaultMessage: "Remove member",
@@ -157,7 +155,8 @@ const RemoveCommunityMemberDialog = forwardRef<
               <Chips>
                 {user.roles.map((role) => (
                   <Chip key={role.id} color="secondary">
-                    {getLocalizedName(role.displayName, intl)}
+                    {role.displayName?.localized ??
+                      intl.formatMessage(commonMessages.notAvailable)}
                   </Chip>
                 ))}
               </Chips>

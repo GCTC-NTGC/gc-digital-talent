@@ -11,7 +11,7 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import { Pending } from "@gc-digital-talent/ui";
 
 import Table from "~/components/Table/ResponsiveTable/ResponsiveTable";
@@ -34,8 +34,7 @@ export const CommunityTable_CommunityFragment = graphql(/* GraphQL */ `
   fragment CommunityTable_Community on Community {
     id
     name {
-      en
-      fr
+      localized
     }
   }
 `);
@@ -63,7 +62,9 @@ export const CommunityTable = ({
 
   const columns = [
     columnHelper.accessor(
-      (community) => getLocalizedName(community.name, intl),
+      (community) =>
+        community.name?.localized ??
+        intl.formatMessage(commonMessages.notAvailable),
       {
         id: "communityName",
         sortingFn: normalizedText,

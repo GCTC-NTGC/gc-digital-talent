@@ -9,11 +9,7 @@ import type {
   RoleInput,
   DepartmentManageAccessPage_DepartmentFragment as DepartmentManageAccessPageDepartmentFragmentType,
 } from "@gc-digital-talent/graphql";
-import {
-  commonMessages,
-  formMessages,
-  getLocalizedName,
-} from "@gc-digital-talent/i18n";
+import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import {
   Dialog,
@@ -156,7 +152,8 @@ const RemoveDepartmentMembershipDialog = forwardRef<
               <Chips>
                 {user.roles.map((role) => (
                   <Chip key={role.id} color="secondary">
-                    {getLocalizedName(role.displayName, intl)}
+                    {role.displayName?.localized ??
+                      intl.formatMessage(commonMessages.notAvailable)}
                   </Chip>
                 ))}
               </Chips>

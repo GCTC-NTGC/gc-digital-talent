@@ -372,8 +372,7 @@ const CreatePoolPage_Mutation = graphql(/* GraphQL */ `
     createPool(communityId: $communityId, pool: $pool) {
       id
       name {
-        en
-        fr
+        localized
       }
     }
   }

@@ -21,7 +21,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import type { Locales } from "@gc-digital-talent/i18n";
-import { getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import { Link, Chip } from "@gc-digital-talent/ui";
 
 import tableMessages from "~/components/PoolCandidatesTable/tableMessages";
@@ -36,8 +36,9 @@ export function poolNameAccessor(
   workStreamName: LocalizedString | null | undefined,
   intl: IntlShape,
 ) {
-  const localizedName = getLocalizedName(name, intl);
-  return `${localizedName.toLowerCase()} ${getLocalizedName(workStreamName, intl, true)}`;
+  const localizedName =
+    name?.localized ?? intl.formatMessage(commonMessages.notAvailable);
+  return `${localizedName.toLowerCase()} ${workStreamName?.localized ?? ""}`;
 }
 
 export function viewCell(
@@ -47,7 +48,7 @@ export function viewCell(
 ) {
   return (
     <Link color="black" href={url}>
-      {getLocalizedName(name, intl)}
+      {name?.localized ?? intl.formatMessage(commonMessages.notAvailable)}
     </Link>
   );
 }

@@ -6,8 +6,7 @@ export const EditPoolSkills_Fragment = graphql(/* GraphQL */ `
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     poolSkills {
@@ -15,8 +14,7 @@ export const EditPoolSkills_Fragment = graphql(/* GraphQL */ `
       type {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       requiredLevel

@@ -20,8 +20,7 @@ const YourProcessesPreviewList_Fragment = graphql(/* GraphQL */ `
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     classification {

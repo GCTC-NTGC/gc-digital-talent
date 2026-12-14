@@ -12,11 +12,7 @@ import type {
   UpdateTrainingOpportunityInput,
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import {
-  commonMessages,
-  formMessages,
-  getLocalizedName,
-} from "@gc-digital-talent/i18n";
+import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import {
   Heading,
@@ -148,8 +144,7 @@ const UpdateTrainingOpportunityPage_Query = graphql(/* GraphQL */ `
   query UpdateTrainingOpportunityPage($id: UUID!) {
     trainingOpportunity(id: $id) {
       title {
-        en
-        fr
+        localized
       }
       ...TrainingOpportunityView
     }
@@ -188,10 +183,9 @@ const UpdateTrainingOpportunityPage = () => {
       return Promise.reject(new Error(result.error?.toString()));
     });
 
-  const trainingOpportunityName = getLocalizedName(
-    data?.trainingOpportunity?.title,
-    intl,
-  );
+  const trainingOpportunityName =
+    data?.trainingOpportunity?.title?.localized ??
+    intl.formatMessage(commonMessages.notAvailable);
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [

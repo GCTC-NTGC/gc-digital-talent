@@ -113,48 +113,41 @@ export const EditPool_Fragment = graphql(/* GraphQL */ `
     workStream {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     processNumber
     opportunityLength {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     closingDate
     language {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     securityClearance {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     publishedAt
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     location {
-      en
-      fr
+      localized
     }
     name {
-      en
-      fr
+      localized
     }
     classification {
       id
@@ -168,8 +161,7 @@ export const EditPool_Fragment = graphql(/* GraphQL */ `
       type {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       requiredLevel
@@ -178,51 +170,42 @@ export const EditPool_Fragment = graphql(/* GraphQL */ `
         category {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         key
         name {
-          en
-          fr
+          localized
         }
       }
     }
     aboutUs {
-      en
-      fr
+      localized
     }
     yourImpact {
-      en
-      fr
+      localized
     }
     keyTasks {
-      en
-      fr
+      localized
     }
     specialNote {
-      en
-      fr
+      localized
     }
     whatToExpectAdmission {
-      en
-      fr
+      localized
     }
     department {
       id
       departmentNumber
       name {
-        en
-        fr
+        localized
       }
     }
     isRemote
     areaOfSelection {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     contactEmail
@@ -729,8 +712,7 @@ const EditPoolPage_Query = graphql(/* GraphQL */ `
       status {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       ...EditPool

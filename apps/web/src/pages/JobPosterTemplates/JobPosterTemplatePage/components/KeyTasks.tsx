@@ -4,7 +4,7 @@ import { useIntl } from "react-intl";
 import { htmlToRichTextJSON, RichTextRenderer } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import { Heading } from "@gc-digital-talent/ui";
 
 import sections from "../sections";
@@ -12,8 +12,7 @@ import sections from "../sections";
 const JobPosterTemplateKeyTasks_Fragment = graphql(/* GraphQL */ `
   fragment JobPosterTemplateKeyTasks on JobPosterTemplate {
     tasks {
-      en
-      fr
+      localized
     }
   }
 `);
@@ -52,7 +51,8 @@ const KeyTasks = ({ jobPosterTemplateQuery }: KeyTasksProps) => {
         </div>
         <RichTextRenderer
           node={htmlToRichTextJSON(
-            getLocalizedName(jobPosterTemplate.tasks, intl),
+            jobPosterTemplate.tasks?.localized ??
+              intl.formatMessage(commonMessages.notAvailable),
           )}
         />
       </div>

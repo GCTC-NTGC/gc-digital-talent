@@ -13,7 +13,6 @@ import {
   commonMessages,
   errorMessages,
   formMessages,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 import { Dialog, Button } from "@gc-digital-talent/ui";
 
@@ -24,8 +23,7 @@ export const DuplicatePoolDepartment_Fragment = graphql(/* GraphQL */ `
     id
     departmentNumber
     name {
-      en
-      fr
+      localized
     }
   }
 `);
@@ -90,7 +88,7 @@ const DuplicateProcessDialog = ({
   const departmentOptions: Option[] = departmentsToDisplay.map(
     ({ id, name }) => ({
       value: id,
-      label: getLocalizedName(name, intl),
+      label: name?.localized ?? intl.formatMessage(commonMessages.notAvailable),
     }),
   );
 

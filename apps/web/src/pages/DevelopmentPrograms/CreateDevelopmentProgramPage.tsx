@@ -138,20 +138,16 @@ const CreateDevelopmentProgram_Mutation = graphql(/* GraphQL */ `
     createDevelopmentProgram(developmentProgram: $developmentProgram) {
       id
       name {
-        en
-        fr
+        localized
       }
       descriptionForProfile {
-        en
-        fr
+        localized
       }
       informationUrl {
-        en
-        fr
+        localized
       }
       abbreviation {
-        en
-        fr
+        localized
       }
     }
   }

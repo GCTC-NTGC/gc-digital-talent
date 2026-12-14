@@ -38,8 +38,7 @@ const CreateSkillFamily_Mutation = graphql(/* GraphQL */ `
       id
       key
       name {
-        en
-        fr
+        localized
       }
     }
   }

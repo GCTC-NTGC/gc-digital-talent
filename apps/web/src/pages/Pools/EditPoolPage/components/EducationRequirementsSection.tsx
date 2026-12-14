@@ -43,8 +43,7 @@ const EditPoolEducationRequirements_Fragment = graphql(/* GraphQL */ `
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     classification {

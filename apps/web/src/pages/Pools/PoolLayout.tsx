@@ -46,15 +46,13 @@ export const PoolLayout_Fragment = graphql(/* GraphQL */ `
     workStream {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     publishedAt
     isComplete
     name {
-      en
-      fr
+      localized
     }
     community {
       name {

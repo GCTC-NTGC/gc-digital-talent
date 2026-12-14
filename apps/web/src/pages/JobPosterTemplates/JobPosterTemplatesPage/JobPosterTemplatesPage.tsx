@@ -23,7 +23,6 @@ import {
   commonMessages,
   formMessages,
   getLocale,
-  getLocalizedName,
   narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import {
@@ -82,8 +81,7 @@ const JobPosterTemplates_Query = graphql(/* GraphQL */ `
     workStreams {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     jobPosterTemplates {
@@ -91,8 +89,7 @@ const JobPosterTemplates_Query = graphql(/* GraphQL */ `
       workStream {
         id
         name {
-          en
-          fr
+          localized
         }
       }
       supervisoryStatus {
@@ -103,12 +100,10 @@ const JobPosterTemplates_Query = graphql(/* GraphQL */ `
         fr
       }
       name {
-        en
-        fr
+        localized
       }
       description {
-        en
-        fr
+        localized
       }
       classification {
         id
@@ -156,7 +151,9 @@ function previewMetaData(
     metaData.push({
       key: workStream.id,
       type: "text",
-      children: getLocalizedName(workStream.name, intl),
+      children:
+        workStream.name?.localized ??
+        intl.formatMessage(commonMessages.notAvailable),
     } satisfies PreviewMetaData);
   }
 
@@ -216,7 +213,7 @@ const JobPosterTemplatesPage = () => {
           keywords.some((term) => {
             const sanitizedTerm = term.toLowerCase().trim();
             return (
-              jobPosterTemplate.name?.[locale]
+              jobPosterTemplate.name?.localized
                 ?.toLowerCase()
                 .trim()
                 .includes(sanitizedTerm) ||
@@ -264,8 +261,8 @@ const JobPosterTemplatesPage = () => {
             );
           }
 
-          const aName = getLocalizedName(a.name, intl, true);
-          const bName = getLocalizedName(b.name, intl, true);
+          const aName = a.name?.localized ?? "";
+          const bName = b.name?.localized ?? "";
 
           return aName.localeCompare(bName);
         })
@@ -280,7 +277,6 @@ const JobPosterTemplatesPage = () => {
     formData.workStreams,
     locale,
     sortBy,
-    intl,
   ]);
 
   const showing = Math.min(filteredJobPosterTemplates.length, maxShown);
@@ -405,7 +401,9 @@ const JobPosterTemplatesPage = () => {
                       options={unpackMaybes(data?.workStreams).map(
                         (workStream) => ({
                           value: workStream.id,
-                          label: getLocalizedName(workStream.name, intl),
+                          label:
+                            workStream.name?.localized ??
+                            intl.formatMessage(commonMessages.notAvailable),
                         }),
                       )}
                       label={intl.formatMessage({
@@ -495,20 +493,22 @@ const JobPosterTemplatesPage = () => {
                         {filteredJobPosterTemplates.map((jobPosterTemplate) => (
                           <PreviewList.Item
                             key={jobPosterTemplate.id}
-                            title={getLocalizedName(
-                              jobPosterTemplate.name,
-                              intl,
-                            )}
+                            title={
+                              jobPosterTemplate.name?.localized ??
+                              intl.formatMessage(commonMessages.notAvailable)
+                            }
                             headingAs="h3"
                             action={
                               <PreviewList.Link
                                 href={paths.jobPosterTemplate(
                                   jobPosterTemplate.id,
                                 )}
-                                label={getLocalizedName(
-                                  jobPosterTemplate.name,
-                                  intl,
-                                )}
+                                label={
+                                  jobPosterTemplate.name?.localized ??
+                                  intl.formatMessage(
+                                    commonMessages.notAvailable,
+                                  )
+                                }
                               />
                             }
                             metaData={previewMetaData(
@@ -519,11 +519,7 @@ const JobPosterTemplatesPage = () => {
                           >
                             {jobPosterTemplate.description && (
                               <p>
-                                {getLocalizedName(
-                                  jobPosterTemplate.description,
-                                  intl,
-                                  true,
-                                )}
+                                {jobPosterTemplate.description?.localized ?? ""}
                               </p>
                             )}
                           </PreviewList.Item>

@@ -27,12 +27,11 @@ import {
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
   commonMessages,
-  formMessages,
-  uiMessages,
   ENUM_SORT_ORDER,
-  sortLocalizedEnumOptions,
-  getLocalizedName,
+  formMessages,
   narrowEnumType,
+  sortLocalizedEnumOptions,
+  uiMessages,
 } from "@gc-digital-talent/i18n";
 import { Button, Notice, ToggleSection, Ul } from "@gc-digital-talent/ui";
 
@@ -61,22 +60,19 @@ const EditPoolName_Fragment = graphql(/* GraphQL */ `
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     opportunityLength {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     workStream {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     classification {
@@ -90,8 +86,7 @@ const EditPoolName_Fragment = graphql(/* GraphQL */ `
       id
       departmentNumber
       name {
-        en
-        fr
+        localized
       }
     }
     name {
@@ -101,15 +96,13 @@ const EditPoolName_Fragment = graphql(/* GraphQL */ `
     areaOfSelection {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     selectionLimitations {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     isHidden
@@ -128,8 +121,7 @@ const PoolNameOptions_Query = graphql(/* GraphQL */ `
     workStreams {
       id
       name {
-        en
-        fr
+        localized
       }
       community {
         id
@@ -446,7 +438,9 @@ const PoolNameSection = ({
                   )}
                   options={workStreamsFiltered.map((workStream) => ({
                     value: workStream.id,
-                    label: getLocalizedName(workStream?.name, intl),
+                    label:
+                      workStream?.name?.localized ??
+                      intl.formatMessage(commonMessages.notAvailable),
                   }))}
                   disabled={formDisabled}
                 />

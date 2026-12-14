@@ -31,22 +31,19 @@ export const SkillTableSkill_Fragment = graphql(/* GraphQL */ `
       localized
     }
     description {
-      en
-      fr
+      localized
     }
     category {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     families {
       id
       key
       name {
-        en
-        fr
+        localized
       }
     }
   }
@@ -66,22 +63,19 @@ export const SkillTablePoolSkill_Fragment = graphql(/* GraphQL */ `
         localized
       }
       description {
-        en
-        fr
+        localized
       }
       category {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       families {
         id
         key
         name {
-          en
-          fr
+          localized
         }
       }
     }

@@ -112,15 +112,13 @@ export const ApplicantDashboardPage_Fragment = graphql(/* GraphQL */ `
     estimatedLanguageAbility {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     firstOfficialLanguage {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     secondLanguageExamCompleted
@@ -128,22 +126,19 @@ export const ApplicantDashboardPage_Fragment = graphql(/* GraphQL */ `
     writtenLevel {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     comprehensionLevel {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     verbalLevel {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     userSkills {
@@ -152,23 +147,20 @@ export const ApplicantDashboardPage_Fragment = graphql(/* GraphQL */ `
     acceptedOperationalRequirements {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     positionDuration
     locationPreferences {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     flexibleWorkLocations {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     locationExemptions
@@ -176,8 +168,7 @@ export const ApplicantDashboardPage_Fragment = graphql(/* GraphQL */ `
     currentProvince {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     experiences {

@@ -4,11 +4,7 @@ import { Combobox, localizedEnumToOptions } from "@gc-digital-talent/forms";
 import type { FragmentType, PoolStatus } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import {
-  commonMessages,
-  getLocalizedName,
-  narrowEnumType,
-} from "@gc-digital-talent/i18n";
+import { commonMessages, narrowEnumType } from "@gc-digital-talent/i18n";
 
 import type { CommonFilterDialogProps } from "~/components/FilterDialog/FilterDialog";
 import FilterDialog from "~/components/FilterDialog/FilterDialog";
@@ -38,8 +34,7 @@ const PoolFilterDialogOptions_Fragment = graphql(/* GraphQL */ `
     workStreams {
       id
       name {
-        en
-        fr
+        localized
       }
     }
   }
@@ -80,7 +75,9 @@ const PoolFilterDialog = ({
           label={intl.formatMessage(adminMessages.streams)}
           options={unpackMaybes(data?.workStreams).map((workStream) => ({
             value: workStream.id,
-            label: getLocalizedName(workStream.name, intl),
+            label:
+              workStream.name?.localized ??
+              intl.formatMessage(commonMessages.notAvailable),
           }))}
         />
         <Combobox

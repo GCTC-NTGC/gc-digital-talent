@@ -1,7 +1,7 @@
 import { useIntl } from "react-intl";
 
 import type { SkillExperiencesCardExperienceFragment } from "@gc-digital-talent/graphql";
-import { getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import {
   Heading,
@@ -53,7 +53,11 @@ const SkillExperienceRow = ({
                       description:
                         "Heading for a single skill on an experience.",
                     },
-                    { skillName: getLocalizedName(skill.name, intl) },
+                    {
+                      skillName:
+                        skill.name?.localized ??
+                        intl.formatMessage(commonMessages.notAvailable),
+                    },
                   )}
                 </Heading>
                 <p>{justification}</p>

@@ -59,8 +59,7 @@ export const ViewPool_Fragment = graphql(/* GraphQL */ `
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     closingDate
@@ -68,8 +67,7 @@ export const ViewPool_Fragment = graphql(/* GraphQL */ `
     workStream {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     poolCandidatesCount
@@ -77,8 +75,7 @@ export const ViewPool_Fragment = graphql(/* GraphQL */ `
       groupAndLevel
     }
     name {
-      en
-      fr
+      localized
     }
   }
 `);
@@ -485,8 +482,7 @@ const ViewPoolPage_Query = graphql(/* GraphQL */ `
           name
           isTeamBased
           displayName {
-            en
-            fr
+            localized
           }
         }
         teamable {

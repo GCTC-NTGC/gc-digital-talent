@@ -6,7 +6,7 @@ import { ROLE_NAME } from "@gc-digital-talent/auth";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
 import { sortAlphaBy } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import {
   Pending,
   NotFound,
@@ -38,6 +38,7 @@ export const ViewSkillFamily_Fragment = graphql(/* GraphQL */ `
     name {
       en
       fr
+      localized
     }
     description {
       en
@@ -47,8 +48,7 @@ export const ViewSkillFamily_Fragment = graphql(/* GraphQL */ `
       id
       key
       name {
-        en
-        fr
+        localized
       }
     }
   }
@@ -63,12 +63,19 @@ export const ViewSkillFamily = ({ query }: ViewSkillFamilyProps) => {
   const paths = useRoutes();
   const skillFamily = getFragment(ViewSkillFamily_Fragment, query);
 
-  const pageTitle = getLocalizedName(skillFamily.name, intl);
+  const pageTitle =
+    skillFamily.name?.localized ??
+    intl.formatMessage(commonMessages.notAvailable);
   const subTitle = intl.formatMessage(messages.skillFamilyInfo);
 
   const skillObjectsLocalized: { id: string; name: string }[] | undefined =
     skillFamily.skills?.map((skill) => {
-      return { id: skill.id, name: getLocalizedName(skill.name, intl) };
+      return {
+        id: skill.id,
+        name:
+          skill.name?.localized ??
+          intl.formatMessage(commonMessages.notAvailable),
+      };
     });
   const skillObjectsLocalizedSorted = skillObjectsLocalized
     ? skillObjectsLocalized.sort(sortAlphaBy((skill) => skill.name))

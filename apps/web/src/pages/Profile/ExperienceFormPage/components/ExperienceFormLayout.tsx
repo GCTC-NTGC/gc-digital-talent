@@ -52,14 +52,12 @@ export const ExperienceFormLayout_Fragment = graphql(/* GraphQL */ `
       id
       key
       name {
-        en
-        fr
+        localized
       }
       category {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       experienceSkillRecord {

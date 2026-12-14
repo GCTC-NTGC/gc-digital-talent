@@ -23,37 +23,32 @@ const Application_PoolCandidateFragment = graphql(/* GraphQL */ `
       preferredLang {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       preferredLanguageForInterview {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       preferredLanguageForExam {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       currentProvince {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       currentCity
       citizenship {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       lookingForEnglish
@@ -62,8 +57,7 @@ const Application_PoolCandidateFragment = graphql(/* GraphQL */ `
       firstOfficialLanguage {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       secondLanguageExamCompleted
@@ -71,44 +65,38 @@ const Application_PoolCandidateFragment = graphql(/* GraphQL */ `
       comprehensionLevel {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       writtenLevel {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       verbalLevel {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       estimatedLanguageAbility {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       isGovEmployee
       govEmployeeType {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       armedForcesStatus {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       hasPriorityEntitlement
@@ -118,8 +106,7 @@ const Application_PoolCandidateFragment = graphql(/* GraphQL */ `
         id
         departmentNumber
         name {
-          en
-          fr
+          localized
         }
       }
       currentClassification {
@@ -127,8 +114,7 @@ const Application_PoolCandidateFragment = graphql(/* GraphQL */ `
         group
         level
         name {
-          en
-          fr
+          localized
         }
       }
       isWoman
@@ -136,8 +122,7 @@ const Application_PoolCandidateFragment = graphql(/* GraphQL */ `
       indigenousCommunities {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       indigenousDeclarationSignature
@@ -146,23 +131,20 @@ const Application_PoolCandidateFragment = graphql(/* GraphQL */ `
       locationPreferences {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       flexibleWorkLocations {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       locationExemptions
       acceptedOperationalRequirements {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       positionDuration
@@ -179,22 +161,19 @@ const Application_PoolCandidateFragment = graphql(/* GraphQL */ `
     pool {
       id
       name {
-        en
-        fr
+        localized
       }
       workStream {
         id
         name {
-          en
-          fr
+          localized
         }
       }
       closingDate
       language {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       classification {
@@ -209,8 +188,7 @@ const Application_PoolCandidateFragment = graphql(/* GraphQL */ `
         type {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         skill {
@@ -219,17 +197,14 @@ const Application_PoolCandidateFragment = graphql(/* GraphQL */ `
           category {
             value
             label {
-              en
-              fr
+              localized
             }
           }
           name {
-            en
-            fr
+            localized
           }
           description {
-            en
-            fr
+            localized
           }
           keywords {
             en
@@ -240,15 +215,13 @@ const Application_PoolCandidateFragment = graphql(/* GraphQL */ `
       screeningQuestions {
         id
         question {
-          en
-          fr
+          localized
         }
       }
       generalQuestions {
         id
         question {
-          en
-          fr
+          localized
         }
       }
       areaOfSelection {
@@ -261,8 +234,7 @@ const Application_PoolCandidateFragment = graphql(/* GraphQL */ `
     educationRequirementOption {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     educationRequirementExperiences {
@@ -278,8 +250,7 @@ const Application_PoolCandidateFragment = graphql(/* GraphQL */ `
       screeningQuestion {
         id
         question {
-          en
-          fr
+          localized
         }
       }
     }
@@ -289,8 +260,7 @@ const Application_PoolCandidateFragment = graphql(/* GraphQL */ `
       generalQuestion {
         id
         question {
-          en
-          fr
+          localized
         }
       }
     }

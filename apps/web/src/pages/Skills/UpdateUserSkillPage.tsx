@@ -22,7 +22,6 @@ import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
   commonMessages,
   formMessages,
-  getLocalizedName,
   navigationMessages,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
@@ -128,17 +127,14 @@ export const UpdateUserSkillSkill_Fragment = graphql(/* GraphQL */ `
     category {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     name {
-      en
-      fr
+      localized
     }
     description {
-      en
-      fr
+      localized
     }
   }
 `);
@@ -166,13 +162,11 @@ export const UpdateUserSkill_Fragment = graphql(/* GraphQL */ `
       category {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       name {
-        en
-        fr
+        localized
       }
     }
     experiences {
@@ -205,8 +199,11 @@ export const UpdateUserSkillForm = ({
     experiencesQuery,
   );
   const userSkill = getFragment(UpdateUserSkill_Fragment, userSkillQuery);
-  const skillName = getLocalizedName(skill.name, intl);
-  const skillDescription = getLocalizedName(skill.description, intl);
+  const skillName =
+    skill.name?.localized ?? intl.formatMessage(commonMessages.notAvailable);
+  const skillDescription =
+    skill.description?.localized ??
+    intl.formatMessage(commonMessages.notAvailable);
   const hasUserSkill = notEmpty(userSkill);
   const linkedExperiences = unpackMaybes(userSkill?.experiences);
   const from = searchParams.get("from");

@@ -184,8 +184,7 @@ const Department_Query = graphql(/* GraphQL */ `
   query ViewDepartmentPage($id: UUID!) {
     department(id: $id) {
       name {
-        en
-        fr
+        localized
       }
       ...DepartmentView
     }

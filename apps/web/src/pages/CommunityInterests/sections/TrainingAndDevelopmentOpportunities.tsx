@@ -88,8 +88,6 @@ const EducationExperiencesRefresh_Query = graphql(/* GraphQL */ `
           value
           label {
             localized
-            en
-            fr
           }
         }
         skills {

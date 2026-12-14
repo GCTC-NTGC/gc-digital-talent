@@ -3,9 +3,9 @@ import { useIntl } from "react-intl";
 import { TextArea } from "@gc-digital-talent/forms";
 import type { Locales } from "@gc-digital-talent/i18n";
 import {
+  commonMessages,
   errorMessages,
   getLocale,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 
 import { FRENCH_WORDS_PER_ENGLISH_WORD } from "~/constants/talentSearchConstants";
@@ -34,7 +34,8 @@ const AnswerInput = ({ index, question, answerPrefix }: AnswerInputProps) => {
   return (
     <>
       <p className="my-6 font-bold" id={questionId}>
-        {getLocalizedName(question.question, intl)}
+        {question.question?.localized ??
+          intl.formatMessage(commonMessages.notAvailable)}
       </p>
       <TextArea
         id={`${answerPrefix}.${index}.answer`}

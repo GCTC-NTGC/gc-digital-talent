@@ -22,9 +22,8 @@ import type {
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
 import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
-  errorMessages,
   commonMessages,
-  getLocalizedName,
+  errorMessages,
   formMessages,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
@@ -68,12 +67,10 @@ export const UpdateSkillFamily_Fragment = graphql(/* GraphQL */ `
     id
     key
     name {
-      en
-      fr
+      localized
     }
     description {
-      en
-      fr
+      localized
     }
     skills {
       id
@@ -81,13 +78,11 @@ export const UpdateSkillFamily_Fragment = graphql(/* GraphQL */ `
       category {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       name {
-        en
-        fr
+        localized
       }
     }
   }
@@ -99,8 +94,7 @@ const UpdateSkillFamily_Mutation = graphql(/* GraphQL */ `
       id
       key
       name {
-        en
-        fr
+        localized
       }
     }
   }
@@ -161,7 +155,9 @@ export const UpdateSkillFamily = ({
         url: paths.skillFamilyTable(),
       },
       {
-        label: getLocalizedName(skillFamily.name, intl),
+        label:
+          skillFamily.name?.localized ??
+          intl.formatMessage(commonMessages.notAvailable),
         url: paths.skillFamilyView(skillFamily.id),
       },
       {

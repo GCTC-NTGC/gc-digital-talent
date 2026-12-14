@@ -11,7 +11,6 @@ import {
   commonMessages,
   errorMessages,
   formMessages,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 import { Dialog, Button, Ul } from "@gc-digital-talent/ui";
 
@@ -68,7 +67,8 @@ const AddProcessRoleDialog = ({ query, optionsQuery }: RoleTableProps) => {
     ?.filter((pool) => !!pool.teamIdForRoleAssignment)
     .map((pool) => ({
       value: pool.teamIdForRoleAssignment ?? "", // should never be an empty string, just satisfies type
-      label: getLocalizedName(pool.name, intl),
+      label:
+        pool.name?.localized ?? intl.formatMessage(commonMessages.notAvailable),
     }));
 
   const handleSubmit = async (formValues: FormValues) => {

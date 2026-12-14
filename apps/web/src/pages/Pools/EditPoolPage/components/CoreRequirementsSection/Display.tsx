@@ -2,11 +2,7 @@ import { useIntl } from "react-intl";
 import { tv } from "tailwind-variants";
 
 import type { EditPoolCoreRequirementsFragment } from "@gc-digital-talent/graphql";
-import {
-  commonMessages,
-  getLocale,
-  getLocalizedName,
-} from "@gc-digital-talent/i18n";
+import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
 import processMessages from "~/messages/processMessages";
@@ -42,13 +38,15 @@ const Display = ({
           hasError={!language}
           label={intl.formatMessage(processMessages.languageRequirement)}
         >
-          {getLocalizedName(language?.label, intl)}
+          {language?.label?.localized ??
+            intl.formatMessage(commonMessages.notAvailable)}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           hasError={!securityClearance}
           label={intl.formatMessage(processMessages.securityRequirement)}
         >
-          {getLocalizedName(securityClearance?.label, intl)}
+          {securityClearance?.label?.localized ??
+            intl.formatMessage(commonMessages.notAvailable)}
         </ToggleForm.FieldDisplay>
         {isRemote ? (
           <ToggleForm.FieldDisplay

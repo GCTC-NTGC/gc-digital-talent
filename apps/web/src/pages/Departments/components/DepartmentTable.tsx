@@ -10,7 +10,7 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import { Link, Pending } from "@gc-digital-talent/ui";
 
 import Table from "~/components/Table/ResponsiveTable/ResponsiveTable";
@@ -42,8 +42,7 @@ export const DepartmentTableRow_Fragment = graphql(/* GraphQL */ `
     isRegulatory
     archivedAt
     name {
-      en
-      fr
+      localized
     }
     size {
       value
@@ -72,19 +71,24 @@ export const DepartmentTable = ({
     departmentsQuery,
   );
   const columns = [
-    columnHelper.accessor((row) => getLocalizedName(row.name, intl), {
-      id: "name",
-      sortingFn: normalizedText,
-      header: intl.formatMessage(commonMessages.name),
-      cell: ({ row: { original: department } }) => (
-        <Link href={paths.departmentView(department.id)}>
-          {getLocalizedName(department.name, intl)}
-        </Link>
-      ),
-      meta: {
-        isRowTitle: true,
+    columnHelper.accessor(
+      (row) =>
+        row.name?.localized ?? intl.formatMessage(commonMessages.notAvailable),
+      {
+        id: "name",
+        sortingFn: normalizedText,
+        header: intl.formatMessage(commonMessages.name),
+        cell: ({ row: { original: department } }) => (
+          <Link href={paths.departmentView(department.id)}>
+            {department.name?.localized ??
+              intl.formatMessage(commonMessages.notAvailable)}
+          </Link>
+        ),
+        meta: {
+          isRowTitle: true,
+        },
       },
-    }),
+    ),
     columnHelper.accessor("departmentNumber", {
       id: "departmentNumber",
       filterFn: "weakEquals",

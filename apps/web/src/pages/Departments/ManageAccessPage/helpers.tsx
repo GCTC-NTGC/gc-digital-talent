@@ -5,7 +5,7 @@ import type { IntlShape } from "react-intl";
 import type { AuthRole } from "@gc-digital-talent/auth";
 import type { DepartmentManageAccessPage_DepartmentFragment as DepartmentManageAccessPageDepartmentFragmentType } from "@gc-digital-talent/graphql";
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import { DropdownMenu, IconButton, Link, Ul } from "@gc-digital-talent/ui";
 
 import type { DepartmentMember } from "~/utils/departmentUtils";
@@ -15,7 +15,8 @@ import RemoveDepartmentMembershipDialog from "./components/RemoveDepartmentMembe
 
 function orderRoles(roles: AuthRole[], intl: IntlShape) {
   return orderBy(roles, ({ displayName }) => {
-    const value = getLocalizedName(displayName, intl);
+    const value =
+      displayName?.localized ?? intl.formatMessage(commonMessages.notAvailable);
 
     return value
       ? value
@@ -104,7 +105,10 @@ export function roleCell(
   const nonEmptyRoles = unpackMaybes(roles);
   const roleItems = nonEmptyRoles
     ? orderRoles(nonEmptyRoles, intl).map((role) => (
-        <li key={role.id}>{getLocalizedName(role.displayName, intl)}</li>
+        <li key={role.id}>
+          {role.displayName?.localized ??
+            intl.formatMessage(commonMessages.notAvailable)}
+        </li>
       ))
     : null;
 
@@ -119,7 +123,11 @@ export function roleAccessor(
 
   return nonEmptyRoles
     ? orderRoles(nonEmptyRoles, intl)
-        .map((role) => getLocalizedName(role.displayName, intl))
+        .map(
+          (role) =>
+            role.displayName?.localized ??
+            intl.formatMessage(commonMessages.notAvailable),
+        )
         .join(", ")
     : "";
 }

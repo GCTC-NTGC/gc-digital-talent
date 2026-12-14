@@ -7,11 +7,7 @@ import { ROLE_NAME, useAuthorization } from "@gc-digital-talent/auth";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { NotFoundError } from "@gc-digital-talent/helpers";
-import {
-  commonMessages,
-  errorMessages,
-  getLocalizedName,
-} from "@gc-digital-talent/i18n";
+import { commonMessages, errorMessages } from "@gc-digital-talent/i18n";
 import {
   Link,
   NotFound,
@@ -67,8 +63,7 @@ const AssessmentPlanBuilderPool_Fragment = graphql(/* GraphQL */ `
         }
         key
         name {
-          en
-          fr
+          localized
         }
       }
     }
@@ -88,8 +83,12 @@ export const AssessmentPlanBuilder = ({
   const routes = useRoutes();
   const pool = getFragment(AssessmentPlanBuilderPool_Fragment, poolQuery);
   pool.poolSkills?.sort((a, b) => {
-    const aName = getLocalizedName(a?.skill?.name, intl);
-    const bName = getLocalizedName(b?.skill?.name, intl);
+    const aName =
+      a?.skill?.name?.localized ??
+      intl.formatMessage(commonMessages.notAvailable);
+    const bName =
+      b?.skill?.name?.localized ??
+      intl.formatMessage(commonMessages.notAvailable);
     return aName.localeCompare(bName);
   });
 

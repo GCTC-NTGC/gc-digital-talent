@@ -26,9 +26,8 @@ import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
   commonMessages,
   errorMessages,
-  getLocalizedName,
-  uiMessages,
   narrowEnumType,
+  uiMessages,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Button, Chip, Chips, Dialog, Notice } from "@gc-digital-talent/ui";
@@ -95,8 +94,7 @@ const AssessmentDetailsDialogPoolSkill_Fragment = graphql(/* GraphQL */ `
     type {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     skill {
@@ -104,8 +102,7 @@ const AssessmentDetailsDialogPoolSkill_Fragment = graphql(/* GraphQL */ `
       category {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       key
@@ -744,7 +741,8 @@ const AssessmentDetailsDialog = ({
                         <Chips>
                           {missingEssentialSkills.map(({ skill }) => (
                             <Chip key={skill?.id} color="warning">
-                              {getLocalizedName(skill?.name, intl)}
+                              {skill?.name?.localized ??
+                                intl.formatMessage(commonMessages.notAvailable)}
                             </Chip>
                           ))}
                         </Chips>

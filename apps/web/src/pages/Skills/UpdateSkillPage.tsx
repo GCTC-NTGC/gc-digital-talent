@@ -27,9 +27,8 @@ import type {
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
 import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
-  errorMessages,
   commonMessages,
-  getLocalizedName,
+  errorMessages,
   formMessages,
   narrowEnumType,
 } from "@gc-digital-talent/i18n";
@@ -81,12 +80,10 @@ export const UpdateSkill_Fragment = graphql(/* GraphQL */ `
     id
     key
     name {
-      en
-      fr
+      localized
     }
     description {
-      en
-      fr
+      localized
     }
     keywords {
       en
@@ -95,8 +92,7 @@ export const UpdateSkill_Fragment = graphql(/* GraphQL */ `
     category {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     families {
@@ -369,8 +365,7 @@ const UpdateSkillData_Query = graphql(/* GraphQL */ `
     skill(id: $id) {
       ...UpdateSkill
       name {
-        en
-        fr
+        localized
       }
     }
   }
@@ -380,12 +375,10 @@ const UpdateSkill_Mutation = graphql(/* GraphQL */ `
   mutation UpdateSkill($id: ID!, $skill: UpdateSkillInput!) {
     updateSkill(id: $id, skill: $skill) {
       name {
-        en
-        fr
+        localized
       }
       description {
-        en
-        fr
+        localized
       }
       keywords {
         en
@@ -432,7 +425,9 @@ export const UpdateSkill = () => {
         url: routes.skillTable(),
       },
       {
-        label: getLocalizedName(data?.skill?.name, intl),
+        label:
+          data?.skill?.name?.localized ??
+          intl.formatMessage(commonMessages.notAvailable),
         url: routes.skillView(skillId),
       },
 

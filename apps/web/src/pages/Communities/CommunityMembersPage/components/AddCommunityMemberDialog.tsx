@@ -15,7 +15,6 @@ import {
   commonMessages,
   errorMessages,
   formMessages,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Dialog, Button } from "@gc-digital-talent/ui";
@@ -128,7 +127,9 @@ const AddCommunityMemberDialog = ({
               description: "Subtitle for the add member to team form",
             },
             {
-              teamName: getLocalizedName(community.name, intl),
+              teamName:
+                community.name?.localized ??
+                intl.formatMessage(commonMessages.notAvailable),
             },
           )}
         >
