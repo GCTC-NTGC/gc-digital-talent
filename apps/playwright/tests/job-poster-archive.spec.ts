@@ -1,17 +1,27 @@
+import type { Pool } from "@gc-digital-talent/graphql/schema-types";
+
 import { test, expect } from "~/fixtures";
 import JobPosterPage from "~/fixtures/JobPoster";
 import graphql from "~/utils/graphql";
+import type { GraphQLContext } from "~/utils/graphql";
 import { getClosedPool } from "~/utils/pools";
 
 test.describe("Job poster archive page", { tag: "@uat" }, () => {
-  test("Job poster archive matches snapshot", async ({ appPage }) => {
-    const adminCtx = await graphql.newContext(
+  let adminCtx: GraphQLContext;
+  let closedPool: Pool;
+  let jobPosterPage: JobPosterPage;
+
+  test.beforeEach(async ({ appPage }) => {
+    adminCtx ??= await graphql.newContext(
       process.env.PLAYWRIGHT_COMMUNITY_ADMIN_SUB ?? "community@test.com",
     );
-    const closedPool = await getClosedPool(adminCtx, {
+    closedPool = await getClosedPool(adminCtx, {
       classificationGroup: "IT",
     });
-    const jobPosterPage = new JobPosterPage(appPage.page);
+    jobPosterPage = new JobPosterPage(appPage.page);
+  });
+
+  test("Job poster archive matches snapshot", async () => {
     await jobPosterPage.goToArchived(closedPool.id);
 
     await test.step("Breadcrumbs, notice and title", async () => {
@@ -35,14 +45,7 @@ test.describe("Job poster archive page", { tag: "@uat" }, () => {
     await jobPosterPage.validateArchiveSections(closedPool);
   });
 
-  test("Job poster archive matches snapshot (French)", async ({ appPage }) => {
-    const adminCtx = await graphql.newContext(
-      process.env.PLAYWRIGHT_COMMUNITY_ADMIN_SUB ?? "community@test.com",
-    );
-    const closedPool = await getClosedPool(adminCtx, {
-      classificationGroup: "IT",
-    });
-    const jobPosterPage = new JobPosterPage(appPage.page);
+  test("Job poster archive matches snapshot (French)", async () => {
     await jobPosterPage.goToArchived(closedPool.id, "fr");
 
     await test.step("Breadcrumbs, notice and title", async () => {
