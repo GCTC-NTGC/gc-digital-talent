@@ -49,11 +49,11 @@ const WhoCanApplySection_Fragment = graphql(/** GraphQL */ `
   }
 `);
 
-interface WhoCanApplySection {
+interface WhoCanApplySectionProps {
   query: FragmentType<typeof WhoCanApplySection_Fragment>;
 }
 
-const WhoCanApplySection = ({ query }: WhoCanApplySection) => {
+const WhoCanApplySection = ({ query }: WhoCanApplySectionProps) => {
   const intl = useIntl();
   const locale = getLocale(intl);
   const pool = getFragment(WhoCanApplySection_Fragment, query);
