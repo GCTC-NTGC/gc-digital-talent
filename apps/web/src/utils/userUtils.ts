@@ -11,11 +11,7 @@ import type {
   GenericLocalizedEnum,
   TEmploymentDuration,
 } from "@gc-digital-talent/i18n";
-import {
-  commonMessages,
-  EmploymentDuration,
-  getLocalizedName,
-} from "@gc-digital-talent/i18n";
+import { commonMessages, EmploymentDuration } from "@gc-digital-talent/i18n";
 
 // options on copy are TERM or INDETERMINATE
 export function durationToEnumPositionDuration(
@@ -42,7 +38,6 @@ export function positionDurationToEmploymentDuration(
 }
 
 export const getEvaluatedLanguageLevels = (
-  intl: IntlShape,
   comprehensionLevel:
     | GenericLocalizedEnum<EvaluatedLanguageAbility>
     | null
@@ -57,11 +52,9 @@ export const getEvaluatedLanguageLevels = (
     | undefined,
 ): ReactNode => {
   return [
-    comprehensionLevel?.label
-      ? getLocalizedName(comprehensionLevel.label, intl)
-      : "",
-    writtenLevel?.label ? getLocalizedName(writtenLevel.label, intl) : "",
-    verbalLevel?.label ? getLocalizedName(verbalLevel.label, intl) : "",
+    comprehensionLevel?.label.localized ?? "",
+    writtenLevel?.label.localized ?? "",
+    verbalLevel?.label.localized ?? "",
   ].join(", ");
 };
 

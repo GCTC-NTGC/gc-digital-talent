@@ -41,7 +41,7 @@ import {
   unpackMaybes,
   empty,
 } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import type {
   GenericLocalizedEnum,
   LocalizedEnumValue,
@@ -1278,10 +1278,13 @@ export const getExperienceName = <T extends ExperienceName>(
         institution,
       });
     } else {
-      let educationType = getLocalizedName(type?.label, intl);
+      let educationType =
+        type?.label?.localized ??
+        intl.formatMessage(commonMessages.notAvailable);
       if (type?.value === EducationType.DegreeDiplomaCertificate) {
         educationType = degreeType
-          ? getLocalizedName(degreeType?.label, intl)
+          ? (degreeType?.label?.localized ??
+            intl.formatMessage(commonMessages.notAvailable))
           : educationType;
       } else if (type?.value === EducationType.Fellowship) {
         educationType =
@@ -1294,7 +1297,8 @@ export const getExperienceName = <T extends ExperienceName>(
                   "First part of education experience title for other type",
               }))
             : fellowshipType
-              ? getLocalizedName(fellowshipType?.label, intl)
+              ? (fellowshipType?.label?.localized ??
+                intl.formatMessage(commonMessages.notAvailable))
               : educationType;
       } else if (type?.value === EducationType.Other) {
         educationType =
@@ -1343,12 +1347,16 @@ export const getExperienceName = <T extends ExperienceName>(
       case EmploymentCategory.GovernmentOfCanada:
         return intl.formatMessage(experienceMessages.workWith, {
           role,
-          group: getLocalizedName(department?.name, intl),
+          group:
+            department?.name?.localized ??
+            intl.formatMessage(commonMessages.notAvailable),
         });
       case EmploymentCategory.CanadianArmedForces:
         return intl.formatMessage(experienceMessages.workWith, {
           role,
-          group: getLocalizedName(cafForce?.label, intl),
+          group:
+            cafForce?.label?.localized ??
+            intl.formatMessage(commonMessages.notAvailable),
         });
       default:
         return intl.formatMessage(experienceMessages.workAt, {
@@ -1404,10 +1412,13 @@ export const getExperienceNameHtml = <T extends ExperienceName>(
         institution,
       });
     } else {
-      let educationType = getLocalizedName(type?.label, intl);
+      let educationType =
+        type?.label?.localized ??
+        intl.formatMessage(commonMessages.notAvailable);
       if (type?.value === EducationType.DegreeDiplomaCertificate) {
         educationType = degreeType
-          ? getLocalizedName(degreeType?.label, intl)
+          ? (degreeType?.label?.localized ??
+            intl.formatMessage(commonMessages.notAvailable))
           : educationType;
       } else if (type?.value === EducationType.Fellowship) {
         educationType =
@@ -1420,7 +1431,8 @@ export const getExperienceNameHtml = <T extends ExperienceName>(
                   "First part of education experience title for other type",
               }))
             : fellowshipType
-              ? getLocalizedName(fellowshipType?.label, intl)
+              ? (fellowshipType?.label?.localized ??
+                intl.formatMessage(commonMessages.notAvailable))
               : educationType;
       } else if (type?.value === EducationType.Other) {
         educationType =
@@ -1469,12 +1481,16 @@ export const getExperienceNameHtml = <T extends ExperienceName>(
       case EmploymentCategory.GovernmentOfCanada:
         return intl.formatMessage(experienceMessages.workWithHtml, {
           role,
-          group: getLocalizedName(department?.name, intl),
+          group:
+            department?.name?.localized ??
+            intl.formatMessage(commonMessages.notAvailable),
         });
       case EmploymentCategory.CanadianArmedForces:
         return intl.formatMessage(experienceMessages.workWithHtml, {
           role,
-          group: getLocalizedName(cafForce?.label, intl),
+          group:
+            cafForce?.label?.localized ??
+            intl.formatMessage(commonMessages.notAvailable),
         });
       default:
         return intl.formatMessage(experienceMessages.workAtHtml, {

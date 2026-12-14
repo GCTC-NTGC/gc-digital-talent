@@ -21,11 +21,7 @@ import {
   unpackMaybes,
 } from "@gc-digital-talent/helpers";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
-import {
-  commonMessages,
-  getLocalizedName,
-  navigationMessages,
-} from "@gc-digital-talent/i18n";
+import { commonMessages, navigationMessages } from "@gc-digital-talent/i18n";
 import type { ChipProps, IconType } from "@gc-digital-talent/ui";
 import { Link, UNICODE_CHAR } from "@gc-digital-talent/ui";
 
@@ -113,7 +109,7 @@ export const formattedPoolPosterTitle = ({
   html: ReactNode;
   label: string;
 } => {
-  const streamString = getLocalizedName(workStream?.name, intl, true);
+  const streamString = workStream?.name?.localized ?? "";
   const groupAndLevel = classification?.groupAndLevel ?? "";
 
   const genericTitle = short
@@ -183,7 +179,8 @@ export const poolTitle = (
       label: nodeToString(fallbackTitle),
     };
 
-  const specificTitle = getLocalizedName(pool?.name, intl);
+  const specificTitle =
+    pool?.name?.localized ?? intl.formatMessage(commonMessages.notAvailable);
 
   const formattedTitle = formattedPoolPosterTitle({
     title: specificTitle,
@@ -445,7 +442,9 @@ export const getProcessStatusBadge = (
 ): StatusBadge => {
   const statusBadge: StatusBadge = {
     color: "gray",
-    label: getLocalizedName(status?.label, intl),
+    label:
+      status?.label.localized ??
+      intl.formatMessage(commonMessages.notAvailable),
     icon: LockClosedIcon,
   };
 

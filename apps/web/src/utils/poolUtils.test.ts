@@ -21,8 +21,7 @@ describe("poolUtils tests", () => {
         id: "uuid",
         name: {
           __typename: "LocalizedString" as const,
-          en: "Software solutions EN",
-          fr: "Software solutions FR",
+          localized: "Software solutions EN",
         },
       },
       intl,
