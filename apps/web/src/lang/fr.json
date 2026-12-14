@@ -1670,6 +1670,10 @@
     "defaultMessage": "Catégorie de grade",
     "description": "Label for the rank category radio group"
   },
+  "4fuB22": {
+    "defaultMessage": "Aidez la CFP à mieux comprendre qui pose sa candidature à des postes dans la fonction publique fédérale et à déterminer si l’ensemble de ces personnes reflète la diversité du Canada.",
+    "description": "the 'Public Service Commission Diversity Questionnaire' tool description"
+  },
   "4ii2WZ": {
     "defaultMessage": "Révisez votre candidature et envoyez-la!",
     "description": "Subtitle for the application review page."
@@ -1965,6 +1969,10 @@
   "5lHi37": {
     "defaultMessage": "Communiquez avec nous<hidden> au sujet de l’expérience d’embauche</hidden>",
     "description": "Link text to email about the gaining hiring experience"
+  },
+  "5lMOHk": {
+    "defaultMessage": "Aidez la CFP à mieux comprendre qui pose sa candidature à des postes dans la fonction publique fédérale et à déterminer si l’ensemble de ces personnes reflète la diversité du Canada.",
+    "description": "PSC Questionnaire description 1"
   },
   "5nFcq3": {
     "defaultMessage": "<strong>Les candidats du bassin</strong> sont des personnes ayant été qualifiées dans le cadre d'un processus de recrutement mené par une collectivité ou un ministère.",
@@ -4418,6 +4426,10 @@
     "defaultMessage": "Commencez par ajouter un article en vous servant du bouton « Ajouter une nouvelle compétence » fourni à cet effet.",
     "description": "Message displayed when a user has no skills in their library"
   },
+  "FsiL8t": {
+    "defaultMessage": "Questionnaire sur la diversité de la Commission de la fonction publique (CFP)",
+    "description": "Link for the 'Public Service Commission Diversity Questionnaire' card"
+  },
   "FtP8OZ": {
     "defaultMessage": "Ajouter un drapeau",
     "description": "Label for adding a flag"
@@ -5831,6 +5843,10 @@
   "LLN1xf": {
     "defaultMessage": "Actions pour {userName} dans {departmentName}",
     "description": "Aria label for the menu trigger for department actions"
+  },
+  "LN3Xj2": {
+    "defaultMessage": "Questionnaire sur la diversité de la Commission de la fonction publique (CFP)",
+    "description": "PSC Questionnaire title"
   },
   "LN3sPI": {
     "defaultMessage": "Aidez les gestionnaires à comprendre quelles sont les compétences comportementales que vous aimeriez améliorer. Vous pouvez les modifier à tout moment et vous êtes libre de mettre les compétences dans l’ordre qui vous convient. Les compétences que vous ajoutez ici qui ne sont pas déjà dans votre portfolio seront ajoutées automatiquement.",
@@ -12269,6 +12285,10 @@
     "defaultMessage": "Intégré à l'application",
     "description": "Title for in app notifications"
   },
+  "l13uC0": {
+    "defaultMessage": "Questionnaire sur la diversité de la CFP",
+    "description": "PSC Questionnaire action link"
+  },
   "l2xs1C": {
     "defaultMessage": "En cours d'examen",
     "description": "Status label for an application under review"
@@ -14636,6 +14656,10 @@
   "vGusoy": {
     "defaultMessage": "Voulez-vous reprendre la recommandation pour cette candidature?",
     "description": "Final question in resume referrals dialog"
+  },
+  "vInWZ3": {
+    "defaultMessage": "La participation est volontaire et confidentielle. Elle ne prend que quelques minutes.",
+    "description": "PSC Questionnaire description 2"
   },
   "vIzha1": {
     "defaultMessage": "Autre relation",
