@@ -49,7 +49,7 @@
     "@types/react": "^19.3.3",
     "jsdom": "^31.0.0",
     "react": "^19.3.1",
-    "react-hook-form": "^7.92.0",
+    "react-hook-form": "^7.93.0",
     "react-intl": "^10.1.26",
     "tsconfig": "workspace:*",
     "typescript": "^6.0.3",
