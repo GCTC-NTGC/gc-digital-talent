@@ -58,8 +58,7 @@ const whoCanApplyMessages = (
   areaOfSelection: PoolAreaOfSelection,
   selectionLimitations: PoolSelectionLimitation[],
   intl: IntlShape,
-  hideCanadianCitizens: boolean,
-  hideDepartmentalPreference: boolean,
+  jobPosterPolicyCompliance: boolean,
 ): string[] | null => {
   const whoCanApply = [];
 
@@ -73,7 +72,7 @@ const whoCanApplyMessages = (
     );
 
     if (
-      !hideCanadianCitizens &&
+      !jobPosterPolicyCompliance &&
       selectionLimitations?.includes(PoolSelectionLimitation.CanadianCitizens)
     ) {
       whoCanApply.push(
@@ -108,7 +107,7 @@ const whoCanApplyMessages = (
       );
     }
     if (
-      !hideDepartmentalPreference &&
+      !jobPosterPolicyCompliance &&
       selectionLimitations?.includes(
         PoolSelectionLimitation.DepartmentalPreference,
       )
@@ -141,7 +140,6 @@ const AreaOfSelectionRibbon = ({
     areaOfSelection,
     selectionLimitations,
     intl,
-    jobPosterPolicyCompliance,
     jobPosterPolicyCompliance,
   );
 
