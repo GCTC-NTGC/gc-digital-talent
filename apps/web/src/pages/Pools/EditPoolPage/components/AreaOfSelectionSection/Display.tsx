@@ -1,6 +1,8 @@
 import { useIntl } from "react-intl";
 
+import { RichTextRenderer, htmlToRichTextJSON } from "@gc-digital-talent/forms";
 import type { EditPoolAreaOfSelectionFragment } from "@gc-digital-talent/graphql";
+import { AreaOfSelectionScope } from "@gc-digital-talent/graphql";
 import { commonMessages } from "@gc-digital-talent/i18n";
 import { Ul } from "@gc-digital-talent/ui";
 
@@ -10,10 +12,14 @@ import type { DisplayProps } from "../../types";
 import {
   advertisementScopeLegend,
   applicantScopeLegend,
+  areaOfSelectionCriteriaLegend,
+  customAreaOfSelectionLabel,
   employmentLengthLegend,
   employmentLengthMessages,
+  exclusionReasonLabel,
   positionDurationLabels,
   positionDurationLegend,
+  slidingAreaMessages,
   specifiedPeriodStaffingLegend,
   indeterminateStaffingLegend,
 } from "./utils";
@@ -24,12 +30,20 @@ const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
   const {
     selectionScope,
     areaOfSelectionScope,
+    areaOfSelectionExclusionReason,
+    areaOfSelectionCriteria,
+    includesSlidingArea,
+    customAreaOfSelection,
     positionDuration,
     specificStaffingType,
     indeterminateType,
     employmentLengthYears,
     employmentLengthMonths,
   } = pool;
+
+  const showAreaOfSelectionDetails =
+    areaOfSelectionScope?.value === AreaOfSelectionScope.Exception ||
+    areaOfSelectionScope?.value === AreaOfSelectionScope.Custom;
 
   const employmentLengthDisplay =
     employmentLengthYears != null || employmentLengthMonths != null
@@ -63,6 +77,54 @@ const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
       >
         {areaOfSelectionScope?.label?.localized ?? notProvided}
       </ToggleForm.FieldDisplay>
+      {areaOfSelectionExclusionReason && (
+        <ToggleForm.FieldDisplay
+          label={intl.formatMessage(exclusionReasonLabel)}
+          className="xs:col-span-2"
+        >
+          {areaOfSelectionExclusionReason.label?.localized ?? notProvided}
+        </ToggleForm.FieldDisplay>
+      )}
+      {showAreaOfSelectionDetails && (
+        <>
+          <ToggleForm.FieldDisplay
+            hasError={!areaOfSelectionCriteria?.length}
+            label={intl.formatMessage(areaOfSelectionCriteriaLegend)}
+            className="xs:col-span-2"
+          >
+            {areaOfSelectionCriteria?.length ? (
+              <Ul space="sm">
+                {areaOfSelectionCriteria.map((criteria) => (
+                  <li key={criteria.value}>{criteria.label?.localized}</li>
+                ))}
+              </Ul>
+            ) : (
+              notProvided
+            )}
+          </ToggleForm.FieldDisplay>
+          <ToggleForm.FieldDisplay
+            label={intl.formatMessage(slidingAreaMessages.legend)}
+            className="xs:col-span-2"
+          >
+            {includesSlidingArea
+              ? intl.formatMessage(commonMessages.yes)
+              : intl.formatMessage(commonMessages.no)}
+          </ToggleForm.FieldDisplay>
+          <ToggleForm.FieldDisplay
+            hasError={!customAreaOfSelection?.localized}
+            label={intl.formatMessage(customAreaOfSelectionLabel)}
+            className="xs:col-span-2"
+          >
+            {customAreaOfSelection?.localized ? (
+              <RichTextRenderer
+                node={htmlToRichTextJSON(customAreaOfSelection.localized)}
+              />
+            ) : (
+              notProvided
+            )}
+          </ToggleForm.FieldDisplay>
+        </>
+      )}
       <ToggleForm.FieldDisplay
         hasError={!positionDuration?.length}
         label={intl.formatMessage(positionDurationLegend)}
