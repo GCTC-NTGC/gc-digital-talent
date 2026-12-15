@@ -60,12 +60,12 @@ return [
     'veteran' => 'Vétéran',
 
     // numbers
-    'two' => 'Two',
-    'three' => 'Three',
-    'four' => 'Four',
-    'five' => 'Five',
+    'two' => 'Deux',
+    'three' => 'Trois',
+    'four' => 'Quatre',
+    'five' => 'Cinq',
     'six' => 'Six',
-    'seven' => 'Seven',
-    'eight' => 'Eight',
-    'nine' => 'Nine',
+    'seven' => 'Sept',
+    'eight' => 'Huit',
+    'nine' => 'Neuf',
 ];
