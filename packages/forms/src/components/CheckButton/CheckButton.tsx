@@ -5,7 +5,6 @@ import { useIntl } from "react-intl";
 import type { VariantProps } from "tailwind-variants";
 import { tv } from "tailwind-variants";
 
-import { formMessages } from "@gc-digital-talent/i18n";
 import type { IconType } from "@gc-digital-talent/ui";
 
 const checkBtn = tv({
@@ -90,11 +89,6 @@ const CheckButton = ({
       role="checkbox"
       aria-checked={ariaChecked}
     >
-      <span className="sr-only">
-        {checked
-          ? intl.formatMessage(formMessages.deselectCheck, { label })
-          : intl.formatMessage(formMessages.selectCheck, { label })}
-      </span>
       <span className={iconStyles()}>
         <Icon className="block size-3 stroke-3" />
       </span>
