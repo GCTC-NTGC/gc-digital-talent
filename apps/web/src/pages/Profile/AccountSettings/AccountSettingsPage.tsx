@@ -41,12 +41,16 @@ export const PersonalInformation_Fragment = graphql(/** GraphQL */ `
   }
 `);
 
-export type SectionKey = "accountAndContact" | "notificationsAndAlerts";
+export type SectionKey =
+  | "accountAndContact"
+  | "notificationsAndAlerts"
+  | "notificationSettings";
 
 interface Section {
   id: string;
   title: string;
   status?: Status;
+  parent?: SectionKey;
 }
 
 const pageTitle = defineMessage({
@@ -108,7 +112,32 @@ export const AccountSettings = ({
         description: "Title for the notifications and alerts.",
       }),
     },
+    notificationSettings: {
+      id: "notification-settings",
+      parent: "notificationsAndAlerts",
+      title: intl.formatMessage({
+        defaultMessage: "Notification settings",
+        id: "mZ1C/0",
+        description: "Title for the notification settings.",
+      }),
+    },
   };
+
+  const sectionEntries = Object.entries(sections) as [SectionKey, Section][];
+
+  const renderSectionLink = (section: Section) =>
+    section.status ? (
+      <StatusItem
+        asListItem={false}
+        title={section.title}
+        status={section.status}
+        scrollTo={section.id}
+      />
+    ) : (
+      <TableOfContents.AnchorLink id={section.id}>
+        {section.title}
+      </TableOfContents.AnchorLink>
+    );
 
   const crumbs = useBreadcrumbs({
     crumbs: [
@@ -131,27 +160,27 @@ export const AccountSettings = ({
         <TableOfContents.Wrapper>
           <TableOfContents.Navigation>
             <TableOfContents.List>
-              {Object.values(sections).map((section) => {
-                if (section.status) {
+              {sectionEntries
+                .filter(([, section]) => !section.parent)
+                .map(([key, section]) => {
+                  const subsections = sectionEntries.filter(
+                    ([, sub]) => sub.parent === key,
+                  );
                   return (
                     <TableOfContents.ListItem key={section.id}>
-                      <StatusItem
-                        asListItem={false}
-                        title={section.title}
-                        status={section.status}
-                        scrollTo={section.id}
-                      />
+                      {renderSectionLink(section)}
+                      {subsections.length > 0 && (
+                        <TableOfContents.List space="sm">
+                          {subsections.map(([, sub]) => (
+                            <TableOfContents.ListItem key={sub.id}>
+                              {renderSectionLink(sub)}
+                            </TableOfContents.ListItem>
+                          ))}
+                        </TableOfContents.List>
+                      )}
                     </TableOfContents.ListItem>
                   );
-                }
-                return (
-                  <TableOfContents.ListItem key={section.id}>
-                    <TableOfContents.AnchorLink id={section.id}>
-                      {section.title}
-                    </TableOfContents.AnchorLink>
-                  </TableOfContents.ListItem>
-                );
-              })}
+                })}
             </TableOfContents.List>
             <Separator space="sm" />
             <div className="flex flex-col gap-y-3">
@@ -197,6 +226,7 @@ export const AccountSettings = ({
                 })}
               </p>
               <NotificationSettings
+                id={sections.notificationSettings.id}
                 enabledEmailNotifications={enabledEmailNotifications}
                 enabledInAppNotifications={enabledInAppNotifications}
               />
