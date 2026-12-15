@@ -56,6 +56,7 @@ The export uses [GnuPG](https://gnupg.org/) public key encryption.
 
    ```sh
    gpg --decrypt gctalent_db_YYYY_MM_DD.dump.gpg > gctalent.dump
+   createdb -T template0 <their_db>
    pg_restore --no-owner -d <their_db> gctalent.dump
    ```
 
@@ -178,10 +179,12 @@ We can't decrypt a real export (only PSC can), so to check the exclusion, tempor
 
 ```sh
 gpg --decrypt gctalent_db_YYYY_MM_DD.dump.gpg > /tmp/check.dump
-createdb export_check
+createdb -T template0 export_check
 pg_restore --no-owner -d export_check /tmp/check.dump
 psql -d export_check -c "select count(*) from talent_nominations"   # expect 0
 dropdb export_check && rm /tmp/check.dump
 ```
+
+`-T template0` starts from an empty database. Our `template1` already has `unaccent` and the `english_unaccented` search config, so a plain `createdb` makes the restore fail on duplicates.
 
 Remove the test key from `GPG_RECIPIENTS` afterwards.
