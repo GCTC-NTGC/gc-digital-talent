@@ -52,7 +52,7 @@ graph TB
 ## Azure (production deployment)
 
 - The application is built as a zip artifact via [Azure Pipelines](../infrastructure/azure-pipelines.yml) and deployed to an Azure App Service (PaaS).
-- Static documents and tc-report files are served from Azure Blob Storage.
+- Static documents are served from Azure Blob Storage.
 - The `/admin` routes are restricted to users on the Government of Canada network.
 
 ```mermaid

@@ -1824,7 +1824,8 @@ enum SalaryRange {
   BETWEEN_60000_79999
   BETWEEN_80000_99999
   BETWEEN_100000_119999
-  OVER_120000
+  BETWEEN_120000_149999
+  OVER_150000
 }
 
 enum ScreeningStage {
@@ -4437,6 +4438,7 @@ input UpdatePublishedPoolInput {
   specialNote: LocalizedStringInput
   whatToExpectAdmission: LocalizedStringInput
   aboutUs: LocalizedStringInput
+  additionalInformation: LocalizedStringInput
   contactEmail: String
 }
 

@@ -17,7 +17,6 @@ import useBreadcrumbs from "~/hooks/useBreadcrumbs";
 import useRoutes from "~/hooks/useRoutes";
 
 import browseJobsMessages from "./browseJobsMessages";
-import ConversionFeatures from "./components/ConversionFeatures/ConversionFeatures";
 
 const flourish = tv({
   base: "absolute z-1 w-[25vw]",
@@ -83,7 +82,6 @@ export const BrowseJobsLayout = () => {
           className={flourish({ isTop: false })}
         />
       </div>
-      <ConversionFeatures />
       <Flourish />
     </>
   ) : (
