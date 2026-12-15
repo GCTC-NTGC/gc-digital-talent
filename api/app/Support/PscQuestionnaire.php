@@ -95,7 +95,5 @@ class PscQuestionnaire
             Log::error($th->getMessage());
             throw $th;
         }
-        // we don't recognize an error so don't add a message
-        throw new ExternalServiceException();
     }
 }
