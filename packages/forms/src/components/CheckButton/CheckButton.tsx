@@ -65,11 +65,15 @@ const CheckButton = ({
   // NOTE: Not redundant
   // oxlint-disable-next-line typescript/no-redundant-type-constituents
   let Icon: string | IconType = "span";
+  let ariaChecked: ButtonHTMLAttributes<HTMLButtonElement>["aria-checked"] =
+    "false";
   if (indeterminate) {
+    ariaChecked = "mixed";
     Icon = MinusIcon;
   }
   if (checked) {
     Icon = CheckIcon;
+    ariaChecked = "true";
   }
 
   return (
@@ -82,6 +86,9 @@ const CheckButton = ({
         onToggle();
       }}
       className={btn({ class: className })}
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
+      role="checkbox"
+      aria-checked={ariaChecked}
     >
       <span className="sr-only">
         {checked
