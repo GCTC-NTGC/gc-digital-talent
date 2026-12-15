@@ -59,6 +59,7 @@ const whoCanApplyMessages = (
   selectionLimitations: PoolSelectionLimitation[],
   intl: IntlShape,
   hideCanadianCitizens: boolean,
+  hideDepartmentalPreference: boolean,
 ): string[] | null => {
   const whoCanApply = [];
 
@@ -107,6 +108,7 @@ const whoCanApplyMessages = (
       );
     }
     if (
+      !hideDepartmentalPreference &&
       selectionLimitations?.includes(
         PoolSelectionLimitation.DepartmentalPreference,
       )
@@ -139,6 +141,7 @@ const AreaOfSelectionRibbon = ({
     areaOfSelection,
     selectionLimitations,
     intl,
+    jobPosterPolicyCompliance,
     jobPosterPolicyCompliance,
   );
 

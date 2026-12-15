@@ -95,6 +95,7 @@ const deriveAreaOfSelectionMessages = (
   const locale = getLocale(intl);
   if (areaOfSelection == PoolAreaOfSelection.Employees) {
     if (
+      !jobPosterPolicyCompliance &&
       selectionLimitations?.includes(PoolSelectionLimitation.AtLevelOnly) &&
       selectionLimitations?.includes(
         PoolSelectionLimitation.DepartmentalPreference,
@@ -183,6 +184,7 @@ const deriveAreaOfSelectionMessages = (
       };
     }
     if (
+      !jobPosterPolicyCompliance &&
       selectionLimitations?.includes(
         PoolSelectionLimitation.DepartmentalPreference,
       )
