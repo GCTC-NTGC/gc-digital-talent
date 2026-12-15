@@ -49,20 +49,22 @@ class Downloads extends AppPage {
   constructor(page: Page) {
     super(page);
     this.locators = {
-      [FIELD.SELECT_ALL]: page.getByRole("button", {
-        name: "Select Select all",
+      [FIELD.SELECT_ALL]: page.getByRole("checkbox", {
+        name: "Select all",
         exact: true,
+        checked: false,
       }),
-      [FIELD.DESELECT_ALL]: page.getByRole("button", {
-        name: "Deselect Select all",
+      [FIELD.DESELECT_ALL]: page.getByRole("checkbox", {
+        name: "Select all",
         exact: true,
+        checked: true,
       }),
       [FIELD.SELECTED_ROWS]: page
-        .getByRole("button", { name: /^deselect /i })
-        .filter({ hasNotText: /select all$/i }),
+        .getByRole("cell")
+        .getByRole("checkbox", { checked: true }),
       [FIELD.UNSELECTED_ROWS]: page
-        .getByRole("button", { name: /^select /i })
-        .filter({ hasNotText: /select all$/i }),
+        .getByRole("cell")
+        .getByRole("checkbox", { checked: false }),
       [FIELD.VIEW_NOTIFICATIONS]: page.getByRole("button", {
         name: /view notifications/i,
       }),
@@ -99,10 +101,9 @@ class Downloads extends AppPage {
   }
 
   async getRowNames() {
-    const labels = await this.locators[FIELD.SELECTED_ROWS]
+    return this.locators[FIELD.SELECTED_ROWS]
       .or(this.locators[FIELD.UNSELECTED_ROWS])
       .allTextContents();
-    return labels.map((label) => label.replace(/^(de)?select /i, ""));
   }
 
   async selectFirstRow() {
