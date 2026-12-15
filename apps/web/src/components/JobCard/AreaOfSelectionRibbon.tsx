@@ -2,11 +2,11 @@ import type { IntlShape } from "react-intl";
 import { useIntl } from "react-intl";
 import { tv } from "tailwind-variants";
 
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import {
   PoolAreaOfSelection,
   PoolSelectionLimitation,
 } from "@gc-digital-talent/graphql";
-import { useFeatureFlags } from "@gc-digital-talent/env";
 
 const ribbon = tv({
   slots: {

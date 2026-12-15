@@ -53,11 +53,11 @@ import { hasEmptyRequiredFields as yourImpactError } from "~/validators/process/
 import type { ContextType } from "../PoolLayout";
 import type { AboutUsSubmitData } from "./components/AboutUsSection/AboutUsSection";
 import AboutUsSection from "./components/AboutUsSection/AboutUsSection";
-import AreaOfSelectionSection from "./components/AreaOfSelectionSection/AreaOfSelectionSection";
-import type { AreaOfSelectionSubmitData } from "./components/AreaOfSelectionSection/utils";
 import AdditionalInformation, {
   type AdditionalInformationData,
 } from "./components/AdditionalInformation/AdditionalInformation";
+import AreaOfSelectionSection from "./components/AreaOfSelectionSection/AreaOfSelectionSection";
+import type { AreaOfSelectionSubmitData } from "./components/AreaOfSelectionSection/utils";
 import AssetSkillsSection from "./components/AssetSkillsSection";
 import ClosingDateSection, {
   type ClosingDateSubmitData,
