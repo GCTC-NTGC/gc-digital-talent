@@ -11,7 +11,7 @@ import { AccountAndContactInformation_Fragment } from "./AccountAndContactInform
 import {
   AccountSettings,
   PersonalInformation_Fragment,
-} from "./AccountSettingsPage";
+} from "./AccountSettingsPageDeprecated";
 
 faker.seed(0);
 
