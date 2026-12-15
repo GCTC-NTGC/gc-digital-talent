@@ -62,7 +62,8 @@ const CheckButton = ({
   // NOTE: Not redundant
   // oxlint-disable-next-line typescript/no-redundant-type-constituents
   let Icon: string | IconType = "span";
-  let ariaChecked: ButtonHTMLAttributes<HTMLButtonElement> = "false";
+  let ariaChecked: ButtonHTMLAttributes<HTMLButtonElement>["aria-checked"] =
+    "false";
   if (indeterminate) {
     ariaChecked = "mixed";
     Icon = MinusIcon;
