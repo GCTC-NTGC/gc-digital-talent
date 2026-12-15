@@ -65,8 +65,8 @@ const AdminCareerExperience = ({
               heading={intl.formatMessage(navigationMessages.careerExperience)}
               description={intl.formatMessage({
                 defaultMessage:
-                  "This section allows you to browse the nominee's complete career experience. By default, experience is organized by type, however you can choose to see how much experience the nominee has in a particular work stream or type of department using the options provided.",
-                id: "xWaE+/",
+                  "This section allows you to browse the user’s complete career experience.",
+                id: "E+LRKs",
                 description: "Description of a users career experiences",
               })}
               experiencesQuery={experiences}
