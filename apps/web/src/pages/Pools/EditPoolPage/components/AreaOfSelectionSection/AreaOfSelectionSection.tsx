@@ -37,6 +37,7 @@ import {
 import { Button, Link, Notice, ToggleSection } from "@gc-digital-talent/ui";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
+import { FRENCH_WORDS_PER_ENGLISH_WORD } from "~/constants/talentSearchConstants";
 import useToggleSectionInfo from "~/hooks/useToggleSectionInfo";
 
 import type { SectionProps } from "../../types";
@@ -239,8 +240,10 @@ const INTERNAL_SPECIFIC_STAFFING_VALUES: SpecificStaffingType[] = [
 const EMPLOYMENT_LENGTH_MAX_YEARS = 20;
 const EMPLOYMENT_LENGTH_MAX_MONTHS = 12;
 
-const TEXT_AREA_MAX_WORDS_EN = 60;
-const TEXT_AREA_MAX_WORDS_FR = TEXT_AREA_MAX_WORDS_EN + 30;
+const TEXT_AREA_MAX_WORDS_EN = 80;
+const TEXT_AREA_MAX_WORDS_FR = Math.round(
+  TEXT_AREA_MAX_WORDS_EN * FRENCH_WORDS_PER_ENGLISH_WORD,
+);
 
 const AREA_OF_SELECTION_SPOTLIGHT_URL =
   "https://www.canada.ca/en/public-service-commission/services/appointment-framework/guides-tools-appointment-framework/spotlight-on-area-of-selection.html";
