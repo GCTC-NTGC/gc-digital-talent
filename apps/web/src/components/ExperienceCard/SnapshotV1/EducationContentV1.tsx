@@ -1,6 +1,6 @@
 import { useIntl } from "react-intl";
 
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
 
 import { getExperienceFormLabels } from "~/utils/experienceUtils";
 
@@ -13,6 +13,7 @@ const EducationContentV1 = ({
   headingRank,
 }: ContentProps<EducationContentExperience>) => {
   const intl = useIntl();
+  const locale = getLocale(intl);
   const experienceFormLabels = getExperienceFormLabels(intl);
 
   return (
@@ -30,7 +31,7 @@ const EducationContentV1 = ({
         className="sm:border-r sm:border-gray-200 dark:border-gray-500"
       >
         {status?.label
-          ? (status.label?.localized ??
+          ? (status.label?.[locale] ??
             intl.formatMessage(commonMessages.notAvailable))
           : intl.formatMessage(commonMessages.notAvailable)}
       </ContentSection>

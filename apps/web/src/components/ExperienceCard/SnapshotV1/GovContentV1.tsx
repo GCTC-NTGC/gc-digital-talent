@@ -1,7 +1,7 @@
 import { useIntl } from "react-intl";
 
 import { GovContractorType, GovEmployeeType } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
 import { Separator, type HeadingRank } from "@gc-digital-talent/ui";
 
 import { getExperienceFormLabels } from "~/utils/experienceUtils";
@@ -41,6 +41,7 @@ const GovContentV1 = ({
   headingRank,
 }: ContentProps<GovContentExperience>) => {
   const intl = useIntl();
+  const locale = getLocale(intl);
   const experienceFormLabels = getExperienceFormLabels(intl);
 
   const group = classification?.group;
@@ -66,7 +67,7 @@ const GovContentV1 = ({
           headingRank={headingRank}
           className="sm:border-r sm:border-gray-200 dark:border-gray-500"
         >
-          {govEmploymentType.label?.localized ??
+          {govEmploymentType.label?.[locale] ??
             intl.formatMessage(commonMessages.notAvailable)}
         </ContentSection>
       </>
@@ -88,7 +89,7 @@ const GovContentV1 = ({
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {govEmploymentType.label?.localized ??
+            {govEmploymentType.label?.[locale] ??
               intl.formatMessage(commonMessages.notAvailable)}
           </ContentSection>
           <ClassificationSection
@@ -116,7 +117,7 @@ const GovContentV1 = ({
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {govEmploymentType.label?.localized ??
+            {govEmploymentType.label?.[locale] ??
               intl.formatMessage(commonMessages.notAvailable)}
           </ContentSection>
           <ContentSection
@@ -124,7 +125,7 @@ const GovContentV1 = ({
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {govPositionType?.label?.localized ??
+            {govPositionType?.label?.[locale] ??
               intl.formatMessage(commonMessages.notAvailable)}
           </ContentSection>
           <ClassificationSection
@@ -152,7 +153,7 @@ const GovContentV1 = ({
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {govEmploymentType.label?.localized ??
+            {govEmploymentType.label?.[locale] ??
               intl.formatMessage(commonMessages.notAvailable)}
           </ContentSection>
           <ClassificationSection
@@ -180,7 +181,7 @@ const GovContentV1 = ({
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {govEmploymentType.label?.localized ??
+            {govEmploymentType.label?.[locale] ??
               intl.formatMessage(commonMessages.notAvailable)}
           </ContentSection>
           <ContentSection
@@ -188,7 +189,7 @@ const GovContentV1 = ({
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {govContractorRoleSeniority?.label?.localized ??
+            {govContractorRoleSeniority?.label?.[locale] ??
               intl.formatMessage(commonMessages.notAvailable)}
           </ContentSection>
           <ContentSection
@@ -196,7 +197,7 @@ const GovContentV1 = ({
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {govContractorType?.label?.localized ??
+            {govContractorType?.label?.[locale] ??
               intl.formatMessage(commonMessages.notAvailable)}
           </ContentSection>
         </div>

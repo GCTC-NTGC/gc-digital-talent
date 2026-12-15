@@ -1,6 +1,6 @@
 import { useIntl } from "react-intl";
 
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
 
 import { getExperienceFormLabels } from "~/utils/experienceUtils";
 
@@ -13,6 +13,7 @@ const AwardContentV1 = ({
   headingRank,
 }: ContentProps<AwardContentExperience>) => {
   const intl = useIntl();
+  const locale = getLocale(intl);
   const experienceFormLabels = getExperienceFormLabels(intl);
   const notAvailable = intl.formatMessage(commonMessages.notAvailable);
 
@@ -24,7 +25,7 @@ const AwardContentV1 = ({
         className="sm:border-r sm:border-gray-200 dark:border-gray-500"
       >
         {awardedTo?.label
-          ? (awardedTo.label?.localized ??
+          ? (awardedTo.label?.[locale] ??
             intl.formatMessage(commonMessages.notAvailable))
           : notAvailable}
       </ContentSection>
@@ -40,7 +41,7 @@ const AwardContentV1 = ({
         headingRank={headingRank}
       >
         {awardedScope?.label
-          ? (awardedScope.label?.localized ??
+          ? (awardedScope.label?.[locale] ??
             intl.formatMessage(commonMessages.notAvailable))
           : notAvailable}
       </ContentSection>

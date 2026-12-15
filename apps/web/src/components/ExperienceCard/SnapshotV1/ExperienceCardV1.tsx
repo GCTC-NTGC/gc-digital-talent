@@ -6,7 +6,7 @@ import {
   GovEmployeeType,
 } from "@gc-digital-talent/graphql";
 import { nodeToString } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import {
@@ -76,6 +76,7 @@ const ExperienceCardV1 = ({
   showSkills = true,
 }: ExperienceCardV1Props) => {
   const intl = useIntl();
+  const locale = getLocale(intl);
   const [isOpen, setIsOpen] = useControllableState({
     controlledProp: isOpenProp,
     defaultValue: false,
@@ -187,7 +188,7 @@ const ExperienceCardV1 = ({
               },
               {
                 skillName:
-                  singleSkill.name?.localized ??
+                  singleSkill.name?.[locale] ??
                   intl.formatMessage(commonMessages.notAvailable),
               },
             )}
@@ -319,7 +320,7 @@ const ExperienceCardV1 = ({
                       {skills.map((skill) => (
                         <li key={skill.id}>
                           <span className="block font-bold">
-                            {skill.name?.localized ??
+                            {skill.name?.[locale] ??
                               intl.formatMessage(commonMessages.notAvailable)}
                           </span>
                           <span>
