@@ -62,8 +62,7 @@ const CheckButton = ({
   // NOTE: Not redundant
   // oxlint-disable-next-line typescript/no-redundant-type-constituents
   let Icon: string | IconType = "span";
-  let ariaChecked: ButtonHTMLAttributes<HTMLButtonElement>["aria-checked"] =
-    "false";
+  let ariaChecked: ButtonHTMLAttributes<HTMLButtonElement> = "false";
   if (indeterminate) {
     ariaChecked = "mixed";
     Icon = MinusIcon;
@@ -87,6 +86,7 @@ const CheckButton = ({
       role="checkbox"
       aria-checked={ariaChecked}
     >
+      <span className="sr-only">{label}</span>
       <span className={iconStyles()}>
         <Icon className="block size-3 stroke-3" />
       </span>
