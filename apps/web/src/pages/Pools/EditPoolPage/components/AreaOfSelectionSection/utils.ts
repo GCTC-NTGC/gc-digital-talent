@@ -269,8 +269,8 @@ export const selectionScopeDescriptions = defineMessages({
 
 export const areaOfSelectionLearnMore = defineMessage({
   defaultMessage:
-    "Learn more about area of selection in the <strong>Spotlight on area of selection</strong>",
-  id: "bdvbQY",
+    "Learn more about area of selection in the <link>Spotlight on area of selection</link>",
+  id: "ruxqFj",
   description:
     "Learn more link shown in the area of selection informational notices",
 });

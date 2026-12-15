@@ -1,7 +1,7 @@
 import BuildingIcon from "@heroicons/react/24/outline/BuildingOffice2Icon";
 import NewspaperIcon from "@heroicons/react/24/outline/NewspaperIcon";
 import GlobeAmericasIcon from "@heroicons/react/24/solid/GlobeAmericasIcon";
-import type { JSX } from "react";
+import type { JSX, ReactNode } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useQuery } from "urql";
@@ -34,7 +34,7 @@ import {
   narrowEnumType,
   uiMessages,
 } from "@gc-digital-talent/i18n";
-import { Button, Notice, ToggleSection } from "@gc-digital-talent/ui";
+import { Button, Link, Notice, ToggleSection } from "@gc-digital-talent/ui";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
 import useToggleSectionInfo from "~/hooks/useToggleSectionInfo";
@@ -241,6 +241,15 @@ const EMPLOYMENT_LENGTH_MAX_MONTHS = 12;
 
 const TEXT_AREA_MAX_WORDS_EN = 60;
 const TEXT_AREA_MAX_WORDS_FR = TEXT_AREA_MAX_WORDS_EN + 30;
+
+const AREA_OF_SELECTION_SPOTLIGHT_URL =
+  "https://www.canada.ca/en/public-service-commission/services/appointment-framework/guides-tools-appointment-framework/spotlight-on-area-of-selection.html";
+
+const spotlightLink = (chunks: ReactNode) => (
+  <Link newTab external href={AREA_OF_SELECTION_SPOTLIGHT_URL} color="primary">
+    {chunks}
+  </Link>
+);
 
 type AreaOfSelectionSectionProps = SectionProps<
   AreaOfSelectionSubmitData,
@@ -513,13 +522,18 @@ const AreaOfSelectionSection = ({
                 {showAreaOfSelectionCriteria && (
                   <>
                     <p>
-                      {intl.formatMessage({
-                        defaultMessage:
-                          "For more information on determining area of selection, visit the Spotlight on area of selection.",
-                        id: "Vx+WkK",
-                        description:
-                          "Text that provides more information on determining area of selection",
-                      })}
+                      {intl.formatMessage(
+                        {
+                          defaultMessage:
+                            "For more information on determining area of selection, visit the <link>Spotlight on area of selection</link>.",
+                          id: "EYNXKR",
+                          description:
+                            "Text that provides more information on determining area of selection",
+                        },
+                        {
+                          link: (chunks: ReactNode) => spotlightLink(chunks),
+                        },
+                      )}
                     </p>
                     <p>
                       {intl.formatMessage({
@@ -604,7 +618,11 @@ const AreaOfSelectionSection = ({
                       </p>
                     </Notice.Content>
                     <Notice.Footer>
-                      <p>{intl.formatMessage(areaOfSelectionLearnMore)}</p>
+                      <p>
+                        {intl.formatMessage(areaOfSelectionLearnMore, {
+                          link: (chunks: ReactNode) => spotlightLink(chunks),
+                        })}
+                      </p>
                     </Notice.Footer>
                   </Notice.Root>
                 )}
@@ -630,7 +648,11 @@ const AreaOfSelectionSection = ({
                       </p>
                     </Notice.Content>
                     <Notice.Footer>
-                      <p>{intl.formatMessage(areaOfSelectionLearnMore)}</p>
+                      <p>
+                        {intl.formatMessage(areaOfSelectionLearnMore, {
+                          link: (chunks: ReactNode) => spotlightLink(chunks),
+                        })}
+                      </p>
                     </Notice.Footer>
                   </Notice.Root>
                 )}
