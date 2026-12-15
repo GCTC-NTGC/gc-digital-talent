@@ -22,8 +22,6 @@ import MigrationNotPossibleNotice from "~/components/InAppMigration/MigrationNot
 import MigrationPossibleNotice from "~/components/InAppMigration/MigrationPossibleNotice";
 import RequireAuth from "~/components/RequireAuth/RequireAuth";
 import SEO from "~/components/SEO/SEO";
-import type { Status } from "~/components/StatusItem/StatusItem";
-import StatusItem from "~/components/StatusItem/StatusItem";
 import useBreadcrumbs from "~/hooks/useBreadcrumbs";
 import useRoutes from "~/hooks/useRoutes";
 import messages from "~/messages/profileMessages";
@@ -40,18 +38,6 @@ export const PersonalInformation_Fragment = graphql(/** GraphQL */ `
     ...AccountAndContactInformation
   }
 `);
-
-export type SectionKey =
-  | "accountAndContact"
-  | "notificationsAndAlerts"
-  | "notificationSettings";
-
-interface Section {
-  id: string;
-  title: string;
-  status?: Status;
-  parent?: SectionKey;
-}
 
 const pageTitle = defineMessage({
   defaultMessage: "Account settings",
@@ -94,7 +80,7 @@ export const AccountSettings = ({
   const formattedPageTitle = intl.formatMessage(pageTitle);
   const formattedSubTitle = intl.formatMessage(subTitle);
 
-  const sections: Record<SectionKey, Section> = {
+  const sections = {
     accountAndContact: {
       id: "account-and-contact",
       title: intl.formatMessage({
@@ -114,7 +100,6 @@ export const AccountSettings = ({
     },
     notificationSettings: {
       id: "notification-settings",
-      parent: "notificationsAndAlerts",
       title: intl.formatMessage({
         defaultMessage: "Notification settings",
         id: "mZ1C/0",
@@ -122,22 +107,6 @@ export const AccountSettings = ({
       }),
     },
   };
-
-  const sectionEntries = Object.entries(sections) as [SectionKey, Section][];
-
-  const renderSectionLink = (section: Section) =>
-    section.status ? (
-      <StatusItem
-        asListItem={false}
-        title={section.title}
-        status={section.status}
-        scrollTo={section.id}
-      />
-    ) : (
-      <TableOfContents.AnchorLink id={section.id}>
-        {section.title}
-      </TableOfContents.AnchorLink>
-    );
 
   const crumbs = useBreadcrumbs({
     crumbs: [
@@ -160,27 +129,27 @@ export const AccountSettings = ({
         <TableOfContents.Wrapper>
           <TableOfContents.Navigation>
             <TableOfContents.List>
-              {sectionEntries
-                .filter(([, section]) => !section.parent)
-                .map(([key, section]) => {
-                  const subsections = sectionEntries.filter(
-                    ([, sub]) => sub.parent === key,
-                  );
-                  return (
-                    <TableOfContents.ListItem key={section.id}>
-                      {renderSectionLink(section)}
-                      {subsections.length > 0 && (
-                        <TableOfContents.List space="sm">
-                          {subsections.map(([, sub]) => (
-                            <TableOfContents.ListItem key={sub.id}>
-                              {renderSectionLink(sub)}
-                            </TableOfContents.ListItem>
-                          ))}
-                        </TableOfContents.List>
-                      )}
-                    </TableOfContents.ListItem>
-                  );
-                })}
+              <TableOfContents.ListItem>
+                <TableOfContents.AnchorLink id={sections.accountAndContact.id}>
+                  {sections.accountAndContact.title}
+                </TableOfContents.AnchorLink>
+              </TableOfContents.ListItem>
+              <TableOfContents.ListItem>
+                <TableOfContents.AnchorLink
+                  id={sections.notificationsAndAlerts.id}
+                >
+                  {sections.notificationsAndAlerts.title}
+                </TableOfContents.AnchorLink>
+                <TableOfContents.List space="sm">
+                  <TableOfContents.ListItem>
+                    <TableOfContents.AnchorLink
+                      id={sections.notificationSettings.id}
+                    >
+                      {sections.notificationSettings.title}
+                    </TableOfContents.AnchorLink>
+                  </TableOfContents.ListItem>
+                </TableOfContents.List>
+              </TableOfContents.ListItem>
             </TableOfContents.List>
             <Separator space="sm" />
             <div className="flex flex-col gap-y-3">
