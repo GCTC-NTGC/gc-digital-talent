@@ -541,11 +541,12 @@ const AreaOfSelectionSection = ({
                     <p>
                       {intl.formatMessage({
                         defaultMessage:
-                          "Select which criteria are used to establish your area of selection:",
-                        id: "+DPoV5",
+                          "Select which criteria are used to establish your area of selection",
+                        id: "GW2lt4",
                         description:
                           "Text that provides more information on determining area of selection",
                       })}
+                      {intl.formatMessage(commonMessages.dividingColon)}
                     </p>
                     <Checklist
                       id="areaOfSelectionCriteria"
