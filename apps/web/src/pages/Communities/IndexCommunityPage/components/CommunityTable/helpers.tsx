@@ -53,7 +53,10 @@ export function myRolesCell(
   );
 
   const rolesChipsArray = communityFiltered.map((roleCommunity) => (
-    <Chip color="secondary" key={`${teamId}-${roleCommunity.roleName.en}`}>
+    <Chip
+      color="secondary"
+      key={`${teamId}-${roleCommunity.roleName?.localized}`}
+    >
       {roleCommunity.roleName?.localized ??
         intl.formatMessage(commonMessages.notAvailable)}
     </Chip>

@@ -105,7 +105,7 @@ export function myRolesCell(
   const rolesChipsArray = departmentFiltered.map((roleDepartment) => (
     <Chip
       color="secondary"
-      key={`${departmentId}-${roleDepartment.roleName.en}`}
+      key={`${departmentId}-${roleDepartment.roleName?.localized}`}
     >
       {roleDepartment.roleName?.localized ??
         intl.formatMessage(commonMessages.notAvailable)}
