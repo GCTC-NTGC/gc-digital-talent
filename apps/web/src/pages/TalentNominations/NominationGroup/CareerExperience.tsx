@@ -21,7 +21,6 @@ const NomineeExperiences_Query = graphql(/* GraphQL */ `
   query NomineeExperiences($nomineeId: UUID!) {
     user(id: $nomineeId) {
       ...CurrentPositionExperiences
-      ...FullCareerExperiencesUser
       experiences {
         ...ExperienceAccordionDisplay
       }
