@@ -1,4 +1,4 @@
-import Cog8ToothIcon from "@heroicons/react/24/outline/Cog8ToothIcon";
+import BellAlertIcon from "@heroicons/react/24/outline/BellAlertIcon";
 import { useIntl, defineMessage } from "react-intl";
 import { useQuery } from "urql";
 
@@ -41,7 +41,7 @@ export const PersonalInformation_Fragment = graphql(/** GraphQL */ `
   }
 `);
 
-export type SectionKey = "accountAndContact" | "notificationSettings";
+export type SectionKey = "accountAndContact" | "notificationsAndAlerts";
 
 interface Section {
   id: string;
@@ -100,12 +100,12 @@ export const AccountSettings = ({
           "Title for the account and contact information information section",
       }),
     },
-    notificationSettings: {
-      id: "notification-settings",
+    notificationsAndAlerts: {
+      id: "notifications-and-alerts",
       title: intl.formatMessage({
-        defaultMessage: "Notification settings",
-        id: "mZ1C/0",
-        description: "Title for the notification settings.",
+        defaultMessage: "Notifications and alerts",
+        id: "6EqvlL",
+        description: "Title for the notifications and alerts.",
       }),
     },
   };
@@ -177,15 +177,15 @@ export const AccountSettings = ({
               </div>
             ) : null}
             <TableOfContents.Section
-              id={sections.notificationSettings.id}
+              id={sections.notificationsAndAlerts.id}
               className="mt-12 xs:mt-18"
             >
               <TableOfContents.Heading
-                icon={Cog8ToothIcon}
-                color="secondary"
+                icon={BellAlertIcon}
+                color="primary"
                 className="mt-0 mb-6"
               >
-                {sections.notificationSettings.title}
+                {sections.notificationsAndAlerts.title}
               </TableOfContents.Heading>
               <p className="mb-6">
                 {intl.formatMessage({
