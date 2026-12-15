@@ -7,7 +7,7 @@ import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { Card, Link, Separator, TableOfContents } from "@gc-digital-talent/ui";
 
-import PersonalInfoBox from "~/components/PersonalInfoBox/PersonalInfoBox";
+import PersonalInfo from "~/components/PersonalInfoBox/PersonalInfo";
 
 export const AccountAndContactInformation_Fragment = graphql(/** GraphQL */ `
   fragment AccountAndContactInformation on User {
@@ -29,7 +29,7 @@ const AccountAndContactInformation = ({
   const data = getFragment(AccountAndContactInformation_Fragment, query);
 
   return (
-    <Card space="lg">
+    <>
       <TableOfContents.Heading
         icon={UserCircleIcon}
         color="primary"
@@ -60,21 +60,28 @@ const AccountAndContactInformation = ({
         )}
       </div>
       <div className="mb-9">
-        <PersonalInfoBox query={data} />
+        <Card space="lg">
+          <div className="mb-3 font-bold">
+            <PersonalInfo.Name query={data} />
+          </div>
+          <div className="mb-9">
+            <PersonalInfo.Details query={data} />
+          </div>
+          <div className="-x-6 sm:-mx-9" /*Match card padding*/>
+            <Separator space="none" orientation="horizontal" decorative />
+          </div>
+          <div className="mt-6">
+            <Link href={manageAccountUri} external newTab className="font-bold">
+              {intl.formatMessage({
+                defaultMessage: "Update CanadaLogin information",
+                id: "vdPlPP",
+                description: "Link to update your CanadaLogin information",
+              })}
+            </Link>
+          </div>
+        </Card>
       </div>
-      <div className="-x-6 sm:-mx-9" /*Match card padding*/>
-        <Separator space="none" orientation="horizontal" decorative />
-      </div>
-      <div className="mt-6">
-        <Link href={manageAccountUri} external newTab className="font-bold">
-          {intl.formatMessage({
-            defaultMessage: "Update CanadaLogin information",
-            id: "vdPlPP",
-            description: "Link to update your CanadaLogin information",
-          })}
-        </Link>
-      </div>
-    </Card>
+    </>
   );
 };
 

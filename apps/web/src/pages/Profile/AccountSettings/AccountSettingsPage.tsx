@@ -50,15 +50,15 @@ interface Section {
 }
 
 const pageTitle = defineMessage({
-  defaultMessage: "Account settings (NEW!)",
-  id: "rHawh+",
+  defaultMessage: "Account settings",
+  id: "2r9tuE",
   description: "Title for the account settings page",
 });
 
 const subTitle = defineMessage({
   defaultMessage:
-    "Update your personal and employee information, manage notifications, and update your availability.",
-  id: "SdglrJ",
+    "Manage account information, notification settings and job alerts",
+  id: "FBA2cQ",
   description: "Subtitle for the account settings page.",
 });
 
