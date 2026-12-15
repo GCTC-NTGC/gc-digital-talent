@@ -62,7 +62,9 @@ class Downloads extends AppPage {
       [FIELD.SELECTED_ROWS]: page
         .getByRole("cell")
         .getByRole("checkbox", { checked: true })
-        .or(page.getByRole("listitem").getByRole("checkbox", { checked: true })),
+        .or(
+          page.getByRole("listitem").getByRole("checkbox", { checked: true }),
+        ),
       [FIELD.UNSELECTED_ROWS]: page
         .getByRole("cell")
         .getByRole("checkbox", { checked: false })
