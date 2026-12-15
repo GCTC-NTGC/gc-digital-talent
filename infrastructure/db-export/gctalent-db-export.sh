@@ -16,7 +16,7 @@ fi
 DB_NAME="${DB_NAME:-gctalent}"
 OUTPUT_DIR="${OUTPUT_DIR:-/var/lib/gctalent-export}"
 RETENTION_DAYS="${RETENTION_DAYS:-28}"
-EXCLUDE_TABLE_DATA="${EXCLUDE_TABLE_DATA:-*nomination*}"
+INCLUDE_NOMINATION_DATA="${INCLUDE_NOMINATION_DATA:-false}"
 GPG_RECIPIENTS="${GPG_RECIPIENTS:-}"
 
 log() { echo "[gctalent-db-export] $*"; }
@@ -25,19 +25,19 @@ fail() { log "ERROR: $*" >&2; exit 1; }
 [[ -n "$GPG_RECIPIENTS" ]] || fail "GPG_RECIPIENTS is not set"
 [[ -d "$OUTPUT_DIR" ]] || fail "OUTPUT_DIR $OUTPUT_DIR does not exist"
 
+exclude_args=()
+case "$INCLUDE_NOMINATION_DATA" in
+  true) ;;
+  # Tables keep their structure, only the rows are left out.
+  false) exclude_args+=("--exclude-table-data=*nomination*") ;;
+  *) fail "INCLUDE_NOMINATION_DATA must be true or false, got '$INCLUDE_NOMINATION_DATA'" ;;
+esac
+
 recipient_args=()
 for recipient in $GPG_RECIPIENTS; do
   gpg --batch --list-keys "$recipient" > /dev/null 2>&1 || fail "gpg key $recipient is not in the keyring"
   recipient_args+=(--recipient "$recipient")
 done
-
-exclude_args=()
-# Patterns are quoted in the env file and must not be glob-expanded here.
-set -f
-for pattern in $EXCLUDE_TABLE_DATA; do
-  exclude_args+=("--exclude-table-data=$pattern")
-done
-set +f
 
 # Only one export at a time, even if run by hand while the timer fires.
 exec 9> "$OUTPUT_DIR/.lock"
@@ -47,7 +47,7 @@ final_file="$OUTPUT_DIR/gctalent_db_$(date +%Y_%m_%d).dump.gpg"
 partial_file="$final_file.partial"
 trap 'rm -f "$partial_file"' EXIT
 
-log "starting export of $DB_NAME to $final_file"
+log "starting export of $DB_NAME to $final_file (include nomination data: $INCLUDE_NOMINATION_DATA)"
 
 pg_dump \
   --format=custom \
