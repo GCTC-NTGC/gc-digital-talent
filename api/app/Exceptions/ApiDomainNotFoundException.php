@@ -14,6 +14,6 @@ class ApiDomainNotFoundException extends Exception
      */
     public function report()
     {
-        Log::debug('API domain not found.');
+        Log::error('API domain not found.');
     }
 }

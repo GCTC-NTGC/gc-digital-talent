@@ -14,6 +14,6 @@ class ApiTokenNotFoundException extends Exception
      */
     public function report()
     {
-        Log::debug('API token not found.');
+        Log::error('API token not found.');
     }
 }
