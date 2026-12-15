@@ -60,6 +60,7 @@ const AdminCareerExperience = ({
               headingProps={{
                 icon: NewspaperIcon,
                 color: "secondary",
+                rank: "h2",
               }}
               heading={intl.formatMessage(navigationMessages.careerExperience)}
               description={intl.formatMessage({
