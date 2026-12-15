@@ -29,6 +29,7 @@ import useRoutes from "~/hooks/useRoutes";
 import messages from "~/messages/profileMessages";
 
 import AccountAndContactInformation from "./AccountAndContactInformation";
+import { AccountSettingsPage as AccountSettingsPageDeprecated } from "./AccountSettingsPageDeprecated";
 import NotificationSettings from "./NotificationSettings";
 
 export const PersonalInformation_Fragment = graphql(/** GraphQL */ `
@@ -49,8 +50,8 @@ interface Section {
 }
 
 const pageTitle = defineMessage({
-  defaultMessage: "Account settings",
-  id: "2r9tuE",
+  defaultMessage: "Account settings (NEW!)",
+  id: "rHawh+",
   description: "Title for the account settings page",
 });
 
@@ -238,11 +239,19 @@ const AccountSettingsPage = () => {
   );
 };
 
-const Component = () => (
-  <RequireAuth roles={[ROLE_NAME.BaseUser]}>
-    <AccountSettingsPage />
-  </RequireAuth>
-);
+const Component = () => {
+  const featureFlags = useFeatureFlags();
+
+  return (
+    <RequireAuth roles={[ROLE_NAME.BaseUser]}>
+      {featureFlags.jobAlerts2 ? (
+        <AccountSettingsPage />
+      ) : (
+        <AccountSettingsPageDeprecated />
+      )}
+    </RequireAuth>
+  );
+};
 
 Component.displayName = "AccountSettingsPage";
 
