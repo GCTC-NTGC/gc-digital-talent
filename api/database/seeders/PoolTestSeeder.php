@@ -139,14 +139,15 @@ class PoolTestSeeder extends Seeder
             ]);
 
         // IT - 05 Closed - Simple
+        // closed() last so its archives are stored after the skills are attached
         Pool::factory()
-            ->closed()
             ->withPoolSkills()
             ->withGeneralQuestions(2)
             ->withScreeningQuestions(1)
             ->withAssessmentSteps(types: [AssessmentStepType::INTERVIEW_INDIVIDUAL])
             ->withAssessmentSteps(types: [AssessmentStepType::TECHNICAL_EXAM_AT_SITE])
             ->withAssessmentSteps(types: [AssessmentStepType::REFERENCE_CHECK])
+            ->closed()
             ->createOrGetExisting(
                 [
                     'name' => [
