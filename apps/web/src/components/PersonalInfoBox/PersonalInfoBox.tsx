@@ -2,15 +2,10 @@ import type { ReactNode } from "react";
 import { useIntl } from "react-intl";
 
 import { getRuntimeVariable } from "@gc-digital-talent/env";
-import {
-  getFragment,
-  graphql,
-  type FragmentType,
-} from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { graphql, type FragmentType } from "@gc-digital-talent/graphql";
 import { Link, Notice } from "@gc-digital-talent/ui";
 
-import { getFullNameLabel } from "~/utils/nameUtils";
+import PersonalInfo from "./PersonalInfo";
 
 export const PersonalInfoBox_Fragment = graphql(/** GraphQL */ `
   fragment PersonalInfoBox on User {
@@ -39,42 +34,13 @@ const PersonalInfoBox = ({
 }: AccountAndContactInformationProps) => {
   const intl = useIntl();
 
-  const personalInfo = getFragment(PersonalInfoBox_Fragment, personalInfoQuery);
-
   return (
     <Notice.Root>
       <Notice.Title>
-        {getFullNameLabel(personalInfo.firstName, personalInfo.lastName, intl)}
+        <PersonalInfo.Name query={personalInfoQuery} />
       </Notice.Title>
       <Notice.Content>
-        {personalInfo.email ? (
-          <p>
-            <Link href={`mailto:${personalInfo.email}`} color="black">
-              {personalInfo.email}
-            </Link>
-          </p>
-        ) : null}
-
-        {personalInfo.telephone ? (
-          <p>{personalInfo.telephone}</p>
-        ) : (
-          <p>
-            {intl.formatMessage(commonMessages.telephone) +
-              intl.formatMessage(commonMessages.dividingColon) +
-              intl.formatMessage(commonMessages.notProvided)}
-          </p>
-        )}
-        <p>
-          {intl.formatMessage({
-            defaultMessage: "Preferred contact language",
-            id: "AumMAr",
-            description:
-              "Legend text for required language preference in getting started form",
-          }) +
-            intl.formatMessage(commonMessages.dividingColon) +
-            (personalInfo.preferredLang?.label.localized ??
-              intl.formatMessage(commonMessages.notProvided))}
-        </p>
+        <PersonalInfo.Details query={personalInfoQuery} />
       </Notice.Content>
       {footer ? (
         <Notice.Footer>
