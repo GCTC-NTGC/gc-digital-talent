@@ -756,9 +756,6 @@ const AreaOfSelectionSection = ({
                       atLevelOpportunityMessages.legend,
                     )}
                     disabled={formDisabled}
-                    rules={{
-                      required: intl.formatMessage(errorMessages.required),
-                    }}
                     items={atLevelOpportunityItems}
                   />
                 )}
