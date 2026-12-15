@@ -355,12 +355,15 @@ export const PoolPoster = ({
         .join(", ")
     : notAvailable;
 
-  const staffingMechanisms = [
-    ...unpackMaybes(pool.indeterminateType),
-    ...unpackMaybes(pool.specificStaffingType),
-  ];
-  const staffingMechanism = staffingMechanisms.length
-    ? staffingMechanisms
+  const indeterminateStaffing = pool.indeterminateType?.length
+    ? unpackMaybes(pool.indeterminateType)
+        .map((mechanism) => mechanism.label?.localized)
+        .filter(notEmpty)
+        .join(", ")
+    : notAvailable;
+
+  const specifiedPeriodStaffing = pool.specificStaffingType?.length
+    ? unpackMaybes(pool.specificStaffingType)
         .map((mechanism) => mechanism.label?.localized)
         .filter(notEmpty)
         .join(", ")
@@ -780,13 +783,25 @@ export const PoolPoster = ({
                       alignToTop
                       label={
                         intl.formatMessage({
+                          defaultMessage: "Indeterminate staffing mechanism",
+                          id: "eweqEs",
+                          description:
+                            "Label for pool advertisement indeterminate staffing mechanism",
+                        }) + intl.formatMessage(commonMessages.dividingColon)
+                      }
+                      value={indeterminateStaffing}
+                    />
+                    <DataRow
+                      alignToTop
+                      label={
+                        intl.formatMessage({
                           defaultMessage: "Specified period staffing mechanism",
                           id: "lIumSQ",
                           description:
                             "Label for pool advertisement staffing mechanism",
                         }) + intl.formatMessage(commonMessages.dividingColon)
                       }
-                      value={staffingMechanism}
+                      value={specifiedPeriodStaffing}
                     />
                     <DataRow
                       label={
