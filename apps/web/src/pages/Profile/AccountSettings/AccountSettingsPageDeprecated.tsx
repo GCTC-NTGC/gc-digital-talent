@@ -28,7 +28,7 @@ import useBreadcrumbs from "~/hooks/useBreadcrumbs";
 import useRoutes from "~/hooks/useRoutes";
 import messages from "~/messages/profileMessages";
 
-import AccountAndContactInformation from "./AccountAndContactInformation";
+import AccountAndContactInformation from "./AccountAndContactInformationDeprecated";
 import NotificationSettings from "./NotificationSettings";
 
 export const PersonalInformation_Fragment = graphql(/** GraphQL */ `

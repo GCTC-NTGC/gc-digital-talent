@@ -7,7 +7,7 @@ import { Container } from "@gc-digital-talent/ui";
 
 import { PersonalInfoBox_Fragment } from "~/components/PersonalInfoBox/PersonalInfoBox";
 
-import { AccountAndContactInformation_Fragment } from "./AccountAndContactInformation";
+import { AccountAndContactInformation_Fragment } from "./AccountAndContactInformationDeprecated";
 import {
   AccountSettings,
   PersonalInformation_Fragment,
