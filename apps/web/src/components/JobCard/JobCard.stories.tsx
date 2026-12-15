@@ -225,7 +225,7 @@ const longTitle = {
       ...fakedPool,
       name: {
         __typename: "LocalizedString",
-        localized: `${longTitleStr} EN`,
+        localized: `${longTitleStr} LOCALIZED`,
       },
     },
     JobCard_Fragment,

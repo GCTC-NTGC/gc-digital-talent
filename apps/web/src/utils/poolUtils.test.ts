@@ -21,14 +21,14 @@ describe("poolUtils tests", () => {
         id: "uuid",
         name: {
           __typename: "LocalizedString" as const,
-          localized: "Software solutions EN",
+          localized: "Software solutions LOCALIZED",
         },
       },
       intl,
     };
     test("should combine title, classification and stream if all are provided", () => {
       expect(formattedPoolPosterTitle(baseInputs).label).toBe(
-        "Web Developer (IT-01 Software solutions EN)",
+        "Web Developer (IT-01 Software solutions LOCALIZED)",
       );
     });
     test("should just be classification and stream in brackets if title is empty, null or undefined", () => {
@@ -37,19 +37,19 @@ describe("poolUtils tests", () => {
           ...baseInputs,
           title: null,
         }).label,
-      ).toBe("(IT-01 Software solutions EN)");
+      ).toBe("(IT-01 Software solutions LOCALIZED)");
       expect(
         formattedPoolPosterTitle({
           ...baseInputs,
           title: undefined,
         }).label,
-      ).toBe("(IT-01 Software solutions EN)");
+      ).toBe("(IT-01 Software solutions LOCALIZED)");
       expect(
         formattedPoolPosterTitle({
           ...baseInputs,
           title: "",
         }).label,
-      ).toBe("(IT-01 Software solutions EN)");
+      ).toBe("(IT-01 Software solutions LOCALIZED)");
     });
     test("should just be ignore classification if it is null or undefined", () => {
       expect(
@@ -57,13 +57,13 @@ describe("poolUtils tests", () => {
           ...baseInputs,
           classification: null,
         }).label,
-      ).toBe("Web Developer (Software solutions EN)");
+      ).toBe("Web Developer (Software solutions LOCALIZED)");
       expect(
         formattedPoolPosterTitle({
           ...baseInputs,
           classification: undefined,
         }).label,
-      ).toBe("Web Developer (Software solutions EN)");
+      ).toBe("Web Developer (Software solutions LOCALIZED)");
     });
     test("should just be ignore stream if it is null or undefined", () => {
       expect(
