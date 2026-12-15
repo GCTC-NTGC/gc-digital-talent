@@ -133,8 +133,9 @@ const applicationDeadlineApproachingNotificationToInfo = (
   paths: ReturnType<typeof useRoutes>,
   intl: IntlShape,
 ): NotificationInfo => {
+  const locale = getLocale(intl);
   const poolNameLocalized =
-    notification.poolName?.[getLocale(intl)] ??
+    notification.poolName?.[locale] ??
     intl.formatMessage(commonMessages.notAvailable);
   const closingDateObject = formDateStringToDate(
     notification.closingDate ?? "1900-01-01",
@@ -188,8 +189,9 @@ const applicationDeadlineExtendedNotificationToInfo = (
   paths: ReturnType<typeof useRoutes>,
   intl: IntlShape,
 ): NotificationInfo => {
+  const locale = getLocale(intl);
   const poolNameLocalized =
-    notification.poolName?.[getLocale(intl)] ??
+    notification.poolName?.[locale] ??
     intl.formatMessage(commonMessages.notAvailable);
   let closingDateFormatted = intl.formatMessage(commonMessages.notFound);
 
@@ -243,8 +245,9 @@ const applicationStatusChangedNotificationToInfo = (
   paths: ReturnType<typeof useRoutes>,
   intl: IntlShape,
 ): NotificationInfo => {
+  const locale = getLocale(intl);
   const poolNameLocalized =
-    notification.poolName?.[getLocale(intl)] ??
+    notification.poolName?.[locale] ??
     intl.formatMessage(commonMessages.notAvailable);
 
   return {
@@ -286,8 +289,9 @@ const newJobPostedNotificationToInfo = (
   paths: ReturnType<typeof useRoutes>,
   intl: IntlShape,
 ): NotificationInfo => {
+  const locale = getLocale(intl);
   const displayNameLocalized =
-    notification.displayName?.[getLocale(intl)] ??
+    notification.displayName?.[locale] ??
     intl.formatMessage(commonMessages.notAvailable);
 
   return {
@@ -327,16 +331,15 @@ const systemNotificationToInfo = (
   notification: PlatformNotification,
   intl: IntlShape,
 ): NotificationInfo => {
+  const locale = getLocale(intl);
+  const messageLocalized =
+    notification.message?.[locale] ??
+    intl.formatMessage(commonMessages.notAvailable);
+
   return {
-    message:
-      notification.message?.[getLocale(intl)] ??
-      intl.formatMessage(commonMessages.notAvailable),
-    href:
-      notification.href?.[getLocale(intl)] ??
-      intl.formatMessage(commonMessages.notAvailable),
-    label:
-      notification.message?.[getLocale(intl)] ??
-      intl.formatMessage(commonMessages.notAvailable),
+    message: messageLocalized,
+    href: notification.href?.[locale] ?? "#",
+    label: messageLocalized,
   };
 };
 
