@@ -29,7 +29,7 @@ import useRoutes from "~/hooks/useRoutes";
 import messages from "~/messages/profileMessages";
 
 import AccountAndContactInformation from "./AccountAndContactInformationDeprecated";
-import NotificationSettings from "./NotificationSettings";
+import NotificationSettings from "./NotificationSettingsDeprecated";
 
 export const PersonalInformation_Fragment = graphql(/** GraphQL */ `
   fragment PersonalInformation on User {
