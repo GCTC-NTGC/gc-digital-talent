@@ -1,6 +1,9 @@
 @use('App\Enums\PoolOpportunityLength')
 @use('App\Enums\PoolLanguage')
 @use('App\Enums\SecurityStatus')
+@use('App\Enums\PositionDuration')
+@use('App\Enums\IndeterminateType')
+@use('App\Enums\SpecificStaffingType')
 
 <h2>@lang('job_poster.employment_details.title')</h2>
 <ul>
@@ -24,16 +27,42 @@
         {{ $pool->formatted_closing_date }} <x-footnote-ref id="2" />
     </li>
 
-    <li>
-        <x-text-label>@lang('job_poster.employment_details.label_employment_length')</x-text-label>
-        @enum($pool->opportunity_length, PoolOpportunityLength::class)
+    @if ($policyCompliance)
+        <li>
+            <x-text-label>@lang('job_poster.employment_details.label_position_duration')</x-text-label>
+            @enums($pool->position_duration, PositionDuration::class)
+        </li>
 
-        <a href="{{ __('job_poster.employment_details.label_employment_length_url') }}" target="_blank"
-            rel="noreferrer noopener">
-            @lang('job_poster.employment_details.label_employment_length_url_label')
-        </a>
-    </li>
+        <li>
+            <x-text-label>@lang('job_poster.employment_details.label_indeterminate_staffing')</x-text-label>
+            @enums($pool->indeterminate_staffing_type, IndeterminateType::class)
+        </li>
 
+        <li>
+            <x-text-label>@lang('job_poster.employment_details.label_specified_period_staffing')</x-text-label>
+            @enums($pool->specific_staffing_type, SpecificStaffingType::class)
+        </li>
+
+        <li>
+            <x-text-label>@lang('job_poster.employment_details.label_employment_length')</x-text-label>
+            {{ $pool->formatted_employment_length }}
+
+            <a href="{{ __('job_poster.employment_details.label_employment_length_url') }}" target="_blank"
+                rel="noreferrer noopener">
+                @lang('job_poster.employment_details.label_employment_length_url_label')
+            </a>
+        </li>
+    @else
+        <li>
+            <x-text-label>@lang('job_poster.employment_details.label_employment_length')</x-text-label>
+            @enum($pool->opportunity_length, PoolOpportunityLength::class)
+
+            <a href="{{ __('job_poster.employment_details.label_employment_length_url') }}" target="_blank"
+                rel="noreferrer noopener">
+                @lang('job_poster.employment_details.label_employment_length_url_label')
+            </a>
+        </li>
+    @endif
 
     <li>
         <x-text-label>@lang('job_poster.employment_details.label_department_work_location')</x-text-label>
