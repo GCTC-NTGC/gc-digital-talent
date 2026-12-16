@@ -19,6 +19,7 @@ import {
 import { toast } from "@gc-digital-talent/toast";
 import {
   Button,
+  Card,
   Heading,
   Link,
   ThrowNotFound,
@@ -26,18 +27,15 @@ import {
   Notice,
 } from "@gc-digital-talent/ui";
 
-import ExperienceCard from "~/components/ExperienceCard/ExperienceCard";
-import SkillTree from "~/components/SkillTree/SkillTree";
+import GroupedExperiencePreviewList from "~/components/ExperienceListCard/GroupedExperiencePreviewList";
+import SortableExperienceList from "~/components/ExperienceListCard/SortableExperienceList";
+import SkillExperiencesCard from "~/components/SkillExperiencesCard/SkillExperiencesCard";
 import useRoutes from "~/hooks/useRoutes";
 import applicationMessages from "~/messages/applicationMessages";
 import poolCandidateMessages from "~/messages/poolCandidateMessages";
 import processMessages from "~/messages/processMessages";
 import type { GetPageNavInfo } from "~/types/applicationStep";
-import {
-  categorizeSkill,
-  filterPoolSkillsByType,
-  poolSkillsToSkills,
-} from "~/utils/skillUtils";
+import { categorizeSkill, filterPoolSkillsByType } from "~/utils/skillUtils";
 
 import type { ApplicationPageProps } from "../ApplicationApi";
 import { useApplicationContext } from "../ApplicationContext";
@@ -188,7 +186,6 @@ const ApplicationReview = ({ application }: ApplicationPageProps) => {
   };
 
   const experiences = unpackMaybes(application.user.experiences);
-  const hasSomeExperience = !!experiences.length;
   const educationRequirementExperiences = unpackMaybes(
     application.educationRequirementExperiences,
   );
@@ -206,8 +203,6 @@ const ApplicationReview = ({ application }: ApplicationPageProps) => {
       PoolSkillType.Nonessential,
     ),
   );
-
-  const allSkills = poolSkillsToSkills(application.pool.poolSkills);
 
   const screeningQuestions =
     application.pool.screeningQuestions?.filter(notEmpty) ?? [];
@@ -293,33 +288,10 @@ const ApplicationReview = ({ application }: ApplicationPageProps) => {
               "Blurb for career timeline section of the application review page.",
           })}
         </p>
-        <div className="flex flex-col gap-y-3">
-          {hasSomeExperience ? (
-            experiences.map((experience) => (
-              <ExperienceCard
-                key={experience.id}
-                experienceQuery={experience}
-                headingRank="h4"
-                showSkills={allSkills}
-                showEdit={false}
-              />
-            ))
-          ) : (
-            <Notice.Root className="text-center">
-              <Notice.Content>
-                <p>
-                  {intl.formatMessage({
-                    defaultMessage:
-                      "It looks like you haven't added any experiences to your career timeline yet.",
-                    id: "yfzR+U",
-                    description:
-                      "Null state message for career timeline section of the application review page.",
-                  })}
-                </p>
-              </Notice.Content>
-            </Notice.Root>
-          )}
-        </div>
+        <SortableExperienceList
+          experiencesQuery={experiences}
+          showEdit={false}
+        />
       </ReviewSection>
       <ReviewSection
         title={intl.formatMessage(processMessages.minEducationRequirement)}
@@ -348,17 +320,14 @@ const ApplicationReview = ({ application }: ApplicationPageProps) => {
                   "Message on education requirements card on the application review page.",
               })}
         </p>
-        <div className="flex flex-col gap-y-3">
-          {educationRequirementExperiences?.length > 0 ? (
-            educationRequirementExperiences.map((experience) => (
-              <ExperienceCard
-                key={experience.id}
-                experienceQuery={experience}
-                headingRank="h4"
-                showSkills={allSkills}
+        <div>
+          {educationRequirementExperiences.length > 0 ? (
+            <Card space="md">
+              <GroupedExperiencePreviewList
+                experiencesQuery={educationRequirementExperiences}
                 showEdit={false}
               />
-            ))
+            </Card>
           ) : (
             <div>
               {application.educationRequirementOption === null ||
@@ -423,13 +392,12 @@ const ApplicationReview = ({ application }: ApplicationPageProps) => {
         </Heading>
         {categorizedEssentialSkills[SkillCategory.Technical]?.map(
           (requiredTechnicalSkill) => (
-            <SkillTree
+            <SkillExperiencesCard
               key={requiredTechnicalSkill.id}
               skill={requiredTechnicalSkill}
               experiencesQuery={experiences}
               showDisclaimer
-              hideConnectButton
-              hideEdit
+              readOnly
             />
           ),
         )}
@@ -442,12 +410,11 @@ const ApplicationReview = ({ application }: ApplicationPageProps) => {
         </Heading>
         {categorizedOptionalSkills[SkillCategory.Technical]?.map(
           (optionalTechnicalSkill) => (
-            <SkillTree
+            <SkillExperiencesCard
               key={optionalTechnicalSkill.id}
               skill={optionalTechnicalSkill}
               experiencesQuery={experiences}
-              hideConnectButton
-              hideEdit
+              readOnly
             />
           ),
         )}
