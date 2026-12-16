@@ -38,6 +38,8 @@ class SendNotificationsJobFilterAlerts extends Command
     {
         // if feature flag not enabled, then return early
         if (! config('feature.job_alerts_2')) {
+            $this->info('JOB_ALERTS_2 is INACTIVE, early return on SendNotificationsJobFilterAlerts');
+
             return Command::SUCCESS;
         }
 

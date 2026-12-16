@@ -38,6 +38,8 @@ class SendNotificationsPoolPublished extends Command
     {
         // replaced by SendNotificationsJobFilterAlerts when the feature flag is on
         if (config('feature.job_alerts_2')) {
+            $this->info('JOB_ALERTS_2 is ACTIVE, early return on SendNotificationsPoolPublished');
+
             return Command::SUCCESS;
         }
 
