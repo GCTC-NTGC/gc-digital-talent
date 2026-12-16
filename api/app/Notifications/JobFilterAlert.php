@@ -20,7 +20,7 @@ class JobFilterAlert extends Notification implements CanBeSentViaGcNotifyEmail, 
     /**
      * Create a new notification instance.
      *
-     * @param  array<int, array{poolId: string, poolNameEn: string, poolNameFr: string, displayNameEn: string, displayNameFr: string}>  $pools
+     * @param  array<int, array{poolId: string, displayNameEn: string, displayNameFr: string}>  $pools
      */
     public function __construct(
         public array $pools,
@@ -147,8 +147,8 @@ class JobFilterAlert extends Notification implements CanBeSentViaGcNotifyEmail, 
     // markdown link to the pool's job advertisement, in the given language
     private static function jobLink(array $pool, string $lang): string
     {
-        $poolName = $lang === 'fr' ? $pool['poolNameFr'] : $pool['poolNameEn'];
+        $displayName = $lang === 'fr' ? $pool['displayNameFr'] : $pool['displayNameEn'];
 
-        return '['.$poolName.']('.config('app.url').'/'.$lang.'/jobs/'.$pool['poolId'].')';
+        return '['.$displayName.']('.config('app.url').'/'.$lang.'/jobs/'.$pool['poolId'].')';
     }
 }

@@ -31,8 +31,6 @@ class JobFilterAlertTest extends TestCase
     {
         return new JobFilterAlert(array_map(fn (int $number) => [
             'poolId' => (string) $number,
-            'poolNameEn' => 'poolNameEn'.$number,
-            'poolNameFr' => 'poolNameFr'.$number,
             'displayNameEn' => 'displayNameEn'.$number,
             'displayNameFr' => 'displayNameFr'.$number,
         ], range(1, $count)));
@@ -115,7 +113,7 @@ class JobFilterAlertTest extends TestCase
         assertEquals(config('notify.templates.job_filter_alert_single_en'), $message->templateId);
         assertEquals([
             'applicant name' => 'firstname',
-            'job opportunity' => '[poolNameEn1]('.config('app.url').'/en/jobs/1)',
+            'job opportunity' => '[displayNameEn1]('.config('app.url').'/en/jobs/1)',
         ],
             $message->messageVariables);
     }
@@ -135,7 +133,7 @@ class JobFilterAlertTest extends TestCase
         assertEquals(config('notify.templates.job_filter_alert_single_fr'), $message->templateId);
         assertEquals([
             'applicant name' => 'firstname',
-            'job opportunity' => '[poolNameFr1]('.config('app.url').'/fr/jobs/1)',
+            'job opportunity' => '[displayNameFr1]('.config('app.url').'/fr/jobs/1)',
         ],
             $message->messageVariables);
     }
@@ -157,9 +155,9 @@ class JobFilterAlertTest extends TestCase
             'applicant name' => 'firstname',
             'formatted job count capitalized' => 'Three',
             'job list' => [
-                '[poolNameEn1]('.config('app.url').'/en/jobs/1)',
-                '[poolNameEn2]('.config('app.url').'/en/jobs/2)',
-                '[poolNameEn3]('.config('app.url').'/en/jobs/3)',
+                '[displayNameEn1]('.config('app.url').'/en/jobs/1)',
+                '[displayNameEn2]('.config('app.url').'/en/jobs/2)',
+                '[displayNameEn3]('.config('app.url').'/en/jobs/3)',
             ],
         ],
             $message->messageVariables);
@@ -182,9 +180,9 @@ class JobFilterAlertTest extends TestCase
             'applicant name' => 'firstname',
             'formatted job count capitalized' => Lang::get('common.three', [], 'fr'),
             'job list' => [
-                '[poolNameFr1]('.config('app.url').'/fr/jobs/1)',
-                '[poolNameFr2]('.config('app.url').'/fr/jobs/2)',
-                '[poolNameFr3]('.config('app.url').'/fr/jobs/3)',
+                '[displayNameFr1]('.config('app.url').'/fr/jobs/1)',
+                '[displayNameFr2]('.config('app.url').'/fr/jobs/2)',
+                '[displayNameFr3]('.config('app.url').'/fr/jobs/3)',
             ],
         ],
             $message->messageVariables);

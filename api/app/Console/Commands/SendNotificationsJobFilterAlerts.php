@@ -71,8 +71,6 @@ class SendNotificationsJobFilterAlerts extends Command
         // each pool's email entry is built once and shared by every user's email
         $poolEntries = $newPools->mapWithKeys(fn (Pool $pool) => [$pool->id => [
             'poolId' => $pool->id,
-            'poolNameEn' => $pool->name['en'],
-            'poolNameFr' => $pool->name['fr'],
             'displayNameEn' => $pool->display_name['display']['en'],
             'displayNameFr' => $pool->display_name['display']['fr'],
         ]])->all();
