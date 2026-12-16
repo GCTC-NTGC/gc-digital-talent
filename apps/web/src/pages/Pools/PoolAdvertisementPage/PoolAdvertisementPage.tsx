@@ -3,6 +3,7 @@ import InformationCircleIcon from "@heroicons/react/20/solid/InformationCircleIc
 import AcademicCapIcon from "@heroicons/react/24/outline/AcademicCapIcon";
 import BoltIcon from "@heroicons/react/24/outline/BoltIcon";
 import ClipboardDocumentIcon from "@heroicons/react/24/outline/ClipboardDocumentIcon";
+import InformationCircleIconOutline from "@heroicons/react/24/outline/InformationCircleIcon";
 import MapIcon from "@heroicons/react/24/outline/MapIcon";
 import QuestionMarkCircleIcon from "@heroicons/react/24/outline/QuestionMarkCircleIcon";
 import RocketLaunchIcon from "@heroicons/react/24/outline/RocketLaunchIcon";
@@ -79,6 +80,7 @@ import SalaryRangeDialog from "./components/SalaryRangeDialog";
 import SecurityClearanceDialog from "./components/SecurityClearanceDialog";
 import SkillLevelDialog from "./components/SkillLevelDialog";
 import Text from "./components/Text";
+import WhoCanApplySection from "./components/WhoCanApplySection";
 import WhoCanApplyText from "./components/WhoCanApplyText";
 import WorkLocationDialog from "./components/WorkLocationDialog";
 
@@ -268,6 +270,7 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
 
     ...AreaOfSelectionNote
     ...WhoCanApplyText
+    ...WhoCanApplySection
   }
 `);
 
@@ -467,6 +470,14 @@ export const PoolPoster = ({
   });
 
   const sections: Record<string, SectionContent> = {
+    whoCanApply: {
+      id: "who-can-apply",
+      title: intl.formatMessage({
+        defaultMessage: "Who can apply",
+        id: "/lByjT",
+        description: "Label for pool advertisement area of selection",
+      }),
+    },
     employmentDetails: {
       id: "employment-details",
       title: intl.formatMessage({
@@ -530,6 +541,13 @@ export const PoolPoster = ({
         <TableOfContents.Wrapper>
           <TableOfContents.Navigation>
             <TableOfContents.List>
+              {jobPosterPolicyCompliance && (
+                <TableOfContents.ListItem>
+                  <TableOfContents.AnchorLink id={sections.whoCanApply.id}>
+                    {sections.whoCanApply.title}
+                  </TableOfContents.AnchorLink>
+                </TableOfContents.ListItem>
+              )}
               <TableOfContents.ListItem>
                 <TableOfContents.AnchorLink id={sections.employmentDetails.id}>
                   {sections.employmentDetails.title}
@@ -619,13 +637,26 @@ export const PoolPoster = ({
             </Text>
           </TableOfContents.Navigation>
           <TableOfContents.Content>
+            {jobPosterPolicyCompliance && (
+              <TableOfContents.Section id={sections.whoCanApply.id}>
+                <TableOfContents.Heading
+                  icon={InformationCircleIconOutline}
+                  color="primary"
+                  className="mt-0"
+                >
+                  {sections.whoCanApply.title}
+                </TableOfContents.Heading>
+                <WhoCanApplySection query={pool} />
+              </TableOfContents.Section>
+            )}
+
             <TableOfContents.Section id={sections.employmentDetails.id}>
               <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
                 <div className="grow">
                   <TableOfContents.Heading
                     icon={MapIcon}
                     color="primary"
-                    className="mt-0"
+                    className={jobPosterPolicyCompliance ? "mt-18" : "mt-0"}
                   >
                     {sections.employmentDetails.title}
                   </TableOfContents.Heading>
@@ -637,6 +668,7 @@ export const PoolPoster = ({
                   />
                 </div>
               </div>
+
               {showSpecialNote && (
                 <Notice.Root className="my-6">
                   <Notice.Title as="h3">
@@ -657,7 +689,10 @@ export const PoolPoster = ({
                   </Notice.Content>
                 </Notice.Root>
               )}
-              <AreaOfSelectionWell poolQuery={pool} />
+
+              {!jobPosterPolicyCompliance && (
+                <AreaOfSelectionWell poolQuery={pool} />
+              )}
 
               <Card>
                 <DataRow
@@ -1111,20 +1146,22 @@ export const PoolPoster = ({
                 value={moreInfoValue}
                 onValueChange={setMoreInfoValue}
               >
-                <Accordion.Item value={moreInfoAccordions.whoCanApply}>
-                  <Accordion.Trigger as="h3">
-                    {intl.formatMessage({
-                      defaultMessage:
-                        "Who can apply to this recruitment process?",
-                      id: "Y63cqS",
-                      description:
-                        "Button text to toggle the accordion for who can apply",
-                    })}
-                  </Accordion.Trigger>
-                  <Accordion.Content>
-                    <WhoCanApplyText poolQuery={pool} />
-                  </Accordion.Content>
-                </Accordion.Item>
+                {!jobPosterPolicyCompliance && (
+                  <Accordion.Item value={moreInfoAccordions.whoCanApply}>
+                    <Accordion.Trigger as="h3">
+                      {intl.formatMessage({
+                        defaultMessage:
+                          "Who can apply to this recruitment process?",
+                        id: "Y63cqS",
+                        description:
+                          "Button text to toggle the accordion for who can apply",
+                      })}
+                    </Accordion.Trigger>
+                    <Accordion.Content>
+                      <WhoCanApplyText poolQuery={pool} />
+                    </Accordion.Content>
+                  </Accordion.Item>
+                )}
                 {genericJobTitles.length ? (
                   <>
                     {genericJobTitles.map((genericJobTitle) => (
