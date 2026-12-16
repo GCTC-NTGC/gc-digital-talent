@@ -1,5 +1,5 @@
 [Unit]
-Description=Encrypted gctalent database export for PSC
+Description=gctalent database export for PSC
 After=postgresql.service
 
 [Service]
