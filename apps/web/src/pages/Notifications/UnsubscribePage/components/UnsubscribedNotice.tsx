@@ -5,6 +5,9 @@ import { Notice } from "@gc-digital-talent/ui";
 
 import useFamilyOptions from "./useFamilyOptions";
 
+// This mounts without a page load, so snap the focus manually
+const focusOnMount = (element: HTMLElement | null) => element?.focus();
+
 interface UnsubscribedNoticeProps {
   email: string;
   families: NotificationFamily[];
@@ -24,7 +27,13 @@ const UnsubscribedNotice = ({ email, families }: UnsubscribedNoticeProps) => {
 
   return (
     // Big top margin so that the small card covers the hero fold
-    <Notice.Root color="success" mode="card" className="mt-18">
+    <Notice.Root
+      ref={focusOnMount}
+      tabIndex={-1}
+      color="success"
+      mode="card"
+      className="mt-18"
+    >
       <Notice.Title defaultIcon as="h2">
         {intl.formatMessage({
           defaultMessage: "You’ve successfully unsubscribed",
