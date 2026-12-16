@@ -11845,6 +11845,10 @@
     "defaultMessage": "Décision de sélection",
     "description": "Label for the selection decision select in the referral dialog"
   },
+  "j0BuMb": {
+    "defaultMessage": "Échelle salariale de départ",
+    "description": "Label for classification starting salary range display"
+  },
   "j357Vx": {
     "defaultMessage": "Télécharger DOCX",
     "description": "Button text to download DOCX files"

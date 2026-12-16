@@ -13,7 +13,7 @@ use Nuwave\Lighthouse\Validation\Validator;
 
 final class CreateJobAlertValidator extends Validator
 {
-    private const MAX_JOB_ALERTS = 10;
+    private const MAX_JOB_ALERTS = 3;
 
     /**
      * Return the validation rules.
