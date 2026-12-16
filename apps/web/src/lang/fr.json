@@ -2186,10 +2186,6 @@
     "defaultMessage": "Vous n’avez pas de nouvelles notifications.",
     "description": "Title for the no notifications message"
   },
-  "6e8dvY": {
-    "defaultMessage": "an(s)",
-    "description": "Label for the employment length years field"
-  },
   "6eCvv1": {
     "defaultMessage": "Postes bilingues (français et anglais)",
     "description": "Bilingual Positions message"
@@ -4141,10 +4137,6 @@
   "EG5WpQ": {
     "defaultMessage": "Erreur : impossible de mettre à jour les paramètres",
     "description": "Message displayed when an error occurs while updating notification settings."
-  },
-  "EGNLD7": {
-    "defaultMessage": "Durée d'emploi",
-    "description": "Label for pool advertisement employment length"
   },
   "EGk24W": {
     "defaultMessage": "Cet outil est accessible aux employés du gouvernement du Canada seulement.",
@@ -7904,10 +7896,6 @@
   "T74kMc": {
     "defaultMessage": "Ressources",
     "description": "Nav menu trigger for resource links sub menu"
-  },
-  "T7i6f7": {
-    "defaultMessage": "mois",
-    "description": "Label for the employment length months field"
   },
   "T8J2Lp": {
     "defaultMessage": "Vos coordonnées",

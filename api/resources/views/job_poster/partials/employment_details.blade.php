@@ -36,15 +36,19 @@
             @enums($pool->position_duration, PositionDuration::class)
         </li>
 
-        <li>
-            <x-text-label>@lang('job_poster.employment_details.label_indeterminate_staffing')</x-text-label>
-            @enums($pool->indeterminate_staffing_type, IndeterminateType::class)
-        </li>
+        @if (in_array(PositionDuration::PERMANENT->name, $pool->position_duration ?? []))
+            <li>
+                <x-text-label>@lang('job_poster.employment_details.label_indeterminate_staffing')</x-text-label>
+                @enums($pool->indeterminate_staffing_type, IndeterminateType::class)
+            </li>
+        @endif
 
-        <li>
-            <x-text-label>@lang('job_poster.employment_details.label_specified_period_staffing')</x-text-label>
-            @enums($pool->specific_staffing_type, SpecificStaffingType::class)
-        </li>
+        @if (in_array(PositionDuration::TEMPORARY->name, $pool->position_duration ?? []))
+            <li>
+                <x-text-label>@lang('job_poster.employment_details.label_specified_period_staffing')</x-text-label>
+                @enums($pool->specific_staffing_type, SpecificStaffingType::class)
+            </li>
+        @endif
 
         <li>
             <x-text-label>@lang('job_poster.employment_details.label_employment_length')</x-text-label>
