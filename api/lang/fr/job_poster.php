@@ -36,6 +36,17 @@ return [
             'url' => 'https://laws-lois.justice.gc.ca/fra/lois/p-33.01/',
         ],
     ],
+    'who_can_apply_section' => [
+        'title' => 'Qui peut postuler',
+        'internal' => 'Il s\'agit d\'une possibilité d\'emploi annoncée à l\'interne.',
+        'external' => 'Il s\'agit d\'une possibilité d\'emploi annoncée à l\'externe. La demande d\'emploi est ouverte au public.',
+        'national' => 'Les personnes résidant au Canada, ainsi que les citoyennes et citoyens canadiens et les résidentes et résidents permanents à l\'étranger, peuvent postuler.',
+        'internal_veterans' => 'Les anciens combattants et les membres des FAC admissibles peuvent postuler. Apprenez-en davantage sur la <a href=":url" target="_blank" rel="noreferrer noopener">mobilité des anciens combattants et des membres des FAC</a>.',
+        'external_veterans' => 'La préférence sera accordée d\'abord aux anciens combattants, puis aux citoyennes et citoyens canadiens et aux résidentes et résidents permanents. Apprenez-en davantage sur la <a href=":url" target="_blank" rel="noreferrer noopener">préférence accordée aux anciens combattants</a>.',
+        'veterans_url' => 'https://www.canada.ca/fr/commission-fonction-publique/emplois/services/emplois-gc/anciens-combattants-militaires.html',
+        'yukon' => 'Pour les postes situés au Yukon, les membres qualifiés des Premières Nations du Yukon seront nommés en premier, suivis des personnes autochtones qualifiées.',
+        'nunavut' => 'Pour les postes situés au Nunavut, les Inuits qualifiés inscrits en vertu de l\'Accord du Nunavut seront nommés en premier.',
+    ],
     'who_can_apply' => [
         'employees' => [
             'content' => 'Les employées et employés du gouvernement du Canada, les personnes employées par une agence du gouvernement du Canada, <a href=":url">et les anciens combattants et les membres des Forces armées canadiennes admissibles</a>.',
