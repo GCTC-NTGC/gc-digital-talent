@@ -23,7 +23,7 @@ const About = () => {
             description: "Heading for the about section of the homepage",
           })}
         </Heading>
-        <div className="grid gap-12 pt-12 xs:gap-18 sm:grid-cols-3">
+        <div className="grid gap-12 pt-12 xs:gap-18 sm:grid-cols-2">
           <CardFlat
             color="black"
             title={intl.formatMessage({
@@ -63,33 +63,6 @@ const About = () => {
                   abbreviation: (text: React.ReactNode) => wrapAbbr(text, intl),
                 },
               )}
-            </p>
-          </CardFlat>
-          <CardFlat
-            color="black"
-            title={intl.formatMessage(commonMessages.iapTitle)}
-            links={[
-              {
-                mode: "solid",
-                href: paths.iap(),
-                label: intl.formatMessage({
-                  defaultMessage:
-                    "Learn more<hidden> about the IT Apprenticeship Program for Indigenous Peoples</hidden>",
-                  id: "6tqGpT",
-                  description:
-                    "Link text to the IT Apprenticeship Program for Indigenous Peoples",
-                }),
-              },
-            ]}
-          >
-            <p>
-              {intl.formatMessage({
-                defaultMessage:
-                  "Designed by the Indigenous community for the Indigenous community, this program recruits entry-level applicants for learning and development IT opportunities across government.",
-                id: "TUi+jx",
-                description:
-                  "Summary of the IT Apprenticeship Program for Indigenous Peoples for the homepage",
-              })}
             </p>
           </CardFlat>
           <CardFlat

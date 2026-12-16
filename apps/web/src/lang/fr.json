@@ -974,10 +974,6 @@
     "defaultMessage": "Statut visible par le (la) candidat(e)",
     "description": "Title displayed on the Pool Candidates table candidate-facing status column"
   },
-  "1ru8HO": {
-    "defaultMessage": "Appuyez le cheminement de carrière des peuples des Premières Nations, des Inuit et des Métis, qui sont passionnés par les TI, et contribuez à créer une fonction publique diversifiée, équitable et inclusive. Embauchez par le biais du Programme d'apprentissage en TI pour les personnes autochtones.",
-    "description": "Description for the IT Apprenticeship Program for Indigenous Peoples"
-  },
   "1syFdp": {
     "defaultMessage": "<strong>{role}</strong> à {group}",
     "description": "Role with group, HTML"
@@ -2177,10 +2173,6 @@
   "6rWDB4": {
     "defaultMessage": "Cette possibilité d'emploi est réservée aux employés actuels du gouvernement du Canada ou aux personnes employées par une agence du gouvernement du Canada. En postulant, vous confirmez que vous êtes un employé en service et que les informations sur l'employé que vous fournissez dans votre profil sont à jour.",
     "description": "Body of a note describing that a pool is only open to employees"
-  },
-  "6tqGpT": {
-    "defaultMessage": "En savoir plus<hidden> le Programme d’apprentissage en TI pour les populations autochtones</hidden>",
-    "description": "Link text to the IT Apprenticeship Program for Indigenous Peoples"
   },
   "6uONjQ": {
     "defaultMessage": "La personne nominée a un rendement inférieur aux attentes, mais un potentiel manifeste en matière de leadership. Un soutien et un encadrement ciblés pourraient la préparer à assumer des responsabilités dans ce domaine.",
@@ -4972,10 +4964,6 @@
   "ID6PLP": {
     "defaultMessage": "<strong>Non</strong>, c’est une compétence que j’ai utilisée dans le passé.",
     "description": "Option for when a skill was only used in the past"
-  },
-  "IDhld2": {
-    "defaultMessage": "Embaucher des talents autochtones",
-    "description": "Heading for the IT Apprenticeship Program for Indigenous Peoples section"
   },
   "IEp0sR": {
     "defaultMessage": "Un grade est quand même requis. Cependant, la spécialisation en économie, en sociologie ou en statistique peut également être formée d’un agencement acceptable d’études, de formation ou d’expérience.",
@@ -7845,10 +7833,6 @@
     "defaultMessage": "Soumettez votre demande filtrée pour obtenir un talent.",
     "description": "Subtitle displayed on hero for Search and Request pages."
   },
-  "TUi+jx": {
-    "defaultMessage": "Conçu par la communauté autochtone pour la communauté autochtone, ce programme recrute des candidats au niveau débutant pour des occasions d’apprentissage et de perfectionnement en matière de TI au sein du gouvernement.",
-    "description": "Summary of the IT Apprenticeship Program for Indigenous Peoples for the homepage"
-  },
   "TYdl+S": {
     "defaultMessage": "Filtres de collectivités",
     "description": "Heading for filters associated with communities"
@@ -7896,10 +7880,6 @@
   "TiOiHX": {
     "defaultMessage": "Ajouter au tableau de bord",
     "description": "Button label to add back application to your dashboard"
-  },
-  "TjvnvR": {
-    "defaultMessage": "Embauchez un(e) apprenti(e) en TI",
-    "description": "Link text to the IT Apprenticeship Program for Indigenous Peoples page"
   },
   "To1Tf5": {
     "defaultMessage": "Vous avez créé votre identifiant ConnexionCanada avec succès.",
