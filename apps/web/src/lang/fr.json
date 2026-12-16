@@ -303,6 +303,10 @@
     "defaultMessage": "Si vous avez un profil sur Talents numériques du GC, l'information qu'il contient sera automatiquement ajoutée à la demande d'emploi. Vous pourrez revoir et modifier cette information et ajouter toute information manquante. Toute modification apportée à votre profil aux fins de la demande d'emploi sera sauvegardée dans votre profil afin que vous puissiez utiliser l'information ultérieurement.",
     "description": "Description of how user profiles assist in application completion"
   },
+  "/AHBqm": {
+    "defaultMessage": "Les personnes résidant au Canada, ainsi que résidents permanents et citoyens canadiens résidant à l’étranger peuvent postuler.",
+    "description": "Message displayed for a nationally scoped job poster"
+  },
   "/Bd2Ey": {
     "defaultMessage": "Veuillez sélectionner un niveau approprié de maîtrise de la deuxième langue sur la base des définitions fournies.",
     "description": "Text requesting language levels given from bilingual evaluation in language information form"
@@ -849,6 +853,10 @@
   "1OOvpY": {
     "defaultMessage": "Accéder à votre compte existant",
     "description": "Heading for section of the signin page showing the create steps"
+  },
+  "1OVeWT": {
+    "defaultMessage": "Pour les postes situés au Yukon, les personnes des Premières Nations du Yukon qualifiées seront nommées en premier, suivies des personnes autochtones qualifiées.",
+    "description": "Message for a job poster that is within the Yukon land claim agreement"
   },
   "1PYGkw": {
     "defaultMessage": "Télécharger Excel profils",
@@ -7242,6 +7250,10 @@
     "defaultMessage": "Consultez les événements de gestion des talents en vigueur et soumettez des nominations de talents admissibles aux fins de possibilités d’avancement, de transfert latéral ou de perfectionnement. Cette section vous permet de consulter l’information sur les nominations que vous avez présentées et d’en faire le suivi. Ces renseignements sont également disponibles dans la section « Gestion des talents » de votre tableau de bord.",
     "description": "Paragraph explaining what employees nominated are and how they work"
   },
+  "QnMWOg": {
+    "defaultMessage": "Pour les postes situés au Nunavut, les personnes inuites qualifiées inscrites en vertu de l'Accord du Nunavut seront nommées en premier.",
+    "description": "Message for a job poster that is within the Nunavut land claim agreement"
+  },
   "QnfjbI": {
     "defaultMessage": "constituent de l’usurpation d’identité, de la publicité ou un pourriel",
     "description": "Comments or contributions list item"
@@ -8279,6 +8291,10 @@
   "V6Y2Np": {
     "defaultMessage": "Réduire toutes les sections d'informations complémentaires",
     "description": "Accessible link text to collapse all accordions for more information"
+  },
+  "V8Xcix": {
+    "defaultMessage": "Il s’agit d’une possibilité d’emploi annoncée à l’externe (emploi ouvert au public).",
+    "description": "Message displayed for an external poster"
   },
   "V95g4E": {
     "defaultMessage": "Possibilités de formation",
@@ -9483,6 +9499,10 @@
   "a0VxCM": {
     "defaultMessage": "Vous n’avez pas créé d’expériences de carrière sur votre chronologie de carrière.",
     "description": "Message displayed when user has no experiences to feature on a skill."
+  },
+  "a1wxA1": {
+    "defaultMessage": "Les anciens combattants et les membres des FAC admissibles peuvent postuler. En savoir plus sur la <link>mobilité pour les anciens combattants et les membres des FAC</link>.",
+    "description": "Message for CAF mobility on internal job poster"
   },
   "a2P3C0": {
     "defaultMessage": "Temps restant : <strong>{remainingTime, plural, zero {0 minute} one {# minute} other {# minutes} }</strong>",
@@ -10757,6 +10777,10 @@
   "f/yvXg": {
     "defaultMessage": "Le Programme s’adresse aux Premières Nations, aux Inuits et aux Métis. Si vous êtes un membre des Premières Nations, un Inuit ou un Métis et que vous avez une passion pour la technologie, ce programme est pour vous!",
     "description": "First paragraph about who the program is for"
+  },
+  "f0XpvH": {
+    "defaultMessage": "La préférence sera accordée aux anciens combattants d’abord, suivis des citoyens canadiens et des résidents permanents. En savoir plus sur la <link>préférence aux anciens combattants</link>.",
+    "description": "Message displayed for priority on an external job poster"
   },
   "f0dhMc": {
     "defaultMessage": "Je connais l'année à laquelle je suis admissible à la retraite.",
@@ -13680,6 +13704,10 @@
   "qZKabV": {
     "defaultMessage": "Objectifs et style de travail",
     "description": "Title for a users goals and work style"
+  },
+  "qa+TWK": {
+    "defaultMessage": "Il s’agit d’une possibilité d’emploi annoncée à l’interne.",
+    "description": "Message displayed for an internal job poster"
   },
   "qbv2v0": {
     "defaultMessage": "Classification de la personne de référence",
