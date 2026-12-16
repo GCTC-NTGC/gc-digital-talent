@@ -99,7 +99,12 @@ const CurrentPositionExperiences = ({
 
   return (
     <>
-      <Heading icon={FlagIcon} rank="h2" color="secondary" className="mt-0">
+      <Heading
+        icon={FlagIcon}
+        rank="h2"
+        color="secondary"
+        className="mt-0 mb-6"
+      >
         {intl.formatMessage({
           defaultMessage: "Current position",
           id: "elMgS2",
