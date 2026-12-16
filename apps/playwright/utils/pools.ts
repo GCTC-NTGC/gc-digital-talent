@@ -570,3 +570,131 @@ export const getPublishedPoolWithCandidates: GraphQLRequestFunc<Pool> = async (
   }
   return pool;
 };
+
+const Test_GetPoolsDocument = /* GraphQL */ `
+  query Test_GetClosedPools {
+    poolsPaginated(
+      where: { statuses: [CLOSED], isHidden: false }
+      first: 10
+      orderBy: { column: CLOSING_DATE, order: DESC }
+    ) {
+      data {
+        id
+        name {
+          en
+          fr
+        }
+        closingDate
+        classification {
+          group
+          groupAndLevel
+          minSalary
+          maxSalary
+        }
+        department {
+          name {
+            en
+            fr
+          }
+        }
+        workStream {
+          name {
+            en
+            fr
+          }
+        }
+        opportunityLength {
+          label {
+            en
+            fr
+          }
+        }
+        isRemote
+        location {
+          en
+          fr
+        }
+        language {
+          label {
+            en
+            fr
+          }
+        }
+        securityClearance {
+          label {
+            en
+            fr
+          }
+        }
+        processNumber
+        contactEmail
+        specialNote {
+          en
+          fr
+        }
+        yourImpact {
+          en
+          fr
+        }
+        keyTasks {
+          en
+          fr
+        }
+        aboutUs {
+          en
+          fr
+        }
+        whatToExpect {
+          en
+          fr
+        }
+        whatToExpectAdmission {
+          en
+          fr
+        }
+        poolSkills {
+          type {
+            value
+          }
+          requiredLevel
+          skill {
+            name {
+              en
+              fr
+            }
+            description {
+              en
+              fr
+            }
+            category {
+              value
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+// Closed pools are archived by a daily job, so skip pools closed in the last day
+export const getClosedPool: GraphQLRequestFunc<
+  Pool,
+  { classificationGroup: string }
+> = async (ctx, { classificationGroup }) => {
+  const oneDayAgo = Date.now() - 24 * 60 * 60 * 1000;
+  const pool = await ctx
+    .post<GraphQLResponse<"poolsPaginated", { data: Pool[] }>>(
+      Test_GetPoolsDocument,
+      {},
+    )
+    .then((res) =>
+      res.poolsPaginated.data.find(
+        (p) =>
+          p.classification?.group === classificationGroup &&
+          Date.parse(`${p.closingDate}Z`) < oneDayAgo,
+      ),
+    );
+  if (!pool)
+    throw new Error(`No ${classificationGroup} pool closed over a day ago`);
+  return pool;
+};

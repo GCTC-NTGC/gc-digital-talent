@@ -197,7 +197,7 @@ export const ApplicationSkills = ({
   return (
     <>
       <div className="mb-6 flex flex-col items-start justify-between xs:flex-row xs:items-center">
-        <Heading size="h3" className="m-0 font-normal">
+        <Heading rank="h2" className="m-0">
           {pageInfo.title}
         </Heading>
         <Link href={instructionsPath} mode="inline">

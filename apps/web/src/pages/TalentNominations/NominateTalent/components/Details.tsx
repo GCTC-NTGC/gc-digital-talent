@@ -920,7 +920,7 @@ const Details = ({ detailsQuery, optionsQuery }: DetailsProps) => {
       }}
       isPastEvent={isPastEvent}
     >
-      <SubHeading icon={RectangleGroupIcon}>
+      <SubHeading rank="h2" icon={RectangleGroupIcon}>
         {intl.formatMessage(messages.nominationDetails)}
       </SubHeading>
       <p className="my-6">

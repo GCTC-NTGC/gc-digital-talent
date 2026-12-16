@@ -9,6 +9,7 @@ import type { OperationContext } from "urql";
 import { useQuery } from "urql";
 
 import { ROLE_NAME } from "@gc-digital-talent/auth";
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import type {
   FragmentType,
   UpdatePublishedPoolInput,
@@ -52,6 +53,9 @@ import { hasEmptyRequiredFields as yourImpactError } from "~/validators/process/
 import type { ContextType } from "../PoolLayout";
 import type { AboutUsSubmitData } from "./components/AboutUsSection/AboutUsSection";
 import AboutUsSection from "./components/AboutUsSection/AboutUsSection";
+import AdditionalInformation, {
+  type AdditionalInformationData,
+} from "./components/AdditionalInformation/AdditionalInformation";
 import AssetSkillsSection from "./components/AssetSkillsSection";
 import ClosingDateSection, {
   type ClosingDateSubmitData,
@@ -94,6 +98,7 @@ import type { PoolSkillMutationsType, SectionKey } from "./types";
 export const EditPool_Fragment = graphql(/* GraphQL */ `
   fragment EditPool on Pool {
     ...EditPoolAboutUs
+    ...EditPoolAdditionalInformation
     ...EditPoolClosingDate
     ...EditPoolCoreRequirements
     ...EditPoolEducationRequirements
@@ -223,6 +228,7 @@ export type PoolSubmitData =
   | WhatToExpectAdmissionSubmitData
   | SpecialNoteSubmitData
   | AboutUsSubmitData
+  | AdditionalInformationData
   | GeneralQuestionsSubmitData
   | ContactEmailSubmitData;
 
@@ -244,6 +250,7 @@ export const EditPoolForm = ({
   poolSkillMutations,
 }: EditPoolFormProps): JSX.Element => {
   const intl = useIntl();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const pool = getFragment(EditPool_Fragment, poolQuery);
 
   const pageTitle = intl.formatMessage({
@@ -361,6 +368,7 @@ export const EditPoolForm = ({
       status: specialNoteIsNull({ specialNote: pool.specialNote })
         ? "optional"
         : "success",
+      inList: !jobPosterPolicyCompliance,
     },
     educationRequirements: {
       id: "education-requirements",
@@ -445,6 +453,13 @@ export const EditPoolForm = ({
         id: "Wy6aeg",
         description: "Sub title for the pool about us section",
       }),
+      inList: false,
+    },
+    additionalInformation: {
+      id: "additional-information",
+      hasError: false, // Optional section
+      title: intl.formatMessage(processMessages.additionalInformation),
+      status: "optional",
       inList: false,
     },
     contactEmail: {
@@ -534,7 +549,6 @@ export const EditPoolForm = ({
                   <div>
                     <Heading
                       rank="h2"
-                      size="h3"
                       icon={sectionMetadata.basicInfo.icon}
                       color={sectionMetadata.basicInfo.color}
                       className="mt-0 mb-6"
@@ -569,14 +583,16 @@ export const EditPoolForm = ({
                   onSave={onSave}
                 />
               </TableOfContents.Section>
-              <TableOfContents.Section id={sectionMetadata.specialNote.id}>
-                <SpecialNoteSection
-                  poolQuery={pool}
-                  sectionMetadata={sectionMetadata.specialNote}
-                  onSave={onSave}
-                  onUpdatePublished={onUpdatePublished}
-                />
-              </TableOfContents.Section>
+              {!jobPosterPolicyCompliance && (
+                <TableOfContents.Section id={sectionMetadata.specialNote.id}>
+                  <SpecialNoteSection
+                    poolQuery={pool}
+                    sectionMetadata={sectionMetadata.specialNote}
+                    onSave={onSave}
+                    onUpdatePublished={onUpdatePublished}
+                  />
+                </TableOfContents.Section>
+              )}
               <TableOfContents.Section
                 id={sectionMetadata.educationRequirements.id}
               >
@@ -593,7 +609,6 @@ export const EditPoolForm = ({
                   <div>
                     <Heading
                       rank="h2"
-                      size="h3"
                       icon={sectionMetadata.skillRequirements.icon}
                       color={sectionMetadata.skillRequirements.color}
                       className="mt-0 mb-6"
@@ -622,7 +637,6 @@ export const EditPoolForm = ({
                     <div>
                       <Heading
                         rank="h2"
-                        size="h3"
                         icon={sectionMetadata.aboutRole.icon}
                         color={sectionMetadata.aboutRole.color}
                         className="mt-0 mb-6"
@@ -649,6 +663,14 @@ export const EditPoolForm = ({
                       onSave={onSave}
                       onUpdatePublished={onUpdatePublished}
                     />
+                    {jobPosterPolicyCompliance && (
+                      <AdditionalInformation
+                        poolQuery={pool}
+                        sectionMetadata={sectionMetadata.additionalInformation}
+                        onSave={onSave}
+                        onUpdatePublished={onUpdatePublished}
+                      />
+                    )}
                     <ContactEmailSection
                       poolQuery={pool}
                       sectionMetadata={sectionMetadata.contactEmail}
@@ -666,7 +688,6 @@ export const EditPoolForm = ({
                     <div>
                       <Heading
                         rank="h2"
-                        size="h3"
                         icon={sectionMetadata.commonQuestions.icon}
                         color={sectionMetadata.commonQuestions.color}
                         className="mt-0 mb-6"

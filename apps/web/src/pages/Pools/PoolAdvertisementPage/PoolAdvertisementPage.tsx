@@ -14,6 +14,7 @@ import { useQuery } from "urql";
 
 import { useAuthorization } from "@gc-digital-talent/auth";
 import { parseDateTimeUtc } from "@gc-digital-talent/date-helpers";
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import { RichTextRenderer, htmlToRichTextJSON } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
@@ -195,6 +196,9 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
     aboutUs {
       localized
     }
+    additionalInformation {
+      localized
+    }
     poolSkills {
       id
       type {
@@ -271,6 +275,7 @@ export const PoolPoster = ({
   const locale = getLocale(intl);
   const paths = useRoutes();
   const logger = getLogger();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const notAvailable = intl.formatMessage(commonMessages.notAvailable);
   const [moreInfoValue, setMoreInfoValue] = useState<string[]>([]);
   const [skillsValue, setSkillsValue] = useState<string[]>([]);
@@ -551,7 +556,6 @@ export const PoolPoster = ({
               <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
                 <div className="grow">
                   <TableOfContents.Heading
-                    size="h3"
                     icon={MapIcon}
                     color="primary"
                     className="mt-0"
@@ -742,7 +746,6 @@ export const PoolPoster = ({
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.minEducation.id}>
               <TableOfContents.Heading
-                size="h3"
                 icon={AcademicCapIcon}
                 color="secondary"
                 className="mt-18 mb-6"
@@ -771,7 +774,6 @@ export const PoolPoster = ({
               <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
                 <div className="grow">
                   <TableOfContents.Heading
-                    size="h3"
                     icon={BoltIcon}
                     color="warning"
                     className="mt-18 mb-0"
@@ -853,7 +855,6 @@ export const PoolPoster = ({
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.aboutRole.id}>
               <TableOfContents.Heading
-                size="h3"
                 icon={ClipboardDocumentIcon}
                 color="error"
                 className="mt-18 mb-6"
@@ -906,7 +907,6 @@ export const PoolPoster = ({
               <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
                 <div className="grow">
                   <TableOfContents.Heading
-                    size="h3"
                     icon={QuestionMarkCircleIcon}
                     color="success"
                     className="mb-0"
@@ -1220,7 +1220,6 @@ export const PoolPoster = ({
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.startAnApplication.id}>
               <TableOfContents.Heading
-                size="h3"
                 icon={RocketLaunchIcon}
                 color="primary"
                 className="mt-18 mb-6"

@@ -19,7 +19,6 @@ import useBreadcrumbs from "~/hooks/useBreadcrumbs";
 import useRoutes from "~/hooks/useRoutes";
 
 import ClosedJobOpportunitiesSection from "./components/ClosedJobOpportunitiesSection/ClosedJobOpportunitiesSection";
-import ConversionFeatures from "./components/ConversionFeatures/ConversionFeatures";
 import FooterCard from "./components/FooterCard/FooterCard";
 
 const flourish = tv({
@@ -112,7 +111,6 @@ export const Component = () => {
           className={flourish({ isTop: false })}
         />
       </div>
-      <ConversionFeatures />
       <Flourish />
     </Pending>
   );

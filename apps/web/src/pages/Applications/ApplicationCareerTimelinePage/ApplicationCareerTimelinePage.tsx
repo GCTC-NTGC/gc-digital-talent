@@ -273,7 +273,7 @@ export const ApplicationCareerTimeline = ({
   return (
     <>
       <div className="flex flex-col items-start justify-between xs:flex-row xs:items-center">
-        <Heading size="h3" className="mt-0 font-normal">
+        <Heading rank="h2" className="mt-0">
           {hasSomeExperience
             ? pageInfo.title
             : intl.formatMessage({

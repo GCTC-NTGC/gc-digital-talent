@@ -161,10 +161,10 @@ const TrainingOpportunityPage = ({ query }: TrainingOpportunityProps) => {
       />
       <Container>
         <Heading
+          rank="h2"
           icon={InformationCircleIcon}
-          size="h2"
           color="primary"
-          className="mt-18 mb-6 font-normal"
+          className="mt-18 mb-6"
         >
           {intl.formatMessage({
             defaultMessage: "Course details",
@@ -237,7 +237,7 @@ const TrainingOpportunityPage = ({ query }: TrainingOpportunityProps) => {
         </Card>
         {trainingOpportunity?.description?.localized ? (
           <>
-            <Heading size="h3" className="mt-18 mb-6">
+            <Heading rank="h2" className="mt-18 mb-6">
               {intl.formatMessage({
                 defaultMessage: "Course description",
                 id: "IFTwDy",

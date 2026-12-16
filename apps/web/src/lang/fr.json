@@ -2098,10 +2098,6 @@
     "defaultMessage": "J'ai supervisé des employées et employés dans ce rôle.",
     "description": "Label displayed for supervised employees"
   },
-  "6UVZOY": {
-    "defaultMessage": "Laissez notre équipe vous épargner du temps et de l’énergie en associant vos besoins à des professionnels des <abbreviation>TI</abbreviation> préalablement sélectionnés et possédant les compétences requises pour le poste. Tous les talents de nos bassins de dotation ont été sélectionnés à l’issue d’un processus concurrentiel. Vous pouvez donc passer directement à l’entrevue et décider s’ils conviennent à votre équipe.",
-    "description": "Summary for to go to the search page on Browse IT jobs page"
-  },
   "6UgbrG": {
     "defaultMessage": "Exigences de poste acceptables",
     "description": "Legend for optional work preferences check list in work preferences form"
@@ -5408,6 +5404,10 @@
     "defaultMessage": "les utilisateurs devront recevoir un lien menant directement à la page de l’offre d’emploi pour être en mesure d’y postuler",
     "description": "Hidden process description list item 3"
   },
+  "Jfsdrg": {
+    "defaultMessage": "Les ministères ne doivent utiliser la présente section qu’en cas d’absolue nécessité. Les renseignements fournis ici doivent se limiter aux éléments importants de ce processus particulier qui ne figurent pas ailleurs.",
+    "description": "Message explaining that the additional information section should only be used when necessary."
+  },
   "JgdijS": {
     "defaultMessage": "Afficher {pageSize}",
     "description": "Button text to change the number of items that show up on each page"
@@ -6351,10 +6351,6 @@
     "defaultMessage": "Vous avez ajouté un drapeau à {candidateName} pour {processTitle}. Les autres utilisateurs autorisés peuvent également voir ou retirer ce drapeau.",
     "description": "Alert displayed to the user when they mark a candidate as flagged."
   },
-  "NSHPIJ": {
-    "defaultMessage": "Inscrivez-vous<hidden> au Programme d’apprentissage en TI pour les personnes autochtones</hidden> maintenant",
-    "description": "Link text to go to IAP homepage on Browse IT jobs page"
-  },
   "NSowez": {
     "defaultMessage": "Filtrer les possibilités d'emploi selon les exigences linguistiques.",
     "description": "Subtitle for a language requirements filters dialog"
@@ -6669,10 +6665,6 @@
   "OtZDuZ": {
     "defaultMessage": "Programme de perfectionnement créé avec succès.",
     "description": "Message displayed to user after development program is created successfully."
-  },
-  "OvL68O": {
-    "defaultMessage": "Conçu par la communauté autochtone, avec elle et pour elle, le programme recrute des candidats des Premières Nations, inuits et métis qui se passionnent pour les TI, pour des emplois de niveau débutant, ainsi que pour des possibilités d’apprentissage et de perfectionnement.",
-    "description": "Summary for Indigenous community job opportunities on Browse IT jobs page"
   },
   "OvusdX": {
     "defaultMessage": "Confirmer une adresse courriel professionnelle",
@@ -7556,6 +7548,10 @@
   "S6x9Sg": {
     "defaultMessage": "Catégorie",
     "description": "Title for category"
+  },
+  "S776oW": {
+    "defaultMessage": "Enregistrer les autres renseignements",
+    "description": "Text on a button to save the pool additional information"
   },
   "S7SOhy": {
     "defaultMessage": "Les collectivités fonctionnelles facilitent le recrutement et la gestion des talents pour une classification ou un domaine de travail. Si vous devenez membre d’une collectivité fonctionnelle, votre profil sera mis à la disposition des recruteurs et des coordonnateurs des talents afin qu’ils puissent l’examiner en vue d’éventuelles possibilités d’emploi et de formation.",
@@ -10339,10 +10335,6 @@
     "defaultMessage": "Gérer la visibilité de cette candidature dans les demandes de talents.",
     "description": "Subtitle for the pause candidate's referral status"
   },
-  "drDPf3": {
-    "defaultMessage": "Parcourez les offres dans le domaine des <abbreviation>TI</abbreviation> pour la communauté autochtone",
-    "description": "Title for Indigenous community job opportunities on Browse IT jobs page"
-  },
   "dssZUt": {
     "defaultMessage": "Nom de famille",
     "description": "Label for surname field"
@@ -11777,6 +11769,10 @@
     "defaultMessage": "Décision de sélection",
     "description": "Label for the selection decision select in the referral dialog"
   },
+  "j0BuMb": {
+    "defaultMessage": "Échelle salariale de départ",
+    "description": "Label for classification starting salary range display"
+  },
   "j357Vx": {
     "defaultMessage": "Télécharger DOCX",
     "description": "Button text to download DOCX files"
@@ -11885,6 +11881,10 @@
     "defaultMessage": "Mise à jour de la classification réussie!",
     "description": "Message displayed to user after classification is updated successfully."
   },
+  "jMeCzL": {
+    "defaultMessage": "Autres renseignements sur l’offre d’emploi",
+    "description": "Label for a process additional information"
+  },
   "jNDO+4": {
     "defaultMessage": "Erreur : la création du perfectionnement professionnel a échoué",
     "description": "Message displayed to user after professionalization fails to get created."
@@ -11924,10 +11924,6 @@
   "jT5w4o": {
     "defaultMessage": "L’employé dépasse constamment les attentes en matière de leadership. Il recherche activement les possibilités de croissance, s’adapte facilement aux défis complexes, inspire et guide les autres et montre un engagement ferme envers son perfectionnement et la réussite de l’organisation. Les gestionnaires affirment que l’employé a un fort potentiel d’avancement en matière de leadership et s’attendent à ce qu’il occupe des postes d’influence comportant d’importantes responsabilités.",
     "description": "label for high potential definition"
-  },
-  "jTN0bg": {
-    "defaultMessage": "Embauchez des talents pour votre équipe",
-    "description": "Title for to go to the search page on Browse IT jobs page"
   },
   "jUI9DU": {
     "defaultMessage": "Vous avez des questions? <link>Communiquez avec l'équipe responsable de l'événement.</link>",
@@ -12560,6 +12556,10 @@
   "mN+Yf6": {
     "defaultMessage": "La participation au processus de gestion des talents est obligatoire pour tous les cadres de l’approvisionnement, y compris tous les cadres supérieurs désignés (CSD) de l’approvisionnement.",
     "description": "List item one procurement content"
+  },
+  "mNDsLc": {
+    "defaultMessage": "Autres renseignements",
+    "description": "Message displayed when a user is added to a community"
   },
   "mNNgEF": {
     "defaultMessage": "Êtes-vous sûr(e) de vouloir vous déconnecter?",

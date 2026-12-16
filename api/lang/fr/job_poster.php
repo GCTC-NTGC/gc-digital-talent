@@ -150,6 +150,7 @@ return [
         'label_your_impact' => 'Votre contribution',
         'label_common_tasks' => 'Tâches courantes dans ce poste',
         'label_about_us' => 'À propos de nous',
+        'label_additional_information' => 'Autres renseignements sur l’offre d’emploi',
     ],
     'more_information' => [
         'title' => 'Informations complémentaires',
