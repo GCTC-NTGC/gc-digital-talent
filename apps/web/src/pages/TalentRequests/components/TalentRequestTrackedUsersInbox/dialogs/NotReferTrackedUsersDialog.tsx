@@ -10,6 +10,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -79,7 +80,10 @@ const NotReferTrackedUsersDialog = ({
     "TalentRequestTrackedUserNotReferredReason",
   ).map((reason) => ({
     value: reason.value,
-    label: reason.label?.localized ?? reason.value,
+    label: localizedString(reason.label?.localized, {
+      intl,
+      fallback: reason.value,
+    }),
   }));
 
   const handleSubmitNotReferred = async (values: NotReferFormValues) => {

@@ -1,7 +1,7 @@
 import { useIntl } from "react-intl";
 
 import type { LocalizedString } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import { Accordion } from "@gc-digital-talent/ui";
 
 interface AccordionSkill {
@@ -28,14 +28,10 @@ const SkillDescriptionAccordion = ({
       {skills.map((skill) => (
         <Accordion.Item key={skill.id} value={skill.id}>
           <Accordion.Trigger as="h4">
-            {skill.name?.localized ??
-              intl.formatMessage(commonMessages.notAvailable)}
+            {localizedString(skill.name?.localized, { intl })}
           </Accordion.Trigger>
           <Accordion.Content>
-            <p>
-              {skill.description?.localized ??
-                intl.formatMessage(commonMessages.notAvailable)}
-            </p>
+            <p>{localizedString(skill.description?.localized, { intl })}</p>
           </Accordion.Content>
         </Accordion.Item>
       ))}

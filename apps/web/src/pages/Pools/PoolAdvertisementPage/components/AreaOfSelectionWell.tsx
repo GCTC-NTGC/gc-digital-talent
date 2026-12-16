@@ -11,7 +11,11 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import type { Locales } from "@gc-digital-talent/i18n";
-import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  getLocale,
+} from "@gc-digital-talent/i18n";
 import { Link, Notice } from "@gc-digital-talent/ui";
 
 const pseaUrl: Record<Locales, string> = {
@@ -315,7 +319,10 @@ const AreaOfSelectionWell = ({ poolQuery }: AreaOfSelectionNoticeProps) => {
     pool.classification?.groupAndLevel ??
     intl.formatMessage(commonMessages.notProvided);
 
-  const departmentString = pool.department?.name?.localized ?? "";
+  const departmentString = localizedString(pool.department?.name?.localized, {
+    intl,
+    fallback: "",
+  });
   if (!departmentString) {
     return null;
   }

@@ -10,6 +10,7 @@ import { Combobox, Select } from "@gc-digital-talent/forms";
 import { graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -107,9 +108,7 @@ const AddCommunityRoleDialog = ({ query, optionsQuery }: RoleTableProps) => {
   const roleOptions = communityRoles
     .filter((role) => !currentRoles.includes(role.id))
     .map((role) => ({
-      label:
-        role.displayName?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+      label: localizedString(role.displayName?.localized, { intl }),
       value: role.id,
     }));
 

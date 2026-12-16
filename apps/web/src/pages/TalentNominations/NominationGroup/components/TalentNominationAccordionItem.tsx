@@ -10,7 +10,11 @@ import {
   TalentNominationLateralMovementOption,
 } from "@gc-digital-talent/graphql";
 import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, narrowEnumType } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  narrowEnumType,
+} from "@gc-digital-talent/i18n";
 import { Accordion, Ul } from "@gc-digital-talent/ui";
 
 import BoolCheckIcon from "~/components/BoolCheckIcon/BoolCheckIcon";
@@ -258,9 +262,10 @@ const TalentNominationAccordionItem = ({
         value: developmentProgramIdsInThisNomination.includes(
           cdp.developmentProgram.id,
         ),
-        label:
-          cdp.developmentProgram.name?.localized ??
-          intl.formatMessage(commonMessages.notFound),
+        label: localizedString(cdp.developmentProgram.name?.localized, {
+          intl,
+          fallback: intl.formatMessage(commonMessages.notFound),
+        }),
       }),
     ) ?? [];
 
@@ -274,8 +279,10 @@ const TalentNominationAccordionItem = ({
   const skillListItems =
     unpackMaybes(talentNomination.skills).map((skill) => ({
       key: skill.id,
-      label:
-        skill.name.localized ?? intl.formatMessage(commonMessages.notFound),
+      label: localizedString(skill.name.localized, {
+        intl,
+        fallback: intl.formatMessage(commonMessages.notFound),
+      }),
     })) ?? [];
   skillListItems.sort((a, b) => a.label.localeCompare(b.label));
 

@@ -10,7 +10,7 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Link, Pending } from "@gc-digital-talent/ui";
 
 import Table from "~/components/Table/ResponsiveTable/ResponsiveTable";
@@ -69,16 +69,14 @@ const JobPosterTemplateTable = ({
   );
   const columns = [
     columnHelper.accessor(
-      (row) =>
-        row.name?.localized ?? intl.formatMessage(commonMessages.notAvailable),
+      (row) => localizedString(row.name?.localized, { intl }),
       {
         id: "jobTitle",
         sortingFn: normalizedText,
         header: intl.formatMessage(jobPosterTemplate.jobTitle),
         cell: ({ row: { original: template } }) => (
           <Link href={paths.jobPosterTemplateUpdate(template.id)}>
-            {template.name?.localized ??
-              intl.formatMessage(commonMessages.notAvailable)}
+            {localizedString(template.name?.localized, { intl })}
           </Link>
         ),
         meta: {
@@ -97,9 +95,7 @@ const JobPosterTemplateTable = ({
       header: intl.formatMessage(commonMessages.level),
     }),
     columnHelper.accessor(
-      (row) =>
-        row.workStream?.name?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+      (row) => localizedString(row.workStream?.name?.localized, { intl }),
       {
         id: "workStreamName",
         sortingFn: normalizedText,

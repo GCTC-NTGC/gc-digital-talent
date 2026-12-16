@@ -8,6 +8,7 @@ import { COMMUNITY_ROLES } from "@gc-digital-talent/auth";
 import { Combobox } from "@gc-digital-talent/forms";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -86,9 +87,7 @@ const EditCommunityRoleDialog = ({
   );
 
   const roleOptions = communityRoles.map((role) => ({
-    label:
-      role.displayName?.localized ??
-      intl.formatMessage(commonMessages.notAvailable),
+    label: localizedString(role.displayName?.localized, { intl }),
     value: role.id,
   }));
 
@@ -124,8 +123,9 @@ const EditCommunityRoleDialog = ({
           <Ul>
             <li className="font-bold">
               <span>
-                {assignment.community.name?.localized ??
-                  intl.formatMessage(commonMessages.notAvailable)}
+                {localizedString(assignment.community.name?.localized, {
+                  intl,
+                })}
               </span>
             </li>
           </Ul>

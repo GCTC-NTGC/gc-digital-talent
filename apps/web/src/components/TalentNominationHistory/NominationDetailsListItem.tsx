@@ -8,7 +8,7 @@ import {
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { notEmpty } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { PreviewList } from "@gc-digital-talent/ui";
 
 import adminMessages from "~/messages/adminMessages";
@@ -112,16 +112,18 @@ const NominationDetailsListItem = ({
     {
       key: "community",
       type: "text",
-      children:
-        nominationGroup.talentNominationEvent?.community?.name?.localized ??
-        intl.formatMessage(commonMessages.notProvided),
+      children: localizedString(
+        nominationGroup.talentNominationEvent?.community?.name?.localized,
+        { intl, fallback: intl.formatMessage(commonMessages.notProvided) },
+      ),
     },
     {
       key: "event",
       type: "text",
-      children:
-        nominationGroup.talentNominationEvent?.name?.localized ??
-        intl.formatMessage(commonMessages.notProvided),
+      children: localizedString(
+        nominationGroup.talentNominationEvent?.name?.localized,
+        { intl, fallback: intl.formatMessage(commonMessages.notProvided) },
+      ),
     },
     {
       key: "date",

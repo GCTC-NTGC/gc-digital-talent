@@ -3,7 +3,7 @@ import { useIntl } from "react-intl";
 import { TextArea } from "@gc-digital-talent/forms";
 import type { Locales } from "@gc-digital-talent/i18n";
 import {
-  commonMessages,
+  localizedString,
   errorMessages,
   getLocale,
 } from "@gc-digital-talent/i18n";
@@ -34,8 +34,7 @@ const AnswerInput = ({ index, question, answerPrefix }: AnswerInputProps) => {
   return (
     <>
       <p className="my-6 font-bold" id={questionId}>
-        {question.question?.localized ??
-          intl.formatMessage(commonMessages.notAvailable)}
+        {localizedString(question.question?.localized, { intl })}
       </p>
       <TextArea
         id={`${answerPrefix}.${index}.answer`}

@@ -2,7 +2,7 @@ import type { IntlShape } from "react-intl";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Link, Chip } from "@gc-digital-talent/ui";
 
 import type { MyRoleTeam } from "./types";
@@ -31,10 +31,8 @@ export function myRolesAccessor(
       roleCommunity.communityId && roleCommunity.communityId === communityId,
   );
   const accessorString = communityFiltered
-    .map(
-      (roleCommunity) =>
-        roleCommunity.roleName?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+    .map((roleCommunity) =>
+      localizedString(roleCommunity.roleName?.localized, { intl }),
     )
     .join(", ");
 
@@ -57,8 +55,7 @@ export function myRolesCell(
       color="secondary"
       key={`${teamId}-${roleCommunity.roleName?.localized}`}
     >
-      {roleCommunity.roleName?.localized ??
-        intl.formatMessage(commonMessages.notAvailable)}
+      {localizedString(roleCommunity.roleName?.localized, { intl })}
     </Chip>
   ));
 

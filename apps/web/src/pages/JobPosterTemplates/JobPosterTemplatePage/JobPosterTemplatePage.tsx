@@ -4,7 +4,7 @@ import { useQuery } from "urql";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   Container,
   Pending,
@@ -59,7 +59,10 @@ const JobPosterTemplate = ({
     jobPosterTemplateQuery,
   );
 
-  const templateName = jobPosterTemplate?.name?.localized ?? "";
+  const templateName = localizedString(jobPosterTemplate?.name?.localized, {
+    intl,
+    fallback: "",
+  });
 
   const formattedCrumbLabel =
     templateName ?? intl.formatMessage(pageMessages.pageTitle);

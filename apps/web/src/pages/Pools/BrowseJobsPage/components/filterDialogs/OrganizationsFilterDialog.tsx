@@ -8,7 +8,7 @@ import {
   type FragmentType,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 
 import useBrowseJobsSearchParams from "../../useBrowseJobsSearchParams";
 import FilterDialog from "./FilterDialog";
@@ -44,7 +44,10 @@ const OrganizationsFilterDialog = ({ optionsQuery, children }: Props) => {
   const organizationOptions = unpackMaybes(departments)
     .map((o) => ({
       value: o.id,
-      label: o.name.localized ?? intl.formatMessage(commonMessages.notFound),
+      label: localizedString(o.name.localized, {
+        intl,
+        fallback: intl.formatMessage(commonMessages.notFound),
+      }),
     }))
     .toSorted((a, b) => a.label.localeCompare(b.label));
 

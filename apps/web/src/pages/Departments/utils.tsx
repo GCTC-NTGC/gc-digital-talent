@@ -6,7 +6,7 @@ import {
   getFragment,
   graphql,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Chip } from "@gc-digital-talent/ui";
 
 export const TEXT_AREA_MAX_WORDS_EN = 60;
@@ -81,10 +81,8 @@ export function myRolesAccessor(
       roleDepartment.departmentId === departmentId,
   );
   const accessorString = departmentFiltered
-    .map(
-      (roleDepartment) =>
-        roleDepartment.roleName?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+    .map((roleDepartment) =>
+      localizedString(roleDepartment.roleName?.localized, { intl }),
     )
     .join(", ");
 
@@ -107,8 +105,7 @@ export function myRolesCell(
       color="secondary"
       key={`${departmentId}-${roleDepartment.roleName?.localized}`}
     >
-      {roleDepartment.roleName?.localized ??
-        intl.formatMessage(commonMessages.notAvailable)}
+      {localizedString(roleDepartment.roleName?.localized, { intl })}
     </Chip>
   ));
 

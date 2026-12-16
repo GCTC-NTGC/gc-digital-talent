@@ -12,7 +12,7 @@ import {
   type FragmentType,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   Accordion,
   Button,
@@ -137,9 +137,10 @@ const NominationEventAccordionItem = ({
     },
   ].filter((chip) => chip.count > 0);
 
-  const eventName =
-    nominationGroup.talentNominationEvent.name.localized ??
-    intl.formatMessage(commonMessages.notFound);
+  const eventName = localizedString(
+    nominationGroup.talentNominationEvent.name.localized,
+    { intl, fallback: intl.formatMessage(commonMessages.notFound) },
+  );
 
   type AccordionMetaDataItems = React.ComponentProps<
     typeof Accordion.MetaData

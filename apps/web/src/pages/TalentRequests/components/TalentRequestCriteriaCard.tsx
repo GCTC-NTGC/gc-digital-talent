@@ -8,6 +8,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   getEmploymentDuration,
   getEmploymentEquityGroup,
@@ -132,7 +133,12 @@ const TalentRequestCriteriaCard = ({
           {flexibleWorkLocations.length > 0 ? (
             <Ul>
               {flexibleWorkLocations.map(({ value, label }) => (
-                <li key={value}>{label.localized ?? notProvided}</li>
+                <li key={value}>
+                  {localizedString(label.localized, {
+                    intl,
+                    fallback: notProvided,
+                  })}
+                </li>
               ))}
             </Ul>
           ) : (
@@ -144,7 +150,10 @@ const TalentRequestCriteriaCard = ({
             talentRequestMessages.workingLanguageAbility,
           )}
         >
-          {applicantFilter?.languageAbility?.label.localized ?? notProvided}
+          {localizedString(applicantFilter?.languageAbility?.label.localized, {
+            intl,
+            fallback: notProvided,
+          })}
         </FieldDisplay>
         <FieldDisplay
           label={intl.formatMessage(commonMessages.employmentEquity)}
@@ -188,7 +197,12 @@ const TalentRequestCriteriaCard = ({
           {operationalRequirements.length > 0 ? (
             <Ul>
               {operationalRequirements.map(({ value, label }) => (
-                <li key={value}>{label.localized ?? notProvided}</li>
+                <li key={value}>
+                  {localizedString(label.localized, {
+                    intl,
+                    fallback: notProvided,
+                  })}
+                </li>
               ))}
             </Ul>
           ) : (
@@ -201,7 +215,12 @@ const TalentRequestCriteriaCard = ({
           {locations.length > 0 ? (
             <Ul>
               {locations.map(({ value, label }) => (
-                <li key={value}>{label.localized ?? notProvided}</li>
+                <li key={value}>
+                  {localizedString(label.localized, {
+                    intl,
+                    fallback: notProvided,
+                  })}
+                </li>
               ))}
             </Ul>
           ) : (
@@ -224,7 +243,12 @@ const TalentRequestCriteriaCard = ({
         {skills.length > 0 ? (
           <Ul>
             {skills.map(({ id, name }) => (
-              <li key={id}>{name.localized ?? notProvided}</li>
+              <li key={id}>
+                {localizedString(name.localized, {
+                  intl,
+                  fallback: notProvided,
+                })}
+              </li>
             ))}
           </Ul>
         ) : (

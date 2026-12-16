@@ -12,6 +12,7 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -421,9 +422,10 @@ export const UpdateCommunityPage = () => {
       description: "Description for update community",
     },
     {
-      name:
-        data?.community?.name?.localized ??
-        intl.formatMessage(commonMessages.notFound),
+      name: localizedString(data?.community?.name?.localized, {
+        intl,
+        fallback: intl.formatMessage(commonMessages.notFound),
+      }),
     },
   );
 

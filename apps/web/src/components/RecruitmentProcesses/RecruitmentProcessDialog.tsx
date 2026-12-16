@@ -8,7 +8,11 @@ import {
 } from "@gc-digital-talent/date-helpers";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  getLocale,
+} from "@gc-digital-talent/i18n";
 import { Dialog, PreviewList, Separator } from "@gc-digital-talent/ui";
 
 import FieldDisplay from "~/components/FieldDisplay/FieldDisplay";
@@ -126,7 +130,10 @@ const RecruitmentProcessDialog = ({
               label={intl.formatMessage(talentRequestMessages.jobTitle)}
               className="xs:col-span-2"
             >
-              {pool.name?.localized ?? nullMessage}
+              {localizedString(pool.name?.localized, {
+                intl,
+                fallback: nullMessage,
+              })}
             </FieldDisplay>
             <FieldDisplay
               label={intl.formatMessage(talentRequestMessages.classification)}

@@ -6,7 +6,11 @@ import type {
   SkillCategory,
   SkillLevel,
 } from "@gc-digital-talent/graphql";
-import { commonMessages, getSkillLevelName } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  getSkillLevelName,
+} from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import { Notice, Ul } from "@gc-digital-talent/ui";
 
@@ -62,9 +66,7 @@ const SkillsContent = ({
             const skillLevel = userSkills?.find(
               (userSkill) => userSkill.skillId === skill.id,
             )?.skillLevel;
-            const skillName =
-              skill.name?.localized ??
-              intl.formatMessage(commonMessages.notAvailable);
+            const skillName = localizedString(skill.name?.localized, { intl });
 
             return (
               <li key={skill.id}>

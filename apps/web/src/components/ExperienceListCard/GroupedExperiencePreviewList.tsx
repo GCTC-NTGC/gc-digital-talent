@@ -8,7 +8,7 @@ import {
   type FragmentType,
 } from "@gc-digital-talent/graphql";
 import { groupBy } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { CardSeparator, PreviewList } from "@gc-digital-talent/ui";
 
 import useRoutes from "~/hooks/useRoutes";
@@ -112,15 +112,9 @@ const GroupedExperiencePreviewList = ({
             exp.organization ?? intl.formatMessage(commonMessages.notAvailable)
           );
         case EmploymentCategory.GovernmentOfCanada:
-          return (
-            exp.department?.name?.localized ??
-            intl.formatMessage(commonMessages.notAvailable)
-          );
+          return localizedString(exp.department?.name?.localized, { intl });
         case EmploymentCategory.CanadianArmedForces:
-          return (
-            exp.cafForce?.label?.localized ??
-            intl.formatMessage(commonMessages.notAvailable)
-          );
+          return localizedString(exp.cafForce?.label?.localized, { intl });
       }
     }
 

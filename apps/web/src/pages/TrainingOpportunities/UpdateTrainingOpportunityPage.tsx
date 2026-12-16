@@ -12,7 +12,11 @@ import type {
   UpdateTrainingOpportunityInput,
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  formMessages,
+} from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import {
   Heading,
@@ -183,9 +187,10 @@ const UpdateTrainingOpportunityPage = () => {
       return Promise.reject(new Error(result.error?.toString()));
     });
 
-  const trainingOpportunityName =
-    data?.trainingOpportunity?.title?.localized ??
-    intl.formatMessage(commonMessages.notAvailable);
+  const trainingOpportunityName = localizedString(
+    data?.trainingOpportunity?.title?.localized,
+    { intl },
+  );
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [

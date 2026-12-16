@@ -3,7 +3,7 @@ import { useIntl } from "react-intl";
 import { AwardedTo } from "@gc-digital-talent/graphql";
 import type { AwardedScope } from "@gc-digital-talent/graphql";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Separator } from "@gc-digital-talent/ui";
 
 import { formattedDate } from "~/utils/dateUtils";
@@ -96,13 +96,19 @@ const AwardDialogContent = ({
             headingRank={headingRank}
             title={experienceFormLabels.awardedTo}
           >
-            {awardedTo?.label?.localized ?? notAvailable}
+            {localizedString(awardedTo?.label?.localized, {
+              intl,
+              fallback: notAvailable,
+            })}
           </ContentSection>
           <ContentSection
             headingRank={headingRank}
             title={experienceFormLabels.awardedScope}
           >
-            {awardedScope?.label?.localized ?? notAvailable}
+            {localizedString(awardedScope?.label?.localized, {
+              intl,
+              fallback: notAvailable,
+            })}
           </ContentSection>
         </div>
         {awardedTo?.value === AwardedTo.MyProject && (

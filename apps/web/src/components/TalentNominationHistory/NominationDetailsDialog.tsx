@@ -8,7 +8,11 @@ import {
   type FragmentType,
 } from "@gc-digital-talent/graphql";
 import { notEmpty } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  getLocale,
+} from "@gc-digital-talent/i18n";
 import {
   Link,
   Button,
@@ -92,8 +96,10 @@ const NominationDetailsDialog = ({
   const nullMessage = intl.formatMessage(commonMessages.notFound);
   const notProvided = intl.formatMessage(commonMessages.notProvided);
 
-  const eventName =
-    nominationGroup.talentNominationEvent?.name?.localized ?? nullMessage;
+  const eventName = localizedString(
+    nominationGroup.talentNominationEvent?.name?.localized,
+    { intl, fallback: nullMessage },
+  );
 
   const eventDescription =
     nominationGroup.talentNominationEvent?.description?.localized;

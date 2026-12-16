@@ -9,7 +9,11 @@ import { sortDateBy } from "@gc-digital-talent/date-helpers";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  formMessages,
+} from "@gc-digital-talent/i18n";
 import {
   Pending,
   NotFound,
@@ -180,13 +184,14 @@ export const CommunityProfessionalizationForm = ({
                     <DevelopmentProgramCard.Item
                       id={cdp.id}
                       key={cdp.developmentProgram.id}
-                      title={
-                        cdp.developmentProgram.name.localized ?? notProvided
-                      }
-                      description={
-                        cdp.developmentProgram.descriptionForProfile
-                          .localized ?? notProvided
-                      }
+                      title={localizedString(
+                        cdp.developmentProgram.name.localized,
+                        { intl, fallback: notProvided },
+                      )}
+                      description={localizedString(
+                        cdp.developmentProgram.descriptionForProfile.localized,
+                        { intl, fallback: notProvided },
+                      )}
                       classificationRestrictions={unpackMaybes(
                         cdp.classifications,
                       )}
@@ -201,9 +206,10 @@ export const CommunityProfessionalizationForm = ({
                               cdp.classifications?.map((c) => c.id),
                             ),
                           }}
-                          professionalizationName={
-                            cdp.developmentProgram.name.localized ?? notProvided
-                          }
+                          professionalizationName={localizedString(
+                            cdp.developmentProgram.name.localized,
+                            { intl, fallback: notProvided },
+                          )}
                           open={editOpen === cdp.id}
                           setOpen={setEditOpen}
                         />
@@ -212,9 +218,10 @@ export const CommunityProfessionalizationForm = ({
                         <RemoveDialog
                           community={community}
                           communityDevelopmentProgramId={cdp.id}
-                          professionalizationName={
-                            cdp.developmentProgram.name.localized ?? notProvided
-                          }
+                          professionalizationName={localizedString(
+                            cdp.developmentProgram.name.localized,
+                            { intl, fallback: notProvided },
+                          )}
                           open={removeOpen === cdp.id}
                           setOpen={setRemoveOpen}
                         />

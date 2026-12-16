@@ -11,7 +11,7 @@ import {
   graphql,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
 
 import type { ChangeDateDialog_PoolCandidateFragment } from "~/components/CandidateDialog/ChangeDateDialog";
@@ -147,8 +147,9 @@ const PoolStatusTable = ({
     }),
     columnHelper.accessor(
       (row) =>
-        row.applicationStatusData?.status?.label?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+        localizedString(row.applicationStatusData?.status?.label?.localized, {
+          intl,
+        }),
       {
         id: "status",
         enableHiding: false,
@@ -185,8 +186,7 @@ const PoolStatusTable = ({
     ),
     columnHelper.accessor(
       ({ pool: { workStream } }) =>
-        workStream?.name?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+        localizedString(workStream?.name?.localized, { intl }),
       {
         id: "application",
         enableHiding: false,

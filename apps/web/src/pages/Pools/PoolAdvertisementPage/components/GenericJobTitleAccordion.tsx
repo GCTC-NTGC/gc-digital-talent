@@ -2,7 +2,7 @@ import { useIntl } from "react-intl";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import { Accordion } from "@gc-digital-talent/ui";
 
 import ClassificationDefinition from "./ClassificationDefinition";
@@ -44,9 +44,9 @@ const GenericJobTitleAccordion = ({
           },
           {
             classification,
-            genericTitle:
-              genericJobTitle.name?.localized ??
-              intl.formatMessage(commonMessages.notAvailable),
+            genericTitle: localizedString(genericJobTitle.name?.localized, {
+              intl,
+            }),
           },
         )}
       </Accordion.Trigger>

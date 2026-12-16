@@ -12,7 +12,7 @@ import {
   TalentNominationNomineeRelationshipToNominator,
   TalentNominationSubmitterRelationshipToNominator,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Dialog, Button, Separator } from "@gc-digital-talent/ui";
 
 import FieldDisplay from "~/components/FieldDisplay/FieldDisplay";
@@ -223,8 +223,10 @@ const NominatorInfoDialog = ({ nominationQuery }: NominatorInfoDialogProps) => {
             <FieldDisplay
               label={intl.formatMessage(messages.nominatorDepartmentAgency)}
             >
-              {departmentToShow?.name?.localized ??
-                intl.formatMessage(commonMessages.notProvided)}
+              {localizedString(departmentToShow?.name?.localized, {
+                intl,
+                fallback: intl.formatMessage(commonMessages.notProvided),
+              })}
             </FieldDisplay>
             <FieldDisplay
               label={intl.formatMessage(messages.nominatorRelationNominee)}
@@ -276,8 +278,13 @@ const NominatorInfoDialog = ({ nominationQuery }: NominatorInfoDialogProps) => {
                 <FieldDisplay
                   label={intl.formatMessage(messages.submitterDepartmentAgency)}
                 >
-                  {nomination.submitter?.department?.name?.localized ??
-                    intl.formatMessage(commonMessages.notProvided)}
+                  {localizedString(
+                    nomination.submitter?.department?.name?.localized,
+                    {
+                      intl,
+                      fallback: intl.formatMessage(commonMessages.notProvided),
+                    },
+                  )}
                 </FieldDisplay>
                 <FieldDisplay
                   label={intl.formatMessage(

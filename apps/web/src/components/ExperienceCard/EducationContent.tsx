@@ -3,7 +3,7 @@ import { useIntl } from "react-intl";
 import type { EducationStatus } from "@gc-digital-talent/graphql";
 import { EducationType } from "@gc-digital-talent/graphql";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 
 import { getExperienceFormLabels } from "~/utils/experienceUtils";
 
@@ -50,8 +50,7 @@ const EducationContent = ({
         headingRank={headingRank}
         className="sm:border-r sm:border-gray-200 dark:border-gray-500"
       >
-        {status?.label?.localized ??
-          intl.formatMessage(commonMessages.notAvailable)}
+        {localizedString(status?.label?.localized, { intl })}
       </ContentSection>
       <ContentSection
         title={experienceFormLabels.thesisTitle}

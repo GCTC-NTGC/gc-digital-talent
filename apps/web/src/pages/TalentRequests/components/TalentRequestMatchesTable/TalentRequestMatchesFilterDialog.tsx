@@ -22,6 +22,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   ENUM_SORT_ORDER,
   EmploymentDuration,
@@ -206,7 +207,10 @@ const TalentRequestMatchesFilterDialog = ({
           "TalentRequestSource",
         ).map((talentSource) => ({
           value: talentSource.value,
-          label: talentSource.label?.localized ?? notAvailable,
+          label: localizedString(talentSource.label?.localized, {
+            intl,
+            fallback: notAvailable,
+          }),
         }))}
       />
       <Heading rank="h3" size="h5" className="my-6 font-bold">
@@ -237,7 +241,10 @@ const TalentRequestMatchesFilterDialog = ({
           label={intl.formatMessage(adminMessages.streams)}
           options={unpackMaybes(options?.workStreams).map((workStream) => ({
             value: workStream.id,
-            label: workStream.name?.localized ?? notAvailable,
+            label: localizedString(workStream.name?.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
       </div>
@@ -265,7 +272,10 @@ const TalentRequestMatchesFilterDialog = ({
               "LanguageAbility",
             ).map((languageAbility) => ({
               value: languageAbility.value,
-              label: languageAbility.label?.localized ?? notAvailable,
+              label: localizedString(languageAbility.label?.localized, {
+                intl,
+                fallback: notAvailable,
+              }),
             }))}
             className="mb-6"
           />
@@ -321,7 +331,10 @@ const TalentRequestMatchesFilterDialog = ({
             ),
           ).map((priorityWeight) => ({
             value: priorityWeight.value,
-            label: priorityWeight.label?.localized ?? notAvailable,
+            label: localizedString(priorityWeight.label?.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
         <Checklist
@@ -336,7 +349,10 @@ const TalentRequestMatchesFilterDialog = ({
             ),
           ).map((flexibleWorkLocation) => ({
             value: flexibleWorkLocation.value,
-            label: flexibleWorkLocation.label?.localized ?? notAvailable,
+            label: localizedString(flexibleWorkLocation.label?.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
         <Checklist
@@ -348,7 +364,10 @@ const TalentRequestMatchesFilterDialog = ({
             "OperationalRequirement",
           ).map((operationalRequirement) => ({
             value: operationalRequirement.value,
-            label: operationalRequirement.label?.localized ?? notAvailable,
+            label: localizedString(operationalRequirement.label?.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
         <Checklist
@@ -363,7 +382,10 @@ const TalentRequestMatchesFilterDialog = ({
             .filter((workRegion) => workRegion.value !== WorkRegion.Telework)
             .map((workRegion) => ({
               value: workRegion.value,
-              label: workRegion.label?.localized ?? notAvailable,
+              label: localizedString(workRegion.label?.localized, {
+                intl,
+                fallback: notAvailable,
+              }),
             }))}
         />
         <div className="flex flex-col gap-6 xs:col-span-3">
@@ -376,7 +398,10 @@ const TalentRequestMatchesFilterDialog = ({
               "EmployeeVerification",
             ).map((opt) => ({
               value: opt.value,
-              label: opt.label?.localized ?? notAvailable,
+              label: localizedString(opt.label?.localized, {
+                intl,
+                fallback: notAvailable,
+              }),
             }))}
           />
           <Combobox
@@ -386,9 +411,10 @@ const TalentRequestMatchesFilterDialog = ({
             label={intl.formatMessage(tableMessages.employeeDepartment)}
             options={unpackMaybes(options?.departments).map((dept) => ({
               value: dept.id,
-              label:
-                dept.name?.localized ??
-                intl.formatMessage(commonMessages.notFound),
+              label: localizedString(dept.name?.localized, {
+                intl,
+                fallback: intl.formatMessage(commonMessages.notFound),
+              }),
             }))}
           />
           <Combobox
@@ -398,7 +424,10 @@ const TalentRequestMatchesFilterDialog = ({
             label={intl.formatMessage(adminMessages.skills)}
             options={unpackMaybes(options?.skills).map(({ id, name }) => ({
               value: id,
-              label: name.localized ?? notAvailable,
+              label: localizedString(name.localized, {
+                intl,
+                fallback: notAvailable,
+              }),
             }))}
           />
         </div>

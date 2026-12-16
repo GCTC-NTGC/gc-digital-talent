@@ -41,7 +41,7 @@ import {
   unpackMaybes,
   empty,
 } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import type {
   GenericLocalizedEnum,
   LocalizedEnumValue,
@@ -1278,13 +1278,10 @@ export const getExperienceName = <T extends ExperienceName>(
         institution,
       });
     } else {
-      let educationType =
-        type?.label?.localized ??
-        intl.formatMessage(commonMessages.notAvailable);
+      let educationType = localizedString(type?.label?.localized, { intl });
       if (type?.value === EducationType.DegreeDiplomaCertificate) {
         educationType = degreeType
-          ? (degreeType?.label?.localized ??
-            intl.formatMessage(commonMessages.notAvailable))
+          ? localizedString(degreeType?.label?.localized, { intl })
           : educationType;
       } else if (type?.value === EducationType.Fellowship) {
         educationType =
@@ -1297,8 +1294,7 @@ export const getExperienceName = <T extends ExperienceName>(
                   "First part of education experience title for other type",
               }))
             : fellowshipType
-              ? (fellowshipType?.label?.localized ??
-                intl.formatMessage(commonMessages.notAvailable))
+              ? localizedString(fellowshipType?.label?.localized, { intl })
               : educationType;
       } else if (type?.value === EducationType.Other) {
         educationType =
@@ -1347,16 +1343,12 @@ export const getExperienceName = <T extends ExperienceName>(
       case EmploymentCategory.GovernmentOfCanada:
         return intl.formatMessage(experienceMessages.workWith, {
           role,
-          group:
-            department?.name?.localized ??
-            intl.formatMessage(commonMessages.notAvailable),
+          group: localizedString(department?.name?.localized, { intl }),
         });
       case EmploymentCategory.CanadianArmedForces:
         return intl.formatMessage(experienceMessages.workWith, {
           role,
-          group:
-            cafForce?.label?.localized ??
-            intl.formatMessage(commonMessages.notAvailable),
+          group: localizedString(cafForce?.label?.localized, { intl }),
         });
       default:
         return intl.formatMessage(experienceMessages.workAt, {
@@ -1412,13 +1404,10 @@ export const getExperienceNameHtml = <T extends ExperienceName>(
         institution,
       });
     } else {
-      let educationType =
-        type?.label?.localized ??
-        intl.formatMessage(commonMessages.notAvailable);
+      let educationType = localizedString(type?.label?.localized, { intl });
       if (type?.value === EducationType.DegreeDiplomaCertificate) {
         educationType = degreeType
-          ? (degreeType?.label?.localized ??
-            intl.formatMessage(commonMessages.notAvailable))
+          ? localizedString(degreeType?.label?.localized, { intl })
           : educationType;
       } else if (type?.value === EducationType.Fellowship) {
         educationType =
@@ -1431,8 +1420,7 @@ export const getExperienceNameHtml = <T extends ExperienceName>(
                   "First part of education experience title for other type",
               }))
             : fellowshipType
-              ? (fellowshipType?.label?.localized ??
-                intl.formatMessage(commonMessages.notAvailable))
+              ? localizedString(fellowshipType?.label?.localized, { intl })
               : educationType;
       } else if (type?.value === EducationType.Other) {
         educationType =
@@ -1481,16 +1469,12 @@ export const getExperienceNameHtml = <T extends ExperienceName>(
       case EmploymentCategory.GovernmentOfCanada:
         return intl.formatMessage(experienceMessages.workWithHtml, {
           role,
-          group:
-            department?.name?.localized ??
-            intl.formatMessage(commonMessages.notAvailable),
+          group: localizedString(department?.name?.localized, { intl }),
         });
       case EmploymentCategory.CanadianArmedForces:
         return intl.formatMessage(experienceMessages.workWithHtml, {
           role,
-          group:
-            cafForce?.label?.localized ??
-            intl.formatMessage(commonMessages.notAvailable),
+          group: localizedString(cafForce?.label?.localized, { intl }),
         });
       default:
         return intl.formatMessage(experienceMessages.workAtHtml, {

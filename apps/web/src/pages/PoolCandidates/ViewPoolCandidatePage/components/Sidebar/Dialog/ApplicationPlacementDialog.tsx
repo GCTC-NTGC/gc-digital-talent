@@ -11,7 +11,7 @@ import {
   Permission,
   PlacementType,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Button, Dialog, Pending } from "@gc-digital-talent/ui";
 
@@ -105,9 +105,10 @@ const ApplicationPlacementDialog = ({
     query: ApplicationPlacementOptions_Query,
   });
 
-  let label =
-    application.applicationStatusData?.placementType?.label.localized ??
-    intl.formatMessage(commonMessages.notAvailable);
+  let label = localizedString(
+    application.applicationStatusData?.placementType?.label.localized,
+    { intl },
+  );
   if (
     !application.applicationStatusData?.placementType?.value ||
     application.applicationStatusData?.placementType?.value === null ||

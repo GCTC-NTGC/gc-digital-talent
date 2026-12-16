@@ -11,7 +11,7 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Pending } from "@gc-digital-talent/ui";
 
 import Table from "~/components/Table/ResponsiveTable/ResponsiveTable";
@@ -62,9 +62,7 @@ export const CommunityTable = ({
 
   const columns = [
     columnHelper.accessor(
-      (community) =>
-        community.name?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+      (community) => localizedString(community.name?.localized, { intl }),
       {
         id: "communityName",
         sortingFn: normalizedText,

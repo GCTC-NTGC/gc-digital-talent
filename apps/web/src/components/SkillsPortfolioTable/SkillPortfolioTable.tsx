@@ -16,7 +16,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
-  commonMessages,
+  localizedString,
   getSkillLevelName,
   navigationMessages,
 } from "@gc-digital-talent/i18n";
@@ -172,9 +172,7 @@ const SkillPortfolioTable = ({
 
   const columns = [
     columnHelper.accessor(
-      (row) =>
-        row.skill.name?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+      (row) => localizedString(row.skill.name?.localized, { intl }),
       {
         id: "name",
         header: intl.formatMessage({

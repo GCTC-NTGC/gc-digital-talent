@@ -6,6 +6,7 @@ import { useIntl } from "react-intl";
 import type { AuthCommunityTeamable, AuthRole } from "@gc-digital-talent/auth";
 import type { RoleInput } from "@gc-digital-talent/graphql";
 import {
+  localizedString,
   commonMessages,
   formMessages,
   uiMessages,
@@ -103,8 +104,7 @@ const RemoveCommunityRoleDialog = ({
           <Ul>
             <li className="font-bold">
               <span>
-                {community.name?.localized ??
-                  intl.formatMessage(commonMessages.notAvailable)}
+                {localizedString(community.name?.localized, { intl })}
               </span>
             </li>
           </Ul>
@@ -120,8 +120,7 @@ const RemoveCommunityRoleDialog = ({
           <Chips>
             {roles.map((r) => (
               <Chip color="secondary" key={r.id}>
-                {r.displayName?.localized ??
-                  intl.formatMessage(commonMessages.notAvailable)}
+                {localizedString(r.displayName?.localized, { intl })}
               </Chip>
             ))}
           </Chips>

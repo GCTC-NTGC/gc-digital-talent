@@ -18,7 +18,7 @@ import type {
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
-  commonMessages,
+  localizedString,
   errorMessages,
   formMessages,
 } from "@gc-digital-talent/i18n";
@@ -176,9 +176,7 @@ export const CreatePoolForm = ({
   const departmentOptions: Option[] = uniqBy(
     departments.map(({ id, departmentName }) => ({
       value: id,
-      label:
-        departmentName?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+      label: localizedString(departmentName?.localized, { intl }),
     })),
     "value",
   );

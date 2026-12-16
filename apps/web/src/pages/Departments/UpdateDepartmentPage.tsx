@@ -14,7 +14,11 @@ import type {
   UpdateDepartmentInput,
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  formMessages,
+} from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import {
   Pending,
@@ -247,9 +251,9 @@ const UpdateDepartmentPage = () => {
       return Promise.reject(new Error(result.error?.toString()));
     });
 
-  const departmentName =
-    data?.department?.name?.localized ??
-    intl.formatMessage(commonMessages.notAvailable);
+  const departmentName = localizedString(data?.department?.name?.localized, {
+    intl,
+  });
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [

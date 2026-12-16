@@ -8,6 +8,7 @@ import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment } from "@gc-digital-talent/graphql";
 import { empty, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   getExecCoachingInterest,
   getMentorshipInterest,
@@ -150,8 +151,12 @@ const CareerDevelopmentPreferences = ({
                               "Label for user expressing they are not interested in a specific work stream",
                           })}
                         >
-                          {x.label.localized ??
-                            intl.formatMessage(commonMessages.notFound)}
+                          {localizedString(x.label.localized, {
+                            intl,
+                            fallback: intl.formatMessage(
+                              commonMessages.notFound,
+                            ),
+                          })}
                         </BoolCheckIcon>
                       </li>
                     );
@@ -227,8 +232,12 @@ const CareerDevelopmentPreferences = ({
                               "Label for user expressing they are not interested in a specific work stream",
                           })}
                         >
-                          {x.label.localized ??
-                            intl.formatMessage(commonMessages.notFound)}
+                          {localizedString(x.label.localized, {
+                            intl,
+                            fallback: intl.formatMessage(
+                              commonMessages.notFound,
+                            ),
+                          })}
                         </BoolCheckIcon>
                       </li>
                     );

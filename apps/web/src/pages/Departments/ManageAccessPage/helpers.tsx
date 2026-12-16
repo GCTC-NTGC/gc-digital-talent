@@ -5,7 +5,7 @@ import type { IntlShape } from "react-intl";
 import type { AuthRole } from "@gc-digital-talent/auth";
 import type { DepartmentManageAccessPage_DepartmentFragment as DepartmentManageAccessPageDepartmentFragmentType } from "@gc-digital-talent/graphql";
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { DropdownMenu, IconButton, Link, Ul } from "@gc-digital-talent/ui";
 
 import type { DepartmentMember } from "~/utils/departmentUtils";
@@ -15,8 +15,7 @@ import RemoveDepartmentMembershipDialog from "./components/RemoveDepartmentMembe
 
 function orderRoles(roles: AuthRole[], intl: IntlShape) {
   return orderBy(roles, ({ displayName }) => {
-    const value =
-      displayName?.localized ?? intl.formatMessage(commonMessages.notAvailable);
+    const value = localizedString(displayName?.localized, { intl });
 
     return value
       ? value
@@ -50,9 +49,10 @@ export const actionCell = (
                 },
                 {
                   userName: `${user.firstName} ${user.lastName}`,
-                  departmentName:
-                    department.name?.localized ??
-                    intl.formatMessage(commonMessages.notFound),
+                  departmentName: localizedString(department.name?.localized, {
+                    intl,
+                    fallback: intl.formatMessage(commonMessages.notFound),
+                  }),
                 },
               )}
             />
@@ -106,8 +106,7 @@ export function roleCell(
   const roleItems = nonEmptyRoles
     ? orderRoles(nonEmptyRoles, intl).map((role) => (
         <li key={role.id}>
-          {role.displayName?.localized ??
-            intl.formatMessage(commonMessages.notAvailable)}
+          {localizedString(role.displayName?.localized, { intl })}
         </li>
       ))
     : null;
@@ -123,11 +122,7 @@ export function roleAccessor(
 
   return nonEmptyRoles
     ? orderRoles(nonEmptyRoles, intl)
-        .map(
-          (role) =>
-            role.displayName?.localized ??
-            intl.formatMessage(commonMessages.notAvailable),
-        )
+        .map((role) => localizedString(role.displayName?.localized, { intl }))
         .join(", ")
     : "";
 }

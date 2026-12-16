@@ -11,7 +11,11 @@ import type {
   RoleInput,
   DepartmentManageAccessPage_DepartmentFragment as DepartmentManageAccessPageDepartmentFragmentType,
 } from "@gc-digital-talent/graphql";
-import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  formMessages,
+} from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Dialog, Button, DropdownMenu } from "@gc-digital-talent/ui";
 
@@ -148,9 +152,10 @@ const EditDepartmentMembershipDialog = forwardRef<
             },
             {
               userName,
-              departmentName:
-                department.name?.localized ??
-                intl.formatMessage(commonMessages.notFound),
+              departmentName: localizedString(department.name?.localized, {
+                intl,
+                fallback: intl.formatMessage(commonMessages.notFound),
+              }),
             },
           )}
         >

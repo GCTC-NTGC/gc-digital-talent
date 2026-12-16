@@ -27,7 +27,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
 import type { GenericLocalizedEnum, Locales } from "@gc-digital-talent/i18n";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import type { IconType } from "@gc-digital-talent/ui";
 import { Link, Chip, Spoiler } from "@gc-digital-talent/ui";
 
@@ -66,7 +66,7 @@ export const priorityCell = (
           : undefined
       }
     >
-      {label?.localized ?? intl.formatMessage(commonMessages.notAvailable)}
+      {localizedString(label?.localized, { intl })}
     </span>
   );
 };
@@ -173,7 +173,7 @@ export const currentLocationAccessor = (
   province: GenericLocalizedEnum<ProvinceOrTerritory> | null | undefined,
   intl: IntlShape,
 ) =>
-  `${city ?? intl.formatMessage(commonMessages.notFound)}, ${province?.label?.localized ?? intl.formatMessage(commonMessages.notAvailable)}`;
+  `${city ?? intl.formatMessage(commonMessages.notFound)}, ${localizedString(province?.label?.localized, { intl })}`;
 
 interface DecisionInfo {
   className: string;

@@ -2,7 +2,7 @@ import type { IntlShape } from "react-intl";
 
 import type { LocalizedString } from "@gc-digital-talent/graphql";
 import { uniqueItems, unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 
 import type { DepartmentWithRolesObject } from "./components/ResourcesDepartmentLink";
 
@@ -94,16 +94,18 @@ export const departmentAssignmentsToDepartmentRolesObjects = (
           return {
             roleName:
               role.name as DepartmentWithRolesObject["rolesArray"][number]["roleName"],
-            roleDisplayName:
-              role.displayName?.localized ??
-              intl.formatMessage(commonMessages.notFound),
+            roleDisplayName: localizedString(role.displayName?.localized, {
+              intl,
+              fallback: intl.formatMessage(commonMessages.notFound),
+            }),
           };
         },
       );
 
-      const departmentName =
-        departmentObject?.teamable?.name?.localized ??
-        intl.formatMessage(commonMessages.notFound);
+      const departmentName = localizedString(
+        departmentObject?.teamable?.name?.localized,
+        { intl, fallback: intl.formatMessage(commonMessages.notFound) },
+      );
 
       return {
         departmentId: departmentId,

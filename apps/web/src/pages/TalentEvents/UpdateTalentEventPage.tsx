@@ -21,6 +21,7 @@ import {
   TalentNominationEventStatus,
 } from "@gc-digital-talent/graphql";
 import {
+  localizedString,
   commonMessages,
   formMessages,
   navigationMessages,
@@ -299,9 +300,10 @@ const UpdateTalentEventPage = () => {
             description: "Description for update talent management event",
           },
           {
-            name:
-              data?.talentNominationEvent?.name.localized ??
-              intl.formatMessage(commonMessages.notFound),
+            name: localizedString(data?.talentNominationEvent?.name.localized, {
+              intl,
+              fallback: intl.formatMessage(commonMessages.notFound),
+            }),
           },
         )}
         crumbs={crumbs}

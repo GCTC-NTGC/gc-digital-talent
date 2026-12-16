@@ -6,7 +6,7 @@ import { useQuery } from "urql";
 
 import { graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import { Chip, Chips, Notice } from "@gc-digital-talent/ui";
 
 import type { FormValues } from "~/types/talentRequestForm";
@@ -40,8 +40,7 @@ const SkillsFilter = () => {
 
   const names: SkillNames = { ...savedNames };
   unpackMaybes(data?.skills).forEach((skill) => {
-    names[skill.id] ??=
-      skill.name?.localized ?? intl.formatMessage(commonMessages.notAvailable);
+    names[skill.id] ??= localizedString(skill.name?.localized, { intl });
   });
 
   const setSkills = (ids: string[]) => {

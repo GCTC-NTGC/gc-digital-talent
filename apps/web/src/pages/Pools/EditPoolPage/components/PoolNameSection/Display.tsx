@@ -8,7 +8,7 @@ import {
   PoolAreaOfSelection,
   PoolSelectionLimitation,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
 import processMessages from "~/messages/processMessages";
@@ -60,7 +60,10 @@ const Display = ({
           hasError={!areaOfSelection}
           label={intl.formatMessage(processMessages.areaOfSelection)}
         >
-          {areaOfSelection?.label.localized ?? notProvided}
+          {localizedString(areaOfSelection?.label.localized, {
+            intl,
+            fallback: notProvided,
+          })}
         </ToggleForm.FieldDisplay>
         {areaOfSelection ? (
           <ToggleForm.FieldDisplay
@@ -117,8 +120,7 @@ const Display = ({
           hasError={!workStream}
           label={intl.formatMessage(processMessages.stream)}
         >
-          {workStream?.name?.localized ??
-            intl.formatMessage(commonMessages.notAvailable)}
+          {localizedString(workStream?.name?.localized, { intl })}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           hasError={!name?.en}
@@ -149,16 +151,14 @@ const Display = ({
           label={intl.formatMessage(commonMessages.department)}
         >
           {department
-            ? (department.name?.localized ??
-              intl.formatMessage(commonMessages.notAvailable))
+            ? localizedString(department.name?.localized, { intl })
             : notProvided}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           hasError={!opportunityLength}
           label={intl.formatMessage(processMessages.employmentDuration)}
         >
-          {opportunityLength?.label?.localized ??
-            intl.formatMessage(commonMessages.notAvailable)}
+          {localizedString(opportunityLength?.label?.localized, { intl })}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           label={intl.formatMessage(processMessages.hiddenProcess)}

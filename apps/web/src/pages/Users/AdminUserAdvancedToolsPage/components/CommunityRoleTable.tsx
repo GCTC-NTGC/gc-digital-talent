@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { useIntl } from "react-intl";
 
 import { groupBy, unpackMaybes, sortAlphaBy } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Heading, Link } from "@gc-digital-talent/ui";
 
 import Table from "~/components/Table/ResponsiveTable/ResponsiveTable";
@@ -42,7 +42,10 @@ const CommunityRoleTable = ({ query, optionsQuery }: RoleTableProps) => {
     }),
     columnHelper.accessor(
       (communityAssignment) =>
-        communityAssignment.community.name?.localized ?? "",
+        localizedString(communityAssignment.community.name?.localized, {
+          intl,
+          fallback: "",
+        }),
       {
         id: "name",
         enableHiding: false,
@@ -68,7 +71,12 @@ const CommunityRoleTable = ({ query, optionsQuery }: RoleTableProps) => {
       (communityAssignment) =>
         unpackMaybes(communityAssignment.roles)
           .sort(sortAlphaBy((role) => role.displayName?.localized))
-          .map((role) => role.displayName?.localized ?? "")
+          .map((role) =>
+            localizedString(role.displayName?.localized, {
+              intl,
+              fallback: "",
+            }),
+          )
           .join(", "),
       {
         id: "communityRoles",

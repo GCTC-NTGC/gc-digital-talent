@@ -9,6 +9,7 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   errorMessages,
   formMessages,
   uiMessages,
@@ -97,7 +98,10 @@ const ChangeStatusForm = ({
       ) ?? []);
   const reasonOptions = reasons.map((reason) => ({
     value: reason.value,
-    label: reason.label?.localized ?? reason.value,
+    label: localizedString(reason.label?.localized, {
+      intl,
+      fallback: reason.value,
+    }),
   }));
 
   const handleSubmit = (values: FormValues) => {

@@ -29,6 +29,7 @@ import {
 } from "@gc-digital-talent/helpers";
 import type { Locales } from "@gc-digital-talent/i18n";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -445,9 +446,10 @@ const NextRoleSection = ({
     options.communities,
   ).map((community) => ({
     value: community.id,
-    label:
-      community.name?.localized ??
-      intl.formatMessage(commonMessages.notProvided),
+    label: localizedString(community.name?.localized, {
+      intl,
+      fallback: intl.formatMessage(commonMessages.notProvided),
+    }),
   }));
   communityOptions = alphaSortOptions(communityOptions);
   communityOptions = [
@@ -463,9 +465,10 @@ const NextRoleSection = ({
       .find((community) => community?.id === watchCommunityId)
       ?.workStreams?.map((workStream) => ({
         value: workStream.id,
-        label:
-          workStream.name?.localized ??
-          intl.formatMessage(commonMessages.notProvided),
+        label: localizedString(workStream.name?.localized, {
+          intl,
+          fallback: intl.formatMessage(commonMessages.notProvided),
+        }),
       })) ?? [];
   workStreamOptions.sort((a, b) =>
     nodeToString(a.label).localeCompare(nodeToString(b.label)),
@@ -473,9 +476,10 @@ const NextRoleSection = ({
   const departmentOptions: ComponentProps<typeof Combobox>["options"] =
     unpackMaybes(options.departments)?.map((department) => ({
       value: department.id,
-      label:
-        department.name?.localized ??
-        intl.formatMessage(commonMessages.notProvided),
+      label: localizedString(department.name?.localized, {
+        intl,
+        fallback: intl.formatMessage(commonMessages.notProvided),
+      }),
     })) ?? [];
   departmentOptions.sort(
     sortAlphaBy((department) => nodeToString(department.label)),
@@ -486,9 +490,10 @@ const NextRoleSection = ({
       "CSuiteRoleTitle",
     ).map((cSuiteRoleTitle) => ({
       value: cSuiteRoleTitle.value,
-      label:
-        cSuiteRoleTitle?.label?.localized ??
-        intl.formatMessage(commonMessages.notProvided),
+      label: localizedString(cSuiteRoleTitle?.label?.localized, {
+        intl,
+        fallback: intl.formatMessage(commonMessages.notProvided),
+      }),
     }));
 
   return (

@@ -20,6 +20,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   formMessages,
   navigationMessages,
@@ -199,11 +200,10 @@ export const UpdateUserSkillForm = ({
     experiencesQuery,
   );
   const userSkill = getFragment(UpdateUserSkill_Fragment, userSkillQuery);
-  const skillName =
-    skill.name?.localized ?? intl.formatMessage(commonMessages.notAvailable);
-  const skillDescription =
-    skill.description?.localized ??
-    intl.formatMessage(commonMessages.notAvailable);
+  const skillName = localizedString(skill.name?.localized, { intl });
+  const skillDescription = localizedString(skill.description?.localized, {
+    intl,
+  });
   const hasUserSkill = notEmpty(userSkill);
   const linkedExperiences = unpackMaybes(userSkill?.experiences);
   const from = searchParams.get("from");

@@ -11,6 +11,7 @@ import type {
   PoolLayoutFragment,
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
+import { localizedString } from "@gc-digital-talent/i18n";
 import {
   Pending,
   Chip,
@@ -118,7 +119,10 @@ const PoolHeader = ({ poolQuery }: PoolHeaderProps) => {
   });
   const currentPage = useCurrentPage<PageNavKeys>(pages);
 
-  const subTitle = pool.community?.name?.localized ?? currentPage?.subtitle;
+  const subTitle = localizedString(pool.community?.name?.localized, {
+    intl,
+    fallback: currentPage?.subtitle ?? "",
+  });
 
   const heroTitleValue = heroTitle({ currentPage, intl, pool });
   const heroSubtitleValue = heroSubtitle({ currentPage, subTitle });

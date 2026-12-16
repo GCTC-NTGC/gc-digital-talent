@@ -17,6 +17,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   getEmploymentEquityGroup,
@@ -105,9 +106,7 @@ const FormFields = ({ classifications, workStreams }: FormFieldsProps) => {
 
   const workStreamOptions = workStreams.map((workStream) => ({
     value: workStream.id,
-    label:
-      workStream.name?.localized ??
-      intl.formatMessage(commonMessages.notAvailable),
+    label: localizedString(workStream.name?.localized, { intl }),
   }));
 
   const languageAbilityOptions = localizedEnumToOptions(
@@ -180,9 +179,7 @@ const FormFields = ({ classifications, workStreams }: FormFieldsProps) => {
       }
       return {
         value: source.value,
-        label:
-          source.label?.localized ??
-          intl.formatMessage(commonMessages.notAvailable),
+        label: localizedString(source.label?.localized, { intl }),
       };
     });
 

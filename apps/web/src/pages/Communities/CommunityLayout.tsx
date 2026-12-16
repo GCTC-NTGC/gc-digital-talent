@@ -7,7 +7,7 @@ import { useQuery } from "urql";
 import { ROLE_NAME } from "@gc-digital-talent/auth";
 import { graphql } from "@gc-digital-talent/graphql";
 import { notEmpty } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 
 import RequireAuth from "~/components/RequireAuth/RequireAuth";
 import useBreadcrumbs from "~/hooks/useBreadcrumbs";
@@ -122,9 +122,9 @@ const CommunityLayout = () => {
     });
   }
 
-  const communityName =
-    data?.community?.name?.localized ??
-    intl.formatMessage(commonMessages.notAvailable);
+  const communityName = localizedString(data?.community?.name?.localized, {
+    intl,
+  });
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [

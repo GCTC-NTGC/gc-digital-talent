@@ -2,7 +2,7 @@ import { useIntl } from "react-intl";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { getFromLocalStorage } from "@gc-digital-talent/storage";
 import { CardSeparator, Notice, Separator, Ul } from "@gc-digital-talent/ui";
 
@@ -271,7 +271,10 @@ const Display = ({ query, context }: DisplayProps) => {
             description: "Title for preferred spoken interview language",
           })}
         >
-          {preferredLanguageForInterview?.label.localized ?? notProvided}
+          {localizedString(preferredLanguageForInterview?.label.localized, {
+            intl,
+            fallback: notProvided,
+          })}
         </FieldDisplay>
         <FieldDisplay
           hasError={!preferredLanguageForExam}
@@ -281,7 +284,10 @@ const Display = ({ query, context }: DisplayProps) => {
             description: "Title for preferred written exam language",
           })}
         >
-          {preferredLanguageForExam?.label.localized ?? notProvided}
+          {localizedString(preferredLanguageForExam?.label.localized, {
+            intl,
+            fallback: notProvided,
+          })}
         </FieldDisplay>
       </div>
     </div>

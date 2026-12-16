@@ -13,7 +13,7 @@ import {
   graphql,
   TalentNominationGroupStatus,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import type { StatusButtonProps } from "@gc-digital-talent/ui";
 import {
@@ -135,8 +135,10 @@ const NominationGroupEvaluationDialog = ({
           aria-label={intl.formatMessage(dialogMessages.title)}
           block
         >
-          {nominationGroup?.status?.label?.localized ??
-            intl.formatMessage(commonMessages.notProvided)}
+          {localizedString(nominationGroup?.status?.label?.localized, {
+            intl,
+            fallback: intl.formatMessage(commonMessages.notProvided),
+          })}
         </StatusButton>
       </Dialog.Trigger>
       <Dialog.Content>

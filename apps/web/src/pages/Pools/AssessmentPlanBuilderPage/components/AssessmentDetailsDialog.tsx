@@ -24,6 +24,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   narrowEnumType,
@@ -741,8 +742,9 @@ const AssessmentDetailsDialog = ({
                         <Chips>
                           {missingEssentialSkills.map(({ skill }) => (
                             <Chip key={skill?.id} color="warning">
-                              {skill?.name?.localized ??
-                                intl.formatMessage(commonMessages.notAvailable)}
+                              {localizedString(skill?.name?.localized, {
+                                intl,
+                              })}
                             </Chip>
                           ))}
                         </Chips>

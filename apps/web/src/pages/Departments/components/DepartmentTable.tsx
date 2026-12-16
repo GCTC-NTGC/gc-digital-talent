@@ -10,7 +10,7 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Link, Pending } from "@gc-digital-talent/ui";
 
 import Table from "~/components/Table/ResponsiveTable/ResponsiveTable";
@@ -72,16 +72,14 @@ export const DepartmentTable = ({
   );
   const columns = [
     columnHelper.accessor(
-      (row) =>
-        row.name?.localized ?? intl.formatMessage(commonMessages.notAvailable),
+      (row) => localizedString(row.name?.localized, { intl }),
       {
         id: "name",
         sortingFn: normalizedText,
         header: intl.formatMessage(commonMessages.name),
         cell: ({ row: { original: department } }) => (
           <Link href={paths.departmentView(department.id)}>
-            {department.name?.localized ??
-              intl.formatMessage(commonMessages.notAvailable)}
+            {localizedString(department.name?.localized, { intl })}
           </Link>
         ),
         meta: {
@@ -153,7 +151,10 @@ export const DepartmentTable = ({
       id: "size",
       header: intl.formatMessage(labels.departmentSize),
       cell: ({ row: { original: department } }) =>
-        department?.size?.label.localized ?? "",
+        localizedString(department?.size?.label.localized, {
+          intl,
+          fallback: "",
+        }),
       sortingFn: ({ original: a }, { original: b }) => {
         const aPosition = SIZE_SORT_ORDER.indexOf(a.size?.value ?? null);
         const bPosition = SIZE_SORT_ORDER.indexOf(b.size?.value ?? null);

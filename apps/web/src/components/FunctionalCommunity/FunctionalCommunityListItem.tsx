@@ -2,7 +2,7 @@ import { useIntl } from "react-intl";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import { PreviewList } from "@gc-digital-talent/ui";
 
@@ -90,9 +90,10 @@ const FunctionalCommunityListItem = ({
     },
   ];
 
-  const title =
-    functionalCommunityListItemFragment?.community?.name?.localized ??
-    intl.formatMessage(commonMessages.notAvailable);
+  const title = localizedString(
+    functionalCommunityListItemFragment?.community?.name?.localized,
+    { intl },
+  );
   const buttonLabel = intl.formatMessage(
     {
       defaultMessage: "View your {communityName} interests",

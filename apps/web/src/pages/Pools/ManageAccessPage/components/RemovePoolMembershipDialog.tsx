@@ -7,7 +7,11 @@ import type {
   RoleInput,
   ManageAccessPagePoolFragment as ManageAccessPagePoolFragmentType,
 } from "@gc-digital-talent/graphql";
-import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  formMessages,
+} from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Dialog, Button, Chip, Chips, IconButton } from "@gc-digital-talent/ui";
 
@@ -79,8 +83,7 @@ const RemovePoolMembershipDialog = ({
   };
 
   const userName = getFullNameLabel(user.firstName, user.lastName, intl);
-  const poolName =
-    pool.name?.localized ?? intl.formatMessage(commonMessages.notAvailable);
+  const poolName = localizedString(pool.name?.localized, { intl });
 
   const label = intl.formatMessage({
     defaultMessage: "Remove member",
@@ -141,8 +144,7 @@ const RemovePoolMembershipDialog = ({
               <Chips>
                 {user.roles.map((role) => (
                   <Chip key={role.id} color="secondary">
-                    {role.displayName?.localized ??
-                      intl.formatMessage(commonMessages.notAvailable)}
+                    {localizedString(role.displayName?.localized, { intl })}
                   </Chip>
                 ))}
               </Chips>

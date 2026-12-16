@@ -8,6 +8,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   EmploymentDuration,
   getEmploymentDuration,
@@ -182,10 +183,12 @@ const WorkPreferences = ({
         {acceptedRequirements?.length ? (
           <Ul>
             {acceptedRequirements.map((requirement) => {
-              const label =
+              const label = localizedString(
                 operationalRequirements.find(
                   (or) => String(or.value) === requirement,
-                )?.label.localized ?? requirement;
+                )?.label.localized,
+                { intl, fallback: requirement },
+              );
               return <li key={requirement}>{label}</li>;
             })}
           </Ul>

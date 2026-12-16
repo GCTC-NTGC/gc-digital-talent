@@ -10,6 +10,7 @@ import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -88,7 +89,7 @@ const DuplicateProcessDialog = ({
   const departmentOptions: Option[] = departmentsToDisplay.map(
     ({ id, name }) => ({
       value: id,
-      label: name?.localized ?? intl.formatMessage(commonMessages.notAvailable),
+      label: localizedString(name?.localized, { intl }),
     }),
   );
 

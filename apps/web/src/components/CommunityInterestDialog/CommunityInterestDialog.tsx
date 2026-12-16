@@ -4,7 +4,7 @@ import { useIntl } from "react-intl";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Button, Dialog, Link } from "@gc-digital-talent/ui";
 
 import useRoutes from "~/hooks/useRoutes";
@@ -47,7 +47,10 @@ const CommunityInterestDialog = ({
     communityInterestQuery,
   );
   const notAvailable = intl.formatMessage(commonMessages.notAvailable);
-  const title = communityInterest.community?.name?.localized ?? notAvailable;
+  const title = localizedString(communityInterest.community?.name?.localized, {
+    intl,
+    fallback: notAvailable,
+  });
 
   return (
     <Dialog.Root open={isOpen} onOpenChange={setOpen}>

@@ -25,6 +25,7 @@ import {
   unpackMaybes,
 } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   getLocale,
@@ -854,8 +855,7 @@ const PoolCandidatesTable = ({
         ]),
     columnHelper.accessor(
       ({ poolCandidate: { category } }) =>
-        category?.label?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+        localizedString(category?.label?.localized, { intl }),
       {
         id: "priority",
         header: intl.formatMessage(adminMessages.category),
@@ -898,7 +898,10 @@ const PoolCandidatesTable = ({
     ),
     columnHelper.accessor(
       ({ poolCandidate: { screeningResult } }) =>
-        screeningResult?.label?.localized ?? "",
+        localizedString(screeningResult?.label?.localized, {
+          intl,
+          fallback: "",
+        }),
       {
         id: "screeningResult",
         header: intl.formatMessage({
@@ -922,8 +925,7 @@ const PoolCandidatesTable = ({
     ),
     columnHelper.accessor(
       ({ poolCandidate: { status } }) =>
-        status?.label?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+        localizedString(status?.label?.localized, { intl }),
       {
         id: "applicationStatus",
         header: intl.formatMessage(applicationMessages.applicationStatus),
@@ -973,7 +975,11 @@ const PoolCandidatesTable = ({
       },
     ),
     columnHelper.accessor(
-      (row) => row.poolCandidate.placedDepartment?.name?.localized ?? "",
+      (row) =>
+        localizedString(row.poolCandidate.placedDepartment?.name?.localized, {
+          intl,
+          fallback: "",
+        }),
       {
         id: "placedDepartment",
         header: intl.formatMessage(tableMessages.placedDepartment),
@@ -1022,8 +1028,7 @@ const PoolCandidatesTable = ({
     }),
     columnHelper.accessor(
       ({ poolCandidate: { user } }) =>
-        user.preferredLang?.label?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+        localizedString(user.preferredLang?.label?.localized, { intl }),
       {
         id: "preferredLang",
         header: intl.formatMessage(
@@ -1091,8 +1096,7 @@ const PoolCandidatesTable = ({
         user.flexibleWorkLocations
           ?.map((location) =>
             location
-              ? (location.label?.localized ??
-                intl.formatMessage(commonMessages.notAvailable))
+              ? localizedString(location.label?.localized, { intl })
               : "",
           )
           .filter((name) => name !== "")

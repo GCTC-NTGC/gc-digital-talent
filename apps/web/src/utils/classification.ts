@@ -2,7 +2,7 @@ import uniqBy from "lodash/uniqBy";
 import type { IntlShape } from "react-intl";
 
 import type { LocalizedString } from "@gc-digital-talent/graphql";
-import { commonMessages, localizeSalaryRange } from "@gc-digital-talent/i18n";
+import { localizedString, localizeSalaryRange } from "@gc-digital-talent/i18n";
 
 import { splitAndJoin } from "./nameUtils";
 
@@ -54,10 +54,9 @@ export const getGroupOptions = (
           id: "YA/7nb",
           description: "Error message if classification group is not defined.",
         }),
-      ariaLabel: `${
-        classification.name?.localized ??
-        intl.formatMessage(commonMessages.notAvailable)
-      } ${splitAndJoin(classification.group)}`,
+      ariaLabel: `${localizedString(classification.name?.localized, {
+        intl,
+      })} ${splitAndJoin(classification.group)}`,
     };
   });
   const noDupes = uniqBy(classGroupsWithDupes, "label");

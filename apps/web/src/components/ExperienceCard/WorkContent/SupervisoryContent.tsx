@@ -3,6 +3,7 @@ import { useIntl } from "react-intl";
 import { CSuiteRoleTitle } from "@gc-digital-talent/graphql";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
 import {
+  localizedString,
   commonMessages,
   getLocale,
   localizeCurrency,
@@ -152,8 +153,7 @@ const SupervisoryContent = ({
                 headingRank={headingRank}
               >
                 {cSuiteRoleTitle
-                  ? (cSuiteRoleTitle?.label?.localized ??
-                    intl.formatMessage(commonMessages.notAvailable))
+                  ? localizedString(cSuiteRoleTitle?.label?.localized, { intl })
                   : intl.formatMessage(commonMessages.notApplicable)}
               </ContentSection>
               {cSuiteRoleTitle?.value === CSuiteRoleTitle.Other && (

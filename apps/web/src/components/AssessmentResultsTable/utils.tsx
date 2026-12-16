@@ -13,7 +13,7 @@ import {
   AssessmentStepType,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 
 import poolCandidateMessages from "~/messages/poolCandidateMessages";
 import { NO_DECISION } from "~/utils/assessmentResults";
@@ -163,9 +163,9 @@ export const buildColumn = ({
       const assessmentResult = unpackMaybes(assessmentResults).find(
         (ar) => ar.assessmentStep?.id === dialogProps.stepId,
       );
-      return (
-        assessmentResult?.assessmentDecision?.label?.localized ??
-        intl.formatMessage(commonMessages.notAvailable)
+      return localizedString(
+        assessmentResult?.assessmentDecision?.label?.localized,
+        { intl },
       );
     },
     {

@@ -11,7 +11,7 @@ import {
   PoolSkillType,
 } from "@gc-digital-talent/graphql";
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import { Notice } from "@gc-digital-talent/ui";
 
 import Table from "~/components/Table/ResponsiveTable/ResponsiveTable";
@@ -228,8 +228,14 @@ const AssessmentResultsTable = ({
       }
 
       return Intl.Collator().compare(
-        a.poolSkill.skill?.name?.localized ?? "",
-        b.poolSkill.skill?.name?.localized ?? "",
+        localizedString(a.poolSkill.skill?.name?.localized, {
+          intl,
+          fallback: "",
+        }),
+        localizedString(b.poolSkill.skill?.name?.localized, {
+          intl,
+          fallback: "",
+        }),
       );
     });
 
@@ -255,9 +261,9 @@ const AssessmentResultsTable = ({
         poolCandidate?.assessmentStatus,
       );
 
-      const typeName =
-        assessmentStep.type?.label?.localized ??
-        intl.formatMessage(commonMessages.notAvailable);
+      const typeName = localizedString(assessmentStep.type?.label?.localized, {
+        intl,
+      });
       const header = columnHeader(typeName, status, type, intl);
 
       return [
@@ -280,8 +286,7 @@ const AssessmentResultsTable = ({
   // Insert skills header at top of columns order
   const requirementsColumn = columnHelper.accessor(
     ({ poolSkill }) =>
-      poolSkill?.skill?.name?.localized ??
-      intl.formatMessage(commonMessages.notAvailable),
+      localizedString(poolSkill?.skill?.name?.localized, { intl }),
     {
       id: "requirement",
       header: intl.formatMessage({
@@ -302,12 +307,14 @@ const AssessmentResultsTable = ({
                     description: "Formatted skill name and type",
                   },
                   {
-                    skill:
-                      original.poolSkill?.skill?.name?.localized ??
-                      intl.formatMessage(commonMessages.notAvailable),
-                    type:
-                      original.poolSkill.type?.label?.localized ??
-                      intl.formatMessage(commonMessages.notAvailable),
+                    skill: localizedString(
+                      original.poolSkill?.skill?.name?.localized,
+                      { intl },
+                    ),
+                    type: localizedString(
+                      original.poolSkill.type?.label?.localized,
+                      { intl },
+                    ),
                   },
                 )}
               </>

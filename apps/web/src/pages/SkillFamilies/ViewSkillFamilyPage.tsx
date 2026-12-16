@@ -6,7 +6,7 @@ import { ROLE_NAME } from "@gc-digital-talent/auth";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
 import { sortAlphaBy } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   Pending,
   NotFound,
@@ -63,18 +63,14 @@ export const ViewSkillFamily = ({ query }: ViewSkillFamilyProps) => {
   const paths = useRoutes();
   const skillFamily = getFragment(ViewSkillFamily_Fragment, query);
 
-  const pageTitle =
-    skillFamily.name?.localized ??
-    intl.formatMessage(commonMessages.notAvailable);
+  const pageTitle = localizedString(skillFamily.name?.localized, { intl });
   const subTitle = intl.formatMessage(messages.skillFamilyInfo);
 
   const skillObjectsLocalized: { id: string; name: string }[] | undefined =
     skillFamily.skills?.map((skill) => {
       return {
         id: skill.id,
-        name:
-          skill.name?.localized ??
-          intl.formatMessage(commonMessages.notAvailable),
+        name: localizedString(skill.name?.localized, { intl }),
       };
     });
   const skillObjectsLocalizedSorted = skillObjectsLocalized

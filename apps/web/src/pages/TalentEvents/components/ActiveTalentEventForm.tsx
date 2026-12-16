@@ -26,6 +26,7 @@ import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -264,7 +265,10 @@ const ActiveTalentEventForm = ({
                   description: "Label for the select community input",
                 })}
               >
-                {community.name?.localized ?? notFound}
+                {localizedString(community.name?.localized, {
+                  intl,
+                  fallback: notFound,
+                })}
               </FieldDisplay>
             </div>
             <FieldDisplay

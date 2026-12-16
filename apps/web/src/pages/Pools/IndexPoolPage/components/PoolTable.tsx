@@ -19,7 +19,11 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  getLocale,
+} from "@gc-digital-talent/i18n";
 
 import accessors from "~/components/Table/accessors";
 import cells from "~/components/Table/cells";
@@ -296,8 +300,7 @@ const PoolTable = ({ title, initialFilterInput }: PoolTableProps) => {
     ),
     columnHelper.accessor(
       ({ workStream }) =>
-        workStream?.name?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+        localizedString(workStream?.name?.localized, { intl }),
       {
         id: "workStream",
         enableColumnFilter: false,
@@ -305,9 +308,7 @@ const PoolTable = ({ title, initialFilterInput }: PoolTableProps) => {
       },
     ),
     columnHelper.accessor(
-      ({ status }) =>
-        status?.label?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+      ({ status }) => localizedString(status?.label?.localized, { intl }),
       {
         id: "status",
         enableColumnFilter: false,

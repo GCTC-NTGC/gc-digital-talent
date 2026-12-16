@@ -11,7 +11,7 @@ import {
   TalentNominationSubmitterRelationshipToNominator,
   type FragmentType,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Heading } from "@gc-digital-talent/ui";
 
 import FieldDisplay from "~/components/FieldDisplay/FieldDisplay";
@@ -150,7 +150,10 @@ const SubmissionInformationSection = ({
                 description: "Label for the submitter's department/agency",
               })}
             >
-              {nomination.submitter?.department?.name.localized ?? nullMessage}
+              {localizedString(
+                nomination.submitter?.department?.name.localized,
+                { intl, fallback: nullMessage },
+              )}
             </FieldDisplay>
             <FieldDisplay
               label={intl.formatMessage({

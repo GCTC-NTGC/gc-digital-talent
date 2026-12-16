@@ -2,7 +2,7 @@ import { useIntl } from "react-intl";
 
 import type { AwardedScope, AwardedTo } from "@gc-digital-talent/graphql";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 
 import type { ExperienceName } from "~/utils/experienceUtils";
 import {
@@ -56,8 +56,7 @@ const AwardContent = ({
         className="sm:border-r sm:border-gray-200 dark:border-gray-500"
       >
         {awardedTo?.label
-          ? (awardedTo.label?.localized ??
-            intl.formatMessage(commonMessages.notAvailable))
+          ? localizedString(awardedTo.label?.localized, { intl })
           : notAvailable}
       </ContentSection>
       <ContentSection
@@ -72,8 +71,7 @@ const AwardContent = ({
         headingRank={headingRank}
       >
         {awardedScope?.label
-          ? (awardedScope.label?.localized ??
-            intl.formatMessage(commonMessages.notAvailable))
+          ? localizedString(awardedScope.label?.localized, { intl })
           : notAvailable}
       </ContentSection>
     </div>

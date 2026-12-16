@@ -4,7 +4,7 @@ import { useIntl } from "react-intl";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import { IconButton } from "@gc-digital-talent/ui";
 
 import useCandidateFlagToggle from "~/hooks/useCandidateFlagToggle";
@@ -60,8 +60,7 @@ const CandidateFlag = ({
     name: candidateName,
     processTitle:
       processTitle ??
-      candidate.pool.displayName?.display.localized ??
-      intl.formatMessage(commonMessages.notAvailable),
+      localizedString(candidate.pool.displayName?.display.localized, { intl }),
   });
 
   return (

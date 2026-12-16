@@ -7,7 +7,7 @@ import { ROLE_NAME } from "@gc-digital-talent/auth";
 import { isPastDateTime } from "@gc-digital-talent/date-helpers";
 import { graphql, TalentNominationStep } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { navigationMessages } from "@gc-digital-talent/i18n";
+import { localizedString, navigationMessages } from "@gc-digital-talent/i18n";
 import {
   Container,
   Pending,
@@ -194,8 +194,10 @@ const NominateTalentPage = () => {
       description: "Page title for the form to nominate talent",
     },
     {
-      eventName:
-        data?.talentNomination?.talentNominationEvent.name.localized ?? "",
+      eventName: localizedString(
+        data?.talentNomination?.talentNominationEvent.name.localized,
+        { intl, fallback: "" },
+      ),
     },
   );
 

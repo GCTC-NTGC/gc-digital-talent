@@ -10,7 +10,7 @@ import {
   notEmpty,
   unpackMaybes,
 } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   Accordion,
   Button,
@@ -147,8 +147,10 @@ const FullCareerExperiences = ({
           <Ul space="sm">
             {workStreamsWithNoExperiences.map((workStream) => (
               <li key={workStream.id}>
-                {workStream.name?.localized ??
-                  intl.formatMessage(commonMessages.notProvided)}
+                {localizedString(workStream.name?.localized, {
+                  intl,
+                  fallback: intl.formatMessage(commonMessages.notProvided),
+                })}
               </li>
             ))}
           </Ul>

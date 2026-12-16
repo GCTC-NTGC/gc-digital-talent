@@ -6,7 +6,7 @@ import { useIntl } from "react-intl";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   Button,
   Card,
@@ -104,8 +104,7 @@ const SearchResultCard = ({
                     description: "Default team for pool",
                   }),
               workStream: pool?.workStream
-                ? (pool.workStream.name?.localized ??
-                  intl.formatMessage(commonMessages.notAvailable))
+                ? localizedString(pool.workStream.name?.localized, { intl })
                 : intl.formatMessage(commonMessages.notAvailable),
             },
           )}
@@ -153,8 +152,7 @@ const SearchResultCard = ({
                   key={skill.id}
                   className="text-gray-600 dark:text-gray-200"
                 >
-                  {skill.name?.localized ??
-                    intl.formatMessage(commonMessages.notAvailable)}
+                  {localizedString(skill.name?.localized, { intl })}
                 </span>
               </Fragment>
             ))
@@ -182,9 +180,7 @@ const SearchResultCard = ({
                 "Button link message on search page that takes user to the request form.",
             },
             {
-              poolName:
-                pool.name?.localized ??
-                intl.formatMessage(commonMessages.notAvailable),
+              poolName: localizedString(pool.name?.localized, { intl }),
             },
           )}
         </Button>
@@ -203,9 +199,7 @@ const SearchResultCard = ({
                 "Link message that shows the job poster for the recruitment process.",
             },
             {
-              processTitle:
-                pool.name?.localized ??
-                intl.formatMessage(commonMessages.notAvailable),
+              processTitle: localizedString(pool.name?.localized, { intl }),
             },
           )}
         </Link>

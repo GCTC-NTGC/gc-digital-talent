@@ -9,7 +9,7 @@ import type {
   ViewTrainingOpportunityPageQuery,
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   NotFound,
   Heading,
@@ -81,13 +81,17 @@ export const ViewTrainingOpportunityForm = ({
           </FieldDisplay>
           <FieldDisplay label={intl.formatMessage(formLabels.courseLanguage)}>
             <Chip color="primary">
-              {trainingOpportunity.courseLanguage?.label?.localized ??
-                intl.formatMessage(commonMessages.notAvailable)}
+              {localizedString(
+                trainingOpportunity.courseLanguage?.label?.localized,
+                { intl },
+              )}
             </Chip>
           </FieldDisplay>
           <FieldDisplay label={intl.formatMessage(formLabels.format)}>
-            {trainingOpportunity.courseFormat?.label?.localized ??
-              intl.formatMessage(commonMessages.notAvailable)}
+            {localizedString(
+              trainingOpportunity.courseFormat?.label?.localized,
+              { intl },
+            )}
           </FieldDisplay>
           <FieldDisplay
             label={intl.formatMessage(formLabels.applicationDeadline)}
@@ -192,9 +196,10 @@ const ViewTrainingOpportunityPage = ({
   const { trainingOpportunityId } = useRequiredParams<RouteParams>(
     "trainingOpportunityId",
   );
-  const trainingOpportunityName =
-    trainingOpportunity.title?.localized ??
-    intl.formatMessage(commonMessages.notAvailable);
+  const trainingOpportunityName = localizedString(
+    trainingOpportunity.title?.localized,
+    { intl },
+  );
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [

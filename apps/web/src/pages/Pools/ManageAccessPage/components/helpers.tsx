@@ -3,7 +3,7 @@ import type { IntlShape } from "react-intl";
 
 import type { ManageAccessPagePoolFragment as ManageAccessPagePoolFragmentType } from "@gc-digital-talent/graphql";
 import { notEmpty } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import { Link, Chip, Chips } from "@gc-digital-talent/ui";
 
 import RemovePoolMembershipDialog from "./RemovePoolMembershipDialog";
@@ -17,9 +17,7 @@ function orderRoles(
   intl: IntlShape,
 ) {
   return orderBy(roles, (role) => {
-    const value =
-      role?.displayName?.localized ??
-      intl.formatMessage(commonMessages.notAvailable);
+    const value = localizedString(role?.displayName?.localized, { intl });
 
     return value
       ? value
@@ -78,8 +76,7 @@ export function roleCell(
   const roleChips = nonEmptyRoles
     ? orderRoles(nonEmptyRoles, intl).map((role) => (
         <Chip color="secondary" key={role?.id}>
-          {role?.displayName?.localized ??
-            intl.formatMessage(commonMessages.notAvailable)}
+          {localizedString(role?.displayName?.localized, { intl })}
         </Chip>
       ))
     : null;
@@ -98,11 +95,7 @@ export function roleAccessor(
 
   return nonEmptyRoles
     ? orderRoles(nonEmptyRoles, intl)
-        .map(
-          (role) =>
-            role?.displayName?.localized ??
-            intl.formatMessage(commonMessages.notAvailable),
-        )
+        .map((role) => localizedString(role?.displayName?.localized, { intl }))
         .join(", ")
     : "";
 }

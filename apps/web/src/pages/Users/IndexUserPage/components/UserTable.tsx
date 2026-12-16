@@ -16,7 +16,11 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, navigationMessages } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  navigationMessages,
+} from "@gc-digital-talent/i18n";
 import { Link } from "@gc-digital-talent/ui";
 
 import DownloadDocxButton from "~/components/DownloadButton/DownloadDocxButton";
@@ -308,8 +312,7 @@ const UserTable = ({ title }: UserTableProps) => {
     }),
     columnHelper.accessor(
       ({ preferredLang }) =>
-        preferredLang?.label?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+        localizedString(preferredLang?.label?.localized, { intl }),
       {
         id: "preferredLang",
         enableColumnFilter: false,

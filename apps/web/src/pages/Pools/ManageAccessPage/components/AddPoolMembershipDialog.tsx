@@ -11,6 +11,7 @@ import type {
   ManageAccessPagePoolFragment as ManageAccessPagePoolFragmentType,
 } from "@gc-digital-talent/graphql";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -98,9 +99,7 @@ const AddPoolMembershipDialog = ({ pool }: AddPoolMembershipDialogProps) => {
   }, 300);
 
   const roleOptions = roles.map((role) => ({
-    label:
-      role.displayName?.localized ??
-      intl.formatMessage(commonMessages.notAvailable),
+    label: localizedString(role.displayName?.localized, { intl }),
     value: role.id,
   }));
 
@@ -130,9 +129,7 @@ const AddPoolMembershipDialog = ({ pool }: AddPoolMembershipDialogProps) => {
               description: "Subtitle for the add member to team form",
             },
             {
-              teamName:
-                pool.name?.localized ??
-                intl.formatMessage(commonMessages.notAvailable),
+              teamName: localizedString(pool.name?.localized, { intl }),
             },
           )}
         >

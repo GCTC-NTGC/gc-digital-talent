@@ -6,7 +6,7 @@ import { useQuery } from "urql";
 import { ROLE_NAME } from "@gc-digital-talent/auth";
 import { graphql } from "@gc-digital-talent/graphql";
 import { notEmpty } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 
 import RequireAuth from "~/components/RequireAuth/RequireAuth";
 import useBreadcrumbs from "~/hooks/useBreadcrumbs";
@@ -126,9 +126,10 @@ const DepartmentLayout = () => {
     });
   }
 
-  const departmentName =
-    data?.department?.name?.localized ??
-    intl.formatMessage(commonMessages.notFound);
+  const departmentName = localizedString(data?.department?.name?.localized, {
+    intl,
+    fallback: intl.formatMessage(commonMessages.notFound),
+  });
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [

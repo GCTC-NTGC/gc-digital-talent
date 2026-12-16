@@ -10,6 +10,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   ENUM_SORT_ORDER,
   errorMessages,
@@ -76,7 +77,10 @@ const JobPlacementFormFields = ({
     narrowEnumType(unpackMaybes(options?.placementTypes), "PlacementType"),
   ).map((placementType) => ({
     value: placementType.value,
-    label: placementType.label.localized ?? notAvailable,
+    label: localizedString(placementType.label.localized, {
+      intl,
+      fallback: notAvailable,
+    }),
   }));
 
   return (
@@ -117,7 +121,10 @@ const JobPlacementFormFields = ({
           })}
           options={unpackMaybes(options?.departments).map((dept) => ({
             value: dept.id,
-            label: dept.name.localized ?? notAvailable,
+            label: localizedString(dept.name.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
           rules={{
             required: intl.formatMessage(errorMessages.required),

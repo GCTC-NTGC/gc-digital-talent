@@ -8,7 +8,7 @@ import {
   graphql,
   type FragmentType,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { PreviewList } from "@gc-digital-talent/ui";
 
 import WorkExperienceDialog from "~/components/ExperienceDialog/WorkExperienceDialog";
@@ -161,12 +161,14 @@ const WorkPreviewListItem = ({
                 "Text about an experience with the government of Canada",
             },
             {
-              position:
-                experience.govEmploymentType?.label?.localized ??
-                intl.formatMessage(commonMessages.notAvailable),
-              department:
-                experience.department?.name?.localized ??
-                intl.formatMessage(commonMessages.notAvailable),
+              position: localizedString(
+                experience.govEmploymentType?.label?.localized,
+                { intl },
+              ),
+              department: localizedString(
+                experience.department?.name?.localized,
+                { intl },
+              ),
             },
           )}
         </p>
@@ -175,12 +177,12 @@ const WorkPreviewListItem = ({
         EmploymentCategory.CanadianArmedForces && (
         <p>
           {intl.formatMessage(experienceMessages.workWith, {
-            role:
-              experience.cafRank?.label?.localized ??
-              intl.formatMessage(commonMessages.notAvailable),
-            group:
-              experience.cafForce?.label?.localized ??
-              intl.formatMessage(commonMessages.notAvailable),
+            role: localizedString(experience.cafRank?.label?.localized, {
+              intl,
+            }),
+            group: localizedString(experience.cafForce?.label?.localized, {
+              intl,
+            }),
           })}
         </p>
       )}

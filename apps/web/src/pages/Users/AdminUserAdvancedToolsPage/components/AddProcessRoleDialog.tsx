@@ -8,6 +8,7 @@ import { ROLE_NAME } from "@gc-digital-talent/auth";
 import { Combobox } from "@gc-digital-talent/forms";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -67,8 +68,7 @@ const AddProcessRoleDialog = ({ query, optionsQuery }: RoleTableProps) => {
     ?.filter((pool) => !!pool.teamIdForRoleAssignment)
     .map((pool) => ({
       value: pool.teamIdForRoleAssignment ?? "", // should never be an empty string, just satisfies type
-      label:
-        pool.name?.localized ?? intl.formatMessage(commonMessages.notAvailable),
+      label: localizedString(pool.name?.localized, { intl }),
     }));
 
   const handleSubmit = async (formValues: FormValues) => {
@@ -109,9 +109,7 @@ const AddProcessRoleDialog = ({ query, optionsQuery }: RoleTableProps) => {
     (role) => role.isTeamBased && role.name === ROLE_NAME.ProcessOperator,
   );
   const roleOptions = processRoles.map((role) => ({
-    label:
-      role.displayName?.localized ??
-      intl.formatMessage(commonMessages.notAvailable),
+    label: localizedString(role.displayName?.localized, { intl }),
     value: role.id,
   }));
 

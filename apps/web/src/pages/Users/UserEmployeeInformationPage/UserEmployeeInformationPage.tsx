@@ -7,7 +7,11 @@ import { useQuery } from "urql";
 import { ROLE_NAME, useAuthorization } from "@gc-digital-talent/auth";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages, navigationMessages } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  navigationMessages,
+} from "@gc-digital-talent/i18n";
 import {
   Accordion,
   Heading,
@@ -217,8 +221,10 @@ export const UserEmployeeInformation = ({
                     >
                       <Accordion.Trigger as="h3">
                         <span className="font-normal">
-                          {communityInterest.community?.name?.localized ??
-                            intl.formatMessage(commonMessages.notAvailable)}
+                          {localizedString(
+                            communityInterest.community?.name?.localized,
+                            { intl },
+                          )}
                         </span>
                       </Accordion.Trigger>
                       <Accordion.Content>

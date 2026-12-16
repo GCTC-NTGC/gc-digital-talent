@@ -4,7 +4,7 @@ import { defineMessage, useIntl, type MessageDescriptor } from "react-intl";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import richTextElements from "@gc-digital-talent/rich-text-elements";
 import { Accordion, Card, Heading } from "@gc-digital-talent/ui";
 
@@ -212,9 +212,14 @@ const NominationGroupSidebar = ({
                     commonMessages.preferredCommunicationLanguage,
                   )}
                 >
-                  {talentNominationGroup.nominee?.preferredLang?.label
-                    ?.localized ??
-                    intl.formatMessage(commonMessages.notProvided)}
+                  {localizedString(
+                    talentNominationGroup.nominee?.preferredLang?.label
+                      ?.localized,
+                    {
+                      intl,
+                      fallback: intl.formatMessage(commonMessages.notProvided),
+                    },
+                  )}
                 </FieldDisplay>
               </div>
             </Accordion.Content>

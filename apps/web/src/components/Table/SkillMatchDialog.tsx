@@ -5,7 +5,7 @@ import { useQuery } from "urql";
 
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import { Button, Dialog, Pending, Separator, Ul } from "@gc-digital-talent/ui";
 
 import type { SkillTreeSkill } from "~/components/SkillTree/SkillTree";
@@ -95,10 +95,8 @@ const SkillMatchDialogBody = ({
 
   // sort by supported or not then alphabetically
   filteredSkillsToRender.sort((skillA, skillB) => {
-    const aName =
-      skillA.name?.localized ?? intl.formatMessage(commonMessages.notAvailable);
-    const bName =
-      skillB.name?.localized ?? intl.formatMessage(commonMessages.notAvailable);
+    const aName = localizedString(skillA.name?.localized, { intl });
+    const bName = localizedString(skillB.name?.localized, { intl });
 
     return (
       arrayIncludesForSorting(skillA.id, supportedSkillsIds) -
@@ -148,8 +146,7 @@ const SkillMatchDialogBody = ({
             <Ul noIndent>
               {unclaimedSkills.map((skill) => (
                 <li key={skill.id}>
-                  {skill.name?.localized ??
-                    intl.formatMessage(commonMessages.notAvailable)}
+                  {localizedString(skill.name?.localized, { intl })}
                 </li>
               ))}
             </Ul>

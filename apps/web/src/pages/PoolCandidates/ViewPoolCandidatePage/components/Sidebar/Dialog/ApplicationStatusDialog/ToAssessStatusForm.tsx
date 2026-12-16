@@ -7,6 +7,7 @@ import { RadioGroup } from "@gc-digital-talent/forms";
 import { ApplicationStatus, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   ENUM_SORT_ORDER,
   errorMessages,
@@ -139,9 +140,7 @@ const ToAssessStatusForm = ({ id, onSubmit }: ApplicationStatusFormProps) => {
                   .filter((status) => status.value !== ApplicationStatus.Draft)
                   .map((status) => ({
                     value: status.value,
-                    label:
-                      status.label?.localized ??
-                      intl.formatMessage(commonMessages.notAvailable),
+                    label: localizedString(status.label?.localized, { intl }),
                     contentBelow: intl.formatMessage(
                       statusMessageMap.get(status.value) ??
                         commonMessages.notAvailable,

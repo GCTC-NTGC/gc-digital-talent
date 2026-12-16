@@ -12,6 +12,7 @@ import type {
   CommunityMembersPage_CommunityFragment as CommunityMembersPageCommunityFragmentType,
 } from "@gc-digital-talent/graphql";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -127,9 +128,7 @@ const AddCommunityMemberDialog = ({
               description: "Subtitle for the add member to team form",
             },
             {
-              teamName:
-                community.name?.localized ??
-                intl.formatMessage(commonMessages.notAvailable),
+              teamName: localizedString(community.name?.localized, { intl }),
             },
           )}
         >

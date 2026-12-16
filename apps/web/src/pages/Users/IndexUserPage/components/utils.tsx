@@ -17,7 +17,7 @@ import {
   uniqueItems,
   unpackMaybes,
 } from "@gc-digital-talent/helpers";
-import { commonMessages, EmploymentDuration } from "@gc-digital-talent/i18n";
+import { localizedString, EmploymentDuration } from "@gc-digital-talent/i18n";
 
 import { durationToEnumPositionDuration } from "~/utils/userUtils";
 
@@ -36,11 +36,7 @@ export function rolesAccessor(
 ): string | null {
   const rolesToDisplay = unpackMaybes(roles)
     .filter((role) => !ROLES_TO_HIDE_USERS_TABLE.includes(role.name))
-    .map(
-      (role) =>
-        role.displayName?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
-    );
+    .map((role) => localizedString(role.displayName?.localized, { intl }));
   const uniqueRolesToDisplay = uniqueItems(rolesToDisplay);
 
   return uniqueRolesToDisplay.join(", ");

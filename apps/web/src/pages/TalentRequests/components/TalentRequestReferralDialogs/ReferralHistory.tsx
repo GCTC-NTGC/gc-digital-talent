@@ -6,7 +6,7 @@ import {
   graphql,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Notice, Ul } from "@gc-digital-talent/ui";
 
 import FieldDisplay from "~/components/FieldDisplay/FieldDisplay";
@@ -94,8 +94,7 @@ const ReferralHistory = ({ query }: ReferralHistoryProps) => {
               <Ul>
                 {reasons.map((r) => (
                   <li key={r.reason.value}>
-                    {r.reason.label.localized ??
-                      intl.formatMessage(commonMessages.notAvailable)}
+                    {localizedString(r.reason.label.localized, { intl })}
                     {/* oxlint-disable formatjs/no-literal-string-in-jsx -- NOTE: space and parentheses wrap a numeric count; structural punctuation, not translatable text */}{" "}
                     ({r.count})
                     {/* oxlint-enable formatjs/no-literal-string-in-jsx */}

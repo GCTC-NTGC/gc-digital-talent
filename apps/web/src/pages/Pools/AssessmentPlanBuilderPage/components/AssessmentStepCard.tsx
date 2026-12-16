@@ -8,8 +8,8 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   appendLanguageName,
-  commonMessages,
   formMessages,
 } from "@gc-digital-talent/i18n";
 import {
@@ -91,10 +91,8 @@ const AssessmentStepCard = ({
     AssessmentStepCardStep_Fragment,
     assessmentStepQuery,
   );
-  const skillNames = unpackMaybes(assessmentStep.poolSkills).map(
-    (poolSkill) =>
-      poolSkill?.skill?.name?.localized ??
-      intl.formatMessage(commonMessages.notAvailable),
+  const skillNames = unpackMaybes(assessmentStep.poolSkills).map((poolSkill) =>
+    localizedString(poolSkill?.skill?.name?.localized, { intl }),
   );
   skillNames.sort();
   const screeningQuestions = unpackMaybes(pool.screeningQuestions).sort(

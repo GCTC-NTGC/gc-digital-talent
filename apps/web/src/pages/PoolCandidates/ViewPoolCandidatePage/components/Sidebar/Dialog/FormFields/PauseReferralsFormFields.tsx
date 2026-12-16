@@ -18,6 +18,7 @@ import {
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import type { Locales } from "@gc-digital-talent/i18n";
 import {
+  localizedString,
   errorMessages,
   sortLocalizedEnumOptions,
   ENUM_SORT_ORDER,
@@ -89,7 +90,10 @@ const PauseReferralsFormFields = ({
     ),
   ).map((pauseReferralsLength) => ({
     value: pauseReferralsLength.value,
-    label: pauseReferralsLength.label.localized ?? notAvailable,
+    label: localizedString(pauseReferralsLength.label.localized, {
+      intl,
+      fallback: notAvailable,
+    }),
   }));
 
   /**

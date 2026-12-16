@@ -6,6 +6,7 @@ import { Combobox } from "@gc-digital-talent/forms";
 import { graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   ENUM_SORT_ORDER,
   narrowEnumType,
@@ -87,9 +88,7 @@ const TalentRequestFilterDialog = ({
             narrowEnumType(unpackMaybes(data?.statuses), "TalentRequestStatus"),
           ).map((status) => ({
             value: status.value,
-            label:
-              status.label?.localized ??
-              intl.formatMessage(commonMessages.notAvailable),
+            label: localizedString(status.label?.localized, { intl }),
           }))}
         />
         <Combobox
@@ -100,7 +99,10 @@ const TalentRequestFilterDialog = ({
           label={intl.formatMessage(adminMessages.departments)}
           options={unpackMaybes(data?.departments).map((department) => ({
             value: department.id,
-            label: department.name.localized ?? notAvailable,
+            label: localizedString(department.name.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
         <Combobox
@@ -123,7 +125,10 @@ const TalentRequestFilterDialog = ({
           label={intl.formatMessage(adminMessages.streams)}
           options={unpackMaybes(data?.workStreams).map((workStream) => ({
             value: workStream.id,
-            label: workStream.name?.localized ?? notAvailable,
+            label: localizedString(workStream.name?.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
       </div>

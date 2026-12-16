@@ -9,7 +9,7 @@ import {
   PoolSkillType,
   SkillCategory,
 } from "@gc-digital-talent/graphql";
-import { uiMessages } from "@gc-digital-talent/i18n";
+import { localizedString, uiMessages } from "@gc-digital-talent/i18n";
 import { Accordion, Button, Card, Heading } from "@gc-digital-talent/ui";
 
 import PoolSkillAccordion from "~/components/PoolSkillAccordion/PoolSkillAccordion";
@@ -47,7 +47,10 @@ const EssentialTechnicalSkills = ({
     jobPosterTemplateQuery,
   );
 
-  const note = jobPosterTemplate.essentialTechnicalSkillsNotes?.localized ?? "";
+  const note = localizedString(
+    jobPosterTemplate.essentialTechnicalSkillsNotes?.localized,
+    { intl, fallback: "" },
+  );
   const templateSkills =
     getFragment(
       JobPosterTemplateSkills_Fragment,

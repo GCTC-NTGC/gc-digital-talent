@@ -18,7 +18,11 @@ import {
   graphql,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, narrowEnumType } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  narrowEnumType,
+} from "@gc-digital-talent/i18n";
 
 import { NO_DECISION } from "~/utils/assessmentResults";
 
@@ -92,36 +96,42 @@ const useOptions = (
       value: NO_DECISION,
     },
     {
-      label:
+      label: localizedString(
         narrowEnumType(
           unpackMaybes(data?.decisions),
           "AssessmentDecision",
         ).find((option) => option.value === AssessmentDecision.Successful)
-          ?.label.localized ?? notAvailable,
+          ?.label.localized,
+        { intl, fallback: notAvailable },
+      ),
       selectedIcon: SolidCheckCircleIcon,
       selectedIconColor: "success",
       unselectedIcon: OutlineCheckCircleIcon,
       value: AssessmentDecision.Successful,
     },
     {
-      label:
+      label: localizedString(
         narrowEnumType(
           unpackMaybes(data?.decisions),
           "AssessmentDecision",
         ).find((option) => option.value === AssessmentDecision.Unsuccessful)
-          ?.label.localized ?? notAvailable,
+          ?.label.localized,
+        { intl, fallback: notAvailable },
+      ),
       selectedIcon: SolidXCircleIcon,
       selectedIconColor: "error",
       unselectedIcon: OutlineXCircleIcon,
       value: AssessmentDecision.Unsuccessful,
     },
     {
-      label:
+      label: localizedString(
         narrowEnumType(
           unpackMaybes(data?.decisions),
           "AssessmentDecision",
         ).find((option) => option.value === AssessmentDecision.Hold)?.label
-          .localized ?? notAvailable,
+          .localized,
+        { intl, fallback: notAvailable },
+      ),
       selectedIcon: SolidPauseCircleIcon,
       selectedIconColor: "warning",
       unselectedIcon: OutlinePauseCircleIcon,
@@ -133,7 +143,7 @@ const useOptions = (
     dialogType === "EDUCATION"
       ? [
           {
-            label:
+            label: localizedString(
               narrowEnumType(
                 unpackMaybes(data?.justifications),
                 "AssessmentResultJustification",
@@ -141,14 +151,16 @@ const useOptions = (
                 (option) =>
                   option.value ===
                   AssessmentResultJustification.EducationAcceptedInformation,
-              )?.label.localized ?? notAvailable,
+              )?.label.localized,
+              { intl, fallback: notAvailable },
+            ),
             selectedIcon: SolidEducationIcon,
             selectedIconColor: "success",
             unselectedIcon: OutlineEducationIcon,
             value: AssessmentResultJustification.EducationAcceptedInformation,
           },
           {
-            label:
+            label: localizedString(
               narrowEnumType(
                 unpackMaybes(data?.justifications),
                 "AssessmentResultJustification",
@@ -156,7 +168,9 @@ const useOptions = (
                 (option) =>
                   option.value ===
                   AssessmentResultJustification.EducationAcceptedCombinationEducationWorkExperience,
-              )?.label.localized ?? notAvailable,
+              )?.label.localized,
+              { intl, fallback: notAvailable },
+            ),
             selectedIcon: SolidEducationWorkIcon,
             selectedIconColor: "success",
             unselectedIcon: OutlineEducationWorkIcon,
@@ -164,7 +178,7 @@ const useOptions = (
               AssessmentResultJustification.EducationAcceptedCombinationEducationWorkExperience,
           },
           {
-            label:
+            label: localizedString(
               narrowEnumType(
                 unpackMaybes(data?.justifications),
                 "AssessmentResultJustification",
@@ -172,7 +186,9 @@ const useOptions = (
                 (option) =>
                   option.value ===
                   AssessmentResultJustification.EducationAcceptedWorkExperienceEquivalency,
-              )?.label.localized ?? notAvailable,
+              )?.label.localized,
+              { intl, fallback: notAvailable },
+            ),
             selectedIcon: SolidWorkIcon,
             selectedIconColor: "success",
             unselectedIcon: OutlineWorkIcon,
@@ -182,34 +198,38 @@ const useOptions = (
         ]
       : [
           {
-            label:
+            label: localizedString(
               narrowEnumType(
                 unpackMaybes(data?.decisionLevels),
                 "AssessmentDecisionLevel",
               ).find(
                 (option) => option.value === AssessmentDecisionLevel.AtRequired,
-              )?.label.localized ?? notAvailable,
+              )?.label.localized,
+              { intl, fallback: notAvailable },
+            ),
             selectedIcon: SolidOneBarIcon,
             selectedIconColor: "success",
             unselectedIcon: OutlineOneBarIcon,
             value: AssessmentDecisionLevel.AtRequired,
           },
           {
-            label:
+            label: localizedString(
               narrowEnumType(
                 unpackMaybes(data?.decisionLevels),
                 "AssessmentDecisionLevel",
               ).find(
                 (option) =>
                   option.value === AssessmentDecisionLevel.AboveRequired,
-              )?.label.localized ?? notAvailable,
+              )?.label.localized,
+              { intl, fallback: notAvailable },
+            ),
             selectedIcon: SolidTwoBarsIcon,
             selectedIconColor: "success",
             unselectedIcon: OutlineTwoBarsIcon,
             value: AssessmentDecisionLevel.AboveRequired,
           },
           {
-            label:
+            label: localizedString(
               narrowEnumType(
                 unpackMaybes(data?.decisionLevels),
                 "AssessmentDecisionLevel",
@@ -217,7 +237,9 @@ const useOptions = (
                 (option) =>
                   option.value ===
                   AssessmentDecisionLevel.AboveAndBeyondRequired,
-              )?.label.localized ?? notAvailable,
+              )?.label.localized,
+              { intl, fallback: notAvailable },
+            ),
             selectedIcon: SolidThreeBarsIcon,
             selectedIconColor: "success",
             unselectedIcon: OutlineThreeBarsIcon,

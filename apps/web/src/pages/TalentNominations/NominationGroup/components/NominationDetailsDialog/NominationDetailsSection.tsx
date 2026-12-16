@@ -8,7 +8,11 @@ import {
   type FragmentType,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, narrowEnumType } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  narrowEnumType,
+} from "@gc-digital-talent/i18n";
 import { Heading, Ul } from "@gc-digital-talent/ui";
 
 import BoolCheckIcon from "~/components/BoolCheckIcon/BoolCheckIcon";
@@ -192,9 +196,10 @@ const NominationDetailsSection = ({
         value: developmentProgramIdsInThisNomination.includes(
           cdp.developmentProgram.id,
         ),
-        label:
-          cdp.developmentProgram.name?.localized ??
-          intl.formatMessage(commonMessages.notFound),
+        label: localizedString(cdp.developmentProgram.name?.localized, {
+          intl,
+          fallback: intl.formatMessage(commonMessages.notFound),
+        }),
       }),
     ) ?? [];
 

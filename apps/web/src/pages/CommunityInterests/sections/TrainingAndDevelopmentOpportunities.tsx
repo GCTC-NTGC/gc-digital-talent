@@ -14,6 +14,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   uiMessages,
@@ -258,7 +259,10 @@ const TrainingAndDevelopmentOpportunities = ({
 
   const dialogTitle =
     dialogOpenForIndex !== null
-      ? (developmentPrograms[dialogOpenForIndex]?.name?.localized ?? "")
+      ? localizedString(
+          developmentPrograms[dialogOpenForIndex]?.name?.localized,
+          { intl, fallback: "" },
+        )
       : "";
 
   const getSelectLabel = (exp: {
@@ -305,12 +309,19 @@ const TrainingAndDevelopmentOpportunities = ({
             {/* titles */}
             <div className="mb-6">
               <Heading rank="h3" size="h6" className="m-0 mb-3 font-bold">
-                {developmentProgram.name?.localized ??
-                  intl.formatMessage(commonMessages.notProvided)}
+                {localizedString(developmentProgram.name?.localized, {
+                  intl,
+                  fallback: intl.formatMessage(commonMessages.notProvided),
+                })}
               </Heading>
               <p>
-                {developmentProgram.descriptionForProfile?.localized ??
-                  intl.formatMessage(commonMessages.notProvided)}
+                {localizedString(
+                  developmentProgram.descriptionForProfile?.localized,
+                  {
+                    intl,
+                    fallback: intl.formatMessage(commonMessages.notProvided),
+                  },
+                )}
               </p>
             </div>
             {/* classification list */}
@@ -366,9 +377,10 @@ const TrainingAndDevelopmentOpportunities = ({
                     "Legend for the radio group of program participation",
                 },
                 {
-                  name:
-                    developmentProgram.name?.localized ??
-                    intl.formatMessage(commonMessages.notProvided),
+                  name: localizedString(developmentProgram.name?.localized, {
+                    intl,
+                    fallback: intl.formatMessage(commonMessages.notProvided),
+                  }),
                 },
               )}
               items={[
@@ -454,10 +466,15 @@ const TrainingAndDevelopmentOpportunities = ({
                         }) || undefined
                       }
                       skillCount={linkedExp.skills?.length}
-                      experienceType={
-                        linkedExp.educationType?.label?.localized ??
-                        intl.formatMessage(experienceMessages.education)
-                      }
+                      experienceType={localizedString(
+                        linkedExp.educationType?.label?.localized,
+                        {
+                          intl,
+                          fallback: intl.formatMessage(
+                            experienceMessages.education,
+                          ),
+                        },
+                      )}
                       iconLabel={intl.formatMessage({
                         defaultMessage: "Edit linked education experience",
                         id: "zHKvoY",

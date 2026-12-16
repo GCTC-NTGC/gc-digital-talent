@@ -4,7 +4,11 @@ import { useIntl } from "react-intl";
 
 import { TextArea } from "@gc-digital-talent/forms";
 import type { Locales } from "@gc-digital-talent/i18n";
-import { errorMessages, getLocale } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  errorMessages,
+  getLocale,
+} from "@gc-digital-talent/i18n";
 import { Button, Card } from "@gc-digital-talent/ui";
 
 import { FRENCH_WORDS_PER_ENGLISH_WORD } from "~/constants/talentSearchConstants";
@@ -90,7 +94,12 @@ const SkillsInDetail = ({ skills, onDelete }: SkillsInDetailProps) => {
                     description:
                       "More descriptive label for the textarea in the skills in detail section",
                   },
-                  { skillName: name?.localized ?? "" },
+                  {
+                    skillName: localizedString(name?.localized, {
+                      intl,
+                      fallback: "",
+                    }),
+                  },
                 )}
                 label={intl.formatMessage({
                   defaultMessage:

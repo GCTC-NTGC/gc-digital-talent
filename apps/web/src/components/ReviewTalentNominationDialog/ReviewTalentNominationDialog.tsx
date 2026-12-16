@@ -9,7 +9,7 @@ import {
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { assertUnreachable, unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   Button,
   Dialog,
@@ -149,14 +149,17 @@ const ReviewTalentNominationDialog = ({
     talentNomination.lateralMovementOptions,
   ).map((option) => ({
     key: option.value,
-    name: option.label.localized ?? "",
+    name: localizedString(option.label.localized, { intl, fallback: "" }),
   }));
 
   const developmentPrograms: ListItem[] = unpackMaybes(
     talentNomination.communityDevelopmentPrograms,
   ).map((cdp) => ({
     key: cdp.developmentProgram.id,
-    name: cdp.developmentProgram.name?.localized ?? "",
+    name: localizedString(cdp.developmentProgram.name?.localized, {
+      intl,
+      fallback: "",
+    }),
   }));
 
   return (
@@ -246,16 +249,21 @@ const ReviewTalentNominationDialog = ({
               <FieldDisplay
                 label={intl.formatMessage(talentNominationMessages.eventName)}
               >
-                {talentNomination.talentNominationEvent.name.localized ??
-                  nullMessage}
+                {localizedString(
+                  talentNomination.talentNominationEvent.name.localized,
+                  { intl, fallback: nullMessage },
+                )}
               </FieldDisplay>
               <FieldDisplay
                 label={intl.formatMessage(
                   talentNominationMessages.functionalCommunity,
                 )}
               >
-                {talentNomination.talentNominationEvent.community.name
-                  ?.localized ?? nullMessage}
+                {localizedString(
+                  talentNomination.talentNominationEvent.community.name
+                    ?.localized,
+                  { intl, fallback: nullMessage },
+                )}
               </FieldDisplay>
               <FieldDisplay
                 label={intl.formatMessage(

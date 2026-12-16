@@ -1,7 +1,7 @@
 import { useFormContext } from "react-hook-form";
 import { useIntl } from "react-intl";
 
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Button, Card } from "@gc-digital-talent/ui";
 
 interface CommunityResultCardProps {
@@ -34,9 +34,7 @@ const CommunityResultCard = ({
   const intl = useIntl();
   const { register, setValue } = useFormContext();
   const communitySubmitProps = register("communityId");
-  const communityName =
-    community.name?.localized ??
-    intl.formatMessage(commonMessages.notAvailable);
+  const communityName = localizedString(community.name?.localized, { intl });
 
   return (
     <Card

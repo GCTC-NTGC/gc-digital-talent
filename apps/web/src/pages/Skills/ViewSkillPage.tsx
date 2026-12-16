@@ -6,7 +6,7 @@ import { ROLE_NAME } from "@gc-digital-talent/auth";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { sortAlphaBy } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   Pending,
   NotFound,
@@ -73,9 +73,7 @@ export const ViewSkillForm = ({ query }: ViewSkillProps) => {
     skillFamilies.map((skillFamily) => {
       return {
         id: skillFamily.id,
-        name:
-          skillFamily.name?.localized ??
-          intl.formatMessage(commonMessages.notAvailable),
+        name: localizedString(skillFamily.name?.localized, { intl }),
       };
     });
   const skillFamilyObjectsLocalizedSorted = skillFamilyObjectsLocalized.sort(
@@ -148,8 +146,7 @@ export const ViewSkillForm = ({ query }: ViewSkillProps) => {
           <div className="xs:col-span-2">
             <FieldDisplay label={intl.formatMessage(adminMessages.category)}>
               <Chip color="secondary">
-                {skill.category.label?.localized ??
-                  intl.formatMessage(commonMessages.notAvailable)}
+                {localizedString(skill.category.label?.localized, { intl })}
               </Chip>
             </FieldDisplay>
           </div>
@@ -215,9 +212,9 @@ const ViewSkillPage = () => {
     variables: { id: skillId },
   });
 
-  const skillName =
-    skillData?.skill?.name?.localized ??
-    intl.formatMessage(commonMessages.notAvailable);
+  const skillName = localizedString(skillData?.skill?.name?.localized, {
+    intl,
+  });
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [

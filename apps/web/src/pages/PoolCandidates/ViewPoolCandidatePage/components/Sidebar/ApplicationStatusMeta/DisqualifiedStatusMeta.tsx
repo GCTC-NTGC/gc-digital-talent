@@ -2,7 +2,7 @@ import { useIntl } from "react-intl";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 
 import FieldDisplay from "~/components/FieldDisplay/FieldDisplay";
 import applicationMessages from "~/messages/applicationMessages";
@@ -30,8 +30,11 @@ const DisqualifiedStatusMeta = ({ query }: DisqualifiedStatusMetaProps) => {
   return (
     <FieldDisplay label={intl.formatMessage(applicationMessages.reason)}>
       <span className="text-gray-600 dark:text-gray-200">
-        {application.applicationStatusData?.disqualificationReason?.label
-          .localized ?? intl.formatMessage(commonMessages.notAvailable)}
+        {localizedString(
+          application.applicationStatusData?.disqualificationReason?.label
+            .localized,
+          { intl },
+        )}
       </span>
     </FieldDisplay>
   );

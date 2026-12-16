@@ -18,6 +18,7 @@ import { graphql, WorkRegion } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import type { TEmploymentDuration } from "@gc-digital-talent/i18n";
 import {
+  localizedString,
   ENUM_SORT_ORDER,
   EmploymentDuration,
   commonMessages,
@@ -175,7 +176,10 @@ const UserFilterDialog = ({
             "LanguageAbility",
           ).map((languageAbility) => ({
             value: languageAbility.value,
-            label: languageAbility.label?.localized ?? notAvailable,
+            label: localizedString(languageAbility.label?.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
         <Select
@@ -209,7 +213,10 @@ const UserFilterDialog = ({
             ),
           ).map((flexibleWorkLocation) => ({
             value: flexibleWorkLocation.value,
-            label: flexibleWorkLocation.label?.localized ?? notAvailable,
+            label: localizedString(flexibleWorkLocation.label?.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
         <Checklist
@@ -224,7 +231,10 @@ const UserFilterDialog = ({
             .filter((workRegion) => workRegion.value !== WorkRegion.Telework)
             .map((workRegion) => ({
               value: workRegion.value,
-              label: workRegion.label?.localized ?? notAvailable,
+              label: localizedString(workRegion.label?.localized, {
+                intl,
+                fallback: notAvailable,
+              }),
             }))}
         />
       </div>
@@ -239,7 +249,10 @@ const UserFilterDialog = ({
             "OperationalRequirement",
           ).map((operationalRequirement) => ({
             value: operationalRequirement.value,
-            label: operationalRequirement.label?.localized ?? notAvailable,
+            label: localizedString(operationalRequirement.label?.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
         <Checklist
@@ -251,7 +264,10 @@ const UserFilterDialog = ({
             "EmployeeVerification",
           ).map((opt) => ({
             value: opt.value,
-            label: opt.label?.localized ?? notAvailable,
+            label: localizedString(opt.label?.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
         <Combobox
@@ -262,7 +278,10 @@ const UserFilterDialog = ({
           label={intl.formatMessage(adminMessages.skills)}
           options={unpackMaybes(data?.skills).map(({ id, name }) => ({
             value: id,
-            label: name.localized ?? notAvailable,
+            label: localizedString(name.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
       </div>
@@ -284,7 +303,10 @@ const UserFilterDialog = ({
             .filter((role) => !ROLES_TO_HIDE_USERS_TABLE.includes(role.name))
             .map((role) => ({
               value: role.id,
-              label: role.displayName?.localized ?? notAvailable,
+              label: localizedString(role.displayName?.localized, {
+                intl,
+                fallback: notAvailable,
+              }),
             }))}
         />
         <Checklist

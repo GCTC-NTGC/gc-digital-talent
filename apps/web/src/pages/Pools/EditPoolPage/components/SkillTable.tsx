@@ -11,7 +11,11 @@ import type {
   SkillTablePoolSkillFragment,
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages, getSkillLevelName } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  getSkillLevelName,
+} from "@gc-digital-talent/i18n";
 import { Button } from "@gc-digital-talent/ui";
 
 import SkillBrowserDialog from "~/components/SkillBrowser/SkillBrowserDialog";
@@ -92,8 +96,7 @@ const ActionCell = (
   const intl = useIntl();
   const [isOpen] = useState<boolean>(false);
   const { id: poolSkillId, requiredLevel, skill } = poolSkill;
-  const localizedName =
-    skill?.name?.localized ?? intl.formatMessage(commonMessages.notAvailable);
+  const localizedName = localizedString(skill?.name?.localized, { intl });
 
   return (
     <div className="flex flex-wrap gap-1.5">
@@ -183,8 +186,7 @@ const SkillTable = ({
   let columns = [
     columnHelper.accessor(
       (poolSkill) =>
-        poolSkill.skill?.name?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+        localizedString(poolSkill.skill?.name?.localized, { intl }),
       {
         id: "name",
         header: intl.formatMessage({

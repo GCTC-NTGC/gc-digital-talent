@@ -3,7 +3,7 @@ import { useIntl } from "react-intl";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Card, Heading, Link } from "@gc-digital-talent/ui";
 
 import FieldDisplay from "~/components/FieldDisplay/FieldDisplay";
@@ -71,15 +71,15 @@ const BasicDetails = ({ jobPosterTemplateQuery }: BasicDetailsProps) => {
             label={intl.formatMessage(jobPosterTemplateMessages.jobTitle)}
             className="xs:col-span-2 sm:col-span-3"
           >
-            {jobPosterTemplate.name?.localized ??
-              intl.formatMessage(commonMessages.notAvailable)}
+            {localizedString(jobPosterTemplate.name?.localized, { intl })}
           </FieldDisplay>
           <FieldDisplay
             label={intl.formatMessage(jobPosterTemplateMessages.description)}
             className="xs:col-span-2 sm:col-span-3"
           >
-            {jobPosterTemplate.description?.localized ??
-              intl.formatMessage(commonMessages.notAvailable)}
+            {localizedString(jobPosterTemplate.description?.localized, {
+              intl,
+            })}
           </FieldDisplay>
           <FieldDisplay
             label={intl.formatMessage(jobPosterTemplateMessages.classification)}
@@ -90,14 +90,17 @@ const BasicDetails = ({ jobPosterTemplateQuery }: BasicDetailsProps) => {
           <FieldDisplay
             label={intl.formatMessage(jobPosterTemplateMessages.workStream)}
           >
-            {jobPosterTemplate.workStream?.name?.localized ??
-              intl.formatMessage(commonMessages.notAvailable)}
+            {localizedString(jobPosterTemplate.workStream?.name?.localized, {
+              intl,
+            })}
           </FieldDisplay>
           <FieldDisplay
             label={intl.formatMessage(jobPosterTemplateMessages.typeOfRole)}
           >
-            {jobPosterTemplate.supervisoryStatus?.label?.localized ??
-              intl.formatMessage(commonMessages.notAvailable)}
+            {localizedString(
+              jobPosterTemplate.supervisoryStatus?.label?.localized,
+              { intl },
+            )}
           </FieldDisplay>
           <FieldDisplay
             label={intl.formatMessage(

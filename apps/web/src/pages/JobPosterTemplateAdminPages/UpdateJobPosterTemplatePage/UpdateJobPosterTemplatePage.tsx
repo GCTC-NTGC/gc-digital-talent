@@ -4,7 +4,7 @@ import { useQuery } from "urql";
 import { ROLE_NAME } from "@gc-digital-talent/auth";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   Container,
   Pending,
@@ -81,9 +81,7 @@ const UpdateJobPosterTemplate = ({
     optionsQuery,
   );
 
-  const pageTitle =
-    initialData.name?.localized ??
-    intl.formatMessage(commonMessages.notAvailable);
+  const pageTitle = localizedString(initialData.name?.localized, { intl });
 
   const subtitle = intl.formatMessage({
     defaultMessage: "View or update this job advertisement template.",

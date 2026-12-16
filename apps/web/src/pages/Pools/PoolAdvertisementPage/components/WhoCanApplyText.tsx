@@ -10,7 +10,11 @@ import {
   PoolSelectionLimitation,
 } from "@gc-digital-talent/graphql";
 import type { Locales } from "@gc-digital-talent/i18n";
-import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  getLocale,
+} from "@gc-digital-talent/i18n";
 import { Link } from "@gc-digital-talent/ui";
 
 import Text from "./Text";
@@ -155,7 +159,10 @@ const WhoCanApplyText = ({ poolQuery }: WhoCanApplyTextProps) => {
     pool.classification?.groupAndLevel ??
     intl.formatMessage(commonMessages.notProvided);
 
-  const departmentName = pool.department?.name?.localized ?? "";
+  const departmentName = localizedString(pool.department?.name?.localized, {
+    intl,
+    fallback: "",
+  });
 
   const { body, finePrint } = deriveWhoCanApplyMessages(
     areaOfSelection,

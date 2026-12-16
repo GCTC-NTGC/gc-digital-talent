@@ -6,7 +6,11 @@ import { useQuery } from "urql";
 import type { ReviewTalentRequestDialogQuery } from "@gc-digital-talent/graphql";
 import { graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, getEmploymentDuration } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  getEmploymentDuration,
+} from "@gc-digital-talent/i18n";
 import {
   Accordion,
   Button,
@@ -133,7 +137,10 @@ const ReviewTalentRequestDialogContent = ({
             <FieldDisplay
               label={intl.formatMessage(talentRequestMessages.requestPurpose)}
             >
-              {request.reason?.label.localized ?? nullMessage}
+              {localizedString(request.reason?.label.localized, {
+                intl,
+                fallback: nullMessage,
+              })}
             </FieldDisplay>
           </div>
           {statusChipSettings ? (
@@ -167,9 +174,11 @@ const ReviewTalentRequestDialogContent = ({
             label={intl.formatMessage(talentRequestMessages.workStream)}
           >
             {workStreams.length > 0
-              ? deriveSingleString(
-                  workStreams,
-                  (stream) => stream.name?.localized ?? "",
+              ? deriveSingleString(workStreams, (stream) =>
+                  localizedString(stream.name?.localized, {
+                    intl,
+                    fallback: "",
+                  }),
                 )
               : nullMessage}
           </FieldDisplay>
@@ -177,8 +186,10 @@ const ReviewTalentRequestDialogContent = ({
           <FieldDisplay
             label={intl.formatMessage(talentRequestMessages.languageProfile)}
           >
-            {request.applicantFilter?.languageAbility?.label.localized ??
-              nullMessage}
+            {localizedString(
+              request.applicantFilter?.languageAbility?.label.localized,
+              { intl, fallback: nullMessage },
+            )}
           </FieldDisplay>
 
           <FieldDisplay
@@ -242,7 +253,10 @@ const ReviewTalentRequestDialogContent = ({
                 <Ul>
                   {request.applicantFilter.skills.map((skill) => (
                     <li key={skill?.id}>
-                      {skill?.name.localized ?? nullMessage}
+                      {localizedString(skill?.name.localized, {
+                        intl,
+                        fallback: nullMessage,
+                      })}
                     </li>
                   ))}
                 </Ul>
@@ -291,7 +305,10 @@ const ReviewTalentRequestDialogContent = ({
                   {request.applicantFilter.locationPreferences.map(
                     (locationPreference) => (
                       <li key={locationPreference?.value}>
-                        {locationPreference?.label.localized ?? nullMessage}
+                        {localizedString(locationPreference?.label.localized, {
+                          intl,
+                          fallback: nullMessage,
+                        })}
                       </li>
                     ),
                   )}
@@ -320,7 +337,10 @@ const ReviewTalentRequestDialogContent = ({
                   {request.applicantFilter.operationalRequirements.map(
                     (operationalRequirement) => (
                       <li key={operationalRequirement?.value}>
-                        {operationalRequirement?.label.localized ?? nullMessage}
+                        {localizedString(
+                          operationalRequirement?.label.localized,
+                          { intl, fallback: nullMessage },
+                        )}
                       </li>
                     ),
                   )}

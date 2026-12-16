@@ -9,7 +9,11 @@ import {
   graphql,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, ENUM_SORT_ORDER } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  ENUM_SORT_ORDER,
+} from "@gc-digital-talent/i18n";
 import type { PreviewMetaData } from "@gc-digital-talent/ui";
 import { PreviewList, Notice } from "@gc-digital-talent/ui";
 
@@ -178,9 +182,12 @@ const ReviewApplicationPreviewList = ({
                             description: "Label for continue application link",
                           },
                           {
-                            poolName:
-                              pool.name?.localized ??
-                              intl.formatMessage(commonMessages.notFound),
+                            poolName: localizedString(pool.name?.localized, {
+                              intl,
+                              fallback: intl.formatMessage(
+                                commonMessages.notFound,
+                              ),
+                            }),
                           },
                         )}
                         icon={PencilSquareIcon}

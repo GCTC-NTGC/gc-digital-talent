@@ -8,7 +8,7 @@ import {
   graphql,
   type FragmentType,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   Container,
   Pending,
@@ -68,9 +68,9 @@ const Layout = ({ query, optionsQuery }: LayoutProps) => {
     },
     {
       fullName: talentRequest.fullName,
-      department:
-        talentRequest.department?.name.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+      department: localizedString(talentRequest.department?.name.localized, {
+        intl,
+      }),
     },
   );
 

@@ -6,6 +6,7 @@ import { useIntl } from "react-intl";
 import type { AuthDepartmentTeamable, AuthRole } from "@gc-digital-talent/auth";
 import type { RoleInput } from "@gc-digital-talent/graphql";
 import {
+  localizedString,
   commonMessages,
   formMessages,
   uiMessages,
@@ -103,8 +104,9 @@ const RemoveDepartmentRoleDialog = ({
           <Ul>
             <li className="font-bold">
               <span>
-                {department.departmentName?.localized ??
-                  intl.formatMessage(commonMessages.notAvailable)}
+                {localizedString(department.departmentName?.localized, {
+                  intl,
+                })}
               </span>
             </li>
           </Ul>
@@ -120,8 +122,7 @@ const RemoveDepartmentRoleDialog = ({
           <Chips>
             {roles.map((r) => (
               <Chip color="secondary" key={r.id}>
-                {r.displayName?.localized ??
-                  intl.formatMessage(commonMessages.notAvailable)}
+                {localizedString(r.displayName?.localized, { intl })}
               </Chip>
             ))}
           </Chips>

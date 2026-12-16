@@ -5,7 +5,7 @@ import type {
   ExternalSizeOfOrganization,
 } from "@gc-digital-talent/graphql";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Separator } from "@gc-digital-talent/ui";
 
 import { getExperienceFormLabels } from "~/utils/experienceUtils";
@@ -42,15 +42,13 @@ const ExternalContent = ({
           headingRank={headingRank}
           className="sm:border-r sm:border-gray-200 dark:border-gray-500"
         >
-          {extSizeOfOrganization?.label?.localized ??
-            intl.formatMessage(commonMessages.notAvailable)}
+          {localizedString(extSizeOfOrganization?.label?.localized, { intl })}
         </ContentSection>
         <ContentSection
           title={experienceFormLabels.extRoleSeniority}
           headingRank={headingRank}
         >
-          {extRoleSeniority?.label?.localized ??
-            intl.formatMessage(commonMessages.notAvailable)}
+          {localizedString(extRoleSeniority?.label?.localized, { intl })}
         </ContentSection>
       </div>
     </>

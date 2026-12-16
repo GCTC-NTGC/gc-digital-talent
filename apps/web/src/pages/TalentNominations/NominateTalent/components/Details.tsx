@@ -26,6 +26,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes, workEmailDomainRegex } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   getTalentNominationLateralMovementOption,
@@ -490,7 +491,10 @@ const DetailsFields = ({
                     options={unpackMaybes(options?.departments).map(
                       (department) => ({
                         value: department.id,
-                        label: department.name.localized ?? "",
+                        label: localizedString(department.name.localized, {
+                          intl,
+                          fallback: "",
+                        }),
                       }),
                     )}
                   />
@@ -627,7 +631,10 @@ const DetailsFields = ({
                   ...unpackMaybes(communityDevelopmentProgramData).map(
                     (cdp) => ({
                       value: cdp.id,
-                      label: cdp.developmentProgram.name?.localized ?? "",
+                      label: localizedString(
+                        cdp.developmentProgram.name?.localized,
+                        { intl, fallback: "" },
+                      ),
                       contentBelow: (
                         <>
                           {cdp.classifications &&

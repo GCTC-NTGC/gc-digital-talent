@@ -10,6 +10,7 @@ import {
   unpackMaybes,
 } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   getEmploymentDuration,
   getOperationalRequirement,
@@ -49,15 +50,15 @@ const ApplicantFilters = ({
     .map((classification) => wrapAbbr(classification.groupAndLevel, intl));
 
   const skills: string[] | undefined = applicantFilter?.skills?.map((skill) => {
-    return (
-      skill?.name?.localized ??
-      intl.formatMessage({
+    return localizedString(skill?.name?.localized, {
+      intl,
+      fallback: intl.formatMessage({
         defaultMessage: "Error: skill name not found",
         id: "0T3NB0",
         description:
           "Error message when skill name is not found on request page.",
-      })
-    );
+      }),
+    });
   });
 
   const employmentDuration: string | undefined =
@@ -94,9 +95,10 @@ const ApplicantFilters = ({
     operationalRequirementIds.map((id) =>
       intl.formatMessage(getOperationalRequirement(id)),
     );
-  const languageAbility: string =
-    applicantFilter?.languageAbility?.label.localized ??
-    intl.formatMessage(commonMessages.anyLanguage);
+  const languageAbility: string = localizedString(
+    applicantFilter?.languageAbility?.label.localized,
+    { intl, fallback: intl.formatMessage(commonMessages.anyLanguage) },
+  );
 
   const workLocations = unpackMaybes(
     applicantFilter?.locationPreferences?.flatMap(
@@ -106,14 +108,10 @@ const ApplicantFilters = ({
 
   const streams = unpackMaybes(
     applicantFilter?.qualifiedInWorkStreams?.flatMap((stream) => stream?.name),
-  ).map(
-    (label) =>
-      label?.localized ?? intl.formatMessage(commonMessages.notAvailable),
-  );
+  ).map((label) => localizedString(label?.localized, { intl }));
 
   const communityName: string = applicantFilter?.community
-    ? (applicantFilter.community.name?.localized ??
-      intl.formatMessage(commonMessages.notAvailable))
+    ? localizedString(applicantFilter.community.name?.localized, { intl })
     : intl.formatMessage({
         defaultMessage: "(None selected)",
         id: "+O6J4u",
@@ -153,8 +151,7 @@ const ApplicantFilters = ({
                     const messageDescriptor = talentSourceLabels[source.value];
                     const label = messageDescriptor
                       ? intl.formatMessage(messageDescriptor)
-                      : (source.label?.localized ??
-                        intl.formatMessage(commonMessages.notAvailable));
+                      : localizedString(source.label?.localized, { intl });
 
                     return (
                       <li key={source.value}>

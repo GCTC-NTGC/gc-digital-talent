@@ -22,6 +22,7 @@ import type {
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
 import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -155,9 +156,7 @@ export const UpdateSkillFamily = ({
         url: paths.skillFamilyTable(),
       },
       {
-        label:
-          skillFamily.name?.localized ??
-          intl.formatMessage(commonMessages.notAvailable),
+        label: localizedString(skillFamily.name?.localized, { intl }),
         url: paths.skillFamilyView(skillFamily.id),
       },
       {
@@ -218,7 +217,7 @@ export const UpdateSkillFamily = ({
     .sort(sortAlphaBy((skill) => skill.name?.localized))
     .map(({ id, name }) => ({
       value: id,
-      label: name?.localized ?? intl.formatMessage(commonMessages.notAvailable),
+      label: localizedString(name?.localized, { intl }),
     }));
 
   return (

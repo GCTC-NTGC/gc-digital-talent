@@ -19,6 +19,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   ENUM_SORT_ORDER,
   EmploymentDuration,
@@ -276,7 +277,10 @@ const PoolCandidateFilterDialog = ({
               )}
               options={unpackMaybes(data?.communities).map(({ id, name }) => ({
                 value: id,
-                label: name?.localized ?? notAvailable,
+                label: localizedString(name?.localized, {
+                  intl,
+                  fallback: notAvailable,
+                }),
               }))}
             />
             <Combobox
@@ -298,7 +302,10 @@ const PoolCandidateFilterDialog = ({
               label={intl.formatMessage(adminMessages.streams)}
               options={unpackMaybes(data?.workStreams).map((workStream) => ({
                 value: workStream.id,
-                label: workStream.name?.localized ?? notAvailable,
+                label: localizedString(workStream.name?.localized, {
+                  intl,
+                  fallback: notAvailable,
+                }),
               }))}
             />
             <div className="xs:col-span-2">
@@ -337,7 +344,10 @@ const PoolCandidateFilterDialog = ({
             .filter((status) => status.value !== ApplicationStatus.Draft)
             .map((status) => ({
               value: status.value,
-              label: status.label?.localized ?? notAvailable,
+              label: localizedString(status.label?.localized, {
+                intl,
+                fallback: notAvailable,
+              }),
             }))}
         />
         <Combobox
@@ -353,7 +363,10 @@ const PoolCandidateFilterDialog = ({
             ),
           ).map((screeningStage) => ({
             value: screeningStage.value,
-            label: screeningStage.label?.localized ?? notAvailable,
+            label: localizedString(screeningStage.label?.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
         {assessmentSteps.length > 0 && (
@@ -384,7 +397,10 @@ const PoolCandidateFilterDialog = ({
             "PlacementType",
           ).map((placementType) => ({
             value: placementType.value,
-            label: placementType.label?.localized ?? notAvailable,
+            label: localizedString(placementType.label?.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
         <Combobox
@@ -401,7 +417,10 @@ const PoolCandidateFilterDialog = ({
             "CandidateRemovalReason",
           ).map((removalReason) => ({
             value: removalReason.value,
-            label: removalReason.label?.localized ?? notAvailable,
+            label: localizedString(removalReason.label?.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
         <RadioGroup
@@ -417,7 +436,10 @@ const PoolCandidateFilterDialog = ({
             "CandidateExpiryFilter",
           ).map((expiryFilter) => ({
             value: expiryFilter.value,
-            label: expiryFilter.label?.localized ?? notAvailable,
+            label: localizedString(expiryFilter.label?.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
         <RadioGroup
@@ -444,7 +466,10 @@ const PoolCandidateFilterDialog = ({
           "CandidateReferralFilter",
         ).map((referralFilter) => ({
           value: referralFilter.value,
-          label: referralFilter.label?.localized ?? notAvailable,
+          label: localizedString(referralFilter.label?.localized, {
+            intl,
+            fallback: notAvailable,
+          }),
         }))}
       />
 
@@ -470,7 +495,10 @@ const PoolCandidateFilterDialog = ({
               "LanguageAbility",
             ).map((languageAbility) => ({
               value: languageAbility.value,
-              label: languageAbility.label?.localized ?? notAvailable,
+              label: localizedString(languageAbility.label?.localized, {
+                intl,
+                fallback: notAvailable,
+              }),
             }))}
             className="mb-6"
           />
@@ -526,7 +554,10 @@ const PoolCandidateFilterDialog = ({
             ),
           ).map((priorityWeight) => ({
             value: priorityWeight.value,
-            label: priorityWeight.label?.localized ?? notAvailable,
+            label: localizedString(priorityWeight.label?.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
         <Checklist
@@ -541,7 +572,10 @@ const PoolCandidateFilterDialog = ({
             ),
           ).map((flexibleWorkLocation) => ({
             value: flexibleWorkLocation.value,
-            label: flexibleWorkLocation.label?.localized ?? notAvailable,
+            label: localizedString(flexibleWorkLocation.label?.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
         <Checklist
@@ -553,7 +587,10 @@ const PoolCandidateFilterDialog = ({
             "OperationalRequirement",
           ).map((operationalRequirement) => ({
             value: operationalRequirement.value,
-            label: operationalRequirement.label?.localized ?? notAvailable,
+            label: localizedString(operationalRequirement.label?.localized, {
+              intl,
+              fallback: notAvailable,
+            }),
           }))}
         />
         <Checklist
@@ -568,7 +605,10 @@ const PoolCandidateFilterDialog = ({
             .filter((workRegion) => workRegion.value !== WorkRegion.Telework)
             .map((workRegion) => ({
               value: workRegion.value,
-              label: workRegion.label?.localized ?? notAvailable,
+              label: localizedString(workRegion.label?.localized, {
+                intl,
+                fallback: notAvailable,
+              }),
             }))}
         />
         <div className="flex flex-col gap-6 xs:col-span-3">
@@ -581,7 +621,10 @@ const PoolCandidateFilterDialog = ({
               "EmployeeVerification",
             ).map((opt) => ({
               value: opt.value,
-              label: opt.label?.localized ?? notAvailable,
+              label: localizedString(opt.label?.localized, {
+                intl,
+                fallback: notAvailable,
+              }),
             }))}
           />
           <Combobox
@@ -591,9 +634,10 @@ const PoolCandidateFilterDialog = ({
             label={intl.formatMessage(tableMessages.employeeDepartment)}
             options={unpackMaybes(data?.departments).map((dept) => ({
               value: dept.id,
-              label:
-                dept.name?.localized ??
-                intl.formatMessage(commonMessages.notFound),
+              label: localizedString(dept.name?.localized, {
+                intl,
+                fallback: intl.formatMessage(commonMessages.notFound),
+              }),
             }))}
           />
           <Combobox
@@ -603,7 +647,10 @@ const PoolCandidateFilterDialog = ({
             label={intl.formatMessage(adminMessages.skills)}
             options={unpackMaybes(data?.skills).map(({ id, name }) => ({
               value: id,
-              label: name.localized ?? notAvailable,
+              label: localizedString(name.localized, {
+                intl,
+                fallback: notAvailable,
+              }),
             }))}
           />
         </div>

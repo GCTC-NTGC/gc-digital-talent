@@ -5,7 +5,7 @@ import type {
   FullCareerExperiencesUserFragment,
 } from "@gc-digital-talent/graphql";
 import { sortAlphaBy } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 
 import experienceMessages from "~/messages/experienceMessages";
 import {
@@ -112,9 +112,10 @@ export function buildExperienceByWorkStreamData(
     .filter((bundle) => bundle.experiences.length)
     .map((bundle) => ({
       id: bundle.workStream.id,
-      title:
-        bundle.workStream.name?.localized ??
-        intl.formatMessage(commonMessages.notProvided),
+      title: localizedString(bundle.workStream.name?.localized, {
+        intl,
+        fallback: intl.formatMessage(commonMessages.notProvided),
+      }),
       subtitle: formatDurationMonths(
         experiencesDurationMonths(bundle.experiences),
         intl,

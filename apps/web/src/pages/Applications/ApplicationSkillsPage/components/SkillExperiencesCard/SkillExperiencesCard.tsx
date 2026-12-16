@@ -4,7 +4,7 @@ import { useIntl } from "react-intl";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import {
   Button,
@@ -75,8 +75,7 @@ const SkillExperiencesCard = ({
     experiencesQuery,
   );
 
-  const title =
-    skill.name?.localized ?? intl.formatMessage(commonMessages.notAvailable);
+  const title = localizedString(skill.name?.localized, { intl });
   const skillExperiences = getExperienceSkills(experiences, skill);
   const availableExperiences = experiences.filter(
     (experience) =>
@@ -93,8 +92,7 @@ const SkillExperiencesCard = ({
         </Heading>
         {skill.description && (
           <p className="mt-3">
-            {skill.description?.localized ??
-              intl.formatMessage(commonMessages.notAvailable)}
+            {localizedString(skill.description?.localized, { intl })}
           </p>
         )}
         {skillExperiences.length === 0 && showDisclaimer && (

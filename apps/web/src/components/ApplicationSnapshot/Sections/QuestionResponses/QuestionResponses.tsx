@@ -4,7 +4,7 @@ import { tv } from "tailwind-variants";
 
 import type { LocalizedString } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Heading } from "@gc-digital-talent/ui";
 
 export interface SnapshotQuestionResponse {
@@ -44,7 +44,10 @@ const QuestionResponses = ({ responses }: QuestionResponsesProps) => {
         size="h6"
         className={questionHeading({ first: index === 0 })}
       >
-        {response.question?.localized ?? notAvailable}
+        {localizedString(response.question?.localized, {
+          intl,
+          fallback: notAvailable,
+        })}
       </Heading>
       <p>{response.answer ?? notAvailable}</p>
     </Fragment>

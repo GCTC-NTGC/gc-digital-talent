@@ -26,6 +26,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   ENUM_SORT_ORDER,
   formMessages,
@@ -438,9 +439,9 @@ const PoolNameSection = ({
                   )}
                   options={workStreamsFiltered.map((workStream) => ({
                     value: workStream.id,
-                    label:
-                      workStream?.name?.localized ??
-                      intl.formatMessage(commonMessages.notAvailable),
+                    label: localizedString(workStream?.name?.localized, {
+                      intl,
+                    }),
                   }))}
                   disabled={formDisabled}
                 />

@@ -11,7 +11,11 @@ import {
   graphql,
   SkillCategory,
 } from "@gc-digital-talent/graphql";
-import { commonMessages, getSkillLevelName } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  getSkillLevelName,
+} from "@gc-digital-talent/i18n";
 import { CardRepeater, useCardRepeaterContext } from "@gc-digital-talent/ui";
 
 import type { FormValues as SkillBrowserDialogFormValues } from "~/components/SkillBrowser/types";
@@ -82,7 +86,10 @@ const SkillShowcaseCard = ({
       <div className="mt-3 flex flex-col gap-3">
         <span className="flex justify-between" role="presentation">
           <span className="font-bold">
-            {skill?.name?.localized ?? notAvailable}
+            {localizedString(skill?.name?.localized, {
+              intl,
+              fallback: notAvailable,
+            })}
           </span>
           <span className="text-gray-600 dark:text-gray-200">
             {item.skillLevel
@@ -99,7 +106,12 @@ const SkillShowcaseCard = ({
         </span>
 
         <div>
-          <p>{skill?.description?.localized ?? notAvailable}</p>
+          <p>
+            {localizedString(skill?.description?.localized, {
+              intl,
+              fallback: notAvailable,
+            })}
+          </p>
         </div>
       </div>
     </CardRepeater.Card>

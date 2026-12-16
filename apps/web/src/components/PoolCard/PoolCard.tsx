@@ -20,7 +20,11 @@ import {
   graphql,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  getLocale,
+} from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import { Heading, Link, Chip, Chips, Card } from "@gc-digital-talent/ui";
 
@@ -294,8 +298,7 @@ const PoolCard = ({ poolQuery, headingRank = "h3" }: PoolCardProps) => {
             <Chips>
               {essentialSkills.map((skill) => (
                 <Chip key={skill.id}>
-                  {skill.name?.localized ??
-                    intl.formatMessage(commonMessages.notAvailable)}
+                  {localizedString(skill.name?.localized, { intl })}
                 </Chip>
               ))}
             </Chips>

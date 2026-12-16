@@ -7,7 +7,7 @@ import {
   type FragmentType,
 } from "@gc-digital-talent/graphql";
 import { notEmpty } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Button, Dialog, PreviewList, Separator } from "@gc-digital-talent/ui";
 
 import talentNominationMessages from "~/messages/talentNominationMessages";
@@ -156,8 +156,10 @@ const NominationDetailsDialog = ({
             },
             {
               nomineeName: nomination.nominee?.firstName ?? nullMessage,
-              eventName:
-                nomination.talentNominationEvent.name.localized ?? nullMessage,
+              eventName: localizedString(
+                nomination.talentNominationEvent.name.localized,
+                { intl, fallback: nullMessage },
+              ),
             },
           )}
         </Dialog.Header>

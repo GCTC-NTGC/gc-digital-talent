@@ -4,7 +4,7 @@ import { useQuery } from "urql";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages, navigationMessages } from "@gc-digital-talent/i18n";
+import { localizedString, navigationMessages } from "@gc-digital-talent/i18n";
 import { Pending, Sidebar, ThrowNotFound } from "@gc-digital-talent/ui";
 
 import AdminContentWrapper from "~/components/AdminContentWrapper/AdminContentWrapper";
@@ -77,9 +77,10 @@ const Layout = ({ query }: LayoutProps) => {
         url: paths.adminTalentManagementEvents(),
       },
       {
-        label:
-          talentNominationGroup.talentNominationEvent.name.localized ??
-          intl.formatMessage(commonMessages.notAvailable),
+        label: localizedString(
+          talentNominationGroup.talentNominationEvent.name.localized,
+          { intl },
+        ),
         url: paths.adminTalentManagementEvent(
           talentNominationGroup.talentNominationEvent.id,
         ),

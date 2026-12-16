@@ -16,6 +16,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   ENUM_SORT_ORDER,
   errorMessages,
@@ -225,8 +226,10 @@ const TalentRequestStatusDialog = ({
           icon={PencilSquareIcon}
           block
         >
-          {talentRequest.talentRequestStatus?.label?.localized ??
-            intl.formatMessage(commonMessages.notAvailable)}
+          {localizedString(
+            talentRequest.talentRequestStatus?.label?.localized,
+            { intl },
+          )}
         </StatusButton>
       </Dialog.Trigger>
       <Dialog.Content>
@@ -267,7 +270,10 @@ const TalentRequestStatusDialog = ({
                     )
                     .map((status) => ({
                       value: status.value,
-                      label: status.label?.localized ?? notAvailable,
+                      label: localizedString(status.label?.localized, {
+                        intl,
+                        fallback: notAvailable,
+                      }),
                     }))}
                 />
                 {currentStatus === TalentRequestStatus.InProgress && (
@@ -292,7 +298,10 @@ const TalentRequestStatusDialog = ({
                         "TalentRequestInProgressDetail",
                       ).map((detail) => ({
                         value: detail.value,
-                        label: detail.label.localized ?? notAvailable,
+                        label: localizedString(detail.label.localized, {
+                          intl,
+                          fallback: notAvailable,
+                        }),
                       }))}
                     />
                     <DateInput
@@ -328,7 +337,10 @@ const TalentRequestStatusDialog = ({
                       "TalentRequestCompletionDetail",
                     ).map((detail) => ({
                       value: detail.value,
-                      label: detail.label.localized ?? notAvailable,
+                      label: localizedString(detail.label.localized, {
+                        intl,
+                        fallback: notAvailable,
+                      }),
                     }))}
                   />
                 )}

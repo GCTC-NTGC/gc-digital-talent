@@ -18,6 +18,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   ENUM_SORT_ORDER,
   errorMessages,
@@ -141,9 +142,7 @@ export const DisqualifiedFields = ({ query }: DisqualifiedFieldsProps) => {
         "DisqualificationReason",
       ).map((reason) => ({
         value: reason.value,
-        label:
-          reason.label.localized ??
-          intl.formatMessage(commonMessages.notAvailable),
+        label: localizedString(reason.label.localized, { intl }),
       }))}
     />
   );
@@ -191,9 +190,7 @@ export const RemovedFields = ({ query }: RemovedFieldsProps) => {
           ),
         ).map((reason) => ({
           value: reason.value,
-          label:
-            reason.label.localized ??
-            intl.formatMessage(commonMessages.notAvailable),
+          label: localizedString(reason.label.localized, { intl }),
         }))}
       />
       {removalReason === CandidateRemovalReason.Other && (

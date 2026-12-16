@@ -5,7 +5,7 @@ import { Combobox, localizedEnumToOptions } from "@gc-digital-talent/forms";
 import type { FragmentType, SkillCategory } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, narrowEnumType } from "@gc-digital-talent/i18n";
+import { localizedString, narrowEnumType } from "@gc-digital-talent/i18n";
 
 import type { CommonFilterDialogProps } from "~/components/FilterDialog/FilterDialog";
 import FilterDialog from "~/components/FilterDialog/FilterDialog";
@@ -71,9 +71,7 @@ const SkillFilterDialog = ({
           doNotSort
           options={skillFamilies.map(({ key, name }) => ({
             value: key,
-            label:
-              name?.localized ??
-              intl.formatMessage(commonMessages.notAvailable),
+            label: localizedString(name?.localized, { intl }),
           }))}
         />
         <Combobox

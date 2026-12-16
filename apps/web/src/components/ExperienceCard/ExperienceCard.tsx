@@ -9,7 +9,7 @@ import {
   GovEmployeeType,
   graphql,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import {
   Collapsible,
@@ -533,9 +533,9 @@ const ExperienceCard = ({
                 description: "Heading for a single skill on an experience.",
               },
               {
-                skillName:
-                  singleSkill.name?.localized ??
-                  intl.formatMessage(commonMessages.notAvailable),
+                skillName: localizedString(singleSkill.name?.localized, {
+                  intl,
+                }),
               },
             )}
           </Heading>
@@ -673,8 +673,7 @@ const ExperienceCard = ({
                       {skills.map((skill) => (
                         <li key={skill.id}>
                           <span className="block font-bold">
-                            {skill.name?.localized ??
-                              intl.formatMessage(commonMessages.notAvailable)}
+                            {localizedString(skill.name?.localized, { intl })}
                           </span>
                           <span>
                             {skill.experienceSkillRecord?.details ??

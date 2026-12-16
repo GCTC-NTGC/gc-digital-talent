@@ -7,6 +7,7 @@ import type { ActivityEvent } from "@gc-digital-talent/graphql";
 import { graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   narrowEnumType,
@@ -146,7 +147,10 @@ const PoolActivityFilterDialog = ({
           "ActivityEvent",
         ).map((activityEvent) => ({
           value: activityEvent.value,
-          label: activityEvent.label.localized ?? notAvailable,
+          label: localizedString(activityEvent.label.localized, {
+            intl,
+            fallback: notAvailable,
+          }),
         }))}
       />
     </FilterDialog>

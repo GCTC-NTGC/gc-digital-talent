@@ -9,7 +9,7 @@ import {
   TalentNominationStep,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Ul } from "@gc-digital-talent/ui";
 
 import BoolCheckIcon from "~/components/BoolCheckIcon/BoolCheckIcon";
@@ -174,14 +174,17 @@ const NominationDetailsReview = ({
     talentNomination?.lateralMovementOptions,
   ).map((option) => ({
     key: option.value,
-    name: option.label.localized ?? "",
+    name: localizedString(option.label.localized, { intl, fallback: "" }),
   }));
 
   const developmentPrograms: ListItem[] = unpackMaybes(
     talentNomination?.communityDevelopmentPrograms,
   ).map((cdp) => ({
     key: cdp.developmentProgram.id,
-    name: cdp.developmentProgram.name?.localized ?? "",
+    name: localizedString(cdp.developmentProgram.name?.localized, {
+      intl,
+      fallback: "",
+    }),
   }));
 
   const performance = talentNomination?.nineBoxPerformance?.value;
@@ -266,7 +269,10 @@ const NominationDetailsReview = ({
             <FieldDisplay
               label={intl.formatMessage(labels.referencesDepartment)}
             >
-              {referenceDepartment?.name?.localized ?? notProvided}
+              {localizedString(referenceDepartment?.name?.localized, {
+                intl,
+                fallback: notProvided,
+              })}
             </FieldDisplay>
             <FieldDisplay
               className="col-span-2"

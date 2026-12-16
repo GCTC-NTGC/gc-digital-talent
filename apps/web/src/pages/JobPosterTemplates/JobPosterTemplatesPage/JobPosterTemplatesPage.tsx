@@ -20,6 +20,7 @@ import type {
 import { graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   formMessages,
   getLocale,
@@ -151,9 +152,7 @@ function previewMetaData(
     metaData.push({
       key: workStream.id,
       type: "text",
-      children:
-        workStream.name?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+      children: localizedString(workStream.name?.localized, { intl }),
     } satisfies PreviewMetaData);
   }
 
@@ -261,8 +260,14 @@ const JobPosterTemplatesPage = () => {
             );
           }
 
-          const aName = a.name?.localized ?? "";
-          const bName = b.name?.localized ?? "";
+          const aName = localizedString(a.name?.localized, {
+            intl,
+            fallback: "",
+          });
+          const bName = localizedString(b.name?.localized, {
+            intl,
+            fallback: "",
+          });
 
           return aName.localeCompare(bName);
         })
@@ -275,6 +280,7 @@ const JobPosterTemplatesPage = () => {
     formData.classifications,
     formData.supervisoryStatuses,
     formData.workStreams,
+    intl,
     locale,
     sortBy,
   ]);
@@ -401,9 +407,9 @@ const JobPosterTemplatesPage = () => {
                       options={unpackMaybes(data?.workStreams).map(
                         (workStream) => ({
                           value: workStream.id,
-                          label:
-                            workStream.name?.localized ??
-                            intl.formatMessage(commonMessages.notAvailable),
+                          label: localizedString(workStream.name?.localized, {
+                            intl,
+                          }),
                         }),
                       )}
                       label={intl.formatMessage({
@@ -493,22 +499,20 @@ const JobPosterTemplatesPage = () => {
                         {filteredJobPosterTemplates.map((jobPosterTemplate) => (
                           <PreviewList.Item
                             key={jobPosterTemplate.id}
-                            title={
-                              jobPosterTemplate.name?.localized ??
-                              intl.formatMessage(commonMessages.notAvailable)
-                            }
+                            title={localizedString(
+                              jobPosterTemplate.name?.localized,
+                              { intl },
+                            )}
                             headingAs="h3"
                             action={
                               <PreviewList.Link
                                 href={paths.jobPosterTemplate(
                                   jobPosterTemplate.id,
                                 )}
-                                label={
-                                  jobPosterTemplate.name?.localized ??
-                                  intl.formatMessage(
-                                    commonMessages.notAvailable,
-                                  )
-                                }
+                                label={localizedString(
+                                  jobPosterTemplate.name?.localized,
+                                  { intl },
+                                )}
                               />
                             }
                             metaData={previewMetaData(
@@ -519,7 +523,10 @@ const JobPosterTemplatesPage = () => {
                           >
                             {jobPosterTemplate.description && (
                               <p>
-                                {jobPosterTemplate.description?.localized ?? ""}
+                                {localizedString(
+                                  jobPosterTemplate.description?.localized,
+                                  { intl, fallback: "" },
+                                )}
                               </p>
                             )}
                           </PreviewList.Item>

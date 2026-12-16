@@ -13,6 +13,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   narrowEnumType,
@@ -102,7 +103,10 @@ const ReferralFormFields = ({
     "TalentRequestTrackedUserReferralDecision",
   ).map((opt) => ({
     value: opt.value,
-    label: opt.label.localized ?? notAvailable,
+    label: localizedString(opt.label.localized, {
+      intl,
+      fallback: notAvailable,
+    }),
   }));
 
   const selectionDecisionOptions = narrowEnumType(
@@ -110,7 +114,10 @@ const ReferralFormFields = ({
     "TalentRequestTrackedUserSelectionDecision",
   ).map((opt) => ({
     value: opt.value,
-    label: opt.label.localized ?? notAvailable,
+    label: localizedString(opt.label.localized, {
+      intl,
+      fallback: notAvailable,
+    }),
   }));
 
   const notReferredReasonOptions = narrowEnumType(
@@ -118,7 +125,10 @@ const ReferralFormFields = ({
     "TalentRequestTrackedUserNotReferredReason",
   ).map((opt) => ({
     value: opt.value,
-    label: opt.label.localized ?? notAvailable,
+    label: localizedString(opt.label.localized, {
+      intl,
+      fallback: notAvailable,
+    }),
   }));
 
   const notSelectedReasonOptions = narrowEnumType(
@@ -126,7 +136,10 @@ const ReferralFormFields = ({
     "TalentRequestTrackedUserNotSelectedReason",
   ).map((opt) => ({
     value: opt.value,
-    label: opt.label.localized ?? notAvailable,
+    label: localizedString(opt.label.localized, {
+      intl,
+      fallback: notAvailable,
+    }),
   }));
 
   return (
