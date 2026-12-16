@@ -5496,10 +5496,6 @@
     "defaultMessage": "Sélectionnez un volet de travail",
     "description": "Placeholder for work stream filter in search form."
   },
-  "Jtfl+e": {
-    "defaultMessage": "Présence au bureau",
-    "description": "Label for the on-site office presence required by a hiring process"
-  },
   "Ju0qLf": {
     "defaultMessage": "Créer un événement de gestion des talents",
     "description": "Button text to create talent nomination event"
@@ -12993,10 +12989,6 @@
     "defaultMessage": "Préférences relatives au travail",
     "description": "Name of Work preferences page"
   },
-  "no4pIL": {
-    "defaultMessage": "Présence au bureau",
-    "description": "Label for the expected office presence for a process"
-  },
   "notNvF": {
     "defaultMessage": "Date d'ajout",
     "description": "Column header for the date an item was added"
@@ -15087,6 +15079,10 @@
   "weLwJA": {
     "defaultMessage": "Recherche de talent",
     "description": "Link text for the search page breadcrumb"
+  },
+  "wfpfGo": {
+    "defaultMessage": "Présence au bureau",
+    "description": "Label for the expected office presence for a process"
   },
   "wgIThY": {
     "defaultMessage": "Avoir un diplôme d’études secondaires ou l’équivalent (formation générale)",

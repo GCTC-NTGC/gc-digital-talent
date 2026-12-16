@@ -175,8 +175,8 @@ const messages = defineMessages({
     description: "Label for when a process exceeds the location limit",
   },
   officePresence: {
-    defaultMessage: "Office presence",
-    id: "no4pIL",
+    defaultMessage: "In-office presence",
+    id: "wfpfGo",
     description: "Label for the expected office presence for a process",
   },
   mainOffice: {

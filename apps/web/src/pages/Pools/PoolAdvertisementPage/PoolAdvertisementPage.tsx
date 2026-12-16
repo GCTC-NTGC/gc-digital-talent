@@ -798,12 +798,8 @@ export const PoolPoster = ({
                     {!isForPoolCandidates && (
                       <DataRow
                         label={
-                          intl.formatMessage({
-                            defaultMessage: "Office presence",
-                            id: "Jtfl+e",
-                            description:
-                              "Label for the on-site office presence required by a hiring process",
-                          }) + intl.formatMessage(commonMessages.dividingColon)
+                          intl.formatMessage(processMessages.officePresence) +
+                          intl.formatMessage(commonMessages.dividingColon)
                         }
                         value={unpackMaybes(pool.officePresence)
                           .flatMap(
