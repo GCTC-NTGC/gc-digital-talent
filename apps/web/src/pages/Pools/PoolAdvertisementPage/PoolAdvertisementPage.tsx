@@ -78,6 +78,9 @@ import DeadlineDialog from "./components/DeadlineDialog";
 import DeadlineValue from "./components/DeadlineValue";
 import GenericJobTitleAccordion from "./components/GenericJobTitleAccordion";
 import LanguageRequirementDialog from "./components/LanguageRequirementDialog";
+import OfficeLocationDialog from "./components/OfficeLocationDialog";
+import OfficePresenceDialog from "./components/OfficePresenceDialog";
+import ProcessIntentDialog from "./components/ProcessIntentDialog";
 import SalaryRangeDialog from "./components/SalaryRangeDialog";
 import SecurityClearanceDialog from "./components/SecurityClearanceDialog";
 import SkillLevelDialog from "./components/SkillLevelDialog";
@@ -796,6 +799,7 @@ export const PoolPoster = ({
                       value={
                         pool.processIntent?.label.localized ?? notAvailable
                       }
+                      suffix={<ProcessIntentDialog />}
                     />
 
                     {!isForPoolCandidates && (
@@ -828,6 +832,7 @@ export const PoolPoster = ({
                           ? locations.join(". ")
                           : notAvailable
                       }
+                      suffix={<OfficeLocationDialog />}
                     />
 
                     {!isForPoolCandidates && (
@@ -842,6 +847,7 @@ export const PoolPoster = ({
                               presence.label.localized ?? notAvailable,
                           )
                           .join(", ")}
+                        suffix={<OfficePresenceDialog />}
                       />
                     )}
                   </>
