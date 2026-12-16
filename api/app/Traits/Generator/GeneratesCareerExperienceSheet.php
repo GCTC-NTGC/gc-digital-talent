@@ -24,6 +24,7 @@ use App\Models\EducationExperience;
 use App\Models\ExperienceSkill;
 use App\Models\PersonalExperience;
 use App\Models\WorkExperience;
+use Illuminate\Support\Facades\Lang;
 
 /**
  * Builds the Career Experience sheet shared by the user and nominations excel
@@ -754,39 +755,7 @@ trait GeneratesCareerExperienceSheet
      */
     private function getSkillNames(string $featuredSkillKey): array
     {
-        $klcSkillNames = [
-            'achieve_results' => [
-                'en' => 'Achieve Results',
-                'fr' => 'Obtenir des résultats',
-            ],
-            'character_leadership' => [
-                'en' => 'Character Leadership',
-                'fr' => 'Leadership de caractère',
-            ],
-            'collaborate_with_partners_and_stakeholders' => [
-                'en' => 'Collaborate with Partners and Stakeholders',
-                'fr' => 'Collaborer avec les partenaires et les intervenants',
-            ],
-            'create_vision_and_strategy' => [
-                'en' => 'Create Vision and Strategy',
-                'fr' => 'Créer une vision et une stratégie',
-            ],
-            'mobilize_people' => [
-                'en' => 'Mobilize People',
-                'fr' => 'Mobiliser les personnes',
-            ],
-            'promote_innovation_and_guide_change' => [
-                'en' => 'Promote Innovation and Guide Change',
-                'fr' => 'Promouvoir l\'innovation et orienter le changement',
-            ],
-            'uphold_integrity_and_respect' => [
-                'en' => 'Uphold Integrity and Respect',
-                'fr' => 'Préserver l\'intégrité et le respect',
-            ],
-        ];
-
-        $skillNames = $klcSkillNames[$featuredSkillKey] ?? [];
-        $currentLangName = trim($skillNames[$this->lang] ?? '');
+        $currentLangName = Lang::get('klc_skill.'.$featuredSkillKey, [], $this->lang);
 
         return ! empty($currentLangName) ? [$currentLangName] : [];
     }
