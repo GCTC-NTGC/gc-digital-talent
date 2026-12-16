@@ -2,10 +2,15 @@ import type { ReactNode } from "react";
 import { useIntl } from "react-intl";
 
 import { getRuntimeVariable } from "@gc-digital-talent/env";
-import { graphql, type FragmentType } from "@gc-digital-talent/graphql";
+import {
+  getFragment,
+  graphql,
+  type FragmentType,
+} from "@gc-digital-talent/graphql";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import { Link, Notice } from "@gc-digital-talent/ui";
 
-import PersonalInfo from "./PersonalInfo";
+import { getFullNameLabel } from "~/utils/nameUtils";
 
 export const PersonalInfoBox_Fragment = graphql(/** GraphQL */ `
   fragment PersonalInfoBox on User {
@@ -23,7 +28,61 @@ export const PersonalInfoBox_Fragment = graphql(/** GraphQL */ `
   }
 `);
 
-interface AccountAndContactInformationProps {
+export const PersonalInfoName = ({
+  query,
+}: {
+  query: FragmentType<typeof PersonalInfoBox_Fragment>;
+}) => {
+  const intl = useIntl();
+  const personalInfo = getFragment(PersonalInfoBox_Fragment, query);
+  return (
+    <span>
+      {getFullNameLabel(personalInfo.firstName, personalInfo.lastName, intl)}
+    </span>
+  );
+};
+
+export const PersonalInfoDetails = ({
+  query,
+}: {
+  query: FragmentType<typeof PersonalInfoBox_Fragment>;
+}) => {
+  const intl = useIntl();
+  const personalInfo = getFragment(PersonalInfoBox_Fragment, query);
+  return (
+    <>
+      {personalInfo.email ? (
+        <p>
+          <Link href={`mailto:${personalInfo.email}`} color="black">
+            {personalInfo.email}
+          </Link>
+        </p>
+      ) : null}
+      {personalInfo.telephone ? (
+        <p>{personalInfo.telephone}</p>
+      ) : (
+        <p>
+          {intl.formatMessage(commonMessages.telephone) +
+            intl.formatMessage(commonMessages.dividingColon) +
+            intl.formatMessage(commonMessages.notProvided)}
+        </p>
+      )}
+      <p>
+        {intl.formatMessage({
+          defaultMessage: "Preferred contact language",
+          id: "AumMAr",
+          description:
+            "Legend text for required language preference in getting started form",
+        }) +
+          intl.formatMessage(commonMessages.dividingColon) +
+          (personalInfo.preferredLang?.label.localized ??
+            intl.formatMessage(commonMessages.notProvided))}
+      </p>
+    </>
+  );
+};
+
+interface PersonalInfoBoxProps {
   query: FragmentType<typeof PersonalInfoBox_Fragment>;
   footer?: boolean;
 }
@@ -31,16 +90,16 @@ interface AccountAndContactInformationProps {
 const PersonalInfoBox = ({
   query: personalInfoQuery,
   footer,
-}: AccountAndContactInformationProps) => {
+}: PersonalInfoBoxProps) => {
   const intl = useIntl();
 
   return (
     <Notice.Root>
       <Notice.Title>
-        <PersonalInfo.Name query={personalInfoQuery} />
+        <PersonalInfoName query={personalInfoQuery} />
       </Notice.Title>
       <Notice.Content>
-        <PersonalInfo.Details query={personalInfoQuery} />
+        <PersonalInfoDetails query={personalInfoQuery} />
       </Notice.Content>
       {footer ? (
         <Notice.Footer>
