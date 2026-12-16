@@ -27,6 +27,10 @@
     "defaultMessage": "Talents de la collectivité",
     "description": "Label for community talent"
   },
+  "+3c9wk": {
+    "defaultMessage": "Ans",
+    "description": "Label for the employment length years field"
+  },
   "+5Bi5p": {
     "defaultMessage": "Ajouter ou supprimer des compétences",
     "description": "Button and dialog title to add or remove skills in the talent search form"
@@ -478,6 +482,10 @@
   "0/jj1v": {
     "defaultMessage": "Réinitialiser tous les filtres",
     "description": "Button text to reset a filter form"
+  },
+  "0/uqUK": {
+    "defaultMessage": "Texte standard fourni par chaque ministère.",
+    "description": "Error message when the full name field is empty"
   },
   "00j3Hy": {
     "defaultMessage": "La description d’une compétence en explique clairement la portée. Nous tâchons de rédiger des descriptions plutôt générales pour qu’elles soient applicables dans tous les ministères.",
@@ -1694,6 +1702,10 @@
     "defaultMessage": "Parlez-nous de <strong>votre expérience professionnelle, de votre participation à la vie de la collectivité, des prix que vous avez reçus, de vos initiatives personnelles et de vos études</strong>. Vous utiliserez ces renseignements ultérieurement dans votre candidature pour nous aider à comprendre comment vous répondez aux exigences en matière d’éducation et de compétences de ce poste.",
     "description": "Application step to begin working on career timeline, paragraph two"
   },
+  "4ZajMI": {
+    "defaultMessage": "Cette section vous permet de préciser qui peut présenter une demande.",
+    "description": "Describes the area of selection section of a process"
+  },
   "4bWCNR": {
     "defaultMessage": "(Aucun fourni)",
     "description": "Message displayed when a given field has no values to display, that no information is present."
@@ -2173,6 +2185,10 @@
   "6cr+Qy": {
     "defaultMessage": "Vous n’avez pas de nouvelles notifications.",
     "description": "Title for the no notifications message"
+  },
+  "6e8dvY": {
+    "defaultMessage": "an(s)",
+    "description": "Label for the employment length years field"
   },
   "6eCvv1": {
     "defaultMessage": "Postes bilingues (français et anglais)",
@@ -3917,6 +3933,10 @@
   "DX3z2x": {
     "defaultMessage": "Autre collectivité",
     "description": "Selection or label referring to adding a community that isn't a provided option"
+  },
+  "DXFGUv": {
+    "defaultMessage": "Enregistrer la zone de sélection",
+    "description": "Label for the employment length months field"
   },
   "DXjJyD": {
     "defaultMessage": "Ceci est la durée de temps pour laquelle ce candidat/cette candidate sera considéré(e) pour un placement selon les résultats de ce processus. La durée de temps habituelle est de deux ans.",
@@ -6762,6 +6782,10 @@
     "defaultMessage": "Décrivez la façon dont la compétence {skillName} a été mise en valeur dans ce rôle",
     "description": "More descriptive label for the textarea in the skills in detail section"
   },
+  "Oqa0HN": {
+    "defaultMessage": "Mois",
+    "description": "Label for the employment length months field"
+  },
   "Osh6TL": {
     "defaultMessage": "Découvrez les ressources d'aide aux spécialistes en RH et en recrutement au sein du gouvernement, dont la bibliothèque de compétences et les modèles d'offre d'emploi.",
     "description": "Description of platform resources for HR."
@@ -7880,6 +7904,10 @@
   "T74kMc": {
     "defaultMessage": "Ressources",
     "description": "Nav menu trigger for resource links sub menu"
+  },
+  "T7i6f7": {
+    "defaultMessage": "mois",
+    "description": "Label for the employment length months field"
   },
   "T8J2Lp": {
     "defaultMessage": "Vos coordonnées",
@@ -9043,6 +9071,10 @@
   "Xvvcsg": {
     "defaultMessage": "Je suis autochtone, mais je ne trouve pas ma communauté ici",
     "description": "Label for not represented community"
+  },
+  "XxmrLU": {
+    "defaultMessage": "Mécanisme de dotation pour une durée indéterminée",
+    "description": "Legend for the indeterminate staffing mechanism field"
   },
   "XzyFuo": {
     "defaultMessage": "Restez au courant des prochaines échéances de candidature, des changements de statut, etc.",
@@ -10821,6 +10853,10 @@
   "ewKmEe": {
     "defaultMessage": "{count, plural, one {La candidature de la personne a été envoyée une fois.} other {La candidature de la personne a été envoyée # fois.}}",
     "description": "Count of how many times a user has been referred across all talent requests"
+  },
+  "eweqEs": {
+    "defaultMessage": "Mécanisme de dotation pour une durée indéterminée",
+    "description": "Label for pool advertisement indeterminate staffing mechanism"
   },
   "ewol2W": {
     "defaultMessage": "Ajoutons un prix ou une reconnaissance à votre profil. Au moment de décrire une expérience, il est important de garder à l'esprit les questions classiques de qui, quand, où, quoi, pourquoi et comment. Vous répondrez d'abord à quelques questions générales sur le prix ou la reconnaissance, puis vous présenterez les compétences qui vous ont permis de l'obtenir.",
@@ -12969,6 +13005,10 @@
     "defaultMessage": "Informations sur les volets de travail",
     "description": "Heading for the 'view a work stream' form"
   },
+  "nI/tDZ": {
+    "defaultMessage": "Période déterminée",
+    "description": "Label for the specified period (temporary) position duration"
+  },
   "nIAA4Q": {
     "defaultMessage": "Date limite",
     "description": "Label for deadline metadata"
@@ -12976,6 +13016,10 @@
   "nKCUhO": {
     "defaultMessage": "Ce processus <heavyRed>a pris fin</heavyRed> le <heavyRed>{closingDate}</heavyRed> et n’accepte plus de demandes.",
     "description": "Message displayed to admins when a process is closed or archived"
+  },
+  "nLCKh7": {
+    "defaultMessage": "La durée de l’emploi doit être d’au moins un mois.",
+    "description": "Error shown when the employment length is set to zero years and zero months"
   },
   "nM+Vlp": {
     "defaultMessage": "Voulez-vous vraiment supprimer la {communityName} de votre profil?",
@@ -14797,6 +14841,10 @@
     "defaultMessage": "Sélectionnez une langue",
     "description": "Placeholder displayed on the user form preferred communication language field."
   },
+  "uvsHJU": {
+    "defaultMessage": "Zone de sélection variable",
+    "description": "Legend for the sliding area of selection field"
+  },
   "uzqiPj": {
     "defaultMessage": "Actualiser les paramètres",
     "description": "Link text for the account settings page"
@@ -15638,6 +15686,10 @@
   "yO+tlM": {
     "defaultMessage": "Aidez le personnel chargé du recrutement à mieux comprendre vos qualifications en ajoutant des renseignements sur les autres processus de recrutement du gouvernement du Canada pour lesquels vous avez été qualifié(e). Ces renseignements seront vérifiés.",
     "description": "Explanation of dialog"
+  },
+  "yS3v4h": {
+    "defaultMessage": "Motif d’exclusion ou d’exception",
+    "description": "Label for the exclusion or exception reason field"
   },
   "ySQ1Kf": {
     "defaultMessage": "Cote de sécurité",

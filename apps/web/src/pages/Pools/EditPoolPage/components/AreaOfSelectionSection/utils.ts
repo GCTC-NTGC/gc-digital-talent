@@ -298,8 +298,8 @@ export const departmentalAreaOfSelectionNotice = defineMessages({
       "Title for the departmental area of selection informational notice",
   },
   body: {
-    defaultMessage: "“Current employees of the {department}”",
-    id: "tZErO+",
+    defaultMessage: "“Standard text provided by each department.”",
+    id: "0/uqUK",
     description:
       "Body for the departmental area of selection informational notice",
   },
