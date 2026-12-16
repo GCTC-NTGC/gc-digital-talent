@@ -669,6 +669,40 @@ const Test_GetPoolsDocument = /* GraphQL */ `
             fr
           }
         }
+        processIntent {
+          value
+          label {
+            en
+            fr
+          }
+        }
+        numberOfPositions
+        knownNumberOfPositions {
+          label {
+            en
+            fr
+          }
+        }
+        exceedsLocationLimit
+        locations {
+          name {
+            en
+            fr
+          }
+          provinceTerritory {
+            label {
+              en
+              fr
+            }
+          }
+          isMainOffice
+        }
+        officePresence {
+          label {
+            en
+            fr
+          }
+        }
         processNumber
         contactEmail
         specialNote {
