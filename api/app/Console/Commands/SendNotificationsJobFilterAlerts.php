@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Builders\PoolBuilder;
 use App\Enums\NotificationFamily;
+use App\Events\CommandProducedResults;
 use App\Models\JobAlertFilter;
 use App\Models\Pool;
 use App\Models\User;
@@ -108,6 +109,12 @@ class SendNotificationsJobFilterAlerts extends Command
                     }
                 }
             });
+
+        CommandProducedResults::dispatch($this->getName(), [
+            'New pools' => count($poolEntries),
+            'Users notified' => $successCount,
+            'Users failed' => $failureCount,
+        ]);
 
         $this->info("Success: $successCount Failure: $failureCount");
         if ($failureCount > 0) {
