@@ -10,6 +10,8 @@ use App\Providers\FakerServiceProvider;
 use App\Providers\GraphQLServiceProvider;
 use App\Providers\ManagedIdentityProvider;
 use App\Providers\NotifyServiceProvider;
+use App\Providers\RedisManagedIdentityProvider;
+use App\Providers\ReverbManagedIdentityProvider;
 use App\Providers\RouteServiceProvider;
 use App\Providers\ValidationRulesServiceProvider;
 use Illuminate\Auth\AuthServiceProvider;
@@ -77,7 +79,6 @@ use Nuwave\Lighthouse\GlobalId\GlobalIdServiceProvider;
 use Nuwave\Lighthouse\LighthouseServiceProvider;
 use Nuwave\Lighthouse\OrderBy\OrderByServiceProvider;
 use Nuwave\Lighthouse\SoftDeletes\SoftDeletesServiceProvider;
-use Nuwave\Lighthouse\Subscriptions\SubscriptionServiceProvider;
 use Nuwave\Lighthouse\WhereConditions\WhereConditionsServiceProvider;
 use ScoutEngines\Postgres\PostgresEngineServiceProvider;
 
@@ -286,6 +287,8 @@ return [
         RouteServiceProvider::class,
         ClockInterfaceProvider::class,
         ManagedIdentityProvider::class,
+        RedisManagedIdentityProvider::class,
+        ReverbManagedIdentityProvider::class,
         ValidationRulesServiceProvider::class,
 
         // Additional Providers
@@ -298,7 +301,6 @@ return [
         SoftDeletesServiceProvider::class,
         Nuwave\Lighthouse\Validation\ValidationServiceProvider::class,
         WhereConditionsServiceProvider::class,
-        SubscriptionServiceProvider::class,
         // \Nuwave\Lighthouse\Tracing\TracingServiceProvider::class,
         TinkerServiceProvider::class,
 

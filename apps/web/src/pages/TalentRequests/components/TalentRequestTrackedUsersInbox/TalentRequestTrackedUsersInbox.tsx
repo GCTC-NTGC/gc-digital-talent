@@ -270,7 +270,7 @@ const TalentRequestTrackedUsersInbox = ({
         </FormProvider>
       </Inbox.Filters>
 
-      <Inbox.Actions>
+      <Inbox.Actions ariaLabel={intl.formatMessage(tableMessages.actions)}>
         <Toolbar.Button
           render={
             <CheckButton

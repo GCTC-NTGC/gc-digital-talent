@@ -4,6 +4,7 @@ import { useOutletContext } from "react-router";
 import { useQuery } from "urql";
 
 import { ROLE_NAME as ROLE } from "@gc-digital-talent/auth";
+import { htmlToRichTextJSON, RichTextRenderer } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { commonMessages } from "@gc-digital-talent/i18n";
@@ -38,6 +39,10 @@ export const DepartmentView_Fragment = graphql(/* GraphQL */ `
       en
       fr
     }
+    areaOfSelection {
+      en
+      fr
+    }
     orgIdentifier
     size {
       value
@@ -69,7 +74,7 @@ export const ViewDepartmentForm = ({ query }: ViewDepartmentProps) => {
         rank="h2"
         color="secondary"
         icon={IdentificationIcon}
-        className="mt-0 mb-9 font-normal xs:justify-start xs:text-left"
+        className="mt-0 mb-9 xs:justify-start xs:text-left"
       >
         {intl.formatMessage({
           defaultMessage: "Department information",
@@ -123,6 +128,30 @@ export const ViewDepartmentForm = ({ query }: ViewDepartmentProps) => {
           </FieldDisplay>
           <FieldDisplay label={intl.formatMessage(labels.departmentSize)}>
             {department.size?.label.localized ?? notProvided}
+          </FieldDisplay>
+          <FieldDisplay
+            label={intl.formatMessage(labels.areaOfSelection)}
+            appendLanguageToLabel={"en"}
+          >
+            {department.areaOfSelection?.en ? (
+              <RichTextRenderer
+                node={htmlToRichTextJSON(department.areaOfSelection.en)}
+              />
+            ) : (
+              notProvided
+            )}
+          </FieldDisplay>
+          <FieldDisplay
+            label={intl.formatMessage(labels.areaOfSelection)}
+            appendLanguageToLabel={"fr"}
+          >
+            {department.areaOfSelection?.fr ? (
+              <RichTextRenderer
+                node={htmlToRichTextJSON(department.areaOfSelection.fr)}
+              />
+            ) : (
+              notProvided
+            )}
           </FieldDisplay>
         </div>
         {canEditAdmin && (

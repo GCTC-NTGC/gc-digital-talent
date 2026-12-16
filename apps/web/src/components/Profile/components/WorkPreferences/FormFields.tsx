@@ -23,8 +23,9 @@ import {
   OperationalRequirements,
   errorMessages,
   getOperationalRequirement,
-  sortFlexibleWorkLocations,
-  sortWorkRegion,
+  ENUM_SORT_ORDER,
+  sortLocalizedEnumOptions,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 
 import useDirtyFields from "../../hooks/useDirtyFields";
@@ -33,31 +34,32 @@ import type { FormValues } from "./types";
 
 const WorkPreferencesFormOptions_Fragment = graphql(/* GraphQL */ `
   fragment WorkPreferencesFormOptions on Query {
-    workRegions: localizedEnumStrings(enumName: "WorkRegion") {
-      value
-      label {
-        en
-        fr
-        localized
+    workRegions: localizedEnumOptions(enumName: "WorkRegion") {
+      ... on LocalizedWorkRegion {
+        value
+        label {
+          localized
+        }
       }
     }
-    flexibleWorkLocation: localizedEnumStrings(
+    flexibleWorkLocation: localizedEnumOptions(
       enumName: "FlexibleWorkLocation"
     ) {
-      value
-      label {
-        en
-        fr
-        localized
+      ... on LocalizedFlexibleWorkLocation {
+        value
+        label {
+          localized
+        }
       }
     }
-    provinceOrTerritories: localizedEnumStrings(
+    provinceOrTerritories: localizedEnumOptions(
       enumName: "ProvinceOrTerritory"
     ) {
-      value
-      label {
-        en
-        fr
+      ... on LocalizedProvinceOrTerritory {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -89,8 +91,14 @@ const FormFields = ({
   // taking the enum collection from the API request
   // turn them into options, append a content-below node
   const formOptionsWithContentBelow: CheckboxOption[] =
-    sortFlexibleWorkLocations(data?.flexibleWorkLocation).map((loc) => {
-      if (loc.value === (FlexibleWorkLocation.Remote as string)) {
+    sortLocalizedEnumOptions(
+      ENUM_SORT_ORDER.FLEXIBLE_WORK_LOCATION,
+      narrowEnumType(
+        unpackMaybes(data?.flexibleWorkLocation),
+        "FlexibleWorkLocation",
+      ),
+    ).map((loc) => {
+      if (loc.value === FlexibleWorkLocation.Remote) {
         return {
           value: loc.value,
           label: loc.label.localized,
@@ -101,7 +109,7 @@ const FormFields = ({
           }),
         };
       }
-      if (loc.value === (FlexibleWorkLocation.Hybrid as string)) {
+      if (loc.value === FlexibleWorkLocation.Hybrid) {
         return {
           value: loc.value,
           label: loc.label.localized,
@@ -113,7 +121,7 @@ const FormFields = ({
           }),
         };
       }
-      if (loc.value === (FlexibleWorkLocation.Onsite as string)) {
+      if (loc.value === FlexibleWorkLocation.Onsite) {
         return {
           value: loc.value,
           label: loc.label.localized,
@@ -189,7 +197,13 @@ const FormFields = ({
             description:
               "Placeholder displayed on the About Me form province or territory field.",
           })}
-          options={localizedEnumToOptions(data?.provinceOrTerritories, intl)}
+          options={localizedEnumToOptions(
+            narrowEnumType(
+              unpackMaybes(data?.provinceOrTerritories),
+              "ProvinceOrTerritory",
+            ),
+            intl,
+          )}
           rules={{
             required: intl.formatMessage(errorMessages.required),
           }}
@@ -247,9 +261,12 @@ const FormFields = ({
           name="locationPreferences"
           id="locationPreferences"
           items={localizedEnumToOptions(
-            sortWorkRegion(unpackMaybes(data?.workRegions)).filter(
+            sortLocalizedEnumOptions(
+              ENUM_SORT_ORDER.WORK_REGION,
+              narrowEnumType(unpackMaybes(data?.workRegions), "WorkRegion"),
+            ).filter(
               /* remove 'Telework' enum from checklist of options */
-              (region) => !(region.value === (WorkRegion.Telework as string)),
+              (region) => !(region.value === WorkRegion.Telework),
             ),
             intl,
           )}

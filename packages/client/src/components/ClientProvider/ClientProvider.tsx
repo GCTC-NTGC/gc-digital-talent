@@ -27,7 +27,7 @@ const ClientProvider = ({
   }, [authContext]);
 
   const internalClient = useMemo(
-    () => client ?? getClient({ intl, withSubscriptions: true }),
+    () => client ?? getClient({ intl }),
     [client, intl],
   );
 

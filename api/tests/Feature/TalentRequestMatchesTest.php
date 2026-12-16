@@ -677,7 +677,7 @@ class TalentRequestMatchesTest extends TestCase
 
         $group = $this->advancementUser(Community::factory()->create());
         $nominee = User::findOrFail($group->nominee_id);
-        $nominee->addRole('applicant');
+        $nominee->addRole('base_user');
 
         $this->actingAs($nominee, 'api')->graphQL($this->noWhereQuery)
             ->assertJson([

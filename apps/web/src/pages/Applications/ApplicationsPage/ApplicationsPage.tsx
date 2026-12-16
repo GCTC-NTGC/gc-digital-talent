@@ -87,7 +87,7 @@ export const ApplicationsPage = ({ query }: ApplicationsPageProps) => {
       <Hero title={pageTitle} subtitle={pageSubtitle} crumbs={crumbs} />
       <section className="mb-18">
         <Container>
-          <Heading rank="h2" size="h3" color="primary" icon={CalendarIcon}>
+          <Heading rank="h2" color="primary" icon={CalendarIcon}>
             {intl.formatMessage({
               defaultMessage: "Application history",
               id: "kKAase",
@@ -171,7 +171,7 @@ export const ApplicationsPageApi = () => {
 };
 
 export const Component = () => (
-  <RequireAuth roles={[ROLE_NAME.Applicant]}>
+  <RequireAuth roles={[ROLE_NAME.BaseUser]}>
     <ApplicationsPageApi />
   </RequireAuth>
 );
