@@ -10,7 +10,11 @@ import type { IntlShape } from "react-intl";
 import type { LocalizedString } from "@gc-digital-talent/graphql";
 import { getId, nodeToString, unpackMaybes } from "@gc-digital-talent/helpers";
 import type { GenericLocalizedEnum, Locales } from "@gc-digital-talent/i18n";
-import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  getLocale,
+} from "@gc-digital-talent/i18n";
 import { defaultLogger } from "@gc-digital-talent/logger";
 
 import Anchor from "./components/RichTextInput/anchor";
@@ -103,7 +107,7 @@ export function localizedEnumToOptions(
   }
   return localizedEnums.map(({ value, label }) => ({
     value,
-    label: label.localized ?? intl.formatMessage(commonMessages.notAvailable),
+    label: localizedString(label.localized, { intl }),
   }));
 }
 
@@ -218,7 +222,10 @@ export const objectsToSortedOptions = (
     })
     .map(({ id, name }) => ({
       value: id,
-      label: name?.localized ?? intl.formatMessage(commonMessages.notFound),
+      label: localizedString(name?.localized, {
+        intl,
+        fallback: intl.formatMessage(commonMessages.notFound),
+      }),
     }));
 };
 
