@@ -70,7 +70,7 @@ const AccountAndContactInformation = ({
           <div className="mb-9">
             <PersonalInfoDetails query={data} />
           </div>
-          <div className="-x-6 sm:-mx-9" /*Match card padding*/>
+          <div className="-mx-6 sm:-mx-9" /*Match card padding*/>
             <Separator space="none" orientation="horizontal" decorative />
           </div>
           <div className="mt-6">
