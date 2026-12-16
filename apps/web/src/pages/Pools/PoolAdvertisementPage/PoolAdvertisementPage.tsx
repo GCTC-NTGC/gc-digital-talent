@@ -22,6 +22,7 @@ import {
   graphql,
   PoolStatus,
   PoolSkillType,
+  PositionDuration,
   getFragment,
   ProcessIntent,
 } from "@gc-digital-talent/graphql";
@@ -61,6 +62,7 @@ import useBreadcrumbs from "~/hooks/useBreadcrumbs";
 import useRequiredParams from "~/hooks/useRequiredParams";
 import useRoutes from "~/hooks/useRoutes";
 import processMessages from "~/messages/processMessages";
+import { positionDurationLabels } from "~/pages/Pools/EditPoolPage/components/AreaOfSelectionSection/utils";
 import type { ClassificationGroup } from "~/types/classificationGroup";
 import { isClassificationGroup } from "~/types/classificationGroup";
 import {
@@ -383,13 +385,6 @@ export const PoolPoster = ({
 
   const securityClearance = pool.securityClearance?.label?.localized ?? "";
 
-  const positionDuration = pool.positionDuration?.length
-    ? pool.positionDuration
-        .map((duration) => duration.label?.localized)
-        .filter(notEmpty)
-        .join(", ")
-    : notAvailable;
-
   const indeterminateStaffing = pool.indeterminateType?.length
     ? unpackMaybes(pool.indeterminateType)
         .map((mechanism) => mechanism.label?.localized)
@@ -404,31 +399,39 @@ export const PoolPoster = ({
         .join(", ")
     : notAvailable;
 
-  const employmentLength =
-    pool.employmentLengthYears != null || pool.employmentLengthMonths != null
-      ? [
-          pool.employmentLengthYears != null
-            ? `${intl.formatNumber(pool.employmentLengthYears)} ${intl.formatMessage(
-                {
-                  defaultMessage: "year(s)",
-                  id: "6e8dvY",
-                  description: "Label for the employment length years field",
-                },
-              )}`
-            : null,
-          pool.employmentLengthMonths != null
-            ? `${intl.formatNumber(pool.employmentLengthMonths)} ${intl.formatMessage(
-                {
-                  defaultMessage: "month(s)",
-                  id: "T7i6f7",
-                  description: "Label for the employment length months field",
-                },
-              )}`
-            : null,
-        ]
-          .filter(notEmpty)
-          .join(", ")
-      : notAvailable;
+  const specifiedPeriodLength = pool.employmentLengthYears
+    ? `${intl.formatNumber(pool.employmentLengthYears)} ${intl.formatMessage({
+        defaultMessage: "Years",
+        id: "+3c9wk",
+        description: "Label for the employment length years field",
+      })}`
+    : "";
+
+  const positionDuration = pool.positionDuration?.length
+    ? unpackMaybes(pool.positionDuration)
+        .map((duration) => {
+          if (!duration.value) return null;
+          const label = intl.formatMessage(
+            positionDurationLabels[duration.value],
+          );
+          return duration.value === PositionDuration.Temporary &&
+            specifiedPeriodLength
+            ? `${label} (${specifiedPeriodLength})`
+            : label;
+        })
+        .filter(notEmpty)
+        .join(", ")
+    : notAvailable;
+
+  const durationValues = unpackMaybes(pool.positionDuration).map(
+    (d) => d.value,
+  );
+  const hasIndeterminateDuration = durationValues.includes(
+    PositionDuration.Permanent,
+  );
+  const hasSpecifiedPeriodDuration = durationValues.includes(
+    PositionDuration.Temporary,
+  );
 
   // Separate essential and asset skills, sort them by category, and confirm they include skill data
   const poolSkills = unpackMaybes(pool.poolSkills);
@@ -865,41 +868,6 @@ export const PoolPoster = ({
                         }) + intl.formatMessage(commonMessages.dividingColon)
                       }
                       value={positionDuration}
-                    />
-                    <DataRow
-                      alignToTop
-                      label={
-                        intl.formatMessage({
-                          defaultMessage: "Indeterminate staffing mechanism",
-                          id: "eweqEs",
-                          description:
-                            "Label for pool advertisement indeterminate staffing mechanism",
-                        }) + intl.formatMessage(commonMessages.dividingColon)
-                      }
-                      value={indeterminateStaffing}
-                    />
-                    <DataRow
-                      alignToTop
-                      label={
-                        intl.formatMessage({
-                          defaultMessage: "Specified period staffing mechanism",
-                          id: "42RymE",
-                          description:
-                            "Legend for the specified period staffing mechanism field",
-                        }) + intl.formatMessage(commonMessages.dividingColon)
-                      }
-                      value={specifiedPeriodStaffing}
-                    />
-                    <DataRow
-                      label={
-                        intl.formatMessage({
-                          defaultMessage: "Employment length",
-                          id: "EGNLD7",
-                          description:
-                            "Label for pool advertisement employment length",
-                        }) + intl.formatMessage(commonMessages.dividingColon)
-                      }
-                      value={employmentLength}
                       suffix={
                         <IconLink
                           newTab
@@ -921,6 +889,35 @@ export const PoolPoster = ({
                         />
                       }
                     />
+                    {hasIndeterminateDuration && (
+                      <DataRow
+                        alignToTop
+                        label={
+                          intl.formatMessage({
+                            defaultMessage: "Indeterminate staffing mechanism",
+                            id: "eweqEs",
+                            description:
+                              "Label for pool advertisement indeterminate staffing mechanism",
+                          }) + intl.formatMessage(commonMessages.dividingColon)
+                        }
+                        value={indeterminateStaffing}
+                      />
+                    )}
+                    {hasSpecifiedPeriodDuration && (
+                      <DataRow
+                        alignToTop
+                        label={
+                          intl.formatMessage({
+                            defaultMessage:
+                              "Specified period staffing mechanism",
+                            id: "42RymE",
+                            description:
+                              "Legend for the specified period staffing mechanism field",
+                          }) + intl.formatMessage(commonMessages.dividingColon)
+                        }
+                        value={specifiedPeriodStaffing}
+                      />
+                    )}
                   </>
                 )}
                 <DataRow
@@ -935,9 +932,6 @@ export const PoolPoster = ({
                   value={workLocation}
                   suffix={<WorkLocationDialog workLocation={workLocation} />}
                 />
-                  }
-                />
-
                 {jobPosterPolicyCompliance ? (
                   <>
                     <DataRow
@@ -978,7 +972,7 @@ export const PoolPoster = ({
                             "Label for the locations of a hiring process",
                         }) + intl.formatMessage(commonMessages.dividingColon)
                       }
-                      className="xs:items-start"
+                      alignToTop
                       value={
                         locations.length > 0
                           ? locations.join(". ")
