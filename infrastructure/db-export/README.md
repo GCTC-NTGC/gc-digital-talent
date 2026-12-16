@@ -6,6 +6,7 @@ Dump (weekly by default) of the prod `gctalent` database for the PSC data team. 
 - Nomination tables go in empty (structure only) by default. See [Including or excluding nomination data](#including-or-excluding-nomination-data).
 - `activity_log` is included because PSC needs it. Its `properties` column still holds nomination history for rows where `subject_type` is `App\Models\TalentNomination`, `App\Models\TalentNominationGroup` or `App\Models\TalentNominationEvent`. Not using those rows is covered by agreement with PSC.
 - Files aren't encrypted. IMTD handles access to the folder, the transfer, and deleting each file afterwards.
+- Before dumping, the script checks there's at least `MIN_FREE_GB` (default 2) free on the output disk. If not, it stops with an error and writes nothing.
 - As a fallback, each run deletes any earlier export once the new one finishes, so there's never more than one file left in the folder. If a run fails, the previous file stays.
 - PSC restores with:
 
@@ -35,10 +36,11 @@ Needs `postgresql-client` (same major version as the server or newer).
    sudo install -m 644 gctalent-db-export.service gctalent-db-export.timer /etc/systemd/system/
    ```
 
-2. Create the output folder:
+2. Create the output folder. `/backups` is on its own disk, so the export can't fill the disk the live database uses. The subfolder keeps it apart from the manual backups:
 
    ```sh
-   sudo install -d -m 750 -o postgres -g postgres /var/lib/gctalent-export
+   df -h /backups /var/lib    # should be different disks
+   sudo install -d -m 750 -o postgres -g postgres /backups/gctalent-export
    ```
 
 3. Check `/etc/gctalent-db-export.env`, including `INCLUDE_NOMINATION_DATA`.
@@ -49,7 +51,7 @@ Needs `postgresql-client` (same major version as the server or newer).
    sudo systemctl daemon-reload
    sudo systemctl start gctalent-db-export.service
    journalctl -u gctalent-db-export.service -n 20
-   ls -l /var/lib/gctalent-export
+   ls -l /backups/gctalent-export
    ```
 
 5. Turn on the schedule:
@@ -124,14 +126,14 @@ Takes effect on the next run, no restart needed. The log line at the start of ea
 After a run, on the database VM:
 
 ```sh
-sudo -u postgres pg_restore -l /var/lib/gctalent-export/gctalent_db_YYYY_MM_DD.dump | grep "TABLE DATA" | grep -c nomination   # expect 0
+sudo -u postgres pg_restore -l /backups/gctalent-export/gctalent_db_YYYY_MM_DD.dump | grep "TABLE DATA" | grep -c nomination   # expect 0
 ```
 
 Or restore it and count rows:
 
 ```sh
 createdb -T template0 export_check
-pg_restore --no-owner -d export_check /var/lib/gctalent-export/gctalent_db_YYYY_MM_DD.dump
+pg_restore --no-owner -d export_check /backups/gctalent-export/gctalent_db_YYYY_MM_DD.dump
 psql -d export_check -c "select count(*) from talent_nominations"   # expect 0
 dropdb export_check
 ```
