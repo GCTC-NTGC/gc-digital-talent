@@ -5,8 +5,8 @@ Dump (weekly by default) of the prod `gctalent` database for the PSC data team. 
 - Files are named `gctalent_db_YYYY_MM_DD.dump` ([`pg_dump` custom format](https://www.postgresql.org/docs/current/app-pgdump.html)) and are written as `.partial` first, then renamed when complete.
 - Nomination tables go in empty (structure only) by default. See [Including or excluding nomination data](#including-or-excluding-nomination-data).
 - `activity_log` is included because PSC needs it. Its `properties` column still holds nomination history for rows where `subject_type` is `App\Models\TalentNomination`, `App\Models\TalentNominationGroup` or `App\Models\TalentNominationEvent`. Not using those rows is covered by agreement with PSC.
-- Files aren't encrypted. The output folder is `2770` (new files take on the folder's group) and files are `640`, so only `postgres` and the folder's group (IMTD's transfer account) can get at them.
-- IMTD deletes each file after a successful transfer. As a fallback, each run deletes any earlier export once the new one finishes, so there's never more than one file left in the folder. If a run fails, the previous file stays.
+- Files aren't encrypted. IMTD handles access to the folder, the transfer, and deleting each file afterwards.
+- As a fallback, each run deletes any earlier export once the new one finishes, so there's never more than one file left in the folder. If a run fails, the previous file stays.
 - PSC restores with:
 
   ```sh
@@ -35,10 +35,10 @@ Needs `postgresql-client` (same major version as the server or newer).
    sudo install -m 644 gctalent-db-export.service gctalent-db-export.timer /etc/systemd/system/
    ```
 
-2. Create the output folder. Swap `<imtd-group>` for the group IMTD's transfer process runs as. It needs write access so IMTD can delete files after transfer:
+2. Create the output folder:
 
    ```sh
-   sudo install -d -m 2770 -o postgres -g <imtd-group> /var/lib/gctalent-export
+   sudo install -d -m 750 -o postgres -g postgres /var/lib/gctalent-export
    ```
 
 3. Check `/etc/gctalent-db-export.env`, including `INCLUDE_NOMINATION_DATA`.
