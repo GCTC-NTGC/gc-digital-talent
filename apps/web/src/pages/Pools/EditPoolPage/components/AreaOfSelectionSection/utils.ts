@@ -159,8 +159,8 @@ export const areaOfSelectionCriteriaLegend = defineMessage({
 
 export const customAreaOfSelectionLabel = defineMessage({
   defaultMessage: "Area of selection",
-  id: "1xLaxG",
-  description: "Label for the custom area of selection text field",
+  id: "zNgDex",
+  description: "Label for a process' area of selection",
 });
 
 export const slidingAreaMessages = defineMessages({
@@ -210,8 +210,8 @@ export const indeterminateStaffingLegend = defineMessage({
 });
 
 export const specifiedPeriodStaffingLegend = defineMessage({
-  defaultMessage: "Specified period staffing mechanism",
-  id: "42RymE",
+  defaultMessage: "Specified period staffing mechanisms",
+  id: "JvHaiQ",
   description: "Legend for the specified period staffing mechanism field",
 });
 
@@ -269,8 +269,8 @@ export const selectionScopeDescriptions = defineMessages({
 
 export const areaOfSelectionLearnMore = defineMessage({
   defaultMessage:
-    "Learn more about area of selection in the <link>Spotlight on area of selection</link>",
-  id: "ruxqFj",
+    "To learn about the area of selection, visit <link>Spotlight on area of selection</link>",
+  id: "ML9t/r",
   description:
     "Learn more link shown in the area of selection informational notices",
 });

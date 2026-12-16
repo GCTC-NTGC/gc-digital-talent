@@ -528,8 +528,8 @@ const AreaOfSelectionSection = ({
                       {intl.formatMessage(
                         {
                           defaultMessage:
-                            "For more information on determining area of selection, visit the <link>Spotlight on area of selection</link>.",
-                          id: "EYNXKR",
+                            "For more information on determining area of selection, visit <link>Spotlight on area of selection</link>.",
+                          id: "A582A2",
                           description:
                             "Text that provides more information on determining area of selection",
                         },

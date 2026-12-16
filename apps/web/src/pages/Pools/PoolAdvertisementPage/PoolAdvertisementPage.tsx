@@ -796,9 +796,9 @@ export const PoolPoster = ({
                       label={
                         intl.formatMessage({
                           defaultMessage: "Specified period staffing mechanism",
-                          id: "lIumSQ",
+                          id: "42RymE",
                           description:
-                            "Label for pool advertisement staffing mechanism",
+                            "Legend for the specified period staffing mechanism field",
                         }) + intl.formatMessage(commonMessages.dividingColon)
                       }
                       value={specifiedPeriodStaffing}
