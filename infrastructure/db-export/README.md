@@ -2,7 +2,7 @@
 
 Dump (weekly by default) of the prod `gctalent` database for the PSC data team. IMTD picks up the file and sends it over MSFT.
 
-- Files are named `gctalent_db_YYYY_MM_DD.dump` ([`pg_dump` custom format](https://www.postgresql.org/docs/current/app-pgdump.html)) and are written as `.partial` first, then renamed when complete.
+- Files are written to `/backups/gctalent-export` (set by `OUTPUT_DIR`), named `gctalent_db_YYYY_MM_DD.dump` ([`pg_dump` custom format](https://www.postgresql.org/docs/current/app-pgdump.html)) and are written as `.partial` first, then renamed when complete.
 - Nomination tables go in empty (structure only) by default. See [Including or excluding nomination data](#including-or-excluding-nomination-data).
 - `activity_log` is included because PSC needs it. Its `properties` column still holds nomination history for rows where `subject_type` is `App\Models\TalentNomination`, `App\Models\TalentNominationGroup` or `App\Models\TalentNominationEvent`. Not using those rows is covered by agreement with PSC.
 - Files aren't encrypted. IMTD handles access to the folder, the transfer, and deleting each file afterwards.
