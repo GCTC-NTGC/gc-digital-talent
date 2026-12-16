@@ -6479,10 +6479,6 @@
     "defaultMessage": "Erreur : impossible de mettre à jour le signet du candidat.",
     "description": "Alert displayed to the user when failing to (un-)bookmark a candidate"
   },
-  "NrzN6s": {
-    "defaultMessage": "Nombre des postes",
-    "description": "Label for the number of positions for a hiring process"
-  },
   "Ns5tNE": {
     "defaultMessage": "Vous pouvez également associer une formation ou une certification de votre parcours professionnel afin d'aider les recruteurs et les gestionnaires d'embauche à valider votre participation ou votre certification.",
     "description": "Description before linked experience buttons."

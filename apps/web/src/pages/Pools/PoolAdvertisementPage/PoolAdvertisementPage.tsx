@@ -766,12 +766,9 @@ export const PoolPoster = ({
                     {!isForPoolCandidates && (
                       <DataRow
                         label={
-                          intl.formatMessage({
-                            defaultMessage: "Number of positions",
-                            id: "NrzN6s",
-                            description:
-                              "Label for the number of positions for a hiring process",
-                          }) + intl.formatMessage(commonMessages.dividingColon)
+                          intl.formatMessage(
+                            processMessages.numberOfPositions,
+                          ) + intl.formatMessage(commonMessages.dividingColon)
                         }
                         value={
                           pool.numberOfPositions ??
