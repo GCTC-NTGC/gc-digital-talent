@@ -90,20 +90,16 @@ class SendNotificationsJobFilterAlerts extends Command
                 ->with(['jobAlertFilter.departments', 'jobAlertFilter.classifications'])])
             ->chunkById(200, function (Collection $users) use ($newPoolIds, $poolEntries, &$successCount, &$failureCount) {
                 foreach ($users as $user) {
-                    // keyed by pool id, so a pool matched by several of the user's alerts is listed once
-                    $matches = [];
-                    foreach ($user->jobAlerts as $jobAlert) {
-                        foreach ($this->matchingPoolIds($jobAlert->jobAlertFilter, $newPoolIds) as $poolId) {
-                            $matches[$poolId] = true;
-                        }
-                    }
+                    $matches = $user->jobAlerts
+                        ->flatMap(fn ($jobAlert) => $this->matchingPoolIds($jobAlert->jobAlertFilter, $newPoolIds))
+                        ->unique();
 
-                    if ($matches === []) {
+                    if ($matches->isEmpty()) {
                         continue;
                     }
 
                     try {
-                        $user->notify(new JobFilterAlert(array_values(array_intersect_key($poolEntries, $matches))));
+                        $user->notify(new JobFilterAlert(collect($poolEntries)->only($matches)->values()->all()));
                         $successCount++;
                     } catch (Throwable $e) {
                         // best-effort: log and continue
