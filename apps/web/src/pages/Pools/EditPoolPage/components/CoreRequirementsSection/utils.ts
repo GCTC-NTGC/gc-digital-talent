@@ -186,20 +186,20 @@ export const officePresenceDescriptions: Record<
 > = {
   [OfficePresence.OnSite]: defineMessage({
     defaultMessage:
-      "Successful candidates are required to work on site. Telework is only permitted as an exception with management approval. Successful candidates are required to reside within commutable distance of the designated office location.",
-    id: "p3x60O",
+      "Successful candidates are required to work onsite. Telework in only permitted as an exception with management approval. Successful candidates are required to reside within commutable distance of the designated office location.",
+    id: "fCyT8r",
     description: "Description of on-site office presence",
   }),
   [OfficePresence.Hybrid]: defineMessage({
     defaultMessage:
-      "Successful candidates are expected to work on site in accordance with the Direction on prescribed workplace presence. Those who reside more than 125km away from the designated office location may be required to relocate.",
-    id: "1D8PAz",
+      "Successful candidates are expected to work onsite in accordance with the Direction on Prescribed Presence in the Workplace. Those who reside 125 km or more from the designated office location may be required to relocate.",
+    id: "H91k3/",
     description: "Description of hybrid office presence",
   }),
   [OfficePresence.Remote]: defineMessage({
     defaultMessage:
-      "As a measure supporting regional inclusion, successful candidates residing in locations more than 125km away from the designated office location may not be required to relocate and may work remotely, pending management approval. Successful candidates who reside within the distance limit may be expected to work on site in accordance with the Direction on prescribed presence in the workplace.",
-    id: "RaoSHi",
+      "As a measure to support regional inclusion, successful candidates residing in locations 125 km or more from the designated office location may not be required to relocate and may work remotely, pending management approval. Successful candidates who reside within the distance limit may be expected to work onsite in accordance with the Direction on Prescribed Presence in the Workplace.",
+    id: "KiqJO3",
     description: "Description of remote office presence",
   }),
 };

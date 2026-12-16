@@ -170,13 +170,13 @@ const messages = defineMessages({
     description: "Label for the number of positions for a specific process",
   },
   exceedsLocationLimit: {
-    defaultMessage: "There are more than 10 available office locations",
-    id: "mF07V5",
+    defaultMessage: "There are more than 10 office locations",
+    id: "zbzYBL",
     description: "Label for when a process exceeds the location limit",
   },
   officePresence: {
-    defaultMessage: "Office presence",
-    id: "no4pIL",
+    defaultMessage: "In-office presence",
+    id: "wfpfGo",
     description: "Label for the expected office presence for a process",
   },
   mainOffice: {
