@@ -58,6 +58,12 @@ const nullPool = {
   specificStaffingType: null,
   employmentLengthYears: null,
   employmentLengthMonths: null,
+  processIntent: null,
+  knownNumberOfPositions: null,
+  numberOfPositions: null,
+  officePresence: null,
+  exceedsLocationLimit: null,
+  locations: null,
 };
 nullPool.id = fakePool.id; // pool will never have a null id
 

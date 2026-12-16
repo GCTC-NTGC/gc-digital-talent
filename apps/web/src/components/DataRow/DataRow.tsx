@@ -25,6 +25,7 @@ const DataRow = ({
   label,
   value,
   suffix,
+  className,
   hideSeparator = false,
   alignToTop = false,
 }: DataRowProps) => (

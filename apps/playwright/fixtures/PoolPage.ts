@@ -144,6 +144,17 @@ class PoolPage extends AppPage {
     await this.page
       .getByRole("button", { name: /edit core requirements/i })
       .click();
+    const processIntent = this.page.getByRole("group", {
+      name: /process intent/i,
+    });
+    const hasProcessIntent = await processIntent.isVisible();
+
+    if (hasProcessIntent) {
+      await processIntent
+        .getByRole("radio", { name: /create a pool of candidates/i })
+        .check();
+    }
+
     await this.page
       .getByRole("combobox", { name: /language requirement/i })
       .selectOption({ label: "English only" });
@@ -153,7 +164,9 @@ class PoolPage extends AppPage {
     await this.page
       .getByRole("button", { name: /save core requirements/i })
       .click();
-    await this.waitForGraphqlResponse("UpdatePool");
+    await this.waitForGraphqlResponse(
+      hasProcessIntent ? "UpdateProcessCoreRequirements" : "UpdatePool",
+    );
   }
 
   async addEssentialSkills(skills: { name: string; level: string }[]) {

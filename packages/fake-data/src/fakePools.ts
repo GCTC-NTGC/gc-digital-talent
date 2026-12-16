@@ -19,6 +19,10 @@ import {
   PositionDuration,
   IndeterminateType,
   SpecificStaffingType,
+  ProcessIntent,
+  NumberOfPositions,
+  OfficePresence,
+  ProvinceOrTerritory,
 } from "@gc-digital-talent/graphql/schema-types";
 
 import fakeAssessmentSteps from "./fakeAssessmentSteps";
@@ -26,13 +30,24 @@ import fakeClassifications from "./fakeClassifications";
 import fakeCommunities from "./fakeCommunities";
 import fakeDepartments from "./fakeDepartments";
 import fakeGeneralQuestions from "./fakeGeneralQuestions";
-import toLocalizedEnum from "./fakeLocalizedEnum";
+import toLocalizedEnum, { fakeLocalizedEnum } from "./fakeLocalizedEnum";
 import toLocalizedString from "./fakeLocalizedString";
 import fakePaginatorInfo, { fakePaginateData } from "./fakePaginatorInfo";
 import fakeScreeningQuestions from "./fakeScreeningQuestions";
 import fakeSkillFamilies from "./fakeSkillFamilies";
 import fakeSkills from "./fakeSkills";
 import fakeWorkStreams from "./fakeWorkStreams";
+
+const fakePoolLocation = (isMainOffice: boolean) => ({
+  __typename: "PoolLocation" as const,
+  id: faker.string.uuid(),
+  isMainOffice,
+  name: toLocalizedString(faker.location.city()),
+  provinceTerritory: toLocalizedEnum(
+    faker.helpers.arrayElement(Object.values(ProvinceOrTerritory)),
+    "LocalizedProvinceOrTerritory",
+  ),
+});
 
 const generatePool = (
   skills: ReturnType<typeof fakeSkills>,
@@ -94,6 +109,34 @@ const generatePool = (
     faker.helpers.arrayElement(Object.values(PoolAreaOfSelection)),
     "LocalizedPoolAreaOfSelection",
   );
+
+  const intent = faker.helpers.arrayElement(Object.values(ProcessIntent));
+  const isForPoolCandidates = intent === ProcessIntent.PoolCandidates;
+  const positionsAreKnown = faker.helpers.arrayElement(
+    Object.values(NumberOfPositions),
+  );
+  const hasPositionCount =
+    !isForPoolCandidates && positionsAreKnown === NumberOfPositions.Specified;
+  const onlyHasMainOffice = faker.datatype.boolean();
+  const locationCount = onlyHasMainOffice ? 1 : 3;
+
+  const processIntent = toLocalizedEnum(intent, "LocalizedProcessIntent");
+  const knownNumberOfPositions = isForPoolCandidates
+    ? null
+    : toLocalizedEnum(positionsAreKnown, "LocalizedNumberOfPositions");
+  const numberOfPositions = hasPositionCount
+    ? faker.number.int({ max: 10 })
+    : null;
+  const officePresence = isForPoolCandidates
+    ? null
+    : fakeLocalizedEnum(OfficePresence, "LocalizedOfficePresence");
+  const exceedsLocationLimit = isForPoolCandidates ? null : onlyHasMainOffice;
+  const locations = isForPoolCandidates
+    ? null
+    : Array.from({ length: locationCount }, (_, locationIndex) =>
+        fakePoolLocation(locationIndex === 0),
+      );
+
   return {
     __typename: "Pool" as const,
     id: faker.string.uuid(),
@@ -192,6 +235,12 @@ const generatePool = (
     specialNote: toLocalizedString(faker.lorem.paragraphs()),
     whatToExpect: toLocalizedString(faker.lorem.paragraphs()),
     whatToExpectAdmission: toLocalizedString(faker.lorem.paragraphs()),
+    processIntent,
+    knownNumberOfPositions,
+    numberOfPositions,
+    officePresence,
+    exceedsLocationLimit,
+    locations,
   };
 };
 
