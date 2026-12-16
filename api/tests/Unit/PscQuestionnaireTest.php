@@ -114,9 +114,11 @@ class PscQuestionnaireTest extends TestCase
 
         $this->expectException(ExternalServiceException::class);
 
-        PscQuestionnaire::generateStateToken(self::locale);
-
-        $this->assertFalse(Cache::has('psc_questionnaire_campaign_token_'.$this->user->id));
-        $this->assertFalse(Cache::has('psc_questionnaire_state_'.$this->user->id));
+        try {
+            PscQuestionnaire::generateStateToken(self::locale);
+        } finally {
+            $this->assertFalse(Cache::has('psc_questionnaire_campaign_token_'.$this->user->id));
+            $this->assertFalse(Cache::has('psc_questionnaire_state_'.$this->user->id));
+        }
     }
 }
