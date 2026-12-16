@@ -82,7 +82,7 @@ class PscQuestionnaireTest extends TestCase
             $this->assertEquals($actualBody['campaign_token'], Cache::get('psc_questionnaire_campaign_token_'.$this->user->id));
         });
 
-        $this->assertEquals($state, Cache::get('psc_questionnaire_state_'.$this->user->id));
+        $this->assertEquals($state, Cache::get('psc_questionnaire_state_'.self::locale.'_'.$this->user->id));
     }
 
     public function testPscQuestionnaireCacheInvalidatesCampaignToken()
@@ -99,7 +99,7 @@ class PscQuestionnaireTest extends TestCase
             PscQuestionnaire::generateStateToken(self::locale);
         } finally {
             $this->assertFalse(Cache::has('psc_questionnaire_campaign_token_'.$this->user->id));
-            $this->assertFalse(Cache::has('psc_questionnaire_state_'.$this->user->id));
+            $this->assertFalse(Cache::has('psc_questionnaire_state_'.self::locale.'_'.$this->user->id));
         }
 
     }
@@ -118,7 +118,7 @@ class PscQuestionnaireTest extends TestCase
             PscQuestionnaire::generateStateToken(self::locale);
         } finally {
             $this->assertFalse(Cache::has('psc_questionnaire_campaign_token_'.$this->user->id));
-            $this->assertFalse(Cache::has('psc_questionnaire_state_'.$this->user->id));
+            $this->assertFalse(Cache::has('psc_questionnaire_state_'.self::locale.'_'.$this->user->id));
         }
     }
 }

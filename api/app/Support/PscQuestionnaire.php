@@ -52,7 +52,7 @@ class PscQuestionnaire
     {
         $userId = Auth::guard('api')->id();
         $campaignTokenKey = 'psc_questionnaire_campaign_token_'.$userId;
-        $stateKey = 'psc_questionnaire_state_'.$userId;
+        $stateKey = 'psc_questionnaire_state_'.$locale.'_'.$userId;
         try {
             $campaignToken = Cache::get($campaignTokenKey);
             if (! $campaignToken) {
