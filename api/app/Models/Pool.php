@@ -62,6 +62,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property string $work_stream_id
  * @property ?string $area_of_selection
  * @property array $selection_limitations
+ * @property bool $at_level
  * @property bool $is_remote
  * @property ?string $area_of_selection_scope
  * @property ?string $area_of_selection_criteria
@@ -115,6 +116,7 @@ class Pool extends Model
         'is_remote' => 'boolean',
         'archived_at' => 'datetime',
         'selection_limitations' => 'array',
+        'at_level' => 'boolean',
         'is_hidden' => 'boolean',
         'custom_area_of_selection' => LocalizedString::class,
         'office_presence' => 'array',
