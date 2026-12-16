@@ -2,6 +2,7 @@ import type { Path } from "history";
 import { createPath, parsePath } from "history";
 import type { IntlShape } from "react-intl";
 
+import { commonMessages } from "../messages";
 import type { Locales } from "../types";
 
 export function isLocale(locale?: string): locale is Locales {
@@ -55,6 +56,22 @@ export function localizePath(
 export function localeRedirect(locale: Locales) {
   window.location.replace(localizePath(window.location, locale));
 }
+
+interface LocalizedStringOptions {
+  intl: IntlShape;
+  fallback?: string;
+}
+
+export const localizedString = (
+  localized: string | null | undefined,
+  { intl, fallback }: LocalizedStringOptions,
+): string => {
+  if (localized) {
+    return localized;
+  }
+
+  return fallback ?? intl.formatMessage(commonMessages.notAvailable);
+};
 
 export const localizeCurrency = (
   value: number,

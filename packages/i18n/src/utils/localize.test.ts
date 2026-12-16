@@ -1,7 +1,12 @@
 import type { IntlShape } from "react-intl";
 
 import type { Locales } from "../types";
-import { getLocale, localizePath, oppositeLocale } from "./localize";
+import {
+  getLocale,
+  localizedString,
+  localizePath,
+  oppositeLocale,
+} from "./localize";
 
 describe("localize helper tests", () => {
   describe("getLocale", () => {
@@ -27,6 +32,23 @@ describe("localize helper tests", () => {
       expect(oppositeLocale({ hello: "world" } as unknown as Locales)).toBe(
         "fr",
       );
+    });
+  });
+  describe("localizedString", () => {
+    const intl = {
+      formatMessage: () => "Not available",
+    } as unknown as IntlShape;
+
+    test("returns the localized string when it contains text", () => {
+      expect(localizedString("Analyst", { intl })).toBe("Analyst");
+    });
+    test("returns the default fallback for an empty string, null and undefined", () => {
+      expect(localizedString("", { intl })).toBe("Not available");
+      expect(localizedString(null, { intl })).toBe("Not available");
+      expect(localizedString(undefined, { intl })).toBe("Not available");
+    });
+    test("returns the picked fallback instead of the default fallback", () => {
+      expect(localizedString("", { intl, fallback: "" })).toBe("");
     });
   });
   describe("localizePath", () => {
