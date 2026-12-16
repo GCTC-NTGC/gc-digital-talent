@@ -38,7 +38,7 @@ class JobFilterAlert extends Notification implements CanBeSentViaGcNotifyEmail, 
      */
     public function via(User $notifiable): array
     {
-        // in-app in #18922
+        // return $this->familyChannels($notifiable); TODO in #18922
         return [GcNotifyEmailChannel::class];
     }
 
