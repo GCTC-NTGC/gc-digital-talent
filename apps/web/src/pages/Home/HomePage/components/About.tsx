@@ -2,7 +2,7 @@ import NewspaperIcon from "@heroicons/react/24/outline/NewspaperIcon";
 import type { ReactNode } from "react";
 import { useIntl } from "react-intl";
 
-import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
+import { getLocale } from "@gc-digital-talent/i18n";
 import { CardFlat, Container, Heading } from "@gc-digital-talent/ui";
 
 import useRoutes from "~/hooks/useRoutes";
