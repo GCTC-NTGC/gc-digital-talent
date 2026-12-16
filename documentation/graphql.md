@@ -55,7 +55,7 @@ const PoolCard = ({ pool: poolFragment }: PoolCardProps) => {
 
   return (
     <>
-      <p>{pool.name?.localized ?? intl.formatMessage(commonMessages.notAvailable)}</p>
+      <p>{localizedString(pool.name?.localized, { intl })}</p>
       {/** ⚠️ This will display an error and fail to build since it was never queried it in the fragment! */}
       <p>{pool.stream}<p>
     </>
