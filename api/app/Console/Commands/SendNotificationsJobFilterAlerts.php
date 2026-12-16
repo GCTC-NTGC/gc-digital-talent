@@ -78,10 +78,12 @@ class SendNotificationsJobFilterAlerts extends Command
         $newPoolIds = array_keys($poolEntries);
 
         // users in chunks, matching and sending as we go, so memory stays flat however many users match
-        User::where(fn ($query) => $query
-            ->whereJsonContains('enabled_email_notifications', NotificationFamily::JOB_ALERT->name)
-            // ->orWhereJsonContains('enabled_in_app_notifications', NotificationFamily::JOB_ALERT->name) TODO in #18922
-            ->orWhereJsonContains('enabled_work_email_notifications', NotificationFamily::JOB_ALERT->name))
+        User::where(
+            fn ($query) => $query
+                ->whereJsonContains('enabled_email_notifications', NotificationFamily::JOB_ALERT->name)
+                // ->orWhereJsonContains('enabled_in_app_notifications', NotificationFamily::JOB_ALERT->name) TODO in #18922
+                ->orWhereJsonContains('enabled_work_email_notifications', NotificationFamily::JOB_ALERT->name)
+        )
             ->whereHas('jobAlerts', fn ($query) => $query->where('is_paused', false))
             ->with(['jobAlerts' => fn ($query) => $query
                 ->where('is_paused', false)
