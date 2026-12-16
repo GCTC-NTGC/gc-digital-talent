@@ -311,6 +311,10 @@
     "defaultMessage": "Tâches principales - Exemples",
     "description": "Long title of the 'key tasks' section of the job poster template page"
   },
+  "/HH5dW": {
+    "defaultMessage": "Autres emplacements de bureaux",
+    "description": "Label for the additional office locations"
+  },
   "/I7wrY": {
     "defaultMessage": "Lier des compétences en vedette",
     "description": "Title for skills on Experience form"
@@ -346,6 +350,10 @@
   "/UxJBZ": {
     "defaultMessage": "Création du processus de recrutement réussie!",
     "description": "Message displayed to user after pool is created successfully."
+  },
+  "/VpKZc": {
+    "defaultMessage": "Vous avez atteint la limite d’emplacements de bureaux supplémentaires.",
+    "description": "Error message when locations exceed the limit"
   },
   "/WGk7k": {
     "defaultMessage": "Indiquez les reconnaissances ou prix que vous avez reçus pour vos réalisations exceptionnelles.",
@@ -690,6 +698,10 @@
     "defaultMessage": "Nombre de compétences appariées",
     "description": "Title displayed on the candidate skill count column."
   },
+  "0dcWLk": {
+    "defaultMessage": "Emplacements de bureaux supplémentaires",
+    "description": "Label for other process office locations"
+  },
   "0jV7Rn": {
     "defaultMessage": "Complet",
     "description": "Simplified status label for a complete process advertisement or assessment"
@@ -969,6 +981,10 @@
   "1q/MmU": {
     "defaultMessage": "À vous de découvrir",
     "description": "Heading for featured items on the homepage"
+  },
+  "1qcLBi": {
+    "defaultMessage": "Nombre de postes",
+    "description": "Label for the number of positions for a specific process"
   },
   "1rnUt3": {
     "defaultMessage": "Statut visible par le (la) candidat(e)",
@@ -1281,6 +1297,10 @@
   "34NvoS": {
     "defaultMessage": "L'ancienneté du poste",
     "description": "Label for the seniority of the role radio group"
+  },
+  "35K7H5": {
+    "defaultMessage": "Ville",
+    "description": "Label for the city name of a location"
   },
   "35YecI": {
     "defaultMessage": "Supprimez la collectivité",
@@ -2274,6 +2294,10 @@
     "defaultMessage": "Bon retour<hidden> dans le tableau de bord</hidden> de votre ministère, {name}",
     "description": "Title for department dashboard on the admin portal."
   },
+  "7Blclj": {
+    "defaultMessage": "Emplacements de bureaux",
+    "description": "Label for the locations of a hiring process"
+  },
   "7DUfu+": {
     "defaultMessage": "Statut de citoyenneté",
     "description": "Legend text for citizenship status"
@@ -2285,6 +2309,10 @@
   "7FtbwK": {
     "defaultMessage": "Gestionnaire",
     "description": "Title displayed on the search request table manager column."
+  },
+  "7Iz0DP": {
+    "defaultMessage": "Objectif du processus",
+    "description": "Label for the intent of a process"
   },
   "7Je/3u": {
     "defaultMessage": "a un accès complet aux outils de gestion de la collectivité;",
@@ -3193,6 +3221,10 @@
   "AlhZFb": {
     "defaultMessage": "* Il s’agit d’une offre d’emploi au sein d’un ministère ou d’un organisme qui n’est pas assujetti à la <a><italic>Loi sur l’emploi dans la fonction publique</italic></a>. Par conséquent, le processus d’embauche et la terminologie employée peuvent différer de ceux habituellement utilisés dans la fonction publique fédérale.",
     "description": "Body p2 of a note describing that a pool is only open to canadian citizens"
+  },
+  "An1rlj": {
+    "defaultMessage": "Ce processus est assujetti à l’Accord sur les revendications territoriales du Yukon.",
+    "description": "Notice that a process is subject to the Yukon territory agreement"
   },
   "Aq7OCi": {
     "defaultMessage": "Reprendre la recommandation pour cette candidature",
@@ -4749,6 +4781,10 @@
     "defaultMessage": "Numéro du processus de sélection",
     "description": "Label for pool advertisement selection process number"
   },
+  "H91k3/": {
+    "defaultMessage": "Les personnes retenues doivent travailler sur place conformément à l’Orientation concernant la présence prescrite au lieu de travail. Celles qui résident à 125 km ou plus du bureau désigné pourraient devoir déménager.",
+    "description": "Description of hybrid office presence"
+  },
   "HBmwNb": {
     "defaultMessage": "Messages du système",
     "description": "Title for system messages checklist"
@@ -5460,6 +5496,10 @@
     "defaultMessage": "Sélectionnez un volet de travail",
     "description": "Placeholder for work stream filter in search form."
   },
+  "Jtfl+e": {
+    "defaultMessage": "Présence au bureau",
+    "description": "Label for the on-site office presence required by a hiring process"
+  },
   "Ju0qLf": {
     "defaultMessage": "Créer un événement de gestion des talents",
     "description": "Button text to create talent nomination event"
@@ -5576,6 +5616,10 @@
     "defaultMessage": "État du processus",
     "description": "Title for card for actions related to changing the status of a process"
   },
+  "KJvErR": {
+    "defaultMessage": "Nombre de postes connu",
+    "description": "Label to determine if the number of positions is a known value"
+  },
   "KP50uT": {
     "defaultMessage": "Préciser l’information suivante en vue du nouveau recrutement",
     "description": "Text prompting for input when duplicating a process"
@@ -5639,6 +5683,10 @@
   "KghI8A": {
     "defaultMessage": "Postulez dès maintenant",
     "description": "Link text to apply for a pool advertisement"
+  },
+  "KiqJO3": {
+    "defaultMessage": "Afin de favoriser l’inclusion des régions, les personnes retenues qui résident 125 km ou plus du bureau désigné pourraient ne pas être tenues de déménager et continuer à travailler à distance, sous réserve de l’approbation de la direction. Celles qui résident à l’intérieur de cette limite de distance pourraient devoir travailler sur place conformément à l’Orientation concernant la présence prescrite au lieu de travail.",
+    "description": "Description of remote office presence"
   },
   "Kki7mk": {
     "defaultMessage": "Ma bibliothèque",
@@ -6430,6 +6478,10 @@
   "NngAJq": {
     "defaultMessage": "Erreur : impossible de mettre à jour le signet du candidat.",
     "description": "Alert displayed to the user when failing to (un-)bookmark a candidate"
+  },
+  "NrzN6s": {
+    "defaultMessage": "Nombre des postes",
+    "description": "Label for the number of positions for a hiring process"
   },
   "Ns5tNE": {
     "defaultMessage": "Vous pouvez également associer une formation ou une certification de votre parcours professionnel afin d'aider les recruteurs et les gestionnaires d'embauche à valider votre participation ou votre certification.",
@@ -7273,6 +7325,10 @@
   "R/z71a": {
     "defaultMessage": "Information sur la demande",
     "description": "Heading for the information of an application"
+  },
+  "R0Kqpr": {
+    "defaultMessage": "Divers emplacements : pour les processus visant à recruter pour des postes en particulier et qui indiquent divers emplacements, cette mention signifie que plusieurs possibilités d'emploi sont offertes à différents endroits au Canada.",
+    "description": "Description for field indicating a process exceeds the location limit"
   },
   "R1QSIY": {
     "defaultMessage": "Cette section indique le poste actuel du nominé ou de la nominée. S'il s'agit d'un poste intérimaire, le poste d'attache du nominé ou de la nominée sera également affiché ici, s'il a été précisé. Sélectionnez une expérience pour obtenir plus de détails.",
@@ -8208,6 +8264,10 @@
     "defaultMessage": "Protection des renseignements personnels",
     "description": "Heading for comments and interaction section"
   },
+  "V1Lg2k": {
+    "defaultMessage": "Divers emplacements : pour les processus visant à constituer un bassin, l’organisation qui souhaite embaucher une personne à partir de ce bassin déterminera le lieu de travail.",
+    "description": "Note about locations for a process with the intent of creating a pool of candidates"
+  },
   "V3phA5": {
     "defaultMessage": "Si vous n’êtes pas satisfait de notre réponse à votre plainte, veuillez contacter la CCDP :",
     "description": "Description of what to do if users are not content with complaint response"
@@ -9087,6 +9147,10 @@
   "YbiEAB": {
     "defaultMessage": "Intérêt pour un transfert latéral",
     "description": "Label for an employee profile career development preference field"
+  },
+  "Ybn6+Q": {
+    "defaultMessage": "Ententes sur les revendications territoriales",
+    "description": "Label for the land claim agreements a process is subject to"
   },
   "Yc2A2Q": {
     "defaultMessage": "{skill} sélectionnée.",
@@ -10738,6 +10802,10 @@
     "defaultMessage": "Le processus pour {poolName} prend fin le {closingDate}. Continuer votre soumission.",
     "description": "Message for application deadline approaching notification"
   },
+  "fCyT8r": {
+    "defaultMessage": "Les personnes retenues doivent travailler sur place. Le travail à distance n’est autorisé qu’à titre exceptionnel avec l’approbation de la direction. Les personnes retenues doivent résider à une distance raisonnable du bureau désigné.",
+    "description": "Description of on-site office presence"
+  },
   "fDaeWB": {
     "defaultMessage": "Les collectivités fonctionnelles organisent parfois des activités de gestion des talents qui mettent en valeur les membres du personnel démontrant un rendement élevé, faisant preuve de leadership ou possédant des compétences recherchées. Dans certains cas, la gestion ou la haute direction pourrait vous nommer et préciser que vous avez le bon profil pour obtenir une promotion, effectuer un transfert latéral ou profiter de possibilités de formation particulières. Toute nomination approuvée s’affichera automatiquement ici; vous n’aurez aucune mesure à prendre pour qu’elle soit prise en considération.",
     "description": "Paragraph explaining what nominations received are and how they work"
@@ -11029,6 +11097,10 @@
   "g6coYl": {
     "defaultMessage": "Employé(e)s (préférences ministérielles)",
     "description": "Combined eligibility string for 'employees only' and 'departmental preference'"
+  },
+  "g7UUvf": {
+    "defaultMessage": "Objectif du processus",
+    "description": "Label for the intent of a hiring process"
   },
   "g82nk3": {
     "defaultMessage": "Soumettre l'évaluation",
@@ -11556,6 +11628,10 @@
   },
   "iAAqjA": {
     "defaultMessage": "Un déplacement temporaire vers un poste vacant de même niveau au sein de votre ministère ou organisme."
+  },
+  "iBPn6Y": {
+    "defaultMessage": "Emplacement du bureau principal",
+    "description": "Label for the main office location"
   },
   "iC/wHw": {
     "defaultMessage": "Classification de la personne déposante",
@@ -12917,6 +12993,10 @@
     "defaultMessage": "Préférences relatives au travail",
     "description": "Name of Work preferences page"
   },
+  "no4pIL": {
+    "defaultMessage": "Présence au bureau",
+    "description": "Label for the expected office presence for a process"
+  },
   "notNvF": {
     "defaultMessage": "Date d'ajout",
     "description": "Column header for the date an item was added"
@@ -12940,6 +13020,10 @@
   "nxAw/X": {
     "defaultMessage": "Cet avis a été préparé pour expliquer la façon dont le gouvernement du Canada interagit avec le public sur les plateformes de médias sociaux.",
     "description": "Paragraph describing social media section"
+  },
+  "nxfqoG": {
+    "defaultMessage": "Ce processus est assujetti à l’Accord sur les revendications territoriales du Nunavut.",
+    "description": "Notice that a process is subject to the Nunavut territory agreement"
   },
   "nyQyqM": {
     "defaultMessage": "Mon rôle",
@@ -13248,6 +13332,10 @@
   "pDqhbX": {
     "defaultMessage": "Postulez à un emploi, poursuivez vos ébauches ou suivez vos candidatures soumises tout au long du processus d'évaluation.",
     "description": "Subtitle explaining job applications expandable within applications and processes card"
+  },
+  "pEo8FD": {
+    "defaultMessage": "Divers emplacements.",
+    "description": "Message for a hiring process with an unspecified or unknown number of office locations"
   },
   "pFBkiu": {
     "defaultMessage": "Échec de la mise à jour de l'état de recommandation",
@@ -15726,6 +15814,10 @@
   "zbmWLG": {
     "defaultMessage": "Le gouvernement du Canada lira les commentaires et participera aux discussions, au besoin. Vos commentaires et vos contributions doivent être pertinents et respectueux.",
     "description": "Paragraph for comments and interaction section"
+  },
+  "zbzYBL": {
+    "defaultMessage": "Il y a plus de 10 emplacements de bureaux",
+    "description": "Label for when a process exceeds the location limit"
   },
   "zcr51k": {
     "defaultMessage": "La reproduction des symboles officiels du gouvernement du Canada, y compris le mot-symbole « Canada », les armoiries du Canada et le symbole du drapeau, à des fins commerciales ou non commerciales, est interdite sans <trademarkLink>autorisation écrite</trademarkLink> au préalable.",

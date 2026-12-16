@@ -802,8 +802,8 @@ export const PoolPoster = ({
                       <DataRow
                         label={
                           intl.formatMessage({
-                            defaultMessage: "In-office presence",
-                            id: "aUIayD",
+                            defaultMessage: "Office presence",
+                            id: "Jtfl+e",
                             description:
                               "Label for the on-site office presence required by a hiring process",
                           }) + intl.formatMessage(commonMessages.dividingColon)
