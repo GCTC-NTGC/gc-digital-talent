@@ -22,6 +22,9 @@ import {
   PoolPublishedRange,
   LanguageAbility,
   SalaryRange,
+  ProcessIntent,
+  NumberOfPositions,
+  OfficePresence,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 
@@ -97,6 +100,10 @@ export const ENUM_SORT_ORDER = {
     FlexibleWorkLocation.Hybrid,
     FlexibleWorkLocation.Onsite,
   ],
+  KNOWN_NUMBER_OF_POSITIONS: [
+    NumberOfPositions.Specified,
+    NumberOfPositions.Unspecified,
+  ],
   LANGUAGE_ABILITY: [
     LanguageAbility.English,
     LanguageAbility.French,
@@ -108,6 +115,11 @@ export const ENUM_SORT_ORDER = {
     PoolOpportunityLength.TermTwoYears,
     PoolOpportunityLength.Indeterminate,
     PoolOpportunityLength.Various,
+  ],
+  OFFICE_PRESENCE: [
+    OfficePresence.OnSite,
+    OfficePresence.Hybrid,
+    OfficePresence.Remote,
   ],
   PLACEMENT_TYPE: [
     PlacementType.NotPlaced,
@@ -140,6 +152,11 @@ export const ENUM_SORT_ORDER = {
     PriorityWeight.Veteran,
     PriorityWeight.CitizenOrPermanentResident,
     PriorityWeight.Other,
+  ],
+  PROCESS_INTENT: [
+    ProcessIntent.SpecificPositions,
+    ProcessIntent.PoolCandidates,
+    ProcessIntent.Anticipatory,
   ],
   REMOVAL_REASON: [
     CandidateRemovalReason.RequestedToBeWithdrawn,

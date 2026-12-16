@@ -42,7 +42,10 @@ import { getAdvertisementStatus } from "~/utils/poolUtils";
 import { hasOneEmptyField as aboutUsError } from "~/validators/process/aboutUs";
 import { hasEmptyRequiredFields as poolNameError } from "~/validators/process/classification";
 import { hasInvalidRequiredFields as closingDateError } from "~/validators/process/closingDate";
-import { hasEmptyRequiredFields as coreRequirementsError } from "~/validators/process/coreRequirements";
+import {
+  hasEmptyRequiredFields as coreRequirementsError,
+  hasEmptyRequiredFieldsDeprecated as coreRequirementsErrorDeprecated,
+} from "~/validators/process/coreRequirements";
 import { hasEmptyRequiredFields as essentialSkillsError } from "~/validators/process/essentialSkills";
 import { hasEmptyRequiredFields as keyTasksError } from "~/validators/process/keyTasks";
 import { hasEmptyRequiredFields as nonessentialSkillsError } from "~/validators/process/nonEssentialSkills";
@@ -144,6 +147,19 @@ export const EditPool_Fragment = graphql(/* GraphQL */ `
         en
         fr
       }
+    }
+    processIntent {
+      value
+    }
+    knownNumberOfPositions {
+      value
+    }
+    numberOfPositions
+    officePresence {
+      value
+    }
+    mainOffice {
+      id
     }
     publishedAt
     status {
@@ -362,12 +378,22 @@ export const EditPoolForm = ({
     },
     coreRequirements: {
       id: "core-requirements",
-      hasError: coreRequirementsError({
-        language: pool.language,
-        securityClearance: pool.securityClearance,
-        location: pool.location,
-        isRemote: pool.isRemote,
-      }),
+      hasError: jobPosterPolicyCompliance
+        ? coreRequirementsError({
+            language: pool.language,
+            securityClearance: pool.securityClearance,
+            processIntent: pool.processIntent,
+            knownNumberOfPositions: pool.knownNumberOfPositions,
+            numberOfPositions: pool.numberOfPositions,
+            officePresence: pool.officePresence,
+            mainOffice: pool.mainOffice,
+          })
+        : coreRequirementsErrorDeprecated({
+            language: pool.language,
+            securityClearance: pool.securityClearance,
+            location: pool.location,
+            isRemote: pool.isRemote,
+          }),
       title: intl.formatMessage({
         defaultMessage: "Core requirements",
         id: "uWfG0e",
