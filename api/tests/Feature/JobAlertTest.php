@@ -144,9 +144,9 @@ class JobAlertTest extends TestCase
             ->assertGraphQLErrorMessage('This action is unauthorized.');
     }
 
-    public function testCreateIsLimitedToTenAlertsIncludingPaused(): void
+    public function testCreateIsLimitedToThreeAlertsIncludingPaused(): void
     {
-        JobAlert::factory()->for($this->baseUser)->paused()->count(9)->create();
+        JobAlert::factory()->for($this->baseUser)->paused()->count(2)->create();
         // other users' alerts don't count
         JobAlert::factory()->for($this->otherApplicant)->count(5)->create();
         $input = $this->createInput(['eligibility' => [PoolAreaOfSelection::PUBLIC->name]]);
