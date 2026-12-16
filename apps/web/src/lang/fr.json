@@ -431,6 +431,10 @@
     "defaultMessage": "Veuillez sélectionner un état d'achèvement pour continuer.",
     "description": "Text displayed on the education experience form when a user has not selected an education status."
   },
+  "/oHWpx": {
+    "defaultMessage": "<strong>Présence sur place à temps plein obligatoire :</strong> les personnes retenues doivent travailler sur place. Le travail à distance n’est autorisé qu’à titre exceptionnel avec l’approbation de la direction. Les personnes retenues doivent résider à une distance raisonnable du bureau désigné.",
+    "description": "Explaining a process with full on-site work requirements"
+  },
   "/qN7tM": {
     "defaultMessage": "Expérience supprimée",
     "description": "Message displayed to user after experience deleted."
@@ -1246,6 +1250,10 @@
     "defaultMessage": "Numéro de processus",
     "description": "Label for a process number"
   },
+  "2qaJjV": {
+    "defaultMessage": "<strong>Processus de dotation anticipée :</strong> le résultat est d’évaluer entièrement ou partiellement les personnes candidates en prévision de besoins futurs en dotation. Les personnes qualifiées peuvent être placées dans un bassin afin d’être prises en considération lorsque des possibilités se présentent. Dans certains cas, les ministères peuvent exécuter un processus de dotation anticipé afin de créer un nouveau poste au sein de leur organisation.",
+    "description": "Explaining a process for the intent of an anticipatory process"
+  },
   "2r/3yb": {
     "defaultMessage": "Motif",
     "description": "Disqualified decision input"
@@ -1918,6 +1926,10 @@
     "defaultMessage": "Cherchez dans notre base de données de compétences et associez-en une à votre profil.",
     "description": "Subtitle for the find a skill dialog within the skill portfolio"
   },
+  "5X5A8H": {
+    "defaultMessage": "<strongEmploi saisonnier :</strong> type d’emploi pour lequel une personne a une ou plusieurs périodes de mises à pied prévues d’au moins trois mois consécutifs par année.",
+    "description": "Explaining a process staffing mechanisms, seasonal"
+  },
   "5Y8vU5": {
     "defaultMessage": "En savoir plus<hidden> sur le processus de gestion des talents des cadres</hidden>",
     "description": "Link text to the Talent management for comptrollership executives page"
@@ -2114,6 +2126,10 @@
     "defaultMessage": "Les 3 principales compétences clés en matière de leadership",
     "description": "Label for a nominations leadership skill competencies"
   },
+  "6OfEak": {
+    "defaultMessage": "Emplacement du bureau",
+    "description": "Heading for the office location dialog"
+  },
   "6Q1N7Z": {
     "defaultMessage": "Veuillez sélectionner les expériences dans :",
     "description": "Message before skills list in application education page."
@@ -2253,6 +2269,10 @@
   "7+jEIT": {
     "defaultMessage": "Nomination suivante",
     "description": "Link label to view next nomination page"
+  },
+  "70aOOO": {
+    "defaultMessage": "Mécanismes de dotation",
+    "description": "Heading for the staffing mechanisms dialog"
   },
   "71+GZq": {
     "defaultMessage": "Un groupe d’Autochtones qui se tiennent debout avec un tambour à main peint.",
@@ -4194,6 +4214,10 @@
     "defaultMessage": "Télécharger les profils sans inclure les coordonnées (.docx)",
     "description": "Button label for downloading anonymized selected user profiles"
   },
+  "EcKv31": {
+    "defaultMessage": "Pour pourvoir un poste, la personne responsable de l’embauche peut choisir parmi différents mécanismes. Le choix dépend de divers facteurs : on peut donc indiquer des combinaisons de mécanismes de dotation dans une même annonce d’emploi.",
+    "description": "Explaining a process staffing mechanisms, paragraph one"
+  },
   "EdybCb": {
     "defaultMessage": "<strong>informatique</strong>",
     "description": "Message before skills list in application education page."
@@ -4257,6 +4281,10 @@
   "Evn5Mo": {
     "defaultMessage": "Ce tableau présente une liste de tous les candidats à ce processus.",
     "description": "Descriptive text about the list of pool candidates in the admin portal."
+  },
+  "Evx+Xz": {
+    "defaultMessage": "Objectif du processus",
+    "description": "Heading for the process intent dialog"
   },
   "Ey0mXe": {
     "defaultMessage": "Enregistrer l'ébauche",
@@ -5124,6 +5152,10 @@
     "defaultMessage": "{experienceCount, plural, =0 {0 expérience de participation au sein de la collectivité} one {# expérience de participation au sein de la collectivité} other {# expériences de participation au sein de la collectivité}}",
     "description": "list a number of community experiences"
   },
+  "IOxF4v": {
+    "defaultMessage": "<strong>Yukon :</strong> pour les postes situés au Yukon, les personnes des Premières Nations du Yukon qualifiées seront nommées en premier, suivies des personnes autochtones qualifiées.",
+    "description": "Explaining a process subject to the Yukon land claim agreement"
+  },
   "IQiTZd": {
     "defaultMessage": "Intérêt pour les possibilités de mentorat",
     "description": "Label for an employee profile career development preference field"
@@ -5275,6 +5307,10 @@
   "J/JdxQ": {
     "defaultMessage": "Vous pouvez ajouter jusqu’à {maxSteps} méthodes d’évaluation, mais ce n’est pas nécessaire. Si toutes les compétences ont été prises en compte, vous n’avez pas à en ajouter d’autres. Choisir un trop grand nombre de méthodes d’évaluation peut retarder le processus de dotation et réduire les chances que le processus d’embauche soit couronné de succès.",
     "description": "Description for warning message when the user has added many assessments to the assessment plan"
+  },
+  "J/MyjL": {
+    "defaultMessage": "<strong>Pourvoir un poste précis :</strong> l’objectif est de pourvoir un nombre déterminé de postes qui existent déjà au sein de l’organisation. Un bassin de personnes qualifiées pourrait être établi pour répondre à des besoins futurs.",
+    "description": "Explaining a process for the intent of specific positions"
   },
   "J/gp3y": {
     "defaultMessage": "Les paramètres mentionnés dans cette section vous permettent de contrôler les types de notifications que vous recevez et l’endroit où elles sont envoyées. Les notifications par courriel sont envoyées à l’adresse de courriel de la personne-ressource figurant dans votre profil, tandis que les notifications intégrées à l’application sont transmises dans le panneau de notification situé dans le menu principal.",
@@ -6391,6 +6427,10 @@
     "defaultMessage": "Date de fin manquante",
     "description": "Experience date range when end date is missing"
   },
+  "NOl9zg": {
+    "defaultMessage": "<strong>Affectation :</strong> déplacement temporaire d’une personne actuellement employée par le gouvernement du Canada au sein de la même organisation vers un poste de groupe et de niveau équivalents. Une affectation ne peut pas prolonger une période d’emploi. Pendant l’affectation, la personne demeure titulaire de son poste d’attache.",
+    "description": "Explaining a process staffing mechanisms, assignment"
+  },
   "NQgGHA": {
     "defaultMessage": "En savoir plus sur le poste que cet employé souhaite occuper dans le cadre de son cheminement de carrière.",
     "description": "Subtitle for dialog viewing next role info for employees"
@@ -7010,6 +7050,10 @@
     "defaultMessage": "Ce que nous entendons",
     "description": "Heading for the quotes sections"
   },
+  "PvV/S4": {
+    "defaultMessage": "<strong>Nunavut :</strong> pour les postes situés au Nunavut, les personnes inuites qualifiées inscrites en vertu de l’Accord sur les revendications territoriales du Nunavut seront nommées en premier.",
+    "description": "Explaining a process subject to the Nunavut land claim agreement"
+  },
   "PwB71+": {
     "defaultMessage": "Veuillez sélectionner une ou plusieurs options de nomination pour continuer.",
     "description": "Null message displayed when no nomination options are selected on details step"
@@ -7390,6 +7434,10 @@
     "defaultMessage": "Cette possibilité d'emploi s'adresse aux employés internes",
     "description": "Title of a note describing that a pool is only open to employees"
   },
+  "RGnU7Q": {
+    "defaultMessage": "<strong>Travail à distance autorisé :</strong> les personnes retenues qui résident 125 km ou plus du bureau désigné pourraient ne pas être tenues de déménager et continuer à travailler à distance, sous réserve de l’approbation de la direction. Celles qui résident à l’intérieur de cette limite de distance pourraient devoir travailler sur place conformément à l’<link>Orientation concernant la présence prescrite au lieu de travail</link>.",
+    "description": "Explaining a process with permitted remote work"
+  },
   "RH4/pQ": {
     "defaultMessage": "La bibliothèque de compétences est une ressource centralisée dans laquelle les principales compétences des collectivités fonctionnelles qui utilisent la plateforme sont définies et organisées. Elle fournit des descriptions claires de chacune des compétences, pour que les gestionnaires d’embauche, les spécialistes des RH et les personnes qui postulent comprennent la même chose.",
     "description": "Paragraph one, describing purpose of the skills library"
@@ -7473,6 +7521,10 @@
     "defaultMessage": "Dupliquer et visualiser le nouveau processus",
     "description": "Button text to duplicate a process"
   },
+  "Rap0A9": {
+    "defaultMessage": "Durée de l’emploi",
+    "description": "Heading for the position duration dialog"
+  },
   "RauOed": {
     "defaultMessage": "Le processus a été publié avec succès",
     "description": "Message displayed to user after pool is published"
@@ -7536,6 +7588,10 @@
   "Rnry4P": {
     "defaultMessage": "Voir l’information sur la nomination pour {eventName}",
     "description": "Label for the received nomination details dialog trigger"
+  },
+  "Rnv9Zc": {
+    "defaultMessage": "<strong>Détachement :</strong> déplacement temporaire d’une personne actuellement employée par le gouvernement du Canada vers une autre organisation dont le Conseil du Trésor est l’employeur. Un détachement ne peut pas mener à une promotion ni à la prolongation d’une période d’emploi. Pendant son détachement, la personne demeure titulaire de son poste d’attache.",
+    "description": "Explaining a process staffing mechanisms, secondment"
   },
   "Rp+NHA": {
     "defaultMessage": "Second avis en attente",
@@ -7752,6 +7808,10 @@
   "SnnuD+": {
     "defaultMessage": "Nous vous inviterons à créer un profil qui sera sauvegardé et présenté comme étant votre demande.",
     "description": "How it works, step 2 content sentence 2"
+  },
+  "Snvwlq": {
+    "defaultMessage": "<strong>Mesures d’adaptation :</strong> Dans un nombre de cas limités, les personnes employées visées par des mesures d’adaptation approuvées peuvent bénéficier d’exceptions temporaires ou permanentes aux exigences relatives au lieu de travail. Elles peuvent discuter des mesures d’adaptation directement avec le ministère responsable de l’embauche.",
+    "description": "Explaining a process office presence accommodations"
   },
   "SojYxS": {
     "defaultMessage": "Les compétences essentielles ou requises (également appelées critères de mérite) sont les compétences de base dont une personne candidate a besoin pour effectuer le travail. Cette liste comprend des compétences communes qui sont souvent requises dans le cadre de ce poste, mais nous recommandons de ne choisir que les compétences qui sont absolument nécessaires. Une liste plus courte de compétences requises permet de présenter des candidatures plus solides et simplifie le processus d’évaluation.",
@@ -8148,6 +8208,10 @@
   "UTFKyy": {
     "defaultMessage": "La compétence a été mise à jour avec succès!",
     "description": "Message displayed to user after skill is updated successfully."
+  },
+  "UTxh5m": {
+    "defaultMessage": "<strong>Emploi occasionnel :</strong> option d’emploi à court terme dans le cadre d’une embauche. Une personne embauchée à titre occasionnel ne peut pas travailler plus de 90 jours ouvrables au cours d’une même année civile dans une organisation donnée, à l’exception du Bureau du directeur général des élections. Au sens de la <italic>Loi sur l’emploi dans la fonction publique</italic>, cette personne n’a pas le statut de personne employée du gouvernement du Canada.",
+    "description": "Explaining a process staffing mechanisms, casual"
   },
   "UV3tPc": {
     "defaultMessage": "Nous joindre",
@@ -8580,6 +8644,10 @@
     "defaultMessage": "Dois-je déménager à Ottawa ou à un endroit précis pour participer à ce programme?",
     "description": "Learn more dialog question six heading"
   },
+  "WDViUN": {
+    "defaultMessage": "Les possibilités d’emploi sur cette plateforme peuvent comporter ou non une date de fin préétablie.",
+    "description": "Explaining a process position duration"
+  },
   "WEVxYV": {
     "defaultMessage": "Quel accomplissement, quelle création ou quelle réalisation avez-vous effectué grâce à cette compétence?",
     "description": "Question for clarifying skill details"
@@ -8767,6 +8835,10 @@
   "Wzet+6": {
     "defaultMessage": "Soumettre la modification du sujet",
     "description": "Button text to update a users subject"
+  },
+  "X0BQfY": {
+    "defaultMessage": "<strong>Créer un bassin de personnes candidates :</strong> l’objectif est de trouver et d’évaluer des personnes qui pourraient être prises en considération pour de futures possibilités de dotation. Différents ministères peuvent utiliser ces bassins pour pourvoir des postes semblables.",
+    "description": "Explaining a process for the intent of a pool of candidates"
   },
   "X3PC+9": {
     "defaultMessage": "Ce poste exige le bilinguisme et une évaluation en langue seconde. On approfondit ces sujets dans la section suivante sur les postes bilingues.",
@@ -9816,6 +9888,10 @@
     "defaultMessage": "Organisation ou institution émettrice",
     "description": "Label displayed on award form for organization section"
   },
+  "bYPdXI": {
+    "defaultMessage": "<strong>Divers emplacements :</strong> pour les processus visant à constituer un bassin, l’organisation qui souhaite embaucher une personne à partir de ce bassin déterminera le lieu de travail. Pour les processus visant à pourvoir des postes précis, la mention « divers emplacements » indique qu’il existe plusieurs possibilités d’emploi dans différents endroits au Canada.",
+    "description": "Explaining a process with various locations"
+  },
   "bZP+NM": {
     "defaultMessage": "Continuer la session",
     "description": "Choose to stay signed in to the app"
@@ -10043,6 +10119,10 @@
   "cREOBT": {
     "defaultMessage": "La bibliothèque de compétences est une ressource centralisée dans laquelle les principales compétences des collectivités fonctionnelles qui utilisent la plateforme sont définies et organisées. En fournissant des descriptions claires de chaque compétence, elle favorise une compréhension commune des responsables du recrutement, des membres des ressources humaines et des personnes candidates.",
     "description": "Description of skills library"
+  },
+  "cSErwy": {
+    "defaultMessage": "Voici les définitions de chaque mécanisme",
+    "description": "Explaining a process staffing mechanisms, paragraph two"
   },
   "cT6KeA": {
     "defaultMessage": "Veuillez choisir une option pour continuer.",
@@ -10513,6 +10593,10 @@
   "eAHcdt": {
     "defaultMessage": "ne détient aucune autorisation relativement aux processus de recrutement;",
     "description": "Description of the limitation of having access to processes"
+  },
+  "eB06IA": {
+    "defaultMessage": "<strong>Emplacement du bureau :</strong> il s’agit du lieu de travail désigné pour le poste à doter, tel que l’organisation responsable de l’embauche l’a établi. Sauf en cas d’exceptions approuvées, le personnel devra résider à une distance raisonnable de cet endroit. Pour obtenir des renseignements sur la réinstallation, rendez-vous sur la page <link>Réinstallation d’une unité de travail</link> du gouvernement du Canada.",
+    "description": "Explaining a the office locaton of a process"
   },
   "eBH+tH": {
     "defaultMessage": "Exigence liée aux compétences de leadership",
@@ -12689,6 +12773,10 @@
     "defaultMessage": "Infos manquantes sur le travail",
     "description": "Phrase marking incomplete community work opportunities interest"
   },
+  "mT5ywM": {
+    "defaultMessage": "Pour obtenir de plus amples renseignements, veuillez consulter la <teleworkLink>Directive sur le télétravail</teleworkLink> et le <passportLink>Passeport pour l’accessibilité en milieu de travail du gouvernement du Canada</passportLink>.",
+    "description": "Trailing sentence for more information about telework and accommodations"
+  },
   "mTsq+x": {
     "defaultMessage": "Sélectionnez un rôle",
     "description": "Placeholder text for role selection input"
@@ -12801,6 +12889,10 @@
     "defaultMessage": "Confirmer à nouveau l'adresse courriel",
     "description": "Link to redo email verification"
   },
+  "mroQQ6": {
+    "defaultMessage": "Les possibilités de recrutement affichées sur cette plateforme peuvent être annoncées à diverses fins.",
+    "description": "Explaining process intent, paragraph one"
+  },
   "ms0CBt": {
     "defaultMessage": "Lien de nomination copié",
     "description": "Button text to indicate that a talent event nomination URL has been copied"
@@ -12820,6 +12912,10 @@
   "mwVSMJ": {
     "defaultMessage": "Retourner au portfolio de compétences",
     "description": "Link text to navigate from skill showcase to the skill portfolio page"
+  },
+  "mynTno": {
+    "defaultMessage": "Les possibilités d’emploi affichées sur cette plateforme comportent diverses exigences en matière de présence au bureau. Les ministères peuvent modifier ces exigences au besoin. Voici les définitions de chaque possibilité",
+    "description": "Lead-in text explaining in-office presence requirements for a process"
   },
   "mzgZQs": {
     "defaultMessage": "Échec : les favoris du processus demeurent inchangés.",
@@ -12912,6 +13008,10 @@
   "nPBGRJ": {
     "defaultMessage": "Le statut de la candidature a été mis à jour avec succès.",
     "description": "Success message when updating application status"
+  },
+  "nPUfGB": {
+    "defaultMessage": "<strong>Présence en mode hybride :</strong> les personnes retenues doivent travailler sur place conformément à l’<link>Orientation concernant la présence prescrite au lieu de travail</link>. Celles qui résident 125 km ou plus du bureau désigné pourraient devoir déménager.",
+    "description": "Explaining a process with hybrid office presence work"
   },
   "nPc3eL": {
     "defaultMessage": "Lien de parenté entre le nominateur ou la nominatrice et le nominé ou la nominée",
@@ -13172,6 +13272,10 @@
   "oRk5nf": {
     "defaultMessage": "Ce que la personne candidate voit",
     "description": "Heading for candidate facing screening stage"
+  },
+  "oSQJZg": {
+    "defaultMessage": "<strong>Mutation :</strong> transfert permanent d’une personne actuellement employée par le gouvernement du Canada d’un poste à un autre de groupe et de niveau équivalents. Une mutation ne change pas la durée de l’emploi : une période déterminée ne devient pas une période indéterminée. Après sa mutation, la personne n’est plus titulaire de son poste précédent.",
+    "description": "Explaining a process staffing mechanisms, deployment"
   },
   "oURESC": {
     "defaultMessage": "J’accepte de faire part de ces renseignements avec les gestionnaires d’embauche et les conseillers en RH vérifiés du gouvernement du Canada qui ont accès à cette plateforme.",
@@ -13761,6 +13865,10 @@
     "defaultMessage": "Services Web de Canada.ca 200 Promenade du Portage Gatineau (Québec) Canada K1A 0J9, ou",
     "description": "Commercial reproduction list item"
   },
+  "qtBaLG": {
+    "defaultMessage": "Les organisations qui annoncent une possibilité d’emploi peuvent préciser leur objectif comme suit",
+    "description": "Explaining process intent, paragraph two"
+  },
   "qtCt+G": {
     "defaultMessage": "Aller à la dernière page",
     "description": "Label for last page button in pagination nav"
@@ -13880,6 +13988,10 @@
   "rMJ7fd": {
     "defaultMessage": "Description de l’expérience",
     "description": "Label displayed on Personal Experience form for experience description input"
+  },
+  "rMMl3Q": {
+    "defaultMessage": "<strong>Nomination :</strong> placement d’une personne dans un poste de la fonction publique fédérale en vertu de la <italic>Loi sur l’emploi dans la fonction publique</italic>.",
+    "description": "Explaining a process staffing mechanisms, appointment"
   },
   "rN7Dkj": {
     "defaultMessage": "Il s'agit d'un rôle de dirigeant(e) ou d'adjoint(e) au (à la) dirigeant(e) (cadre supérieur).",
@@ -14172,6 +14284,10 @@
   "se/c4O": {
     "defaultMessage": "Sélectionner ou saisir une réponse",
     "description": "Placeholder text for an input with options list"
+  },
+  "sfQtKS": {
+    "defaultMessage": "<strong>Nomination intérimaire :</strong> nomination temporaire d’une personne à un autre poste de niveau supérieur. Une nomination constituerait une promotion si elle était pour une période déterminée ou indéterminée.",
+    "description": "Explaining a process staffing mechanisms, acting"
   },
   "sfyaOe": {
     "defaultMessage": "De nouvelles possibilités d’emploi sont publiées tout au long de l’année. En créant votre profil dès maintenant, vous serez mieux préparé pour présenter une candidature solide le moment venu.",
@@ -15546,6 +15662,10 @@
   "yO+tlM": {
     "defaultMessage": "Aidez le personnel chargé du recrutement à mieux comprendre vos qualifications en ajoutant des renseignements sur les autres processus de recrutement du gouvernement du Canada pour lesquels vous avez été qualifié(e). Ces renseignements seront vérifiés.",
     "description": "Explanation of dialog"
+  },
+  "yP3pyC": {
+    "defaultMessage": "<strong>Période déterminée :</strong> l’emploi est d’une durée déterminée avec une date de fin préétablie.",
+    "description": "Explaining specific period position duration"
   },
   "ySQ1Kf": {
     "defaultMessage": "Cote de sécurité",
