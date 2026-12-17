@@ -2130,6 +2130,10 @@
     "defaultMessage": "Renseignements sur l'apprentissage personnel",
     "description": "Heading for the personal learning experience form"
   },
+  "6KpTF7": {
+    "defaultMessage": "Ajouter une expérience d’apprentissage personnel",
+    "description": "Link text to add a personal experience on experience card header"
+  },
   "6LOBmp": {
     "defaultMessage": "peut consulter et modifier l’ébauche d’une annonce d’emploi;",
     "description": "Description of the permission to view/edit job adverts"
@@ -12500,10 +12504,6 @@
   "lNU7FS": {
     "defaultMessage": "Recherche par mot-clé",
     "description": "Label for the pool candidates table search input"
-  },
-  "lNrsD+": {
-    "defaultMessage": "Ajouter une expérience d'apprentissage personnel",
-    "description": "Link text to add a personal experience on experience card header"
   },
   "lPuC3S": {
     "defaultMessage": "Commentaires et échanges",
