@@ -296,8 +296,8 @@ export const ApplicationCareerTimeline = ({
           <p className="mt-6 mb-3">
             {intl.formatMessage({
               defaultMessage:
-                "This step allows you to edit any career timeline information you’ve already added to your profile. Click on an item to expand it, revealing more details. If you haven’t added anything to your career timeline yet, you can do so from this page by selecting the “<strong>Add a new experience</strong>” link.",
-              id: "0PeEzR",
+                "This step allows you to edit any career timeline information you’ve already added to your profile. Click on an experience to view more details or add experiences to complete your information.",
+              id: "5Q2/EK",
               description:
                 "Application step to continue working on career timeline, paragraph one",
             })}
