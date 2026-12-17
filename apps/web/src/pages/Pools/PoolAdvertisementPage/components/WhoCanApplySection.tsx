@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useIntl } from "react-intl";
 
+import { RichTextRenderer, htmlToRichTextJSON } from "@gc-digital-talent/forms";
 import {
   getFragment,
   graphql,
@@ -9,7 +10,6 @@ import {
   AreaOfSelectionScope,
   LandClaimAgreements,
 } from "@gc-digital-talent/graphql";
-import { RichTextRenderer, htmlToRichTextJSON } from "@gc-digital-talent/forms";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import { getLocale, type Locales } from "@gc-digital-talent/i18n";
 import { Card, Link, Ul } from "@gc-digital-talent/ui";
