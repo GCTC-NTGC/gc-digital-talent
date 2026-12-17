@@ -371,49 +371,55 @@ const PoolNameSection = ({
           <FormProvider {...methods}>
             <form onSubmit={handleSubmit(handleSave)}>
               <div className="mb-6 grid gap-6 sm:grid-cols-2">
-                <div className="sm:col-span-2">
-                  <RadioGroup
-                    id="areaOfSelection"
-                    idPrefix="areaOfSelection"
-                    legend={intl.formatMessage(processMessages.areaOfSelection)}
-                    name="areaOfSelection"
-                    disabled={formDisabled}
-                    items={localizedEnumToOptions(
-                      narrowEnumType(
-                        unpackMaybes(data?.allPoolAreaOfSelections),
-                        "PoolAreaOfSelection",
-                      ),
-                      intl,
-                      [
-                        PoolAreaOfSelection.Public,
-                        PoolAreaOfSelection.Employees,
-                      ],
-                    )}
-                  />
-                </div>
+                {!jobPosterPolicyCompliance && (
+                  <>
+                    <div className="sm:col-span-2">
+                      <RadioGroup
+                        id="areaOfSelection"
+                        idPrefix="areaOfSelection"
+                        legend={intl.formatMessage(
+                          processMessages.areaOfSelection,
+                        )}
+                        name="areaOfSelection"
+                        disabled={formDisabled}
+                        items={localizedEnumToOptions(
+                          narrowEnumType(
+                            unpackMaybes(data?.allPoolAreaOfSelections),
+                            "PoolAreaOfSelection",
+                          ),
+                          intl,
+                          [
+                            PoolAreaOfSelection.Public,
+                            PoolAreaOfSelection.Employees,
+                          ],
+                        )}
+                      />
+                    </div>
 
-                {selectedAreaOfSelection &&
-                possibleEmployeeLimitations.length > 0 ? (
-                  <div className="sm:col-span-2">
-                    <Checklist
-                      id="selectionLimitations"
-                      idPrefix="selectionLimitations"
-                      name="selectionLimitations"
-                      legend={intl.formatMessage(
-                        selectionLimitationLabelMessage,
-                      )}
-                      items={possibleEmployeeLimitations.map<CheckboxOption>(
-                        (l) => ({
-                          label: intl.formatMessage(l.label),
-                          value: l.value,
-                          contentBelow: l.description
-                            ? intl.formatMessage(l.description)
-                            : undefined,
-                        }),
-                      )}
-                    />
-                  </div>
-                ) : null}
+                    {selectedAreaOfSelection &&
+                    possibleEmployeeLimitations.length > 0 ? (
+                      <div className="sm:col-span-2">
+                        <Checklist
+                          id="selectionLimitations"
+                          idPrefix="selectionLimitations"
+                          name="selectionLimitations"
+                          legend={intl.formatMessage(
+                            selectionLimitationLabelMessage,
+                          )}
+                          items={possibleEmployeeLimitations.map<CheckboxOption>(
+                            (l) => ({
+                              label: intl.formatMessage(l.label),
+                              value: l.value,
+                              contentBelow: l.description
+                                ? intl.formatMessage(l.description)
+                                : undefined,
+                            }),
+                          )}
+                        />
+                      </div>
+                    ) : null}
+                  </>
+                )}
 
                 {!jobPosterPolicyCompliance &&
                   selectionLimitations?.includes(
