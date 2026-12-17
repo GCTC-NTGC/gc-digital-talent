@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Exceptions\ApiEndpointNotFoundException;
 use App\Exceptions\ApiKeyNotFoundException;
 use App\Exceptions\ExternalServiceException;
 use Illuminate\Http\Client\Response;
@@ -29,7 +30,7 @@ class Freshdesk
     {
         $apiEndpoint = config('freshdesk.api.endpoint');
         if (empty($apiEndpoint)) {
-            throw new ApiKeyNotFoundException('Missing Freshdesk API endpoint');
+            throw new ApiEndpointNotFoundException('Missing Freshdesk API endpoint');
         }
 
         return $apiEndpoint;

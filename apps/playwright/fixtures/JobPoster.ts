@@ -4,6 +4,7 @@ import type { Locator, Page } from "@playwright/test";
 import type { Pool, PoolSkill } from "@gc-digital-talent/graphql/schema-types";
 import {
   PoolSkillType,
+  ProcessIntent,
   SkillCategory,
   SkillLevel,
 } from "@gc-digital-talent/graphql/schema-types";
@@ -116,9 +117,8 @@ class JobPosterPage extends AppPage {
   }
 
   async validateArchiveSections(pool: Pool, locale: Locale = "en") {
-    await test.step("Special note", async () => {
-      await this.expectRichText(pool.specialNote?.[locale]);
-    });
+    const languageFootnote = 3;
+    const securityFootnote = 4;
 
     await test.step("Employment details", async () => {
       const salaryRange = [
@@ -134,6 +134,44 @@ class JobPosterPage extends AppPage {
           }).format(salary ?? 0),
         )
         .join(" - ");
+      const isForPoolCandidates =
+        pool.processIntent?.value === ProcessIntent.PoolCandidates;
+      const variousLocations = {
+        en: "Various locations.",
+        fr: "Divers emplacements.",
+      }[locale];
+      let officeLocations = [...(pool.locations ?? [])]
+        .sort((a, b) => Number(b.isMainOffice) - Number(a.isMainOffice))
+        .map(({ name, provinceTerritory }) =>
+          [name?.[locale], provinceTerritory?.label?.[locale]]
+            .filter(Boolean)
+            .join(", "),
+        )
+        .filter(Boolean);
+      switch (true) {
+        case !!pool.exceedsLocationLimit:
+          officeLocations = [...officeLocations, variousLocations];
+          break;
+        case isForPoolCandidates:
+          officeLocations = [variousLocations];
+          break;
+        default:
+          break;
+      }
+      const processIntent = pool.processIntent?.label?.[locale] ?? "";
+      const numberOfPositions =
+        pool.numberOfPositions ??
+        pool.knownNumberOfPositions?.label?.[locale] ??
+        "";
+      const officePresence = (pool.officePresence ?? [])
+        .map((presence) => presence?.label?.[locale])
+        .join(", ");
+      const numberOfPositionsItem = `
+              - listitem:
+                - paragraph: ${JSON.stringify({ en: `Number of positions: ${numberOfPositions}`, fr: `Nombre de postes : ${numberOfPositions}` }[locale].trim())}`;
+      const officePresenceItem = `
+              - listitem:
+                - paragraph: ${JSON.stringify({ en: `In-office presence: ${officePresence}`, fr: `Présence au bureau : ${officePresence}` }[locale].trim())}`;
       await expect(this.locators[FIELD.ARCHIVE]).toMatchAriaSnapshot(
         {
           en: `
@@ -159,20 +197,19 @@ class JobPosterPage extends AppPage {
                   - link "Learn more about employment durations (opens in new tab)":
                     - /url: https://www.canada.ca/en/public-services-procurement/services/pay-pension/compensation-community/employer-support-procedures/employment-federal-public-service.html#a4
               - listitem:
-                - paragraph:
-                  - text: ${JSON.stringify(`Work location: ${pool.isRemote ? "Remote, hybrid or on-site" : pool.location?.en}`)}
-                  - link "[3]":
-                    - /url: /en/jobs/closed/${pool.id}#footnote-3
+                - paragraph: ${JSON.stringify(`Intent of this process: ${processIntent}`.trim())}${isForPoolCandidates ? "" : numberOfPositionsItem}
+              - listitem:
+                - paragraph: ${JSON.stringify(`Office locations: ${officeLocations.join(". ")}`.trim())}${isForPoolCandidates ? "" : officePresenceItem}
               - listitem:
                 - paragraph:
                   - text: ${JSON.stringify(`Language requirement: ${pool.language?.label?.en}`)}
-                  - link "[4]":
-                    - /url: /en/jobs/closed/${pool.id}#footnote-4
+                  - link "[${languageFootnote}]":
+                    - /url: /en/jobs/closed/${pool.id}#footnote-${languageFootnote}
               - listitem:
                 - paragraph:
                   - text: ${JSON.stringify(`Security clearance: ${pool.securityClearance?.label?.en}`)}
-                  - link "[5]":
-                    - /url: /en/jobs/closed/${pool.id}#footnote-5
+                  - link "[${securityFootnote}]":
+                    - /url: /en/jobs/closed/${pool.id}#footnote-${securityFootnote}
               - listitem:
                 - paragraph: ${JSON.stringify(`Selection process number: ${pool.processNumber ?? ""}`.trim())}
           `,
@@ -199,20 +236,19 @@ class JobPosterPage extends AppPage {
                   - link "Apprenez-en davantage sur les durées d'emploi (s'ouvre dans un nouvel onglet)":
                     - /url: https://www.canada.ca/fr/services-publics-approvisionnement/services/paye-pension/communaute-remuneration/procedures-soutien-employeur/emploi-fonction-publique-federale.html#a4
               - listitem:
-                - paragraph:
-                  - text: ${JSON.stringify(`Lieu de travail : ${pool.isRemote ? "À distance, hybride ou sur site" : pool.location?.fr}`)}
-                  - link "[3]":
-                    - /url: /fr/jobs/closed/${pool.id}#footnote-3
+                - paragraph: ${JSON.stringify(`Objectif du processus : ${processIntent}`.trim())}${isForPoolCandidates ? "" : numberOfPositionsItem}
+              - listitem:
+                - paragraph: ${JSON.stringify(`Emplacements de bureaux : ${officeLocations.join(". ")}`.trim())}${isForPoolCandidates ? "" : officePresenceItem}
               - listitem:
                 - paragraph:
                   - text: ${JSON.stringify(`Exigences relatives à la langue : ${pool.language?.label?.fr}`)}
-                  - link "[4]":
-                    - /url: /fr/jobs/closed/${pool.id}#footnote-4
+                  - link "[${languageFootnote}]":
+                    - /url: /fr/jobs/closed/${pool.id}#footnote-${languageFootnote}
               - listitem:
                 - paragraph:
                   - text: ${JSON.stringify(`Cote de sécurité : ${pool.securityClearance?.label?.fr}`)}
-                  - link "[5]":
-                    - /url: /fr/jobs/closed/${pool.id}#footnote-5
+                  - link "[${securityFootnote}]":
+                    - /url: /fr/jobs/closed/${pool.id}#footnote-${securityFootnote}
               - listitem:
                 - paragraph: ${JSON.stringify(`Numéro du processus de sélection : ${pool.processNumber ?? ""}`.trim())}
           `,
@@ -728,45 +764,6 @@ class JobPosterPage extends AppPage {
       );
     });
 
-    await test.step("Work location and terminology", async () => {
-      await expect(this.locators[FIELD.ARCHIVE]).toMatchAriaSnapshot(
-        {
-          en: `
-            - heading "Work location and terminology" [level=3]
-            - paragraph: "As a reminder, this opportunity requires the following:"
-            - paragraph: Recruitment opportunities on this platform have a variety of possible work location requirements. A single job advertisement often encompasses a wide breadth of available jobs, so you’ll often see combinations of location requirements provided. In theses cases, specific location information will be provided to you as job opportunities become available.
-            - paragraph: "The definitions for each location possibility are outlined here:"
-            - list:
-              - listitem:
-                - paragraph: Remote positions offer the ability to work 100% from a location of your choice (e.g. home office) within Canada.
-              - listitem:
-                - paragraph: Hybrid positions require in-office presence for 4 or more days per week, with the remainder allowing you to work from the location of your choice.
-              - listitem:
-                - paragraph: On-site positions require full-time in-office work with no option to work remotely.
-            - paragraph:
-              - link "↩ Back to reference (Work location and terminology)":
-                - /url: /en/jobs/closed/${pool.id}#footnote-ref-3
-          `,
-          fr: `
-            - heading "Lieu de travail et terminologie" [level=3]
-            - paragraph: "Il ne faut pas oublier que cette possibilité requiert ce qui suit :"
-            - paragraph: Les possibilités d'emploi sur cette plateforme sont assorties de diverses exigences concernant le lieu de travail. Une seule annonce d'emploi peut comprendre plusieurs emplois disponibles. Vous verrez donc souvent des combinaisons d'exigences concernant le lieu de travail. Dans un tel cas, vous obtiendrez de l'information précise sur le lieu de travail à mesure qu'une possibilité d'emploi se présente.
-            - paragraph: "Les définitions de chaque possibilité de lieu de travail sont présentées ici :"
-            - list:
-              - listitem:
-                - paragraph: Les postes à distance vous offre la possibilité de travailler à temps plein depuis le lieu de votre choix (p. ex., bureau à domicile) au Canada.
-              - listitem:
-                - paragraph: Les postes hybrides requièrent une présence au bureau au moins quatre jours par semaine, le reste du temps pouvant être travaillé depuis le lieu de votre choix.
-              - listitem:
-                - paragraph: Les postes sur place requièrent une présence à temps plein au bureau, sans possibilité de travailler à distance.
-            - paragraph:
-              - link "↩ Retour à l'appel de note (Lieu de travail et terminologie)":
-                - /url: /fr/jobs/closed/${pool.id}#footnote-ref-3
-          `,
-        }[locale],
-      );
-    });
-
     await test.step("Language requirements and second language proficiency", async () => {
       await expect(this.locators[FIELD.ARCHIVE]).toMatchAriaSnapshot(
         {
@@ -836,7 +833,7 @@ class JobPosterPage extends AppPage {
                     - /url: https://www.canada.ca/en/public-service-commission/services/appointment-framework/guides-tools-appointment-framework/assessment-official-languages-appointment-process.html
             - paragraph:
               - link "↩ Back to reference (Language requirements and second language proficiency)":
-                - /url: /en/jobs/closed/${pool.id}#footnote-ref-4
+                - /url: /en/jobs/closed/${pool.id}#footnote-ref-${languageFootnote}
           `,
           fr: `
             - heading "Exigences linguistiques et compétences en langue seconde" [level=3]
@@ -904,7 +901,7 @@ class JobPosterPage extends AppPage {
                     - /url: https://www.canada.ca/fr/commission-fonction-publique/services/cadre-nomination/guides-outils/evaluation-langues-officielles-cadre-dun-processus-nomination.html
             - paragraph:
               - link "↩ Retour à l'appel de note (Exigences linguistiques et compétences en langue seconde)":
-                - /url: /fr/jobs/closed/${pool.id}#footnote-ref-4
+                - /url: /fr/jobs/closed/${pool.id}#footnote-ref-${languageFootnote}
           `,
         }[locale],
       );
@@ -945,7 +942,7 @@ class JobPosterPage extends AppPage {
               - text: .
             - paragraph:
               - link "↩ Back to reference (Security clearance)":
-                - /url: /en/jobs/closed/${pool.id}#footnote-ref-5
+                - /url: /en/jobs/closed/${pool.id}#footnote-ref-${securityFootnote}
           `,
           fr: `
             - heading "Cote de sécurité" [level=3]
@@ -979,7 +976,7 @@ class JobPosterPage extends AppPage {
               - text: .
             - paragraph:
               - link "↩ Retour à l'appel de note (Cote de sécurité)":
-                - /url: /fr/jobs/closed/${pool.id}#footnote-ref-5
+                - /url: /fr/jobs/closed/${pool.id}#footnote-ref-${securityFootnote}
           `,
         }[locale],
       );
