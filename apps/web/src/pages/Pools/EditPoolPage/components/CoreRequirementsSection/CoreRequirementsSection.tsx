@@ -55,6 +55,51 @@ const EditPoolCoreRequirements_Fragment = graphql(/* GraphQL */ `
         localized
       }
     }
+    knownNumberOfPositions {
+      value
+      label {
+        localized
+      }
+    }
+    numberOfPositions
+    exceedsLocationLimit
+    mainOffice {
+      id
+      name {
+        localized
+      }
+      provinceTerritory {
+        value
+        label {
+          localized
+        }
+      }
+    }
+    locations {
+      id
+      isMainOffice
+      name {
+        localized
+      }
+      provinceTerritory {
+        value
+        label {
+          localized
+        }
+      }
+    }
+    landClaimAgreements {
+      value
+      label {
+        localized
+      }
+    }
+    officePresence {
+      value
+      label {
+        localized
+      }
+    }
     language {
       value
       label {
