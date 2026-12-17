@@ -292,10 +292,10 @@ const EquityOptions = ({
                     )}
                     description={intl.formatMessage({
                       defaultMessage:
-                        '"Visible minority refers to whether a person is a visible minority or not, as defined by the Employment Equity Act. The Employment Equity Act defines visible minorities as "persons, other than Aboriginal peoples, who are non-Caucasian in race or non-white in colour". The visible minority population consists mainly of the following groups: South Asian, Chinese, Black, Filipino, Arab, Latin American, Southeast Asian, West Asian, Korean and Japanese."',
-                      id: "BDrP1l",
+                        "According to the <italic>Employment Equity Act</italic>, a person in a visible minority group in Canada is someone (other than an Indigenous person) who is non-Caucasian in race or non-white in colour, regardless of place of birth.",
+                      id: "jc4eEC",
                       description:
-                        "Definition of Visible minority from the StatsCan 'Visible minority of person' page.",
+                        "Definition of Visible minority from Employment Equity Act.",
                     })}
                   />
                 )}

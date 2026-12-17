@@ -55,10 +55,6 @@
     "defaultMessage": "Cette compétence ne peut pas être supprimée. Elle est utilisée par un processus qui accepte actuellement les demandes.",
     "description": "Error message for when skill is used by an active process"
   },
-  "/sSeis": {
-    "defaultMessage": "Minorité visible",
-    "description": "Group for when someone indicates they are a visible minority"
-  },
   "0AhbED": {
     "defaultMessage": "Exigences en matière de compétences",
     "description": "Label for skill requirements"
@@ -850,6 +846,10 @@
   "TO/Q6I": {
     "defaultMessage": "Femme",
     "description": "Group for when someone indicates they are a woman"
+  },
+  "TRds8K": {
+    "defaultMessage": "Membres d’une minorité visible",
+    "description": "Group for when someone indicates they are a visible minority"
   },
   "TUfJUD": {
     "defaultMessage": "Parcours professionnel",

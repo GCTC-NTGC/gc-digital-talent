@@ -57,8 +57,8 @@ const employmentEquityGroups = defineMessages({
     description: "Group for when someone indicates they are indigenous",
   },
   minority: {
-    defaultMessage: "Visible minority",
-    id: "/sSeis",
+    defaultMessage: "Members of visible minorities",
+    id: "TRds8K",
     description: "Group for when someone indicates they are a visible minority",
   },
   disability: {
