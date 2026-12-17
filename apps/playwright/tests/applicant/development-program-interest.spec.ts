@@ -9,6 +9,7 @@ import { DevelopmentProgramParticipationStatus } from "@gc-digital-talent/graphq
 
 import { test, expect } from "~/fixtures";
 import CommunityInterestPage from "~/fixtures/CommunityInterest";
+import ExperiencePage from "~/fixtures/ExperiencePage";
 import {
   createCommunity,
   createCommunityInterest,
@@ -38,6 +39,8 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
   let crossExperience: EducationExperience | undefined;
   let applicantExperience: EducationExperience | undefined;
   let swapExperience: EducationExperience | undefined;
+  let communityInterestPage: CommunityInterestPage;
+  let experiencePage: ExperiencePage;
   const uniqueTestId = generateUniqueTestId();
   const isUat = !!process.env.TESTING_ENDPOINT_SECRET;
   const applicantSub = `playwright.sub.${uniqueTestId}.applicantEmployee`;
@@ -240,6 +243,11 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
       throw new Error("Community Interest B creation failed");
   });
 
+  test.beforeEach(({ appPage }) => {
+    communityInterestPage = new CommunityInterestPage(appPage.page);
+    experiencePage = new ExperiencePage(appPage.page);
+  });
+
   test.afterAll(async () => {
     if (communityInterest?.id) {
       await deleteCommunityInterest(applicantCtx, {
@@ -280,7 +288,9 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
     ).toBeChecked();
 
     await expect(
-      appPage.page.getByText(crossExperience?.areaOfStudy ?? ""),
+      experiencePage.linkedEducationExperience(
+        crossExperience?.areaOfStudy ?? "",
+      ),
     ).toBeVisible();
   });
 
@@ -339,13 +349,9 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
       .getByRole("radio", { name: /successfully completed/i })
       .click();
 
-    await expect(
-      appPage.page.getByRole("button", { name: /link existing experience/i }),
-    ).toBeVisible();
+    await expect(experiencePage.locators.linkExistingExperience).toBeVisible();
 
-    await expect(
-      appPage.page.getByRole("link", { name: /add a new experience/i }),
-    ).toBeVisible();
+    await expect(experiencePage.locators.addNewExperience).toBeVisible();
   });
 
   test("Link experience dialog has correct content and allows linking", async ({
@@ -361,12 +367,8 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
       .getByRole("radio", { name: /successfully completed/i })
       .click();
 
-    await appPage.page
-      .getByRole("button", { name: /link existing experience/i })
-      .click();
-
-    const dialog = appPage.page.getByRole("dialog");
-    await expect(dialog).toBeVisible();
+    await experiencePage.openLinkExperienceDialog("link");
+    const dialog = experiencePage.locators.linkExperienceDialog;
 
     await expect(
       dialog.getByRole("heading", {
@@ -377,31 +379,22 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
     const devProgramDescription = devProgram?.descriptionForProfile?.en ?? "";
     await expect(dialog.getByText(devProgramDescription)).toBeVisible();
 
-    await expect(
-      dialog.getByRole("combobox", {
-        name: /select education or certificate experience/i,
-      }),
-    ).toBeVisible();
+    await expect(experiencePage.locators.experienceSelect).toBeVisible();
 
-    const expLabel = `${applicantExperience?.institution} – ${applicantExperience?.areaOfStudy}`;
-    await dialog
-      .getByRole("combobox", {
-        name: /select education or certificate experience/i,
-      })
-      .selectOption({ label: expLabel });
-
-    await dialog.getByRole("button", { name: /link experience/i }).click();
-    await expect(dialog).toBeHidden();
+    await experiencePage.selectAndLinkEducationExperience(
+      `${applicantExperience?.institution} – ${applicantExperience?.areaOfStudy}`,
+    );
 
     await expect(
-      appPage.page.getByText(applicantExperience?.areaOfStudy ?? ""),
+      experiencePage.linkedEducationExperience(
+        applicantExperience?.areaOfStudy ?? "",
+      ),
     ).toBeVisible();
   });
 
   test("Linked education experience can be swapped for the completed development program in any community interest", async ({
     appPage,
   }) => {
-    const communityInterestPage = new CommunityInterestPage(appPage.page);
     await loginBySub(appPage.page, crossCommunityApplicantSub);
 
     await test.step("Open the swap experience dialog from the linked education experience in community B", async () => {
@@ -410,15 +403,15 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
       );
       await appPage.waitForGraphqlResponse("UpdateCommunityInterest_Query");
       await expect(
-        appPage.page.getByRole("heading", {
-          name: new RegExp(crossExperience?.areaOfStudy ?? ""),
-        }),
+        experiencePage.linkedEducationExperience(
+          crossExperience?.areaOfStudy ?? "",
+        ),
       ).toBeVisible();
-      await communityInterestPage.openLinkExperienceDialog("swap");
+      await experiencePage.openLinkExperienceDialog("swap");
     });
 
     await test.step("Select a different education experience from the dropdown, link it and save", async () => {
-      await communityInterestPage.selectAndLinkEducationExperience(
+      await experiencePage.selectAndLinkEducationExperience(
         `${swapExperience?.institution} – ${swapExperience?.areaOfStudy}`,
       );
       await communityInterestPage.saveCommunityInterest();
@@ -434,14 +427,14 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
         );
         await appPage.waitForGraphqlResponse("UpdateCommunityInterest_Query");
         await expect(
-          appPage.page.getByRole("heading", {
-            name: new RegExp(swapExperience?.areaOfStudy ?? ""),
-          }),
+          experiencePage.linkedEducationExperience(
+            swapExperience?.areaOfStudy ?? "",
+          ),
         ).toBeVisible();
         await expect(
-          appPage.page.getByRole("heading", {
-            name: new RegExp(crossExperience?.areaOfStudy ?? ""),
-          }),
+          experiencePage.linkedEducationExperience(
+            crossExperience?.areaOfStudy ?? "",
+          ),
         ).toBeHidden();
       });
     }
@@ -450,7 +443,6 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
   test("New education experience can be added and linked when the development program changes from not interested to completed", async ({
     appPage,
   }) => {
-    const communityInterestPage = new CommunityInterestPage(appPage.page);
     const newExperience = {
       institution: `New Experience University ${uniqueTestId}`,
       areaOfStudy: "Software Engineering",
@@ -467,8 +459,14 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
       await communityInterestPage.markDevelopmentProgramCompleted(
         devProgram?.name?.en ?? "",
       );
-      await communityInterestPage.addAndLinkNewEducationExperience(
+      const experienceTab = await experiencePage.openAddNewExperienceTab();
+      await new ExperiencePage(experienceTab).addEducationExperience(
         newExperience,
+      );
+      await experienceTab.close();
+      await experiencePage.openLinkExperienceDialog("link");
+      await experiencePage.selectAndLinkEducationExperience(
+        `${newExperience.institution} – ${newExperience.areaOfStudy}`,
       );
       await communityInterestPage.saveCommunityInterest();
     });
@@ -482,15 +480,12 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
         appPage.page.getByRole("radio", { name: /successfully completed/i }),
       ).toBeChecked();
       await expect(
-        appPage.page.getByRole("heading", {
-          name: new RegExp(newExperience.areaOfStudy),
-        }),
+        experiencePage.linkedEducationExperience(newExperience.areaOfStudy),
       ).toBeVisible();
     });
   });
 
   test("Linked experience can be removed", async ({ appPage }) => {
-    const communityInterestPage = new CommunityInterestPage(appPage.page);
     await loginBySub(appPage.page, crossCommunityApplicantSub);
 
     await test.step("Remove the linked education experience in community B and save", async () => {
@@ -498,9 +493,9 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
         `/en/applicant/community-interests/${communityInterestB?.id}`,
       );
       await appPage.waitForGraphqlResponse("UpdateCommunityInterest_Query");
-      await communityInterestPage.removeLinkedEducationExperience();
+      await experiencePage.removeLinkedEducationExperience();
       await expect(
-        communityInterestPage.locators.linkExistingExperience,
+        experiencePage.locators.linkExistingExperience,
       ).toBeVisible();
       await communityInterestPage.saveCommunityInterest();
     });
@@ -514,7 +509,7 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
         appPage.page.getByRole("radio", { name: /successfully completed/i }),
       ).toBeChecked();
       await expect(
-        communityInterestPage.locators.linkExistingExperience,
+        experiencePage.locators.linkExistingExperience,
       ).toBeVisible();
     });
   });

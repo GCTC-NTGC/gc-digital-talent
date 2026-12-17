@@ -1,25 +1,6 @@
-import { expect } from "@playwright/test";
 import type { Locator, Page } from "@playwright/test";
 
-import type { EducationExperienceInput } from "@gc-digital-talent/graphql/schema-types";
-
 import AppPage from "./AppPage";
-import ExperiencePage from "./ExperiencePage";
-
-const FIELD = {
-  SAVE_CHANGES: "saveChanges",
-  LINK_EXISTING_EXPERIENCE: "linkExistingExperience",
-  ADD_NEW_EXPERIENCE: "addNewExperience",
-  EDIT_LINKED_EXPERIENCE: "editLinkedExperience",
-  SWAP_EXPERIENCE: "swapExperience",
-  REMOVE_EXPERIENCE: "removeExperience",
-  LINK_EXPERIENCE_DIALOG: "linkExperienceDialog",
-  EXPERIENCE_SELECT: "experienceSelect",
-  LINK_EXPERIENCE: "linkExperience",
-} as const;
-
-type ObjectValues<T> = T[keyof T];
-export type Field = ObjectValues<typeof FIELD>;
 
 /**
  * CommunityInterest
@@ -27,36 +8,13 @@ export type Field = ObjectValues<typeof FIELD>;
  * Page containing utilities to interact with community interests
  */
 class CommunityInterest extends AppPage {
-  readonly locators: Record<Field, Locator>;
+  readonly saveChangesButton: Locator;
 
   constructor(page: Page) {
     super(page);
-    const linkExperienceDialog = page.getByRole("dialog");
-    this.locators = {
-      [FIELD.SAVE_CHANGES]: page.getByRole("button", { name: /save changes/i }),
-      [FIELD.LINK_EXISTING_EXPERIENCE]: page.getByRole("button", {
-        name: /link existing experience/i,
-      }),
-      [FIELD.ADD_NEW_EXPERIENCE]: page.getByRole("link", {
-        name: /add a new experience/i,
-      }),
-      [FIELD.EDIT_LINKED_EXPERIENCE]: page.getByRole("button", {
-        name: /edit linked education experience/i,
-      }),
-      [FIELD.SWAP_EXPERIENCE]: page.getByRole("menuitem", {
-        name: /swap experience/i,
-      }),
-      [FIELD.REMOVE_EXPERIENCE]: page.getByRole("menuitem", {
-        name: /remove experience/i,
-      }),
-      [FIELD.LINK_EXPERIENCE_DIALOG]: linkExperienceDialog,
-      [FIELD.EXPERIENCE_SELECT]: linkExperienceDialog.getByRole("combobox", {
-        name: /select education or certificate experience/i,
-      }),
-      [FIELD.LINK_EXPERIENCE]: linkExperienceDialog.getByRole("button", {
-        name: /link experience/i,
-      }),
-    };
+    this.saveChangesButton = page.getByRole("button", {
+      name: /save changes/i,
+    });
   }
 
   async createCommunityInterest(communityName: string, workStreamName: string) {
@@ -94,7 +52,7 @@ class CommunityInterest extends AppPage {
       this.waitForGraphqlResponse(
         "UpdateCommunityInterestWithDevelopmentPrograms",
       ),
-      this.locators[FIELD.SAVE_CHANGES].click(),
+      this.page.getByRole("button", { name: /save changes/i }).click(),
     ]);
   }
 
@@ -105,45 +63,6 @@ class CommunityInterest extends AppPage {
       })
       .getByRole("radio", { name: /successfully completed/i })
       .click();
-  }
-
-  async openLinkExperienceDialog(action: "link" | "swap") {
-    switch (action) {
-      case "swap":
-        await this.locators[FIELD.EDIT_LINKED_EXPERIENCE].click();
-        await this.locators[FIELD.SWAP_EXPERIENCE].click();
-        break;
-      default:
-        await this.locators[FIELD.LINK_EXISTING_EXPERIENCE].click();
-        break;
-    }
-    await expect(this.locators[FIELD.LINK_EXPERIENCE_DIALOG]).toBeVisible();
-  }
-
-  async selectAndLinkEducationExperience(experienceLabel: string) {
-    await this.locators[FIELD.EXPERIENCE_SELECT].selectOption({
-      label: experienceLabel,
-    });
-    await this.locators[FIELD.LINK_EXPERIENCE].click();
-    await expect(this.locators[FIELD.LINK_EXPERIENCE_DIALOG]).toBeHidden();
-  }
-
-  async removeLinkedEducationExperience() {
-    await this.locators[FIELD.EDIT_LINKED_EXPERIENCE].click();
-    await this.locators[FIELD.REMOVE_EXPERIENCE].click();
-  }
-
-  async addAndLinkNewEducationExperience(input: EducationExperienceInput) {
-    const [experienceTab] = await Promise.all([
-      this.page.waitForEvent("popup"),
-      this.locators[FIELD.ADD_NEW_EXPERIENCE].click(),
-    ]);
-    await new ExperiencePage(experienceTab).addEducationExperience(input);
-    await experienceTab.close();
-    await this.openLinkExperienceDialog("link");
-    await this.selectAndLinkEducationExperience(
-      `${input.institution} – ${input.areaOfStudy}`,
-    );
   }
 
   async reviewCommunityInterest(name: string) {
