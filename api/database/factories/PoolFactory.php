@@ -117,7 +117,7 @@ class PoolFactory extends BaseFactory
                 },
                 'area_of_selection_criteria' => function (array $attributes) {
                     return $this->needsCustomAreaOfSelection($attributes['area_of_selection_scope'])
-                        ? $this->faker->enum(AreaOfSelectionCriteria::class)
+                        ? $this->faker->enums(AreaOfSelectionCriteria::class)
                         : null;
                 },
                 'custom_area_of_selection' => function (array $attributes) {

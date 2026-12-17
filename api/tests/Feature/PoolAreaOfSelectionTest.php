@@ -93,7 +93,7 @@ class PoolAreaOfSelectionTest extends TestCase
             'selectionScope' => SelectionScope::INTERNAL->name,
             'areaOfSelectionScope' => AreaOfSelectionScope::EXCEPTION->name,
             'areaOfSelectionExclusionReason' => AreaOfSelectionExclusionReason::SEASONAL->name,
-            'areaOfSelectionCriteria' => AreaOfSelectionCriteria::GEOGRAPHIC->name,
+            'areaOfSelectionCriteria' => [AreaOfSelectionCriteria::GEOGRAPHIC->name],
             'includesSlidingArea' => true,
             'customAreaOfSelection' => ['en' => 'Area en', 'fr' => 'Area fr'],
             'positionDuration' => [
@@ -116,7 +116,7 @@ class PoolAreaOfSelectionTest extends TestCase
                         'selectionScope' => ['value' => SelectionScope::INTERNAL->name],
                         'areaOfSelectionScope' => ['value' => AreaOfSelectionScope::EXCEPTION->name],
                         'areaOfSelectionExclusionReason' => ['value' => AreaOfSelectionExclusionReason::SEASONAL->name],
-                        'areaOfSelectionCriteria' => ['value' => AreaOfSelectionCriteria::GEOGRAPHIC->name],
+                        'areaOfSelectionCriteria' => [['value' => AreaOfSelectionCriteria::GEOGRAPHIC->name]],
                         'includesSlidingArea' => true,
                         'customAreaOfSelection' => ['en' => 'Area en', 'fr' => 'Area fr'],
                         'positionDuration' => [
@@ -177,7 +177,7 @@ class PoolAreaOfSelectionTest extends TestCase
             'english custom area missing' => [
                 fn () => [
                     'areaOfSelectionScope' => AreaOfSelectionScope::CUSTOM->name,
-                    'areaOfSelectionCriteria' => AreaOfSelectionCriteria::GEOGRAPHIC->name,
+                    'areaOfSelectionCriteria' => [AreaOfSelectionCriteria::GEOGRAPHIC->name],
                     'customAreaOfSelection' => ['fr' => 'Area fr'],
                 ],
                 ['pool.customAreaOfSelection.en'],
@@ -185,7 +185,7 @@ class PoolAreaOfSelectionTest extends TestCase
             'french custom area missing' => [
                 fn () => [
                     'areaOfSelectionScope' => AreaOfSelectionScope::CUSTOM->name,
-                    'areaOfSelectionCriteria' => AreaOfSelectionCriteria::GEOGRAPHIC->name,
+                    'areaOfSelectionCriteria' => [AreaOfSelectionCriteria::GEOGRAPHIC->name],
                     'customAreaOfSelection' => ['en' => 'Area en'],
                 ],
                 ['pool.customAreaOfSelection.fr'],
@@ -259,7 +259,7 @@ class PoolAreaOfSelectionTest extends TestCase
             'custom scope with a custom area of selection' => [
                 fn () => [
                     'areaOfSelectionScope' => AreaOfSelectionScope::CUSTOM->name,
-                    'areaOfSelectionCriteria' => AreaOfSelectionCriteria::ORGANIZATIONAL->name,
+                    'areaOfSelectionCriteria' => [AreaOfSelectionCriteria::ORGANIZATIONAL->name],
                     'customAreaOfSelection' => ['en' => 'Area en', 'fr' => 'Area fr'],
                     'includesSlidingArea' => true,
                 ],

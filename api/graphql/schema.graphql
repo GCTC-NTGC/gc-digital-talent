@@ -556,7 +556,7 @@ type Pool implements HasRoleAssignments {
     @rename(attribute: "area_of_selection_scope")
   areaOfSelectionExclusionReason: LocalizedAreaOfSelectionExclusionReason
     @rename(attribute: "area_of_selection_exclusion_reason")
-  areaOfSelectionCriteria: LocalizedAreaOfSelectionCriteria
+  areaOfSelectionCriteria: [LocalizedAreaOfSelectionCriteria!]
     @rename(attribute: "area_of_selection_criteria")
   includesSlidingArea: Boolean @rename(attribute: "includes_sliding_area")
   customAreaOfSelection: LocalizedString
@@ -3212,7 +3212,7 @@ input UpdateProcessAreaOfSelectionInput @validator {
     @rename(attribute: "area_of_selection_scope")
   areaOfSelectionExclusionReason: AreaOfSelectionExclusionReason
     @rename(attribute: "area_of_selection_exclusion_reason")
-  areaOfSelectionCriteria: AreaOfSelectionCriteria
+  areaOfSelectionCriteria: [AreaOfSelectionCriteria!]
     @rename(attribute: "area_of_selection_criteria")
   includesSlidingArea: Boolean @rename(attribute: "includes_sliding_area")
   customAreaOfSelection: LocalizedStringInput

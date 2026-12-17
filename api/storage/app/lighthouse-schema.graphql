@@ -2474,7 +2474,7 @@ type Pool implements HasRoleAssignments {
   selectionScope: LocalizedSelectionScope
   areaOfSelectionScope: LocalizedAreaOfSelectionScope
   areaOfSelectionExclusionReason: LocalizedAreaOfSelectionExclusionReason
-  areaOfSelectionCriteria: LocalizedAreaOfSelectionCriteria
+  areaOfSelectionCriteria: [LocalizedAreaOfSelectionCriteria!]
   includesSlidingArea: Boolean
   customAreaOfSelection: LocalizedString
   positionDuration: [LocalizedPositionDuration!]
@@ -4418,7 +4418,7 @@ input UpdateProcessAreaOfSelectionInput {
   selectionScope: SelectionScope
   areaOfSelectionScope: AreaOfSelectionScope
   areaOfSelectionExclusionReason: AreaOfSelectionExclusionReason
-  areaOfSelectionCriteria: AreaOfSelectionCriteria
+  areaOfSelectionCriteria: [AreaOfSelectionCriteria!]
   includesSlidingArea: Boolean
   customAreaOfSelection: LocalizedStringInput
   positionDuration: [PositionDuration!]

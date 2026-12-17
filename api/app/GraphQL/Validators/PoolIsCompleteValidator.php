@@ -34,7 +34,6 @@ final class PoolIsCompleteValidator extends Validator
             'classification_id' => ['required', 'uuid', 'exists:classifications,id'],
             'department_id' => ['required', 'uuid', 'exists:departments,id'],
             'work_stream_id' => ['required', 'uuid', 'exists:work_streams,id'],
-            'opportunity_length' => ['required', 'string'],
 
             // Closing date
             'closing_date' => ['required', /* 'date_format:Y-m-d H:i:s', */ 'after:'.$endOfDay],
@@ -74,7 +73,7 @@ final class PoolIsCompleteValidator extends Validator
             'about_us.fr' => ['required_with:about_us.en', 'string', 'nullable'],
             'what_to_expect_admission.en' => ['required_with:what_to_expect_admission.fr', 'string', 'nullable'],
             'what_to_expect_admission.fr' => ['required_with:what_to_expect_admission.en', 'string', 'nullable'],
-            'area_of_selection' => ['required', Rule::in(array_column(PoolAreaOfSelection::cases(), 'name'))],
+            ...$this->advertisementDetailRules(),
             'selection_limitations' => ['nullable', 'array', 'distinct'],
             'selection_limitations.*' => [
                 Rule::in(array_column(PoolSelectionLimitation::cases(), 'name')),
@@ -86,6 +85,27 @@ final class PoolIsCompleteValidator extends Validator
                 ),
             ],
             'contact_email' => ['required', 'string'],
+        ];
+    }
+
+    /**
+     * Rules for advertisement details section
+     *
+     * Area of selection and employment duration are no longer part of this section
+     * when the feature flag is on so they are only required while it is off.
+     * Delete this method once the job poster policy compliance feature is on everywhere.
+     *
+     * @return array<string, array<mixed>>
+     */
+    private function advertisementDetailRules(): array
+    {
+        if (config('feature.job_poster_policy_compliance')) {
+            return [];
+        }
+
+        return [
+            'opportunity_length' => ['required', 'string'],
+            'area_of_selection' => ['required', Rule::in(array_column(PoolAreaOfSelection::cases(), 'name'))],
         ];
     }
 
