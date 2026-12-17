@@ -74,7 +74,7 @@ const ExperienceAccordionDisplay = ({
   return (
     <Card>
       <div className="mt-0 mb-6 flex flex-col items-center justify-between gap-y-6 sm:flex-row sm:gap-x-3 sm:gap-y-0">
-        <Heading className="mt-0 font-normal" {...headingProps}>
+        <Heading className="my-0 font-normal" {...headingProps}>
           {heading}
         </Heading>
         {sortBy === "type" && experiences.length > 0 && !errorComponent && (
