@@ -1362,6 +1362,49 @@ export const getExperienceName = <T extends ExperienceName>(
   return intl.formatMessage(commonMessages.notProvided);
 };
 
+export interface ExperienceOrganization extends SimpleAnyExperience {
+  issuedBy?: string | null;
+  organization?: string | null;
+  institution?: string | null;
+  employmentCategory?: LocalizedEnumValue<EmploymentCategory> | null;
+  department?: {
+    name?: Pick<LocalizedString, "localized"> | null;
+  } | null;
+  cafForce?: {
+    label?: Pick<LocalizedString, "localized"> | null;
+  } | null;
+}
+
+export const getExperienceOrganization = <T extends ExperienceOrganization>(
+  experience: T,
+  intl: IntlShape,
+): string => {
+  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
+
+  if (isAwardExperience(experience)) {
+    return experience.issuedBy ?? notAvailable;
+  }
+  if (isEducationExperience(experience)) {
+    return experience.institution ?? notAvailable;
+  }
+  if (isCommunityExperience(experience) || isPersonalExperience(experience)) {
+    return experience.organization ?? notAvailable;
+  }
+  if (isWorkExperience(experience)) {
+    switch (experience.employmentCategory?.value) {
+      case EmploymentCategory.ExternalOrganization:
+        return experience.organization ?? notAvailable;
+      case EmploymentCategory.GovernmentOfCanada:
+        return experience.department?.name?.localized ?? notAvailable;
+      case EmploymentCategory.CanadianArmedForces:
+        return experience.cafForce?.label?.localized ?? notAvailable;
+    }
+  }
+
+  // This should be impossible
+  return notAvailable;
+};
+
 /**
  * Get the name of any experience type
  *
