@@ -14497,6 +14497,10 @@
     "defaultMessage": "La mise à jour des compétences comportementales essentielles a échoué.",
     "description": "Message displayed when a user fails to update the essential behavioural skills"
   },
+  "tx6VTh": {
+    "defaultMessage": "Emploi à l'interne",
+    "description": "Combined eligibility string for 'employees only' with no other limitations"
+  },
   "u+3kse": {
     "defaultMessage": "Pour empêcher temporairement cette candidature de figurer dans les demandes de talents, utilisez l'option suivante.",
     "description": "Blurb for the pause candidate's referral status dialog"
