@@ -78,7 +78,6 @@ import AreaOfSelectionWell from "./components/AreaOfSelectionWell";
 import ClosedEarlyDeadlineDialog from "./components/ClosedEarlyDeadlineDialog";
 import DeadlineDialog from "./components/DeadlineDialog";
 import DeadlineValue from "./components/DeadlineValue";
-import GenericJobTitleAccordion from "./components/GenericJobTitleAccordion";
 import LanguageRequirementDialog from "./components/LanguageRequirementDialog";
 import SalaryRangeDialog from "./components/SalaryRangeDialog";
 import SecurityClearanceDialog from "./components/SecurityClearanceDialog";
@@ -202,10 +201,6 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
       groupAndLevel
       minSalary
       maxSalary
-      genericJobTitles {
-        id
-        ...GenericJobTitleAccordion
-      }
     }
     yourImpact {
       localized
@@ -350,11 +345,6 @@ export const PoolPoster = ({
   const departmentName = pool.department?.name?.localized ?? "";
 
   const { classification } = pool;
-  const genericJobTitles = unpackMaybes(classification?.genericJobTitles);
-  let classificationString = ""; // type wrangling the complex type into a string
-  if (classification) {
-    classificationString = classification.groupAndLevel;
-  }
   const poolTitle = getShortPoolTitleLabel(intl, {
     workStream: pool.workStream,
     name: pool.name,
@@ -481,11 +471,8 @@ export const PoolPoster = ({
           return true;
         },
       );
-      const jobTitleValues = genericJobTitles.map(
-        (genericJobTitle) => genericJobTitle.id,
-      );
 
-      setMoreInfoValue([...newMoreInfoValue, ...jobTitleValues]);
+      setMoreInfoValue([...newMoreInfoValue]);
     }
   };
 
@@ -1277,17 +1264,6 @@ export const PoolPoster = ({
                     </Accordion.Content>
                   </Accordion.Item>
                 )}
-                {genericJobTitles.length ? (
-                  <>
-                    {genericJobTitles.map((genericJobTitle) => (
-                      <GenericJobTitleAccordion
-                        key={genericJobTitle.id}
-                        classification={classificationString}
-                        genericJobTitleQuery={genericJobTitle}
-                      />
-                    ))}
-                  </>
-                ) : null}
                 <Accordion.Item value={moreInfoAccordions.dei}>
                   <Accordion.Trigger as="h3">
                     {intl.formatMessage({
