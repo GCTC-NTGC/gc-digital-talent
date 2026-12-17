@@ -1726,6 +1726,84 @@ class TalentRequestTrackedUserTest extends TestCase
         ]);
     }
 
+    public function testRecruiterCannotTrackUserTheyCannotView(): void
+    {
+        $request = $this->createRequest();
+        $hiddenUser = User::factory()->create();
+
+        $this->actingAs($this->recruiter, 'api')
+            ->graphQL($this->createSingleMutation, [
+                'input' => [
+                    'userId' => $hiddenUser->id,
+                    'talentRequestId' => $request->id,
+                ],
+            ])
+            ->assertGraphQLErrorMessage('This action is unauthorized.');
+
+        $this->assertDatabaseMissing('talent_request_tracked_users', [
+            'talent_request_id' => $request->id,
+            'user_id' => $hiddenUser->id,
+        ]);
+    }
+
+    public function testRecruiterCannotBulkTrackUsersIfAnyIsHidden(): void
+    {
+        $request = $this->createRequest();
+        $viewableUser = $this->createViewableUser();
+        $hiddenUser = User::factory()->create();
+
+        $this->actingAs($this->recruiter, 'api')
+            ->graphQL($this->bulkCreateReferredMutation, [
+                'userIds' => [$viewableUser->id, $hiddenUser->id],
+                'talentRequestId' => $request->id,
+            ])
+            ->assertGraphQLErrorMessage('This action is unauthorized.');
+
+        $this->assertDatabaseMissing('talent_request_tracked_users', ['talent_request_id' => $request->id]);
+    }
+
+    public function testRecruiterCannotUpdateTrackedUserTheyCannotView(): void
+    {
+        $request = $this->createRequest();
+        $trackedUser = TalentRequestTrackedUser::factory()->referred()->create([
+            'talent_request_id' => $request->id,
+            'user_id' => User::factory()->create()->id,
+        ]);
+
+        $this->actingAs($this->recruiter, 'api')
+            ->graphQL($this->updateSingleMutation, [
+                'id' => $trackedUser->id,
+                'input' => [
+                    'referralDecision' => TalentRequestTrackedUserReferralDecision::NOT_REFERRED->name,
+                    'notReferredReason' => TalentRequestTrackedUserNotReferredReason::OTHER->name,
+                ],
+            ])
+            ->assertGraphQLErrorMessage('This action is unauthorized.');
+
+        $this->assertDatabaseHas('talent_request_tracked_users', [
+            'id' => $trackedUser->id,
+            'referral_decision' => TalentRequestTrackedUserReferralDecision::REFERRED->name,
+        ]);
+    }
+
+    public function testRecruiterCannotBulkUpdateTrackedUserTheyCannotView(): void
+    {
+        $request = $this->createRequest();
+        $trackedUser = TalentRequestTrackedUser::factory()->notSelected(TalentRequestTrackedUserNotSelectedReason::OTHER)->create([
+            'talent_request_id' => $request->id,
+            'user_id' => User::factory()->create()->id,
+        ]);
+
+        $this->actingAs($this->recruiter, 'api')
+            ->graphQL($this->bulkUpdateReferredMutation, ['ids' => [$trackedUser->id]])
+            ->assertGraphQLErrorMessage('This action is unauthorized.');
+
+        $this->assertDatabaseHas('talent_request_tracked_users', [
+            'id' => $trackedUser->id,
+            'selection_decision' => TalentRequestTrackedUserSelectionDecision::NOT_SELECTED->name,
+        ]);
+    }
+
     /**
      * @return array<string, array{0: string, 1: array<string, string>, 2: array<string, mixed>}>
      */
