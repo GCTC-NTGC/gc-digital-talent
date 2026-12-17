@@ -6,7 +6,6 @@ import { ROLE_NAME } from "@gc-digital-talent/auth";
 import { useFeatureFlags } from "@gc-digital-talent/env";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { unpackMaybes } from "@gc-digital-talent/helpers";
 import { commonMessages, navigationMessages } from "@gc-digital-talent/i18n";
 import {
   Container,
@@ -34,9 +33,8 @@ import NotificationSettings from "./NotificationSettings";
 export const AccountSettings_Fragment = graphql(/** GraphQL */ `
   fragment AccountSettings on User {
     id
-    enabledEmailNotifications
-    enabledInAppNotifications
     ...AccountAndContactInformation
+    ...NotificationSettings
   }
 `);
 
@@ -67,13 +65,6 @@ export const AccountSettings = ({
   const featureFlags = useFeatureFlags();
 
   const user = getFragment(AccountSettings_Fragment, userQuery);
-
-  const enabledEmailNotifications = unpackMaybes(
-    user.enabledEmailNotifications,
-  );
-  const enabledInAppNotifications = unpackMaybes(
-    user.enabledInAppNotifications,
-  );
 
   const formattedPageTitle = intl.formatMessage(pageTitle);
   const formattedSubTitle = intl.formatMessage(subTitle);
@@ -166,8 +157,7 @@ export const AccountSettings = ({
               </p>
               <NotificationSettings
                 id={sections.notificationSettings.id}
-                enabledEmailNotifications={enabledEmailNotifications}
-                enabledInAppNotifications={enabledInAppNotifications}
+                userQuery={user}
               />
             </TableOfContents.Section>
           </TableOfContents.Content>
