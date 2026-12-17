@@ -86,8 +86,8 @@ const whoCanApplyMessages = (
   if (areaOfSelection == PoolAreaOfSelection.Employees) {
     whoCanApply.push(
       intl.formatMessage({
-        defaultMessage: "Open to employees",
-        id: "A+7N3f",
+        defaultMessage: "Internal opportunity",
+        id: "tx6VTh",
         description:
           "Combined eligibility string for 'employees only' with no other limitations",
       }),
