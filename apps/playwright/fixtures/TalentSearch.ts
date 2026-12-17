@@ -83,7 +83,7 @@ export const employmentEquityGroupMap = new Map<
   ["isWoman", "Woman"],
   ["isIndigenous", "Indigenous Peoples"],
   ["isVisibleMinority", "Members of visible minorities"],
-  ["hasDisability", "Person with a disability"],
+  ["hasDisability", "Persons with disabilities"],
 ]);
 export const operationalRequirementMap = new Map<
   OperationalRequirement,

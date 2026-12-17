@@ -62,8 +62,8 @@ const employmentEquityGroups = defineMessages({
     description: "Group for when someone indicates they are a visible minority",
   },
   disability: {
-    defaultMessage: "Person with a disability",
-    id: "QZpZQh",
+    defaultMessage: "Persons with disabilities",
+    id: "uE8aM+",
     description: "Group for when someone indicates they have a disability",
   },
 });

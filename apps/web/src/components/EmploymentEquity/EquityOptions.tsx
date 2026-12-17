@@ -13,7 +13,7 @@ import {
   getEmploymentEquityStatement,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
-import { Notice, Heading, Accordion, Loading } from "@gc-digital-talent/ui";
+import { Notice, Heading, Accordion, Loading, Ol } from "@gc-digital-talent/ui";
 
 import profileMessages from "~/messages/profileMessages";
 
@@ -270,13 +270,44 @@ const EquityOptions = ({
                     title={intl.formatMessage(
                       getEmploymentEquityGroup("disability"),
                     )}
-                    description={intl.formatMessage({
-                      defaultMessage:
-                        '"Refers to a person whose daily activities are limited as a result of an impairment or difficulty with particular tasks. The only exception to this is for developmental disabilities where a person is considered to be disabled if the respondent has been diagnosed with this condition."',
-                      id: "aK5Oop",
-                      description:
-                        "Definition of Person with a disability from the StatsCan 'Classification of Status of Disability' page.",
-                    })}
+                    description={
+                      <>
+                        {intl.formatMessage({
+                          defaultMessage:
+                            "According to the <italic>Employment Equity Act</italic>, a person with a disability is someone who has a long-term or recurring physical, mental, sensory, psychiatric, or learning impairment, and:",
+                          id: "ziDPa4",
+                          description:
+                            "Definition of Person with a disability 1",
+                        })}
+                        <Ol>
+                          <li>
+                            {intl.formatMessage({
+                              defaultMessage:
+                                "considers himself or herself to be disadvantaged in employment by reason of that impairment; or",
+                              id: "SlFceh",
+                              description:
+                                "Definition of Person with a disability 2",
+                            })}
+                          </li>
+                          <li>
+                            {intl.formatMessage({
+                              defaultMessage:
+                                "believes that an employer or potential employer is likely to consider him or her to be disadvantaged in employment by reason of that impairment,",
+                              id: "/QfyI9",
+                              description:
+                                "Definition of Person with a disability 3",
+                            })}
+                          </li>
+                        </Ol>
+                        {intl.formatMessage({
+                          defaultMessage:
+                            "and includes persons whose functional limitations owing to their impairment have been accommodated in their current job or workplace.",
+                          id: "mWijX9",
+                          description:
+                            "Definition of Person with a disability 4",
+                        })}
+                      </>
+                    }
                   />
                 )}
                 {!resolvedMinority && (

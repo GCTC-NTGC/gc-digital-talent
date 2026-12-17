@@ -763,10 +763,6 @@
     "defaultMessage": "Le rôle de mentor ne m'intéresse pas.",
     "description": "The mentorship interest described as mentor."
   },
-  "QZpZQh": {
-    "defaultMessage": "Personne handicapée",
-    "description": "Group for when someone indicates they have a disability"
-  },
   "Qn/95I": {
     "defaultMessage": "Équité en matière d'emploi",
     "description": "Title for Employment equity"
@@ -1630,6 +1626,10 @@
   "u/+Nrd": {
     "defaultMessage": "Placement professionnel",
     "description": "Label for job placement"
+  },
+  "uE8aM+": {
+    "defaultMessage": "Personnes en situation de handicap",
+    "description": "Group for when someone indicates they have a disability"
   },
   "uNArwM": {
     "defaultMessage": "+123243234",
