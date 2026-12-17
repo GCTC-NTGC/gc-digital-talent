@@ -741,8 +741,8 @@ importers:
         specifier: ^4.4.0
         version: 4.4.0
       downshift:
-        specifier: ^9.5.2
-        version: 9.5.2(react@19.3.1)
+        specifier: ^9.5.3
+        version: 9.5.3(react@19.3.1)
       get-nonce:
         specifier: ^1.0.1
         version: 1.0.1
@@ -4690,8 +4690,8 @@ packages:
     engines: {node: '>=12'}
     hasBin: true
 
-  downshift@9.5.2:
-    resolution: {integrity: sha512-2JnaPAbjrL35p5h1Ks8kDrueyYSSEn1EoszafmLNxMNE8xdKikQtaqoAATJOn0k8Q58HgBL6nDLMXJYWiTKNsg==}
+  downshift@9.5.3:
+    resolution: {integrity: sha512-3cQw2OEQ9QcFGyvz+EM6jjVZhn8CXVcjn3XEN8kJJTrN68xnggGBfx6EDBeWvgJQ079Q+Q5nS/ypQAzf1IfUCQ==}
     peerDependencies:
       react: '>=16.12.0'
 
@@ -9971,7 +9971,7 @@ snapshots:
 
   dotenv@18.0.10: {}
 
-  downshift@9.5.2(react@19.3.1):
+  downshift@9.5.3(react@19.3.1):
     dependencies:
       '@babel/runtime': 7.29.7
       compute-scroll-into-view: 3.1.1
