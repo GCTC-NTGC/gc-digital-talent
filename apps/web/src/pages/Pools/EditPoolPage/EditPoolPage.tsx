@@ -40,7 +40,10 @@ import processMessages from "~/messages/processMessages";
 import type { EditPoolSectionMetadata } from "~/types/pool";
 import { getAdvertisementStatus } from "~/utils/poolUtils";
 import { hasOneEmptyField as aboutUsError } from "~/validators/process/aboutUs";
-import { hasEmptyRequiredFields as poolNameError } from "~/validators/process/classification";
+import {
+  hasEmptyRequiredFields as poolNameError,
+  hasEmptyRequiredFieldsDeprecated as poolNameErrorDeprecated,
+} from "~/validators/process/classification";
 import { hasInvalidRequiredFields as closingDateError } from "~/validators/process/closingDate";
 import {
   hasEmptyRequiredFields as coreRequirementsError,
@@ -314,15 +317,19 @@ export const EditPoolForm = ({
     isComplete: pool.isComplete,
   });
 
+  const poolNameFields = {
+    areaOfSelection: pool.areaOfSelection,
+    classification: pool.classification,
+    department: pool.department,
+    workStream: pool.workStream,
+    name: pool.name,
+    opportunityLength: pool.opportunityLength,
+  };
+  const poolNameHasError = jobPosterPolicyCompliance
+    ? poolNameError(poolNameFields)
+    : poolNameErrorDeprecated(poolNameFields);
   const basicInfoHasError =
-    poolNameError({
-      areaOfSelection: pool.areaOfSelection,
-      classification: pool.classification,
-      department: pool.department,
-      workStream: pool.workStream,
-      name: pool.name,
-      opportunityLength: pool.opportunityLength,
-    }) ||
+    poolNameHasError ||
     closingDateError({ closingDate: pool.closingDate, status: pool.status });
   const skillRequirementsHasError =
     essentialSkillsError({ poolSkills: pool.poolSkills }) ||
@@ -358,14 +365,7 @@ export const EditPoolForm = ({
     },
     poolName: {
       id: "pool-name",
-      hasError: poolNameError({
-        areaOfSelection: pool.areaOfSelection,
-        classification: pool.classification,
-        department: pool.department,
-        workStream: pool.workStream,
-        name: pool.name,
-        opportunityLength: pool.opportunityLength,
-      }),
+      hasError: poolNameHasError,
       title: intl.formatMessage({
         defaultMessage: "Advertisement details",
         id: "KEm64j",

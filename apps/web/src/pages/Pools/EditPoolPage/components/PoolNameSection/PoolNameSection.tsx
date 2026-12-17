@@ -43,6 +43,7 @@ import processMessages from "~/messages/processMessages";
 import {
   isInNullState,
   hasEmptyRequiredFields,
+  hasEmptyRequiredFieldsDeprecated,
 } from "~/validators/process/classification";
 
 import type { SectionProps } from "../../types";
@@ -233,7 +234,9 @@ const PoolNameSection = ({
     query: PoolNameOptions_Query,
   });
   const isNull = isInNullState(pool);
-  const emptyRequired = hasEmptyRequiredFields(pool);
+  const emptyRequired = jobPosterPolicyCompliance
+    ? hasEmptyRequiredFields(pool)
+    : hasEmptyRequiredFieldsDeprecated(pool);
   const { isSubmitting } = useEditPoolContext();
   const { isEditing, setIsEditing, icon } = useToggleSectionInfo({
     isNull,
