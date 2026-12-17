@@ -6,9 +6,13 @@ use App\Enums\ErrorCode;
 use App\Enums\PoolAreaOfSelection;
 use App\Enums\PoolLanguage;
 use App\Enums\PoolSelectionLimitation;
+use App\Enums\ProcessIntent;
+use App\Enums\ProvinceOrTerritory;
 use App\Enums\SecurityStatus;
 use App\Rules\SkillNotDeleted;
 use Carbon\Carbon;
+use Closure;
+use Illuminate\Support\Fluent;
 use Illuminate\Validation\Rule;
 use Nuwave\Lighthouse\Validation\Validator;
 
@@ -30,7 +34,6 @@ final class PoolIsCompleteValidator extends Validator
             'classification_id' => ['required', 'uuid', 'exists:classifications,id'],
             'department_id' => ['required', 'uuid', 'exists:departments,id'],
             'work_stream_id' => ['required', 'uuid', 'exists:work_streams,id'],
-            'opportunity_length' => ['required', 'string'],
 
             // Closing date
             'closing_date' => ['required', /* 'date_format:Y-m-d H:i:s', */ 'after:'.$endOfDay],
@@ -61,16 +64,16 @@ final class PoolIsCompleteValidator extends Validator
             // Other requirements
             'advertisement_language' => ['required', Rule::in(array_column(PoolLanguage::cases(), 'name'))],
             'security_clearance' => ['required', Rule::in(array_column(SecurityStatus::cases(), 'name'))],
-            'is_remote' => ['required', 'boolean'],
-            'advertisement_location.en' => ['string', 'nullable', 'required_if:is_remote,false', 'required_with:advertisement_location.fr'],
-            'advertisement_location.fr' => ['string', 'nullable', 'required_if:is_remote,false', 'required_with:advertisement_location.en'],
+            ...$this->coreRequirementRules(),
+            'additional_information.en' => ['required_with:additional_information.fr', 'string', 'nullable'],
+            'additional_information.fr' => ['required_with:additional_information.en', 'string', 'nullable'],
             'special_note.en' => ['required_with:special_note.fr', 'string'],
             'special_note.fr' => ['required_with:special_note.en', 'string'],
             'about_us.en' => ['required_with:about_us.fr', 'string', 'nullable'],
             'about_us.fr' => ['required_with:about_us.en', 'string', 'nullable'],
             'what_to_expect_admission.en' => ['required_with:what_to_expect_admission.fr', 'string', 'nullable'],
             'what_to_expect_admission.fr' => ['required_with:what_to_expect_admission.en', 'string', 'nullable'],
-            'area_of_selection' => ['required', Rule::in(array_column(PoolAreaOfSelection::cases(), 'name'))],
+            ...$this->advertisementDetailRules(),
             'selection_limitations' => ['nullable', 'array', 'distinct'],
             'selection_limitations.*' => [
                 Rule::in(array_column(PoolSelectionLimitation::cases(), 'name')),
@@ -83,6 +86,84 @@ final class PoolIsCompleteValidator extends Validator
             ],
             'contact_email' => ['required', 'string'],
         ];
+    }
+
+    /**
+     * Rules for advertisement details section
+     *
+     * Area of selection and employment duration are no longer part of this section
+     * when the feature flag is on so they are only required while it is off.
+     * Delete this method once the job poster policy compliance feature is on everywhere.
+     *
+     * @return array<string, array<mixed>>
+     */
+    private function advertisementDetailRules(): array
+    {
+        if (config('feature.job_poster_policy_compliance')) {
+            return [];
+        }
+
+        return [
+            'opportunity_length' => ['required', 'string'],
+            'area_of_selection' => ['required', Rule::in(array_column(PoolAreaOfSelection::cases(), 'name'))],
+        ];
+    }
+
+    /**
+     * Rules for the core requirements section
+     *
+     * Delete the deprecated rules and merge the rest into rules()
+     * once the job poster policy compliance feature is on everywhere.
+     *
+     * @return array<string, array<mixed>>
+     */
+    private function coreRequirementRules(): array
+    {
+        if (! config('feature.job_poster_policy_compliance')) {
+            return [
+                'is_remote' => ['required', 'boolean'],
+                'advertisement_location.en' => ['string', 'nullable', 'required_if:is_remote,false', 'required_with:advertisement_location.fr'],
+                'advertisement_location.fr' => ['string', 'nullable', 'required_if:is_remote,false', 'required_with:advertisement_location.en'],
+            ];
+        }
+
+        $hasOffices = fn ($attributes) => $attributes->process_intent !== ProcessIntent::POOL_CANDIDATES->name;
+
+        return [
+            'process_intent' => ['required', Rule::in(array_column(ProcessIntent::cases(), 'name'))],
+            'number_of_positions' => [
+                'nullable',
+                'required_if:process_intent,'.ProcessIntent::SPECIFIC_POSITIONS->name,
+                'integer',
+                'min:0',
+            ],
+            'office_presence' => [Rule::when($hasOffices, ['required', 'array'])],
+            'locations' => [Rule::when($hasOffices, [$this->mainOfficeRule()])],
+            'land_claim_agreements' => [Rule::when($this->hasLandClaimLocation(...), ['required', 'array'])],
+        ];
+    }
+
+    private function mainOfficeRule(): Closure
+    {
+        return function (string $attribute, mixed $value, Closure $fail) {
+            $hasMainOffice = collect($value ?? [])->contains(
+                fn ($location) => (bool) ($location['pivot']['is_main_office'] ?? false)
+            );
+
+            if (! $hasMainOffice) {
+                $fail(ErrorCode::MAIN_OFFICE_REQUIRED->name);
+            }
+        };
+    }
+
+    private function hasLandClaimLocation(Fluent $attributes): bool
+    {
+        return collect($attributes->locations ?? [])->contains(
+            fn ($location) => in_array(
+                $location['province_territory'] ?? null,
+                ProvinceOrTerritory::landClaimAgreements()
+            )
+        );
     }
 
     public function messages(): array

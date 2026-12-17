@@ -1,26 +1,33 @@
+@php
+    $policyCompliance = config('feature.job_poster_policy_compliance');
+    $languageRequirementFootnote = $policyCompliance ? 3 : 4;
+    $securityClearanceFootnote = $policyCompliance ? 4 : 5;
+@endphp
 @use('App\Enums\AreaOfSelectionScope')
 @use('App\Enums\LandClaimAgreements')
 @use('App\Enums\SelectionScope')
 
 <h1>{{ $pool->display_name['display'] }}</h1>
 
-@localized($pool->special_note)
-<h2>@lang('job_poster.label_special_note')</h2>
-@richtext($pool->special_note)
-@endlocalized
+@unless ($policyCompliance)
+    @localized($pool->special_note)
+        <h2>@lang('job_poster.label_special_note')</h2>
+        @richtext($pool->special_note)
+    @endlocalized
+@endunless
 
 @if (config('feature.job_poster_policy_compliance'))
     @php
         $isInternal = $pool->selection_scope === SelectionScope::INTERNAL->name;
         $landClaimAgreements = $pool->land_claim_agreements ?? [];
-        $areaOfSelectionScopeMsg = $pool->custom_area_of_selection['localized'] ?? null;
+        $areaOfSelectionScopeMsg = $pool->custom_area_of_selection ?? null;
 
         if ($pool->area_of_selection_scope === AreaOfSelectionScope::DEPARTMENT->name) {
-            $areaOfSelectionScopeMsg = $pool->department?->area_of_selection['localized'] ?? null;
+            $areaOfSelectionScopeMsg = $pool->department?->area_of_selection ?? null;
         }
 
         if ($pool->area_of_selection_scope === AreaOfSelectionScope::NATIONAL->name) {
-            $areaOfSelectionScopeMsg = __('job_poster.who_can_apply_section.national');
+            $areaOfSelectionScopeMsg = ['localized' => __('job_poster.who_can_apply_section.national')];
         }
     @endphp
 
@@ -34,9 +41,9 @@
             @endif
         </li>
 
-        @if (filled($areaOfSelectionScopeMsg))
-            <li>{{ $areaOfSelectionScopeMsg }}</li>
-        @endif
+        @localized($areaOfSelectionScopeMsg)
+            <li>@richtext($areaOfSelectionScopeMsg)</li>
+        @endlocalized
 
         <li>
             @if ($isInternal)
@@ -73,7 +80,9 @@
     <h2 id="footnotes">@lang('footnote.heading')</h2>
     @include('job_poster.partials.salary_range')
     @include('job_poster.partials.deadline')
-    @include('job_poster.partials.work_location')
+    @unless ($policyCompliance)
+        @include('job_poster.partials.work_location')
+    @endunless
     @include('job_poster.partials.language_requirement')
     @include('job_poster.partials.security_clearance')
 </section>

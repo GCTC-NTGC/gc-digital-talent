@@ -22,7 +22,9 @@ import {
   graphql,
   PoolStatus,
   PoolSkillType,
+  PositionDuration,
   getFragment,
+  ProcessIntent,
 } from "@gc-digital-talent/graphql";
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
 import type { Locales } from "@gc-digital-talent/i18n";
@@ -60,11 +62,13 @@ import useBreadcrumbs from "~/hooks/useBreadcrumbs";
 import useRequiredParams from "~/hooks/useRequiredParams";
 import useRoutes from "~/hooks/useRoutes";
 import processMessages from "~/messages/processMessages";
+import { positionDurationLabels } from "~/pages/Pools/EditPoolPage/components/AreaOfSelectionSection/utils";
 import type { ClassificationGroup } from "~/types/classificationGroup";
 import { isClassificationGroup } from "~/types/classificationGroup";
 import {
   contactEmailTag,
   getFullPoolTitleLabel,
+  getLocationName,
   getShortPoolTitleLabel,
   isAdvertisementVisible,
 } from "~/utils/poolUtils";
@@ -74,7 +78,6 @@ import AreaOfSelectionWell from "./components/AreaOfSelectionWell";
 import ClosedEarlyDeadlineDialog from "./components/ClosedEarlyDeadlineDialog";
 import DeadlineDialog from "./components/DeadlineDialog";
 import DeadlineValue from "./components/DeadlineValue";
-import GenericJobTitleAccordion from "./components/GenericJobTitleAccordion";
 import LanguageRequirementDialog from "./components/LanguageRequirementDialog";
 import SalaryRangeDialog from "./components/SalaryRangeDialog";
 import SecurityClearanceDialog from "./components/SecurityClearanceDialog";
@@ -172,16 +175,32 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
         localized
       }
     }
+    positionDuration {
+      value
+      label {
+        localized
+      }
+    }
+    indeterminateType {
+      value
+      label {
+        localized
+      }
+    }
+    specificStaffingType {
+      value
+      label {
+        localized
+      }
+    }
+    employmentLengthYears
+    employmentLengthMonths
     classification {
       id
       group
       groupAndLevel
       minSalary
       maxSalary
-      genericJobTitles {
-        id
-        ...GenericJobTitleAccordion
-      }
     }
     yourImpact {
       localized
@@ -248,6 +267,36 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
     }
     contactEmail
 
+    processIntent {
+      value
+      label {
+        localized
+      }
+    }
+    knownNumberOfPositions {
+      label {
+        localized
+      }
+    }
+    numberOfPositions
+    officePresence {
+      label {
+        localized
+      }
+    }
+    exceedsLocationLimit
+    locations {
+      isMainOffice
+      name {
+        localized
+      }
+      provinceTerritory {
+        label {
+          localized
+        }
+      }
+    }
+
     ...AreaOfSelectionNote
     ...WhoCanApplyText
     ...WhoCanApplySection
@@ -296,11 +345,6 @@ export const PoolPoster = ({
   const departmentName = pool.department?.name?.localized ?? "";
 
   const { classification } = pool;
-  const genericJobTitles = unpackMaybes(classification?.genericJobTitles);
-  let classificationString = ""; // type wrangling the complex type into a string
-  if (classification) {
-    classificationString = classification.groupAndLevel;
-  }
   const poolTitle = getShortPoolTitleLabel(intl, {
     workStream: pool.workStream,
     name: pool.name,
@@ -331,6 +375,54 @@ export const PoolPoster = ({
 
   const securityClearance = pool.securityClearance?.label?.localized ?? "";
 
+  const indeterminateStaffing = pool.indeterminateType?.length
+    ? unpackMaybes(pool.indeterminateType)
+        .map((mechanism) => mechanism.label?.localized)
+        .filter(notEmpty)
+        .join(", ")
+    : notAvailable;
+
+  const specifiedPeriodStaffing = pool.specificStaffingType?.length
+    ? unpackMaybes(pool.specificStaffingType)
+        .map((mechanism) => mechanism.label?.localized)
+        .filter(notEmpty)
+        .join(", ")
+    : notAvailable;
+
+  const specifiedPeriodLength = pool.employmentLengthYears
+    ? `${intl.formatNumber(pool.employmentLengthYears)} ${intl.formatMessage({
+        defaultMessage: "Years",
+        id: "+3c9wk",
+        description: "Label for the employment length years field",
+      })}`
+    : "";
+
+  const positionDuration = pool.positionDuration?.length
+    ? unpackMaybes(pool.positionDuration)
+        .map((duration) => {
+          if (!duration.value) return null;
+          const label = intl.formatMessage(
+            positionDurationLabels[duration.value],
+          );
+          return duration.value === PositionDuration.Temporary &&
+            specifiedPeriodLength
+            ? `${label} (${specifiedPeriodLength})`
+            : label;
+        })
+        .filter(notEmpty)
+        .join(", ")
+    : notAvailable;
+
+  const durationValues = unpackMaybes(pool.positionDuration).map(
+    (d) => d.value,
+  );
+  const hasIndeterminateDuration = durationValues.includes(
+    PositionDuration.Permanent,
+  );
+  const hasSpecifiedPeriodDuration = durationValues.includes(
+    PositionDuration.Temporary,
+  );
+
   // Separate essential and asset skills, sort them by category, and confirm they include skill data
   const poolSkills = unpackMaybes(pool.poolSkills);
   const essentialPoolSkills = sortPoolSkillsBySkillCategory(
@@ -347,6 +439,26 @@ export const PoolPoster = ({
   const contactEmail =
     pool.contactEmail ?? intl.formatMessage(commonMessages.notFound);
 
+  const isForPoolCandidates =
+    pool.processIntent?.value === ProcessIntent.PoolCandidates;
+
+  const variousLocations = intl.formatMessage({
+    defaultMessage: "Various locations.",
+    id: "pEo8FD",
+    description:
+      "Message for a hiring process with an unspecified or unknown number of office locations",
+  });
+  let locations = unpackMaybes(pool.locations)
+    .sort((a, b) => Number(b.isMainOffice) - Number(a.isMainOffice))
+    .map(({ name, provinceTerritory }) =>
+      getLocationName(name?.localized, provinceTerritory?.label.localized),
+    );
+  if (pool.exceedsLocationLimit) {
+    locations = [...locations, variousLocations];
+  } else if (isForPoolCandidates) {
+    locations = [variousLocations];
+  }
+
   const canApply = !!(pool?.status?.value === PoolStatus.Published);
 
   const toggleMoreInfoValue = () => {
@@ -359,11 +471,8 @@ export const PoolPoster = ({
           return true;
         },
       );
-      const jobTitleValues = genericJobTitles.map(
-        (genericJobTitle) => genericJobTitle.id,
-      );
 
-      setMoreInfoValue([...newMoreInfoValue, ...jobTitleValues]);
+      setMoreInfoValue([...newMoreInfoValue]);
     }
   };
 
@@ -702,45 +811,179 @@ export const PoolPoster = ({
                     />
                   }
                 />
-                <DataRow
-                  label={
-                    intl.formatMessage(commonMessages.employmentLength) +
-                    intl.formatMessage(commonMessages.dividingColon)
-                  }
-                  value={opportunityLength}
-                  suffix={
-                    <IconLink
-                      newTab
-                      external
-                      color="primary"
-                      icon={InformationCircleIcon}
-                      href={
-                        locale === "fr"
-                          ? "https://www.canada.ca/fr/services-publics-approvisionnement/services/paye-pension/communaute-remuneration/procedures-soutien-employeur/emploi-fonction-publique-federale.html#a4"
-                          : "https://www.canada.ca/en/public-services-procurement/services/pay-pension/compensation-community/employer-support-procedures/employment-federal-public-service.html#a4"
+                {/* remove this employment length when the job poster policy
+                compliance feature flag is enabled */}
+                {!jobPosterPolicyCompliance && (
+                  <DataRow
+                    label={
+                      intl.formatMessage(commonMessages.employmentLength) +
+                      intl.formatMessage(commonMessages.dividingColon)
+                    }
+                    value={opportunityLength}
+                    suffix={
+                      <IconLink
+                        newTab
+                        external
+                        color="primary"
+                        icon={InformationCircleIcon}
+                        href={
+                          locale === "fr"
+                            ? "https://www.canada.ca/fr/services-publics-approvisionnement/services/paye-pension/communaute-remuneration/procedures-soutien-employeur/emploi-fonction-publique-federale.html#a4"
+                            : "https://www.canada.ca/en/public-services-procurement/services/pay-pension/compensation-community/employer-support-procedures/employment-federal-public-service.html#a4"
+                        }
+                        label={intl.formatMessage({
+                          defaultMessage:
+                            "Learn more about employment durations (opens in new tab)",
+                          id: "RuLbg4",
+                          description:
+                            "Link text for employment durations information",
+                        })}
+                      />
+                    }
+                  />
+                )}
+                {jobPosterPolicyCompliance && (
+                  <>
+                    <DataRow
+                      alignToTop
+                      label={
+                        intl.formatMessage({
+                          defaultMessage: "Position duration",
+                          id: "p9dFgO",
+                          description:
+                            "Label for pool advertisement position duration",
+                        }) + intl.formatMessage(commonMessages.dividingColon)
                       }
-                      label={intl.formatMessage({
-                        defaultMessage:
-                          "Learn more about employment durations (opens in new tab)",
-                        id: "RuLbg4",
-                        description:
-                          "Link text for employment durations information",
-                      })}
+                      value={positionDuration}
+                      suffix={
+                        <IconLink
+                          newTab
+                          external
+                          color="primary"
+                          icon={InformationCircleIcon}
+                          href={
+                            locale === "fr"
+                              ? "https://www.canada.ca/fr/services-publics-approvisionnement/services/paye-pension/communaute-remuneration/procedures-soutien-employeur/emploi-fonction-publique-federale.html#a4"
+                              : "https://www.canada.ca/en/public-services-procurement/services/pay-pension/compensation-community/employer-support-procedures/employment-federal-public-service.html#a4"
+                          }
+                          label={intl.formatMessage({
+                            defaultMessage:
+                              "Learn more about employment durations (opens in new tab)",
+                            id: "RuLbg4",
+                            description:
+                              "Link text for employment durations information",
+                          })}
+                        />
+                      }
                     />
-                  }
-                />
-                <DataRow
-                  label={
-                    intl.formatMessage({
-                      defaultMessage: "Work location",
-                      id: "2aE/gp",
-                      description:
-                        "Label for pool advertisement location requirement",
-                    }) + intl.formatMessage(commonMessages.dividingColon)
-                  }
-                  value={workLocation}
-                  suffix={<WorkLocationDialog workLocation={workLocation} />}
-                />
+                    {hasIndeterminateDuration && (
+                      <DataRow
+                        alignToTop
+                        label={
+                          intl.formatMessage({
+                            defaultMessage: "Indeterminate staffing mechanism",
+                            id: "eweqEs",
+                            description:
+                              "Label for pool advertisement indeterminate staffing mechanism",
+                          }) + intl.formatMessage(commonMessages.dividingColon)
+                        }
+                        value={indeterminateStaffing}
+                      />
+                    )}
+                    {hasSpecifiedPeriodDuration && (
+                      <DataRow
+                        alignToTop
+                        label={
+                          intl.formatMessage({
+                            defaultMessage:
+                              "Specified period staffing mechanism",
+                            id: "42RymE",
+                            description:
+                              "Legend for the specified period staffing mechanism field",
+                          }) + intl.formatMessage(commonMessages.dividingColon)
+                        }
+                        value={specifiedPeriodStaffing}
+                      />
+                    )}
+                  </>
+                )}
+                {jobPosterPolicyCompliance ? (
+                  <>
+                    <DataRow
+                      label={
+                        intl.formatMessage({
+                          defaultMessage: "Intent of this process",
+                          id: "g7UUvf",
+                          description:
+                            "Label for the intent of a hiring process",
+                        }) + intl.formatMessage(commonMessages.dividingColon)
+                      }
+                      value={
+                        pool.processIntent?.label.localized ?? notAvailable
+                      }
+                    />
+
+                    {!isForPoolCandidates && (
+                      <DataRow
+                        label={
+                          intl.formatMessage(
+                            processMessages.numberOfPositions,
+                          ) + intl.formatMessage(commonMessages.dividingColon)
+                        }
+                        value={
+                          pool.numberOfPositions ??
+                          pool.knownNumberOfPositions?.label.localized ??
+                          notAvailable
+                        }
+                      />
+                    )}
+
+                    <DataRow
+                      label={
+                        intl.formatMessage({
+                          defaultMessage: "Office locations",
+                          id: "7Blclj",
+                          description:
+                            "Label for the locations of a hiring process",
+                        }) + intl.formatMessage(commonMessages.dividingColon)
+                      }
+                      alignToTop
+                      value={
+                        locations.length > 0
+                          ? locations.join(". ")
+                          : notAvailable
+                      }
+                    />
+
+                    {!isForPoolCandidates && (
+                      <DataRow
+                        label={
+                          intl.formatMessage(processMessages.officePresence) +
+                          intl.formatMessage(commonMessages.dividingColon)
+                        }
+                        value={unpackMaybes(pool.officePresence)
+                          .flatMap(
+                            (presence) =>
+                              presence.label.localized ?? notAvailable,
+                          )
+                          .join(", ")}
+                      />
+                    )}
+                  </>
+                ) : (
+                  <DataRow
+                    label={
+                      intl.formatMessage({
+                        defaultMessage: "Work location",
+                        id: "2aE/gp",
+                        description:
+                          "Label for pool advertisement location requirement",
+                      }) + intl.formatMessage(commonMessages.dividingColon)
+                    }
+                    value={workLocation}
+                    suffix={<WorkLocationDialog workLocation={workLocation} />}
+                  />
+                )}
 
                 <DataRow
                   label={
@@ -1021,17 +1264,6 @@ export const PoolPoster = ({
                     </Accordion.Content>
                   </Accordion.Item>
                 )}
-                {genericJobTitles.length ? (
-                  <>
-                    {genericJobTitles.map((genericJobTitle) => (
-                      <GenericJobTitleAccordion
-                        key={genericJobTitle.id}
-                        classification={classificationString}
-                        genericJobTitleQuery={genericJobTitle}
-                      />
-                    ))}
-                  </>
-                ) : null}
                 <Accordion.Item value={moreInfoAccordions.dei}>
                   <Accordion.Trigger as="h3">
                     {intl.formatMessage({

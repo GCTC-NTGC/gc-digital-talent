@@ -49,6 +49,10 @@ return [
         'application_received_fr' => env('GCNOTIFY_TEMPLATE_APPLICATION_RECEIVED_FR', ''),
         'application_deadline_extended_en' => env('GCNOTIFY_TEMPLATE_APPLICATION_DEADLINE_EXTENDED_EN', ''),
         'application_deadline_extended_fr' => env('GCNOTIFY_TEMPLATE_APPLICATION_DEADLINE_EXTENDED_FR', ''),
+        'job_filter_alert_single_en' => env('GCNOTIFY_TEMPLATE_JOB_FILTER_ALERT_SINGLE_EN', ''),
+        'job_filter_alert_single_fr' => env('GCNOTIFY_TEMPLATE_JOB_FILTER_ALERT_SINGLE_FR', ''),
+        'job_filter_alert_multiple_en' => env('GCNOTIFY_TEMPLATE_JOB_FILTER_ALERT_MULTIPLE_EN', ''),
+        'job_filter_alert_multiple_fr' => env('GCNOTIFY_TEMPLATE_JOB_FILTER_ALERT_MULTIPLE_FR', ''),
     ],
 
     /*

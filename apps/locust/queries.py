@@ -520,16 +520,6 @@ query PoolAdvertisementPage($id: UUID!) {
   }
 }
 
-fragment GenericJobTitleAccordion on GenericJobTitle {
-  id
-  key
-  name {
-    localized
-    __typename
-  }
-  __typename
-}
-
 fragment PoolSkillAccordion on PoolSkill {
   id
   requiredLevel
@@ -671,11 +661,6 @@ fragment PoolAdvertisement on Pool {
     groupAndLevel
     minSalary
     maxSalary
-    genericJobTitles {
-      id
-      ...GenericJobTitleAccordion
-      __typename
-    }
     __typename
   }
   yourImpact {

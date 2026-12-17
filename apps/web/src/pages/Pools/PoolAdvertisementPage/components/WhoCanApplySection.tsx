@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useIntl } from "react-intl";
 
+import { RichTextRenderer, htmlToRichTextJSON } from "@gc-digital-talent/forms";
 import {
   getFragment,
   graphql,
@@ -95,7 +96,13 @@ const WhoCanApplySection = ({ query }: WhoCanApplySectionProps) => {
                 description: "Message displayed for an external poster",
               })}
         </li>
-        {areaOfSelectionScopeMsg && <li>{areaOfSelectionScopeMsg}</li>}
+        {areaOfSelectionScopeMsg && (
+          <li>
+            <RichTextRenderer
+              node={htmlToRichTextJSON(areaOfSelectionScopeMsg)}
+            />
+          </li>
+        )}
         <li>
           {isInternal
             ? intl.formatMessage(

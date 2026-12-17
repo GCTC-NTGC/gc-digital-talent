@@ -13,6 +13,7 @@ interface SingleProps extends BaseProps {
   onInputChange?: (value: string) => void;
   /** Initial value */
   value?: Option;
+  hasSelection?: boolean;
 }
 
 const Single = ({
@@ -24,6 +25,7 @@ const Single = ({
   value,
   onSelectedChange,
   onInputChange,
+  hasSelection = false,
   inputProps,
   total,
   fieldState,
@@ -33,6 +35,7 @@ const Single = ({
 }: SingleProps) => {
   const [previousOptions, setPreviousOptions] = useState<Option[]>(options);
   const [available, setAvailable] = useState<Option[]>(options);
+  const [previousValue, setPreviousValue] = useState<Option | undefined>(value);
   const inputRef = useRef<HTMLInputElement | null>(null);
   // Note: Pattern comes from https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes
   if (!isEqual(options, previousOptions)) {
@@ -85,6 +88,12 @@ const Single = ({
     },
   });
 
+  // Select the value once the options load and resolve it
+  if (value && !selectedItem && !isEqual(value, previousValue)) {
+    setPreviousValue(value);
+    selectItem(value);
+  }
+
   // oxlint-disable-next-line react/refs -- downshift's prop getter needs the ref to wire up the input; it is not read during render
   const downshiftInputProps = getInputProps({ ref: inputRef });
 
@@ -94,10 +103,10 @@ const Single = ({
   };
 
   useEffect(() => {
-    if (!value?.value) {
+    if (!hasSelection) {
       selectItem(null);
     }
-  }, [selectItem, value?.value]);
+  }, [selectItem, hasSelection]);
 
   return (
     <>

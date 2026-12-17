@@ -1,4 +1,4 @@
-<x-footnote-item :heading="__('job_poster.language_requirement.title')" id="4">
+<x-footnote-item :heading="__('job_poster.language_requirement.title')" :id="$languageRequirementFootnote">
     <h4>@lang('job_poster.language_requirement.language_requirements_heading')</h4>
     <p>@lang('job_poster.language_requirement.language_requirements_description')</p>
     <ul>

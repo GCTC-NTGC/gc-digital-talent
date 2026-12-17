@@ -27,6 +27,10 @@
     "defaultMessage": "Talents de la collectivité",
     "description": "Label for community talent"
   },
+  "+3c9wk": {
+    "defaultMessage": "Ans",
+    "description": "Label for the employment length years field"
+  },
   "+5Bi5p": {
     "defaultMessage": "Ajouter ou supprimer des compétences",
     "description": "Button and dialog title to add or remove skills in the talent search form"
@@ -315,6 +319,10 @@
     "defaultMessage": "Tâches principales - Exemples",
     "description": "Long title of the 'key tasks' section of the job poster template page"
   },
+  "/HH5dW": {
+    "defaultMessage": "Autres emplacements de bureaux",
+    "description": "Label for the additional office locations"
+  },
   "/I7wrY": {
     "defaultMessage": "Lier des compétences en vedette",
     "description": "Title for skills on Experience form"
@@ -331,10 +339,6 @@
     "defaultMessage": "Votre nomination pour un transfert latéral signifie qu’il pourrait être avantageux pour vous de diversifier votre expérience en occupant des postes similaires au vôtre, ce qui vous permettra d’approfondir votre connaissance du gouvernement, et de ses programmes et services. Les mutations latérales peuvent vous aider à atteindre vos objectifs professionnels : elles vous permettent de connaître de nouvelles perspectives, de renforcer vos compétences et d’acquérir toute l’expérience nécessaire en vue de futures promotions.",
     "description": "Description for lateral movement nomination meaning"
   },
-  "/SLyVF": {
-    "defaultMessage": "Les analystes (<abbreviation>IT-02</abbreviation>) fournissent des services techniques, des conseils, des analyses et de la recherche dans leur domaine d'expertise pour appuyer la prestation de services aux clients et aux intervenants. Les analystes de la <abbreviation>TI</abbreviation> se retrouvent dans tous les volets de travail.",
-    "description": "blurb describing IT-02"
-  },
   "/SOIpV": {
     "defaultMessage": "En indiquant que la formation ou le perfectionnement vous intéresse, vous acceptez de partager les informations de votre profil avec l'équipe de recrutement et les gestionnaires d'embauche de cette collectivité fonctionnelle.",
     "description": "Context for the 'I'm interested in training opportunities within this community' radio option"
@@ -350,6 +354,10 @@
   "/UxJBZ": {
     "defaultMessage": "Création du processus de recrutement réussie!",
     "description": "Message displayed to user after pool is created successfully."
+  },
+  "/VpKZc": {
+    "defaultMessage": "Vous avez atteint la limite d’emplacements de bureaux supplémentaires.",
+    "description": "Error message when locations exceed the limit"
   },
   "/WGk7k": {
     "defaultMessage": "Indiquez les reconnaissances ou prix que vous avez reçus pour vos réalisations exceptionnelles.",
@@ -471,6 +479,10 @@
     "defaultMessage": "Réinitialiser tous les filtres",
     "description": "Button text to reset a filter form"
   },
+  "0/uqUK": {
+    "defaultMessage": "Texte standard fourni par chaque ministère.",
+    "description": "Error message when the full name field is empty"
+  },
   "00j3Hy": {
     "defaultMessage": "La description d’une compétence en explique clairement la portée. Nous tâchons de rédiger des descriptions plutôt générales pour qu’elles soient applicables dans tous les ministères.",
     "description": "Paragraph one, information on skill descriptions"
@@ -545,6 +557,10 @@
   "0EuaJv": {
     "defaultMessage": "Niveau d’écriture",
     "description": "Label displayed on the language information form written field."
+  },
+  "0FyC+y": {
+    "defaultMessage": "Possibilité d’emploi de même niveau",
+    "description": "Legend for the at level opportunity field"
   },
   "0GcfAj": {
     "defaultMessage": "Cote de fiabilité",
@@ -693,6 +709,10 @@
   "0dQ62G": {
     "defaultMessage": "Nombre de compétences appariées",
     "description": "Title displayed on the candidate skill count column."
+  },
+  "0dcWLk": {
+    "defaultMessage": "Emplacements de bureaux supplémentaires",
+    "description": "Label for other process office locations"
   },
   "0jV7Rn": {
     "defaultMessage": "Complet",
@@ -978,6 +998,10 @@
     "defaultMessage": "À vous de découvrir",
     "description": "Heading for featured items on the homepage"
   },
+  "1qcLBi": {
+    "defaultMessage": "Nombre de postes",
+    "description": "Label for the number of positions for a specific process"
+  },
   "1rnUt3": {
     "defaultMessage": "Statut visible par le (la) candidat(e)",
     "description": "Title displayed on the Pool Candidates table candidate-facing status column"
@@ -1158,10 +1182,6 @@
     "defaultMessage": "Sélectionner, organiser et définir les évaluations ayant été utilisées pour évaluer chaque compétence de l’offre d’emploi.",
     "description": "Subtitle for the assessment plan builder"
   },
-  "2aBKgf": {
-    "defaultMessage": "Il y a deux types d'employés du <abbreviation>IT-04</abbreviation> : ceux qui suivent un cheminement en gestion et les contributeurs individuels.",
-    "description": "IT-04 description precursor"
-  },
   "2aE/gp": {
     "defaultMessage": "Lieu de travail",
     "description": "Label for pool advertisement location requirement"
@@ -1289,6 +1309,10 @@
   "34NvoS": {
     "defaultMessage": "L'ancienneté du poste",
     "description": "Label for the seniority of the role radio group"
+  },
+  "35K7H5": {
+    "defaultMessage": "Ville",
+    "description": "Label for the city name of a location"
   },
   "35YecI": {
     "defaultMessage": "Supprimez la collectivité",
@@ -1434,6 +1458,10 @@
     "defaultMessage": "La réussite de deux années d'études secondaires.",
     "description": "Secondary school education requirements"
   },
+  "3cRPuk": {
+    "defaultMessage": "Zone de sélection",
+    "description": "Legend for the applicant scope field"
+  },
   "3duqOV": {
     "defaultMessage": "Gérez votre nom, vos préférences de contact, votre citoyenneté et votre statut d'ancien combattant. Les employées et employés du gouvernement du Canada peuvent également vérifier leur adresse courriel professionnelle pour accéder aux outils du personnel.",
     "description": "Description for the Personal and contact information section"
@@ -1509,6 +1537,10 @@
   "41VJap": {
     "defaultMessage": "Vos collectivités fonctionnelles",
     "description": "Title of the functional communities section in the employee profile"
+  },
+  "42RymE": {
+    "defaultMessage": "Mécanismes de dotation pour une période déterminée",
+    "description": "Legend for the specified period staffing mechanism field"
   },
   "436DA5": {
     "defaultMessage": "Croissance",
@@ -1661,6 +1693,10 @@
   "4XVcc2": {
     "defaultMessage": "Parlez-nous de <strong>votre expérience professionnelle, de votre participation à la vie de la collectivité, des prix que vous avez reçus, de vos initiatives personnelles et de vos études</strong>. Vous utiliserez ces renseignements ultérieurement dans votre candidature pour nous aider à comprendre comment vous répondez aux exigences en matière d’éducation et de compétences de ce poste.",
     "description": "Application step to begin working on career timeline, paragraph two"
+  },
+  "4ZajMI": {
+    "defaultMessage": "Cette section vous permet de préciser qui peut présenter une demande.",
+    "description": "Describes the area of selection section of a process"
   },
   "4bWCNR": {
     "defaultMessage": "(Aucun fourni)",
@@ -2034,6 +2070,14 @@
     "defaultMessage": "Réservé à",
     "description": "List of classifications that development programs are limited to"
   },
+  "62NbV8": {
+    "defaultMessage": "Les fonctionnaires du gouvernement du Canada et les personnes employées par le gouvernement du Canada peuvent postuler.",
+    "description": "Description of the internally advertised selection scope"
+  },
+  "62eGbJ": {
+    "defaultMessage": "Les mécanismes de dotation utilisés pour pourvoir ce poste comprendront une <strong>nomination pour une durée indéterminée</strong>.",
+    "description": "Note shown when the indeterminate position duration is selected"
+  },
   "64yExe": {
     "defaultMessage": "ne peut pas afficher et gérer les activités liées à la gestion des talents.",
     "description": "Description of the limitation of managing talent management events"
@@ -2282,6 +2326,10 @@
     "defaultMessage": "Bon retour<hidden> dans le tableau de bord</hidden> de votre ministère, {name}",
     "description": "Title for department dashboard on the admin portal."
   },
+  "7Blclj": {
+    "defaultMessage": "Emplacements de bureaux",
+    "description": "Label for the locations of a hiring process"
+  },
   "7DUfu+": {
     "defaultMessage": "Statut de citoyenneté",
     "description": "Legend text for citizenship status"
@@ -2293,6 +2341,10 @@
   "7FtbwK": {
     "defaultMessage": "Gestionnaire",
     "description": "Title displayed on the search request table manager column."
+  },
+  "7Iz0DP": {
+    "defaultMessage": "Objectif du processus",
+    "description": "Label for the intent of a process"
   },
   "7Je/3u": {
     "defaultMessage": "a un accès complet aux outils de gestion de la collectivité;",
@@ -2401,14 +2453,6 @@
   "7tv7ct": {
     "defaultMessage": "EXposition",
     "description": "Heading for exposition section on the executive homepage"
-  },
-  "7wcfnG": {
-    "defaultMessage": "Il y a deux types d'employés du <abbreviation>IT-03</abbreviation> : ceux qui suivent un cheminement en gestion et les contributeurs individuels.",
-    "description": "IT-03 description precursor"
-  },
-  "7xDPj5": {
-    "defaultMessage": "<strong>Contributeur individuel</strong> : Les conseillers techniques en <abbreviation>TI</abbreviation> (<abbreviation>IT-03</abbreviation>) fournissent des conseils techniques spécialisés, des recommandations et du soutien sur les solutions et les services dans leur domaine d'expertise pour appuyer la prestation de services aux clients et aux intervenants. Les conseillers techniques en <abbreviation>TI</abbreviation> se trouvent dans tous les volets de travail.",
-    "description": "IT-03 advisor description"
   },
   "7xTRE7": {
     "defaultMessage": "Évaluation de rendement de la personne nominée",
@@ -3026,6 +3070,10 @@
     "defaultMessage": "Masquer tout<hidden>es les sections de perfectionnement de carrière</hidden>",
     "description": "Button text to hide all career development sections"
   },
+  "A582A2": {
+    "defaultMessage": "Pour obtenir des renseignements sur la détermination de la zone de sélection, rendez-vous sur la page <link>Pleins feux sur la zone de sélection</link>.",
+    "description": "Text that provides more information on determining area of selection"
+  },
   "A64qmR": {
     "defaultMessage": "La présente section sert de curriculum vitæ : vous pouvez y décrire votre parcours professionnel, vos antécédents scolaires et votre vécu. Vous pourrez réutiliser ces renseignements chaque fois que vous soumettez une demande, ce qui accélérera le processus et garantira que vos renseignements demeurent à jour.",
     "description": "Descriptive paragraph for the career experience page."
@@ -3201,6 +3249,10 @@
   "AlhZFb": {
     "defaultMessage": "* Il s’agit d’une offre d’emploi au sein d’un ministère ou d’un organisme qui n’est pas assujetti à la <a><italic>Loi sur l’emploi dans la fonction publique</italic></a>. Par conséquent, le processus d’embauche et la terminologie employée peuvent différer de ceux habituellement utilisés dans la fonction publique fédérale.",
     "description": "Body p2 of a note describing that a pool is only open to canadian citizens"
+  },
+  "An1rlj": {
+    "defaultMessage": "Ce processus est assujetti à l’Accord sur les revendications territoriales du Yukon.",
+    "description": "Notice that a process is subject to the Yukon territory agreement"
   },
   "Aq7OCi": {
     "defaultMessage": "Reprendre la recommandation pour cette candidature",
@@ -3862,6 +3914,10 @@
     "defaultMessage": "Autre collectivité",
     "description": "Selection or label referring to adding a community that isn't a provided option"
   },
+  "DXFGUv": {
+    "defaultMessage": "Enregistrer la zone de sélection",
+    "description": "Label for the employment length months field"
+  },
   "DXjJyD": {
     "defaultMessage": "Ceci est la durée de temps pour laquelle ce candidat/cette candidate sera considéré(e) pour un placement selon les résultats de ce processus. La durée de temps habituelle est de deux ans.",
     "description": "Text describing expiry dates for candidates, what it is for and a recommendation"
@@ -3930,6 +3986,10 @@
     "defaultMessage": "Cette section vous permet de gérer toutes les compétences qui sont liées à votre profil, et votre démonstration des compétences. Sélectionnez le titre d’une compétences pour gérer de plus amples détails, y compris les détails ayant trait à votre niveau et à vos expériences de carrière connexes.",
     "description": "Description on how to use behavioural skills"
   },
+  "Dku5s4": {
+    "defaultMessage": "Durée du poste",
+    "description": "Legend for the position duration field"
+  },
   "Dl4qi/": {
     "defaultMessage": "Les modèles facilitent le recrutement de personnes qualifiées, car ils permettent de faire correspondre les descriptions de poste aux besoins actuels, tout en respectant les pratiques exemplaires et les principes de la dotation axée sur les compétences. Ils contribuent également à réduire les différences entre la terminologie utilisée par les RH et celle des entrepreneurs.",
     "description": "Paragraph one, answer about job advertisement templates"
@@ -3997,6 +4057,10 @@
   "E+LRKs": {
     "defaultMessage": "Cette section vous permet de parcourir l'ensemble de l'expérience professionnelle de l'utilisateur ou de l'utilisatrice.",
     "description": "Description of a users career experiences"
+  },
+  "E+P5Lr": {
+    "defaultMessage": "Portée de l’annonce",
+    "description": "Legend for the advertisement scope field"
   },
   "E/0Y+7": {
     "defaultMessage": "Vous n'avez sélectionné aucun élément. Veuillez sélectionner au moins un élément à télécharger.",
@@ -4625,6 +4689,10 @@
     "defaultMessage": "Mi'kmaw",
     "description": "Name of Mi'kmaw language"
   },
+  "GW2lt4": {
+    "defaultMessage": "Sélectionnez les critères utilisés pour établir votre zone de sélection ",
+    "description": "Text that provides more information on determining area of selection"
+  },
   "GXmpsW": {
     "defaultMessage": "Avant de poursuivre, il est important que vous compreniez les remarques suivantes concernant votre candidature :",
     "description": "Starting message for the application review page."
@@ -4756,6 +4824,10 @@
   "H6seW1": {
     "defaultMessage": "Numéro du processus de sélection",
     "description": "Label for pool advertisement selection process number"
+  },
+  "H91k3/": {
+    "defaultMessage": "Les personnes retenues doivent travailler sur place conformément à l’Orientation concernant la présence prescrite au lieu de travail. Celles qui résident à 125 km ou plus du bureau désigné pourraient devoir déménager.",
+    "description": "Description of hybrid office presence"
   },
   "HBmwNb": {
     "defaultMessage": "Messages du système",
@@ -5480,6 +5552,10 @@
     "defaultMessage": "Afficher toutes les informations disponibles pour cet utilisateur ou cette utilisatrice.",
     "description": "Subtitle for user section"
   },
+  "JvHaiQ": {
+    "defaultMessage": "Mécanismes de dotation pour une période déterminée",
+    "description": "Legend for the specified period staffing mechanism field"
+  },
   "JwOJSW": {
     "defaultMessage": "Veuillez recommander une ou plusieurs options de classification pour lesquelles la personne nominée doit être pris en considération durant le processus de recommandation, compte tenu de la classification de son poste d’attache et de son rendement actuels.",
     "description": "Intro for advancement nomination classification selection"
@@ -5584,6 +5660,10 @@
     "defaultMessage": "État du processus",
     "description": "Title for card for actions related to changing the status of a process"
   },
+  "KJvErR": {
+    "defaultMessage": "Nombre de postes connu",
+    "description": "Label to determine if the number of positions is a known value"
+  },
   "KP50uT": {
     "defaultMessage": "Préciser l’information suivante en vue du nouveau recrutement",
     "description": "Text prompting for input when duplicating a process"
@@ -5648,6 +5728,10 @@
     "defaultMessage": "Postulez dès maintenant",
     "description": "Link text to apply for a pool advertisement"
   },
+  "KiqJO3": {
+    "defaultMessage": "Afin de favoriser l’inclusion des régions, les personnes retenues qui résident 125 km ou plus du bureau désigné pourraient ne pas être tenues de déménager et continuer à travailler à distance, sous réserve de l’approbation de la direction. Celles qui résident à l’intérieur de cette limite de distance pourraient devoir travailler sur place conformément à l’Orientation concernant la présence prescrite au lieu de travail.",
+    "description": "Description of remote office presence"
+  },
   "Kki7mk": {
     "defaultMessage": "Ma bibliothèque",
     "description": "Label for filtering skills by ones already added to the users library"
@@ -5679,6 +5763,10 @@
   "Ktxmhc": {
     "defaultMessage": "Options de perfectionnement professionnel offertes aux personnes proposant des nominations à titre de recommandations de possibilités de perfectionnement durant le processus de nomination.",
     "description": "Description above development opportunities"
+  },
+  "Kuwb+U": {
+    "defaultMessage": "Utilisez ce champ pour rédiger le texte qui apparaîtra dans l’annonce d’emploi.",
+    "description": "Text that provides more information on determining area of selection"
   },
   "Kv7YgK": {
     "defaultMessage": "Votre rôle",
@@ -6103,6 +6191,10 @@
     "defaultMessage": "L’ajout de {poolName} au tableau de bord a échoué.",
     "description": "Failure message for adding pool back to dashboard"
   },
+  "ML9t/r": {
+    "defaultMessage": "Pour en savoir plus sur la zone de sélection, veuillez consulter la page <link>Pleins feux sur la zone de sélection</link>.",
+    "description": "Learn more link shown in the area of selection informational notices"
+  },
   "MLrQQy": {
     "defaultMessage": "Emploi de fichiers situés sur des serveurs autres que ceux du gouvernement du Canada",
     "description": "Title for the using files section"
@@ -6411,10 +6503,6 @@
     "defaultMessage": "Voulez-vous vraiment supprimer cette candidature?",
     "description": "Question confirming the user actually wants to delete an application"
   },
-  "NeR+6V": {
-    "defaultMessage": "<strong>Contributeur individuel</strong> : Les conseillers principaux en <abbreviation>TI</abbreviation> (<abbreviation>IT-04</abbreviation>) fournissent des conseils techniques et une orientation stratégique d'experts dans leur domaine d'expertise en matière de fourniture de solutions et de services à des clients internes ou externes et à des intervenants.",
-    "description": "IT-04 senior advisor description precursor to work stream list"
-  },
   "Ney+Il": {
     "defaultMessage": "Nous avons trouvé un utilisateur dont l'adresse courriel est fournie, mais qui n'a pas confirmé son statut d'employée ou d'employé. À l'heure actuelle, seuls les membres du personnel vérifiés peuvent être nominés. L'utilisateur peut vérifier son statut d'employée ou d'employé en ouvrant une session dans la plateforme et en vérifiant son adresse courriel professionnelle.",
     "description": "Description of default message when user was found but not a verified employee"
@@ -6518,6 +6606,10 @@
   "OFrfEA": {
     "defaultMessage": "Date d'ouverture",
     "description": "Label for Opening date"
+  },
+  "OFrs4j": {
+    "defaultMessage": "Zone ministérielle de sélection",
+    "description": "Title for the departmental area of selection informational notice"
   },
   "OG/Fbe": {
     "defaultMessage": "L’utilisation d’une adresse courriel personnelle vous permettra de conserver l’accès à votre compte si vous changez d’emploi.",
@@ -6661,6 +6753,10 @@
   "Opn8nz": {
     "defaultMessage": "Décrivez la façon dont la compétence {skillName} a été mise en valeur dans ce rôle",
     "description": "More descriptive label for the textarea in the skills in detail section"
+  },
+  "Oqa0HN": {
+    "defaultMessage": "Mois",
+    "description": "Label for the employment length months field"
   },
   "Osh6TL": {
     "defaultMessage": "Découvrez les ressources d'aide aux spécialistes en RH et en recrutement au sein du gouvernement, dont la bibliothèque de compétences et les modèles d'offre d'emploi.",
@@ -6933,6 +7029,10 @@
   "PnSSPo": {
     "defaultMessage": "Renseignements manquants",
     "description": "Missing information, warning"
+  },
+  "PnVs9d": {
+    "defaultMessage": "Les personnes résidant au Canada, ainsi que résidents permanents et citoyens canadiens résidant à l’étranger peuvent postuler.",
+    "description": "Body for the national area of selection informational notice"
   },
   "PnWNZn": {
     "defaultMessage": "Questions générales",
@@ -7285,6 +7385,10 @@
   "R/z71a": {
     "defaultMessage": "Information sur la demande",
     "description": "Heading for the information of an application"
+  },
+  "R0Kqpr": {
+    "defaultMessage": "Divers emplacements : pour les processus visant à recruter pour des postes en particulier et qui indiquent divers emplacements, cette mention signifie que plusieurs possibilités d'emploi sont offertes à différents endroits au Canada.",
+    "description": "Description for field indicating a process exceeds the location limit"
   },
   "R1QSIY": {
     "defaultMessage": "Cette section indique le poste actuel du nominé ou de la nominée. S'il s'agit d'un poste intérimaire, le poste d'attache du nominé ou de la nominée sera également affiché ici, s'il a été précisé. Sélectionnez une expérience pour obtenir plus de détails.",
@@ -8220,6 +8324,10 @@
     "defaultMessage": "Protection des renseignements personnels",
     "description": "Heading for comments and interaction section"
   },
+  "V1Lg2k": {
+    "defaultMessage": "Divers emplacements : pour les processus visant à constituer un bassin, l’organisation qui souhaite embaucher une personne à partir de ce bassin déterminera le lieu de travail.",
+    "description": "Note about locations for a process with the intent of creating a pool of candidates"
+  },
   "V3phA5": {
     "defaultMessage": "Si vous n’êtes pas satisfait de notre réponse à votre plainte, veuillez contacter la CCDP :",
     "description": "Description of what to do if users are not content with complaint response"
@@ -8900,6 +9008,10 @@
     "defaultMessage": "S'enregistrer",
     "description": "Message displayed to users to sign up for an account"
   },
+  "Xm72RS": {
+    "defaultMessage": "Oui, le processus comprendra une zone de sélection variable.",
+    "description": "Checkbox option for including a sliding area of selection"
+  },
   "XmF74L": {
     "defaultMessage": "Organisations",
     "description": "Title for organizations filter dialog"
@@ -8927,6 +9039,10 @@
   "Xvvcsg": {
     "defaultMessage": "Je suis autochtone, mais je ne trouve pas ma communauté ici",
     "description": "Label for not represented community"
+  },
+  "XxmrLU": {
+    "defaultMessage": "Mécanisme de dotation pour une durée indéterminée",
+    "description": "Legend for the indeterminate staffing mechanism field"
   },
   "XzyFuo": {
     "defaultMessage": "Restez au courant des prochaines échéances de candidature, des changements de statut, etc.",
@@ -8967,6 +9083,10 @@
   "Y82TrM": {
     "defaultMessage": "Les préférences de l’employé·e en matière d’organisation, de promotion, de mentorat et de possibilités pour les cadres.",
     "description": "Title for Career development preferences section of user employee information page"
+  },
+  "Y9/nPg": {
+    "defaultMessage": "Critères relatifs à la zone de sélection",
+    "description": "Legend for the area of selection criteria field"
   },
   "Y93ht7": {
     "defaultMessage": "Vous n'avez aucune demande active pour l'instant.",
@@ -9040,6 +9160,10 @@
     "defaultMessage": "Télécharger Excel",
     "description": "Text label for button to download a excel file of items in a table."
   },
+  "YOZMUG": {
+    "defaultMessage": "Annoncer cette possibilité d’emploi comme étant de même niveau",
+    "description": "Checkbox option for advertising an at-level opportunity"
+  },
   "YQ3j5R": {
     "defaultMessage": "Consultez le site Web de ConnexionCanada et assurez‑vous que votre adresse de courriel et votre numéro de téléphone correspondent aux coordonnées figurant dans votre profil Talents numériques du GC actuel.",
     "description": "Instruction to update contact information on CanadaLogin"
@@ -9063,10 +9187,6 @@
   "YVsrRv": {
     "defaultMessage": "Créez un modèle comprenant des recommandations sur le titre d’emploi, les tâches courantes et les compétences.",
     "description": "Subtitle for the create job poster template page"
-  },
-  "YVuyjO": {
-    "defaultMessage": "<strong>Cheminement en gestion</strong> : les gestionnaires de la <abbreviation>TI</abbreviation> (<abbreviation>IT-04</abbreviation>) sont responsables de la gestion du développement et de la prestation des services et des activités de <abbreviation>TI</abbreviation> par l'entremise de chefs d'équipe subalternes, de conseillers techniques et d'équipes de projet, pour la prestation des services aux clients et aux intervenants. Les gestionnaires de la <abbreviation>TI</abbreviation> se trouvent dans tous les volets de travail.",
-    "description": "IT-04 manager path description"
   },
   "YW+ZVh": {
     "defaultMessage": "Pour évaluer vos compétences en langue seconde, vous devrez subir une évaluation de chacune des trois compétences. Après chaque évaluation, vous obtiendrez un code alphabétique indiquant le niveau de compétence que vous avez démontré pour cette compétence.",
@@ -9103,6 +9223,10 @@
   "YbiEAB": {
     "defaultMessage": "Intérêt pour un transfert latéral",
     "description": "Label for an employee profile career development preference field"
+  },
+  "Ybn6+Q": {
+    "defaultMessage": "Ententes sur les revendications territoriales",
+    "description": "Label for the land claim agreements a process is subject to"
   },
   "Yc2A2Q": {
     "defaultMessage": "{skill} sélectionnée.",
@@ -9532,10 +9656,6 @@
     "defaultMessage": "Des gants avec du perlage floral de style Métis.",
     "description": "Indigenous Apprenticeship gloves image text alternative"
   },
-  "aSJ4ET": {
-    "defaultMessage": "Que signifie {classification} {genericTitle}?",
-    "description": "Title for description of a pool advertisements classification group/level"
-  },
   "aTcy3P": {
     "defaultMessage": "Ajouter un mot‑clé",
     "description": "Button to submit a keyword"
@@ -9615,6 +9735,10 @@
   "aqlXBz": {
     "defaultMessage": "Courriel professionnel de la personne de référence",
     "description": "Reference work email field"
+  },
+  "arLZzL": {
+    "defaultMessage": "Durée indéterminée",
+    "description": "Label for the indeterminate (permanent) position duration"
   },
   "asjJwj": {
     "defaultMessage": "Groupe de compétences {skillFamilyId} non trouvé.",
@@ -10690,6 +10814,10 @@
     "defaultMessage": "{count, plural, one {La candidature de la personne a été envoyée une fois.} other {La candidature de la personne a été envoyée # fois.}}",
     "description": "Count of how many times a user has been referred across all talent requests"
   },
+  "eweqEs": {
+    "defaultMessage": "Mécanisme de dotation pour une durée indéterminée",
+    "description": "Label for pool advertisement indeterminate staffing mechanism"
+  },
   "ewol2W": {
     "defaultMessage": "Ajoutons un prix ou une reconnaissance à votre profil. Au moment de décrire une expérience, il est important de garder à l'esprit les questions classiques de qui, quand, où, quoi, pourquoi et comment. Vous répondrez d'abord à quelques questions générales sur le prix ou la reconnaissance, puis vous présenterez les compétences qui vous ont permis de l'obtenir.",
     "description": "Introduction for the award experience form"
@@ -10761,6 +10889,10 @@
   "fAJPpJ": {
     "defaultMessage": "Le processus pour {poolName} prend fin le {closingDate}. Continuer votre soumission.",
     "description": "Message for application deadline approaching notification"
+  },
+  "fCyT8r": {
+    "defaultMessage": "Les personnes retenues doivent travailler sur place. Le travail à distance n’est autorisé qu’à titre exceptionnel avec l’approbation de la direction. Les personnes retenues doivent résider à une distance raisonnable du bureau désigné.",
+    "description": "Description of on-site office presence"
   },
   "fDaeWB": {
     "defaultMessage": "Les collectivités fonctionnelles organisent parfois des activités de gestion des talents qui mettent en valeur les membres du personnel démontrant un rendement élevé, faisant preuve de leadership ou possédant des compétences recherchées. Dans certains cas, la gestion ou la haute direction pourrait vous nommer et préciser que vous avez le bon profil pour obtenir une promotion, effectuer un transfert latéral ou profiter de possibilités de formation particulières. Toute nomination approuvée s’affichera automatiquement ici; vous n’aurez aucune mesure à prendre pour qu’elle soit prise en considération.",
@@ -11053,6 +11185,10 @@
   "g6coYl": {
     "defaultMessage": "Employé(e)s (préférences ministérielles)",
     "description": "Combined eligibility string for 'employees only' and 'departmental preference'"
+  },
+  "g7UUvf": {
+    "defaultMessage": "Objectif du processus",
+    "description": "Label for the intent of a hiring process"
   },
   "g82nk3": {
     "defaultMessage": "Soumettre l'évaluation",
@@ -11581,6 +11717,10 @@
   "iAAqjA": {
     "defaultMessage": "Un déplacement temporaire vers un poste vacant de même niveau au sein de votre ministère ou organisme."
   },
+  "iBPn6Y": {
+    "defaultMessage": "Emplacement du bureau principal",
+    "description": "Label for the main office location"
+  },
   "iC/wHw": {
     "defaultMessage": "Classification de la personne déposante",
     "description": "Label for the submitter's classification"
@@ -11800,10 +11940,6 @@
   "j357Vx": {
     "defaultMessage": "Télécharger DOCX",
     "description": "Button text to download DOCX files"
-  },
-  "j3OROA": {
-    "defaultMessage": "Les techniciens (<abbreviation>IT-01</abbreviation>) fournissent un soutien technique pour l'élaboration, la mise en œuvre, l'intégration et la maintenance de la prestation de services aux clients et aux intervenants",
-    "description": "blurb describing IT-01"
   },
   "j3m2Ca": {
     "defaultMessage": "Lieu précis (précisez ci-dessous)",
@@ -12825,6 +12961,10 @@
     "defaultMessage": "Informations sur les volets de travail",
     "description": "Heading for the 'view a work stream' form"
   },
+  "nI/tDZ": {
+    "defaultMessage": "Période déterminée",
+    "description": "Label for the specified period (temporary) position duration"
+  },
   "nIAA4Q": {
     "defaultMessage": "Date limite",
     "description": "Label for deadline metadata"
@@ -12832,6 +12972,10 @@
   "nKCUhO": {
     "defaultMessage": "Ce processus <heavyRed>a pris fin</heavyRed> le <heavyRed>{closingDate}</heavyRed> et n’accepte plus de demandes.",
     "description": "Message displayed to admins when a process is closed or archived"
+  },
+  "nLCKh7": {
+    "defaultMessage": "La durée de l’emploi doit être d’au moins un mois.",
+    "description": "Error shown when the employment length is set to zero years and zero months"
   },
   "nM+Vlp": {
     "defaultMessage": "Voulez-vous vraiment supprimer la {communityName} de votre profil?",
@@ -12968,6 +13112,10 @@
   "nxAw/X": {
     "defaultMessage": "Cet avis a été préparé pour expliquer la façon dont le gouvernement du Canada interagit avec le public sur les plateformes de médias sociaux.",
     "description": "Paragraph describing social media section"
+  },
+  "nxfqoG": {
+    "defaultMessage": "Ce processus est assujetti à l’Accord sur les revendications territoriales du Nunavut.",
+    "description": "Notice that a process is subject to the Nunavut territory agreement"
   },
   "nyQyqM": {
     "defaultMessage": "Mon rôle",
@@ -13257,6 +13405,10 @@
     "defaultMessage": "Nomination pour {name} ",
     "description": "Title for a talent nomination in a preview list, naming the nominee"
   },
+  "p9dFgO": {
+    "defaultMessage": "Durée du poste",
+    "description": "Label for pool advertisement position duration"
+  },
   "pBRz2q": {
     "defaultMessage": "{classification} à {departmentName} <hidden>processus hors plateforme</hidden>",
     "description": "Title for an off platform recruitment process if department is given."
@@ -13276,6 +13428,10 @@
   "pDqhbX": {
     "defaultMessage": "Postulez à un emploi, poursuivez vos ébauches ou suivez vos candidatures soumises tout au long du processus d'évaluation.",
     "description": "Subtitle explaining job applications expandable within applications and processes card"
+  },
+  "pEo8FD": {
+    "defaultMessage": "Divers emplacements.",
+    "description": "Message for a hiring process with an unspecified or unknown number of office locations"
   },
   "pFBkiu": {
     "defaultMessage": "Échec de la mise à jour de l'état de recommandation",
@@ -13324,6 +13480,10 @@
   "pLef1V": {
     "defaultMessage": "Masquer les détails de {experienceName}",
     "description": "Button text to hide a specific experience's details"
+  },
+  "pMjND7": {
+    "defaultMessage": "La demande d’emploi est ouverte au public.",
+    "description": "Description of the externally advertised selection scope"
   },
   "pNCpED": {
     "defaultMessage": "Les renseignements suivants sont utilisés par les équipes de recrutement et les gestionnaires d’embauche pour évaluer votre admissibilité dans le cadre d’un processus de dotation.",
@@ -13797,6 +13957,10 @@
     "defaultMessage": "Lier mon profil",
     "description": "Heading for the link my profile dialog"
   },
+  "rJzbtJ": {
+    "defaultMessage": "Durée de l’emploi",
+    "description": "Legend for the employment length field"
+  },
   "rLd5cC": {
     "defaultMessage": "Aller à la page {pageNumber}",
     "description": "Aria label for each button in pagination nav"
@@ -14189,10 +14353,6 @@
     "defaultMessage": "Les possibilités d'emploi ne m'intéressent pas",
     "description": "Message displayed when a user has expressed they are not interested in job opportunities"
   },
-  "t+WUYM": {
-    "defaultMessage": "<strong>Cheminement en gestion</strong> : Chefs d'équipe de la <abbreviation>TI</abbreviation> (<abbreviation>IT-03</abbreviation>) sont chargés de superviser le travail et les équipes de projet pour les services et les opérations de la <abbreviation>TI</abbreviation> dans leur domaine d'expertise afin de soutenir la prestation de services aux clients et aux intervenants. Les chefs d'équipe de la <abbreviation>TI</abbreviation> se trouvent dans tous les volets de travail.",
-    "description": "IT-03 team lead path description"
-  },
   "t+ykNn": {
     "defaultMessage": "Tâches professionnelles",
     "description": "Heading for work tasks"
@@ -14477,6 +14637,10 @@
     "defaultMessage": "Pour définir vos volets de travail, commencez par sélectionner l'une de nos collectivités fonctionnelles partenaires. Si vous ne trouvez pas de collectivité pertinente, vous pouvez sauter cette étape jusqu'à ce qu'une collectivité plus pertinente se joigne à la plateforme.",
     "description": "Description for work streams for an experience dialog"
   },
+  "uFzc3C": {
+    "defaultMessage": "Zone ministérielle de sélection",
+    "description": "Description before linked experience buttons."
+  },
   "uG1ZWN": {
     "defaultMessage": "Retirer de la collectivité",
     "description": "Button label for the form to remove a community role from a user"
@@ -14628,6 +14792,10 @@
   "uup5F2": {
     "defaultMessage": "Sélectionnez une langue",
     "description": "Placeholder displayed on the user form preferred communication language field."
+  },
+  "uvsHJU": {
+    "defaultMessage": "Zone de sélection variable",
+    "description": "Legend for the sliding area of selection field"
   },
   "uzqiPj": {
     "defaultMessage": "Actualiser les paramètres",
@@ -15031,6 +15199,10 @@
   "weLwJA": {
     "defaultMessage": "Recherche de talent",
     "description": "Link text for the search page breadcrumb"
+  },
+  "wfpfGo": {
+    "defaultMessage": "Présence au bureau",
+    "description": "Label for the expected office presence for a process"
   },
   "wgIThY": {
     "defaultMessage": "Avoir un diplôme d’études secondaires ou l’équivalent (formation générale)",
@@ -15467,6 +15639,10 @@
     "defaultMessage": "Aidez le personnel chargé du recrutement à mieux comprendre vos qualifications en ajoutant des renseignements sur les autres processus de recrutement du gouvernement du Canada pour lesquels vous avez été qualifié(e). Ces renseignements seront vérifiés.",
     "description": "Explanation of dialog"
   },
+  "yS3v4h": {
+    "defaultMessage": "Motif d’exclusion ou d’exception",
+    "description": "Label for the exclusion or exception reason field"
+  },
   "ySQ1Kf": {
     "defaultMessage": "Cote de sécurité",
     "description": "Heading for security clearance dialog"
@@ -15667,6 +15843,10 @@
     "defaultMessage": "Titre du poste",
     "description": "Link text to sort by job title"
   },
+  "zDqywd": {
+    "defaultMessage": "Le processus comprendra-t-il une zone de sélection variable?",
+    "description": "Text that provides more information on determining area of selection"
+  },
   "zDzzb/": {
     "defaultMessage": "Pour améliorer vos résultats, essayez de supprimer certains de ces filtres : ",
     "description": "Heading for total matching candidates in results section of search page."
@@ -15758,6 +15938,10 @@
   "zbmWLG": {
     "defaultMessage": "Le gouvernement du Canada lira les commentaires et participera aux discussions, au besoin. Vos commentaires et vos contributions doivent être pertinents et respectueux.",
     "description": "Paragraph for comments and interaction section"
+  },
+  "zbzYBL": {
+    "defaultMessage": "Il y a plus de 10 emplacements de bureaux",
+    "description": "Label for when a process exceeds the location limit"
   },
   "zcr51k": {
     "defaultMessage": "La reproduction des symboles officiels du gouvernement du Canada, y compris le mot-symbole « Canada », les armoiries du Canada et le symbole du drapeau, à des fins commerciales ou non commerciales, est interdite sans <trademarkLink>autorisation écrite</trademarkLink> au préalable.",

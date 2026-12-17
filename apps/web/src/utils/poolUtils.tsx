@@ -477,3 +477,22 @@ export const contactEmailTag = (email?: string | null) => {
     <>{email}</>
   );
 };
+
+export function getLocationName(
+  city?: string | null,
+  provinceTerritory?: string | null,
+): string | null {
+  if (city && provinceTerritory) {
+    return `${city}, ${provinceTerritory}`;
+  }
+
+  if (city) {
+    return city;
+  }
+
+  if (provinceTerritory) {
+    return provinceTerritory;
+  }
+
+  return null;
+}
