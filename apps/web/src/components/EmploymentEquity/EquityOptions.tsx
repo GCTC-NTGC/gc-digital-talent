@@ -341,8 +341,8 @@ const EquityOptions = ({
                     )}
                     description={intl.formatMessage({
                       defaultMessage:
-                        '"This category includes persons whose reported gender is female. It includes cisgender (cis) and transgender (trans) women."',
-                      id: "4rI0Yj",
+                        "This category includes persons whose reported gender is female. It includes cisgender (cis) and transgender (trans) women.",
+                      id: "6danS7",
                       description:
                         "Definition of the Woman category from the StatsCan 'Classification of gender' page.",
                     })}
