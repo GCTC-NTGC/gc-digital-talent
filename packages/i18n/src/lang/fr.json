@@ -1219,10 +1219,6 @@
     "defaultMessage": "Non",
     "description": "Negative answer"
   },
-  "ghhKNZ": {
-    "defaultMessage": "Identité autochtone",
-    "description": "Group for when someone indicates they are indigenous"
-  },
   "gt0xAi": {
     "defaultMessage": "Processus",
     "description": "Name of Processes page"
@@ -1566,6 +1562,10 @@
   "sJ/m5l": {
     "defaultMessage": "Vous avez sélectionné la même personne comme nominé ou nominée et comme nominateur ou nominatrice. Vous ne pouvez donc pas soumettre cette nomination. Sélectionnez une autre personne pour l’un de ces rôles.",
     "description": "Error message that a nominator cannot nominate themselves as the nominee in a nomination submission."
+  },
+  "sKU3qc": {
+    "defaultMessage": "Autochtones",
+    "description": "Group for when someone indicates they are indigenous"
   },
   "sMi0QI": {
     "defaultMessage": "Gouvernement du Canada",

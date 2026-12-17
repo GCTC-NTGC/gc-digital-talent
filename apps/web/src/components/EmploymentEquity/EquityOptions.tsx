@@ -253,10 +253,9 @@ const EquityOptions = ({
                     )}
                     description={intl.formatMessage({
                       defaultMessage:
-                        '"Indigenous identity refers to whether the person identified with the Indigenous peoples of Canada. This includes those who identify as First Nations (North American Indian), Métis and/or Inuk (Inuit), and/or those who report being Registered or Treaty Indians (that is, registered under the Indian Act of Canada), and/or those who have membership in a First Nation or Indian band. Aboriginal peoples of Canada (referred to here as Indigenous peoples) are defined in the Constitution Act, 1982, Section 35 (2) as including the Indian, Inuit and Métis peoples of Canada."',
-                      id: "Is1RHA",
-                      description:
-                        "Definition of Indigenous identity from the StatsCan 'Indigenous identity of person' page.",
+                        "According to the <italic>Employment Equity Act</italic>, an Indigenous person is a North American Indian or a member of a First Nation, Métis, or Inuit. North American Indians or members of a First Nation include status, treaty, or registered Indians, as well as non-status and non-registered Indians.",
+                      id: "cb4LD8",
+                      description: "Definition of Indigenous person",
                     })}
                   />
                 ) : null}
