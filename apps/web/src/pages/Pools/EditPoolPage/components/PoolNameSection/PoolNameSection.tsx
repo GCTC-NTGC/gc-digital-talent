@@ -478,28 +478,32 @@ const PoolNameSection = ({
                   disabled={formDisabled}
                 />
               </div>
-              <div className="mb-6 grid gap-6">
-                <Select
-                  id="opportunityLength"
-                  name="opportunityLength"
-                  label={intl.formatMessage(processMessages.employmentDuration)}
-                  nullSelection={intl.formatMessage(
-                    uiMessages.nullSelectionOption,
-                  )}
-                  options={localizedEnumToOptions(
-                    sortLocalizedEnumOptions(
-                      ENUM_SORT_ORDER.POOL_OPPORTUNITY_LENGTH,
-                      narrowEnumType(
-                        unpackMaybes(data?.opportunityLengths),
-                        "PoolOpportunityLength",
+              {!jobPosterPolicyCompliance && (
+                <div className="mb-6 grid gap-6">
+                  <Select
+                    id="opportunityLength"
+                    name="opportunityLength"
+                    label={intl.formatMessage(
+                      processMessages.employmentDuration,
+                    )}
+                    nullSelection={intl.formatMessage(
+                      uiMessages.nullSelectionOption,
+                    )}
+                    options={localizedEnumToOptions(
+                      sortLocalizedEnumOptions(
+                        ENUM_SORT_ORDER.POOL_OPPORTUNITY_LENGTH,
+                        narrowEnumType(
+                          unpackMaybes(data?.opportunityLengths),
+                          "PoolOpportunityLength",
+                        ),
                       ),
-                    ),
-                    intl,
-                  )}
-                  disabled={formDisabled}
-                  doNotSort
-                />
-              </div>
+                      intl,
+                    )}
+                    disabled={formDisabled}
+                    doNotSort
+                  />
+                </div>
+              )}
               <div className="mb-6 grid gap-6">
                 <SwitchInput
                   id="isHidden"
