@@ -19,6 +19,7 @@ final class PublishPool
             ->find($args['id'])
             ->load([
                 'classification',
+                'locations',
                 'essentialSkills' => function ($query) {
                     $query->withTrashed(); // eager load soft deleted skills too
                 },
