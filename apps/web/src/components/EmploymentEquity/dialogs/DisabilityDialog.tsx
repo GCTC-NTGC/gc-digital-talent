@@ -11,7 +11,6 @@ import { Dialog, Notice, Ol } from "@gc-digital-talent/ui";
 
 import type { EquityDialogProps } from "../types";
 import DialogFooter from "./DialogFooter";
-import UnderReview from "./UnderReview";
 
 interface FormValues {
   hasDisability: boolean;

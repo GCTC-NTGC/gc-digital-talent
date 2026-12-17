@@ -21,7 +21,6 @@ import {
 
 import type { IndigenousDialogProps } from "../types";
 import DialogFooter from "./DialogFooter";
-import UnderReview from "./UnderReview";
 
 interface FormValuesWithSignature extends FormValues {
   signature: string | undefined | null;

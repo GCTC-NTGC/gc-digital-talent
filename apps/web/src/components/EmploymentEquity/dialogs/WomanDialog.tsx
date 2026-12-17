@@ -12,7 +12,6 @@ import { Dialog } from "@gc-digital-talent/ui";
 import type { EquityDialogProps } from "../types";
 import Definition from "./Definition";
 import DialogFooter from "./DialogFooter";
-import UnderReview from "./UnderReview";
 
 interface FormValues {
   isWoman: boolean;
