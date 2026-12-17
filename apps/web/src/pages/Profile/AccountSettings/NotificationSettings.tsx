@@ -1,293 +1,226 @@
-import CheckIcon from "@heroicons/react/24/solid/CheckIcon";
-import type { SubmitHandler } from "react-hook-form";
-import { FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
-import { useMutation } from "urql";
 
-import type { CheckboxOption } from "@gc-digital-talent/forms";
-import { Checkbox, Field, Submit } from "@gc-digital-talent/forms";
-import type { NotificationFamily } from "@gc-digital-talent/graphql";
-import { graphql } from "@gc-digital-talent/graphql";
-import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
-import { toast } from "@gc-digital-talent/toast";
-import { Card, Heading, TableOfContents } from "@gc-digital-talent/ui";
+import {
+  getFragment,
+  graphql,
+  NotificationFamily,
+  type FragmentType,
+} from "@gc-digital-talent/graphql";
+import {
+  Button,
+  Card,
+  Heading,
+  Separator,
+  TableOfContents,
+} from "@gc-digital-talent/ui";
 
-import type { FormValues } from "./types";
-import { dataValuesToFormValues, formValuesToData } from "./utils";
+import BoolCheckIcon from "~/components/BoolCheckIcon/BoolCheckIcon";
 
-interface NotificationChecklistProps {
-  id: string;
-  name: string;
-  legend: string;
-  subtitle: string;
-  disabled?: boolean;
-}
-
-const NotificationChecklist = ({
-  id,
-  name,
-  legend,
-  subtitle,
-  disabled,
-}: NotificationChecklistProps) => {
-  const intl = useIntl();
-
-  const notificationOptions: CheckboxOption[] = [
-    {
-      value: "email",
-      label: (
-        <span className="xs:sr-only">
-          {intl.formatMessage(commonMessages.email)}
-        </span>
-      ),
-    },
-    {
-      value: "inApp",
-      label: (
-        <span className="xs:sr-only">
-          {intl.formatMessage({
-            defaultMessage: "In-app",
-            id: "l0aGCz",
-            description: "Title for in app notifications",
-          })}
-        </span>
-      ),
-    },
-  ];
-
-  if (disabled) {
-    return (
-      <div className="mb-6 grid items-center xs:grid-cols-2">
-        <div className="py-1.5">
-          <p className="mb-3 font-bold">{legend}</p>
-          <p className="text-sm text-gray-600 dark:text-gray-200">{subtitle}</p>
-        </div>
-        <div className="pr-1 xs:flex xs:flex-row xs:justify-around sm:flex-row">
-          {notificationOptions.map(({ value, label }) => {
-            const key = `${id}-${value}`;
-            return (
-              <span key={key} className="flex gap-3 py-1.5 pl-2 xs:pl-0">
-                <CheckIcon
-                  aria-label={intl.formatMessage({
-                    defaultMessage: "System notifications are always enabled.",
-                    id: "d5X1iR",
-                    description:
-                      "Aria label for system notification icons in notification settings.",
-                  })}
-                  aria-hidden="false"
-                  className="size-6 rounded-md border border-gray-500 align-middle text-gray dark:border-gray-300"
-                />
-                <span className="xs:sr-only">{label}</span>
-              </span>
-            );
-          })}
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <Field.Wrapper className="mb-6">
-      <Field.Fieldset id={id}>
-        <Field.Legend required={false} className="sr-only">
-          {legend}
-        </Field.Legend>
-        <div className="grid items-center xs:grid-cols-2">
-          <div>
-            <p className="mb-3 font-bold">{legend}</p>
-            <p className="text-sm text-gray-600 dark:text-gray-200">
-              {subtitle}
-            </p>
-          </div>
-          <div className="xs:flex xs:flex-row xs:justify-around sm:flex-row">
-            {notificationOptions.map(({ value, label }) => {
-              const checkboxId = `${id}-${value}`;
-              return (
-                <div key={checkboxId} className="flex">
-                  <Checkbox
-                    id={checkboxId}
-                    name={name}
-                    label={label}
-                    value={value}
-                    inCheckList
-                  />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </Field.Fieldset>
-    </Field.Wrapper>
-  );
-};
-
-interface NotificationSettingsProps {
-  id: string;
-  enabledEmailNotifications: NotificationFamily[];
-  enabledInAppNotifications: NotificationFamily[];
-}
-
-const UpdateEnabledNotifications_Mutation = graphql(/* GraphQL */ `
-  mutation UpdateEnabledNotifications(
-    $enabledEmailNotifications: [NotificationFamily]
-    $enabledInAppNotifications: [NotificationFamily]
-  ) {
-    updateEnabledNotifications(
-      enabledEmailNotifications: $enabledEmailNotifications
-      enabledInAppNotifications: $enabledInAppNotifications
-    ) {
-      id
-      enabledEmailNotifications
-      enabledInAppNotifications
-    }
+export const NotificationSettings_Fragment = graphql(/** GraphQL */ `
+  fragment NotificationSettings on User {
+    id
+    enabledEmailNotifications
+    enabledWorkEmailNotifications
+    enabledInAppNotifications
   }
 `);
 
-const NotificationSettings = ({
-  id,
-  enabledEmailNotifications,
-  enabledInAppNotifications,
-}: NotificationSettingsProps) => {
+interface NotificationSettingsProps {
+  id: string;
+  userQuery: FragmentType<typeof NotificationSettings_Fragment>;
+}
+
+const NotificationSettings = ({ id, userQuery }: NotificationSettingsProps) => {
   const intl = useIntl();
-  const [, executeMutation] = useMutation(UpdateEnabledNotifications_Mutation);
 
-  const methods = useForm<FormValues>({
-    defaultValues: dataValuesToFormValues({
-      enabledEmailNotifications,
-      enabledInAppNotifications,
-    }),
-  });
-
-  const { handleSubmit } = methods;
-
-  const handleError = () => {
-    toast.error(
-      intl.formatMessage({
-        defaultMessage: "Error: could not update settings",
-        id: "EG5WpQ",
-        description:
-          "Message displayed when an error occurs while updating notification settings.",
-      }),
-    );
-  };
-
-  const handleFormSubmit: SubmitHandler<FormValues> = async (
-    values: FormValues,
-  ) => {
-    const data = formValuesToData(values);
-    await executeMutation(data)
-      .then((result) => {
-        if (result.data?.updateEnabledNotifications) {
-          toast.success(
-            intl.formatMessage({
-              defaultMessage: "Successfully updated settings",
-              id: "ennrdC",
-              description:
-                "Message displayed when applicant updated their notification settings.",
-            }),
-          );
-        } else {
-          handleError();
-        }
-      })
-      .catch(() => {
-        handleError();
-      });
-  };
-
-  const formFields = [
-    {
-      id: "systemMessages",
-      name: "systemMessages",
-      legend: intl.formatMessage({
-        defaultMessage: "System messages",
-        id: "HBmwNb",
-        description: "Title for system messages checklist",
-      }),
-      subtitle: intl.formatMessage({
-        defaultMessage:
-          "These notifications are required and include email verification and other important communications.",
-        id: "blvpQr",
-        description: "Subtitle for system messages checklist",
-      }),
-      disabled: true,
-    },
-    {
-      id: "applicationUpdates",
-      name: "applicationUpdates",
-      legend: intl.formatMessage({
-        defaultMessage: "Application updates",
-        id: "v21LPW",
-        description: "Title for application updates checklist",
-      }),
-      subtitle: intl.formatMessage({
-        defaultMessage:
-          "Get notified about upcoming application deadlines, status changes, and more.",
-        id: "XzyFuo",
-        description: "Subtitle for application updates checklist",
-      }),
-    },
-    {
-      id: "jobAlerts",
-      name: "jobAlerts",
-      legend: intl.formatMessage({
-        defaultMessage: "Job alerts",
-        id: "fRoNIK",
-        description: "Title for job alerts checklist",
-      }),
-      subtitle: intl.formatMessage({
-        defaultMessage:
-          "Get notified when a new job is posted to the platform.",
-        id: "u3CPra",
-        description: "Subtitle for job alerts checklist",
-      }),
-    },
-  ];
+  const {
+    enabledEmailNotifications,
+    enabledWorkEmailNotifications,
+    enabledInAppNotifications,
+  } = getFragment(NotificationSettings_Fragment, userQuery);
 
   return (
-    <FormProvider {...methods}>
-      <form onSubmit={handleSubmit(handleFormSubmit)}>
-        <TableOfContents.Section id={id}>
-          <Card>
-            <Heading rank="h3" size="h6" className="mt-0 mb-3">
+    <TableOfContents.Section id={id}>
+      <Card space="lg">
+        <Heading rank="h3" size="h6" className="mt-0 mb-3">
+          {intl.formatMessage({
+            defaultMessage: "Notification settings",
+            id: "mZ1C/0",
+            description: "Title for the notification settings.",
+          })}
+        </Heading>
+        <p className="mb-9">
+          {intl.formatMessage({
+            defaultMessage:
+              "You choose when and how you receive notifications. In-app notifications appear in the notification pane located in the main menu.",
+            id: "Z2N5/S",
+            description: "Subtitle for notification settings section",
+          })}
+        </p>
+        <div className="flex flex-col gap-9">
+          <div>
+            <p className="font-bold">
               {intl.formatMessage({
-                defaultMessage: "Notification settings",
-                id: "mZ1C/0",
-                description: "Title for the notification settings.",
-              })}
-            </Heading>
-            <p className="mb-9">
-              {intl.formatMessage({
-                defaultMessage:
-                  "You choose when and how you receive notifications. In-app notifications appear in the notification pane located in the main menu.",
-                id: "Z2N5/S",
-                description: "Subtitle for notification settings section",
+                defaultMessage: "System messages",
+                id: "HBmwNb",
+                description: "Title for system messages checklist",
               })}
             </p>
-            <div className="mb-6 flex flex-col">
-              <div className="hidden gap-3 xs:grid xs:grid-cols-2">
-                <div className="col-start-2 grid grid-cols-2 text-center">
-                  <p aria-hidden>{intl.formatMessage(commonMessages.email)}</p>
-                  <p aria-hidden>
-                    {intl.formatMessage({
-                      defaultMessage: "In-app",
-                      id: "l0aGCz",
-                      description: "Title for in app notifications",
-                    })}
-                  </p>
-                </div>
-              </div>
-              {formFields.map((props) => (
-                <NotificationChecklist key={props.id} {...props} />
-              ))}
+            <p className="mb-3 text-gray-600 dark:text-gray-100">
+              {intl.formatMessage({
+                defaultMessage:
+                  "These notifications are always enabled and include email verification and other important communications. You can choose to also have them sent to a verified work email.",
+                id: "XStmKQ",
+                description: "Subtitle for system messages checklist",
+              })}
+            </p>
+            <div className="flex flex-col xs:flex-row xs:gap-6">
+              <BoolCheckIcon value={true}>
+                {intl.formatMessage({
+                  defaultMessage: "In-app",
+                  id: "l0aGCz",
+                  description: "Title for in app notifications",
+                })}
+              </BoolCheckIcon>
+              <BoolCheckIcon value={true}>
+                {intl.formatMessage({
+                  defaultMessage: "Contact email",
+                  id: "DNLEfN",
+                  description: "Title of contact email",
+                })}
+              </BoolCheckIcon>
+              <BoolCheckIcon
+                value={enabledWorkEmailNotifications?.includes(
+                  NotificationFamily.SystemMessage,
+                )}
+              >
+                {intl.formatMessage({
+                  defaultMessage: "Work email",
+                  id: "tj9Dz3",
+                  description: "Work email label",
+                })}
+              </BoolCheckIcon>
             </div>
-            <div className="self-start">
-              <Submit text={intl.formatMessage(formMessages.saveChanges)} />
+          </div>
+          <div>
+            <p className="font-bold">
+              {intl.formatMessage({
+                defaultMessage: "Application updates",
+                id: "v21LPW",
+                description: "Title for application updates checklist",
+              })}
+            </p>
+            <p className="mb-3 text-gray-600 dark:text-gray-100">
+              {intl.formatMessage({
+                defaultMessage:
+                  "These notifications include updates to applications you’ve started or submitted.",
+                id: "rahjfN",
+                description: "Subtitle for application updates checklist",
+              })}
+            </p>
+            <div className="flex flex-col xs:flex-row xs:gap-6">
+              <BoolCheckIcon
+                value={enabledInAppNotifications?.includes(
+                  NotificationFamily.ApplicationUpdate,
+                )}
+              >
+                {intl.formatMessage({
+                  defaultMessage: "In-app",
+                  id: "l0aGCz",
+                  description: "Title for in app notifications",
+                })}
+              </BoolCheckIcon>
+              <BoolCheckIcon
+                value={enabledEmailNotifications?.includes(
+                  NotificationFamily.ApplicationUpdate,
+                )}
+              >
+                {intl.formatMessage({
+                  defaultMessage: "Contact email",
+                  id: "DNLEfN",
+                  description: "Title of contact email",
+                })}
+              </BoolCheckIcon>
+              <BoolCheckIcon
+                value={enabledWorkEmailNotifications?.includes(
+                  NotificationFamily.ApplicationUpdate,
+                )}
+              >
+                {intl.formatMessage({
+                  defaultMessage: "Work email",
+                  id: "tj9Dz3",
+                  description: "Work email label",
+                })}
+              </BoolCheckIcon>
             </div>
-          </Card>
-        </TableOfContents.Section>
-      </form>
-    </FormProvider>
+          </div>
+          <div>
+            <p className="font-bold">
+              {intl.formatMessage({
+                defaultMessage: "Job alerts",
+                id: "fRoNIK",
+                description: "Title for job alerts checklist",
+              })}
+            </p>
+            <p className="mb-3 text-gray-600 dark:text-gray-100">
+              {intl.formatMessage({
+                defaultMessage:
+                  "These notifications are sent based on job alerts you’ve created. You can pause or delete job alerts in the job alerts section.",
+                id: "4VCrnU",
+                description: "Subtitle for job alerts checklist",
+              })}
+            </p>
+            <div className="mb-9 flex flex-col xs:flex-row xs:gap-6">
+              <BoolCheckIcon
+                value={enabledInAppNotifications?.includes(
+                  NotificationFamily.JobAlert,
+                )}
+              >
+                {intl.formatMessage({
+                  defaultMessage: "In-app",
+                  id: "l0aGCz",
+                  description: "Title for in app notifications",
+                })}
+              </BoolCheckIcon>
+              <BoolCheckIcon
+                value={enabledEmailNotifications?.includes(
+                  NotificationFamily.JobAlert,
+                )}
+              >
+                {intl.formatMessage({
+                  defaultMessage: "Contact email",
+                  id: "DNLEfN",
+                  description: "Title of contact email",
+                })}
+              </BoolCheckIcon>
+              <BoolCheckIcon
+                value={enabledWorkEmailNotifications?.includes(
+                  NotificationFamily.JobAlert,
+                )}
+              >
+                {intl.formatMessage({
+                  defaultMessage: "Work email",
+                  id: "tj9Dz3",
+                  description: "Work email label",
+                })}
+              </BoolCheckIcon>
+            </div>
+            <div className="-mx-6 sm:-mx-9" /*Match lg card padding*/>
+              <Separator space="none" orientation="horizontal" decorative />
+            </div>
+            <div className="mt-6">
+              <Button mode="inline">
+                {intl.formatMessage({
+                  defaultMessage: "Update notification settings",
+                  id: "IgRUOu",
+                  description: "Button to update your notification settings",
+                })}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </Card>
+    </TableOfContents.Section>
   );
 };
 
