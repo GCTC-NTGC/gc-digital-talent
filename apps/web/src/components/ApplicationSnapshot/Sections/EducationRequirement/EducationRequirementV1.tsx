@@ -11,11 +11,10 @@ import {
   commonMessages,
   getEducationRequirementOption,
 } from "@gc-digital-talent/i18n";
-import { TreeView } from "@gc-digital-talent/ui";
 
-import ExperienceTreeItems, {
-  ExperienceTreeItems_Fragment,
-} from "~/components/ExperienceTreeItems/ExperienceTreeItems";
+import EducationRequirementExperiences, {
+  EducationRequirementExperiences_Fragment,
+} from "~/components/ApplicationSnapshot/Sections/EducationRequirement/EducationRequirementExperiences";
 import type { SnapshotExperience } from "~/utils/experienceUtils";
 
 import type { SnapshotProps } from "../types";
@@ -96,16 +95,14 @@ const EducationRequirementV1 = ({
                 "Lead in text for experiences that demonstrate minimum education experience",
             })}
           </p>
-          <TreeView.Root>
-            <ExperienceTreeItems
-              experiencesQuery={unpackMaybes(educationExperiences).map((e) =>
-                makeFragmentData(
-                  { ...e, __typename: e.__typename ?? "EducationExperience" },
-                  ExperienceTreeItems_Fragment,
-                ),
-              )}
-            />
-          </TreeView.Root>
+          <EducationRequirementExperiences
+            experiencesQuery={unpackMaybes(educationExperiences).map((e) =>
+              makeFragmentData(
+                { ...e, __typename: e.__typename ?? "EducationExperience" },
+                EducationRequirementExperiences_Fragment,
+              ),
+            )}
+          />
         </>
       ) : null}
     </>
