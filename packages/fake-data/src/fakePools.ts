@@ -15,6 +15,10 @@ import {
   PoolOpportunityLength,
   PoolAreaOfSelection,
   PoolSelectionLimitation,
+  SelectionScope,
+  PositionDuration,
+  IndeterminateType,
+  SpecificStaffingType,
   ProcessIntent,
   NumberOfPositions,
   OfficePresence,
@@ -185,6 +189,27 @@ const generatePool = (
       fakeAssessmentSteps(1, AssessmentStepType.InterviewFollowup)[0],
     ],
     areaOfSelection: areaOfSelection,
+    selectionScope: toLocalizedEnum(
+      faker.helpers.arrayElement(Object.values(SelectionScope)),
+      "LocalizedSelectionScope",
+    ),
+    positionDuration: faker.helpers.arrayElements(
+      Object.values(PositionDuration).map((duration) =>
+        toLocalizedEnum(duration, "LocalizedPositionDuration"),
+      ),
+    ),
+    indeterminateType: faker.helpers.arrayElements(
+      Object.values(IndeterminateType).map((type) =>
+        toLocalizedEnum(type, "LocalizedIndeterminateType"),
+      ),
+    ),
+    specificStaffingType: faker.helpers.arrayElements(
+      Object.values(SpecificStaffingType).map((type) =>
+        toLocalizedEnum(type, "LocalizedSpecificStaffingType"),
+      ),
+    ),
+    employmentLengthYears: faker.number.int({ min: 0, max: 5 }),
+    employmentLengthMonths: faker.number.int({ min: 0, max: 12 }),
     selectionLimitations:
       areaOfSelection.value == PoolAreaOfSelection.Employees
         ? faker.helpers.arrayElements(

@@ -20,14 +20,14 @@
     @php
         $isInternal = $pool->selection_scope === SelectionScope::INTERNAL->name;
         $landClaimAgreements = $pool->land_claim_agreements ?? [];
-        $areaOfSelectionScopeMsg = $pool->custom_area_of_selection['localized'] ?? null;
+        $areaOfSelectionScopeMsg = $pool->custom_area_of_selection ?? null;
 
         if ($pool->area_of_selection_scope === AreaOfSelectionScope::DEPARTMENT->name) {
-            $areaOfSelectionScopeMsg = $pool->department?->area_of_selection['localized'] ?? null;
+            $areaOfSelectionScopeMsg = $pool->department?->area_of_selection ?? null;
         }
 
         if ($pool->area_of_selection_scope === AreaOfSelectionScope::NATIONAL->name) {
-            $areaOfSelectionScopeMsg = __('job_poster.who_can_apply_section.national');
+            $areaOfSelectionScopeMsg = ['localized' => __('job_poster.who_can_apply_section.national')];
         }
     @endphp
 
@@ -41,9 +41,9 @@
             @endif
         </li>
 
-        @if (filled($areaOfSelectionScopeMsg))
-            <li>{{ $areaOfSelectionScopeMsg }}</li>
-        @endif
+        @localized($areaOfSelectionScopeMsg)
+            <li>@richtext($areaOfSelectionScopeMsg)</li>
+        @endlocalized
 
         <li>
             @if ($isInternal)

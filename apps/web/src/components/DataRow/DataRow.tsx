@@ -1,31 +1,36 @@
 import type { ReactNode } from "react";
-import { twMerge } from "tailwind-merge";
+import { tv } from "tailwind-variants";
 
 import { Separator } from "@gc-digital-talent/ui";
+
+const dataRow = tv({
+  base: "flex flex-col items-start gap-1.5 xs:flex-row",
+  variants: {
+    alignToTop: {
+      true: "xs:items-baseline",
+      false: "xs:items-center",
+    },
+  },
+});
 
 interface DataRowProps {
   label: string;
   value: ReactNode;
   suffix?: ReactNode;
   hideSeparator?: boolean;
-  className?: string;
+  alignToTop?: boolean;
 }
 
 const DataRow = ({
   label,
   value,
   suffix,
-  className,
   hideSeparator = false,
+  alignToTop = false,
 }: DataRowProps) => (
   <>
     {!hideSeparator && <Separator space="sm" />}
-    <div
-      className={twMerge(
-        "flex flex-col items-start gap-1.5 xs:flex-row xs:items-center",
-        className,
-      )}
-    >
+    <div className={dataRow({ alignToTop })}>
       <div className="shrink-0">
         <span className="font-bold">{label}</span>
       </div>

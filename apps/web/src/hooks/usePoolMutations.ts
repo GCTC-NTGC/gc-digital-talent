@@ -7,6 +7,7 @@ import type {
   CreatePoolSkillInput,
   UpdatePoolSkillInput,
   UpdatePublishedPoolInput,
+  UpdateProcessAreaOfSelectionInput,
 } from "@gc-digital-talent/graphql";
 import { graphql } from "@gc-digital-talent/graphql";
 import { toast } from "@gc-digital-talent/toast";
@@ -20,6 +21,17 @@ const UpdatePool_Mutation = graphql(/* GraphQL */ `
       generalQuestions {
         id
       }
+    }
+  }
+`);
+
+const UpdateProcessAreaOfSelection_Mutation = graphql(/* GraphQL */ `
+  mutation UpdateProcessAreaOfSelection(
+    $id: UUID!
+    $pool: UpdateProcessAreaOfSelectionInput!
+  ) {
+    updateProcessAreaOfSelection(id: $id, pool: $pool) {
+      id
     }
   }
 `);
@@ -146,6 +158,33 @@ const usePoolMutations = (returnPath?: string) => {
     return executeUpdateMutation({ id, pool })
       .then((result) => {
         if (result.data?.updatePool) {
+          toast.success(
+            intl.formatMessage({
+              defaultMessage: "Process updated successfully!",
+              id: "/ZlzNi",
+              description: "Message displayed to user after pool is updated",
+            }),
+          );
+
+          return Promise.resolve();
+        }
+        return handleUpdateError();
+      })
+      .catch(handleUpdateError);
+  };
+
+  const [
+    { fetching: updateAreaOfSelectionFetching },
+    executeUpdateAreaOfSelectionMutation,
+  ] = useMutation(UpdateProcessAreaOfSelection_Mutation);
+
+  const updateAreaOfSelection = async (
+    id: string,
+    pool: UpdateProcessAreaOfSelectionInput,
+  ) => {
+    return executeUpdateAreaOfSelectionMutation({ id, pool })
+      .then((result) => {
+        if (result.data?.updateProcessAreaOfSelection) {
           toast.success(
             intl.formatMessage({
               defaultMessage: "Process updated successfully!",
@@ -487,6 +526,7 @@ const usePoolMutations = (returnPath?: string) => {
   return {
     isFetching:
       updateFetching ||
+      updateAreaOfSelectionFetching ||
       updatePublishedFetching ||
       extendFetching ||
       publishFetching ||
@@ -500,6 +540,7 @@ const usePoolMutations = (returnPath?: string) => {
       deletePoolSkillFetching,
     mutations: {
       update,
+      updateAreaOfSelection,
       updatePublished,
       extend,
       publish,

@@ -64,7 +64,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property array $selection_limitations
  * @property bool $is_remote
  * @property ?string $area_of_selection_scope
- * @property ?string $area_of_selection_criteria
+ * @property ?array $area_of_selection_criteria
  * @property ?string $area_of_selection_exclusion_reason
  * @property ?array $office_presence
  * @property ?array $indeterminate_staffing_type
@@ -121,6 +121,7 @@ class Pool extends Model
         'selection_limitations' => 'array',
         'is_hidden' => 'boolean',
         'custom_area_of_selection' => LocalizedString::class,
+        'area_of_selection_criteria' => 'array',
         'office_presence' => 'array',
         'land_claim_agreements' => 'array',
         'position_duration' => 'array',
@@ -156,11 +157,9 @@ class Pool extends Model
     protected $completenessRequirements = [
         'fields' => [
             'name',
-            'opportunity_length',
             'closing_date',
             'advertisement_language',
             'security_clearance',
-            'area_of_selection',
             'contact_email',
             'key_tasks',
             'your_impact',
@@ -183,7 +182,10 @@ class Pool extends Model
 
     /** Only required while the job poster policy compliance feature is off */
     protected $deprecatedRequirements = [
-        'fields' => [],
+        'fields' => [
+            'opportunity_length',
+            'area_of_selection',
+        ],
 
         'booleans' => [
             'is_remote',
