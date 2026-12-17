@@ -226,10 +226,12 @@ const Application_PoolCandidateFragment = graphql(/* GraphQL */ `
           name {
             en
             fr
+            localized
           }
           description {
             en
             fr
+            localized
           }
           keywords {
             en
