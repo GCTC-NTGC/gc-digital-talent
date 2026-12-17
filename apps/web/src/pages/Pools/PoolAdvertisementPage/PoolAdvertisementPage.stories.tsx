@@ -53,6 +53,12 @@ const nullPool = {
   processNumber: null,
   community: null,
   contactEmail: null,
+  processIntent: null,
+  knownNumberOfPositions: null,
+  numberOfPositions: null,
+  officePresence: null,
+  exceedsLocationLimit: null,
+  locations: null,
 };
 nullPool.id = fakePool.id; // pool will never have a null id
 

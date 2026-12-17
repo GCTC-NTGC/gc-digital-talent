@@ -4,6 +4,8 @@ import { Provider as GraphqlProvider } from "urql";
 import { vi } from "vitest";
 import { pipe, fromValue, delay } from "wonka";
 
+import { fakeLocalizedEnum } from "@gc-digital-talent/fake-data";
+import { PoolLanguage, SecurityStatus } from "@gc-digital-talent/graphql";
 import { renderWithProviders } from "@gc-digital-talent/vitest-helpers";
 
 import type { EditPoolFormProps } from "./EditPoolPage";
@@ -13,7 +15,20 @@ import EditPoolStory, { DraftPool } from "./EditPoolPage.stories";
 vi.setConfig({ testTimeout: 500 * 1000 });
 
 const mockClient = {
-  executeQuery: vi.fn(() => pipe(fromValue({}), delay(0))),
+  executeQuery: vi.fn(() =>
+    pipe(
+      fromValue({
+        data: {
+          languages: fakeLocalizedEnum(PoolLanguage, "LocalizedPoolLanguage"),
+          securityStatuses: fakeLocalizedEnum(
+            SecurityStatus,
+            "LocalizedSecurityStatus",
+          ),
+        },
+      }),
+      delay(0),
+    ),
+  ),
 };
 
 describe("EditPoolPage", () => {
@@ -62,6 +77,14 @@ describe("EditPoolPage", () => {
 
     await user.click(
       screen.getByRole("button", { name: /edit core requirements/i }),
+    );
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: /language requirement/i }),
+      PoolLanguage.English,
+    );
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: /security requirement/i }),
+      SecurityStatus.Reliability,
     );
     await user.click(
       screen.getByRole("button", { name: /save core requirements/i }),

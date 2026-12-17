@@ -58,4 +58,14 @@ return [
 
     // user and pool candidate terms
     'veteran' => 'Vétéran',
+
+    // numbers
+    'two' => 'Deux',
+    'three' => 'Trois',
+    'four' => 'Quatre',
+    'five' => 'Cinq',
+    'six' => 'Six',
+    'seven' => 'Sept',
+    'eight' => 'Huit',
+    'nine' => 'Neuf',
 ];
