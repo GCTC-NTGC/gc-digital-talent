@@ -37,8 +37,8 @@ class PscQuestionnaireTest extends TestCase
         Config::set('psc_questionnaire.api.domain', 'https://test.www2.psc-cfp.gc.ca/qm-mq');
         Config::set('psc_questionnaire.api.token', 'test-token');
         Http::fake([
-            '*/api/admin/campaign-tokens' => Http::response(['token' => self::campaign_token], $statusCode),
-            '*/api/admin/launch-sessions' => Http::response(['state' => ''], $statusCode),
+            '*/api/admin/campaign-tokens' => Http::response(['token' => self::campaign_token, 'expires_at' => now()->addHours(1)], $statusCode),
+            '*/api/admin/launch-sessions' => Http::response(['state' => '', 'expires_at' => now()->addHours(1)], $statusCode),
         ]);
     }
 
