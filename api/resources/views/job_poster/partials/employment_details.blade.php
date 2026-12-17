@@ -29,14 +29,6 @@
         <x-text-label>@lang('job_poster.employment_details.label_deadline')</x-text-label>
         {{ $pool->formatted_closing_date }} <x-footnote-ref id="2" />
     </li>
-    <li>
-        <x-text-label>@lang('job_poster.employment_details.label_employment_length')</x-text-label>
-        @enum($pool->opportunity_length, PoolOpportunityLength::class)
-        <a href="{{ __('job_poster.employment_details.label_employment_length_url') }}" target="_blank"
-            rel="noreferrer noopener">
-            @lang('job_poster.employment_details.label_employment_length_url_label')
-        </a>
-    </li>
     @if ($policyCompliance)
         @php
             $positionDuration = $pool->position_duration ?? [];
@@ -100,6 +92,14 @@
             </li>
         @endunless
     @else
+        <li>
+            <x-text-label>@lang('job_poster.employment_details.label_employment_length')</x-text-label>
+            @enum($pool->opportunity_length, PoolOpportunityLength::class)
+            <a href="{{ __('job_poster.employment_details.label_employment_length_url') }}" target="_blank"
+                rel="noreferrer noopener">
+                @lang('job_poster.employment_details.label_employment_length_url_label')
+            </a>
+        </li>
         <li>
             <x-text-label>@lang('job_poster.employment_details.label_department_work_location')</x-text-label>
             @if ($pool->is_remote)
