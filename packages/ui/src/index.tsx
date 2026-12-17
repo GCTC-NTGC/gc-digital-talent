@@ -99,6 +99,7 @@ import Tabs from "./components/Tabs/Tabs";
 import TaskCard from "./components/TaskCard/TaskCard";
 import ToggleGroup from "./components/ToggleGroup/ToggleGroup";
 import ToggleSection from "./components/ToggleSection/ToggleSection";
+import { useToggleSectionContext } from "./components/ToggleSection/ToggleSectionProvider";
 import Toolbar from "./components/Toolbar/Toolbar";
 import Tooltip from "./components/Tooltip/Tooltip";
 import TreeView from "./components/TreeView/TreeView";
@@ -218,6 +219,7 @@ export {
   Tooltip,
   ToggleGroup,
   ToggleSection,
+  useToggleSectionContext,
   TreeView,
 };
 

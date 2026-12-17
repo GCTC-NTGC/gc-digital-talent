@@ -1,0 +1,167 @@
+import { useIntl } from "react-intl";
+
+import {
+  getFragment,
+  NotificationFamily,
+  type FragmentType,
+} from "@gc-digital-talent/graphql";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
+import { Button, CardSeparator, ToggleSection } from "@gc-digital-talent/ui";
+
+import BoolCheckIcon from "~/components/BoolCheckIcon/BoolCheckIcon";
+
+import accountSettingsMessages from "./accountSettingsMessages";
+import { NotificationSettings_Fragment } from "./NotificationSettings";
+
+interface NotificationSettingsDisplayProps {
+  userQuery: FragmentType<typeof NotificationSettings_Fragment>;
+}
+
+const NotificationSettingsDisplay = ({
+  userQuery,
+}: NotificationSettingsDisplayProps) => {
+  const intl = useIntl();
+
+  const user = getFragment(NotificationSettings_Fragment, userQuery);
+
+  const enabledInAppNotifications = unpackMaybes(
+    user.enabledInAppNotifications,
+  );
+  const enabledContactEmailNotifications = unpackMaybes(
+    user.enabledEmailNotifications,
+  );
+  const enabledWorkEmailNotifications = unpackMaybes(
+    user.enabledWorkEmailNotifications,
+  );
+
+  return (
+    <div className="flex flex-col gap-9">
+      <div>
+        <p className="font-bold">
+          {intl.formatMessage({
+            defaultMessage: "System messages",
+            id: "HBmwNb",
+            description: "Title for system messages checklist",
+          })}
+        </p>
+        <p className="mb-3 text-gray-600 dark:text-gray-100">
+          {intl.formatMessage({
+            defaultMessage:
+              "These notifications are always enabled and include email verification and other important communications. You can choose to also have them sent to a verified work email.",
+            id: "XStmKQ",
+            description: "Subtitle for system messages checklist",
+          })}
+        </p>
+        <div className="flex flex-col xs:flex-row xs:gap-6">
+          <BoolCheckIcon value={true}>
+            {intl.formatMessage(accountSettingsMessages.inApp)}
+          </BoolCheckIcon>
+          <BoolCheckIcon value={true}>
+            {intl.formatMessage(accountSettingsMessages.contactEmail)}
+          </BoolCheckIcon>
+          <BoolCheckIcon
+            value={enabledWorkEmailNotifications?.includes(
+              NotificationFamily.SystemMessage,
+            )}
+          >
+            {intl.formatMessage(accountSettingsMessages.workEmail)}
+          </BoolCheckIcon>
+        </div>
+      </div>
+      <div>
+        <p className="font-bold">
+          {intl.formatMessage({
+            defaultMessage: "Application updates",
+            id: "v21LPW",
+            description: "Title for application updates checklist",
+          })}
+        </p>
+        <p className="mb-3 text-gray-600 dark:text-gray-100">
+          {intl.formatMessage({
+            defaultMessage:
+              "These notifications include updates to applications you’ve started or submitted.",
+            id: "rahjfN",
+            description: "Subtitle for application updates checklist",
+          })}
+        </p>
+        <div className="flex flex-col xs:flex-row xs:gap-6">
+          <BoolCheckIcon
+            value={enabledInAppNotifications?.includes(
+              NotificationFamily.ApplicationUpdate,
+            )}
+          >
+            {intl.formatMessage(accountSettingsMessages.inApp)}
+          </BoolCheckIcon>
+          <BoolCheckIcon
+            value={enabledContactEmailNotifications?.includes(
+              NotificationFamily.ApplicationUpdate,
+            )}
+          >
+            {intl.formatMessage(accountSettingsMessages.contactEmail)}
+          </BoolCheckIcon>
+          <BoolCheckIcon
+            value={enabledWorkEmailNotifications?.includes(
+              NotificationFamily.ApplicationUpdate,
+            )}
+          >
+            {intl.formatMessage(accountSettingsMessages.workEmail)}
+          </BoolCheckIcon>
+        </div>
+      </div>
+      <div>
+        <p className="font-bold">
+          {intl.formatMessage({
+            defaultMessage: "Job alerts",
+            id: "fRoNIK",
+            description: "Title for job alerts checklist",
+          })}
+        </p>
+        <p className="mb-3 text-gray-600 dark:text-gray-100">
+          {intl.formatMessage({
+            defaultMessage:
+              "These notifications are sent based on job alerts you’ve created. You can pause or delete job alerts in the job alerts section.",
+            id: "4VCrnU",
+            description: "Subtitle for job alerts checklist",
+          })}
+        </p>
+        <div className="mb-9 flex flex-col xs:flex-row xs:gap-6">
+          <BoolCheckIcon
+            value={enabledInAppNotifications?.includes(
+              NotificationFamily.JobAlert,
+            )}
+          >
+            {intl.formatMessage(accountSettingsMessages.inApp)}
+          </BoolCheckIcon>
+          <BoolCheckIcon
+            value={enabledContactEmailNotifications?.includes(
+              NotificationFamily.JobAlert,
+            )}
+          >
+            {intl.formatMessage(accountSettingsMessages.contactEmail)}
+          </BoolCheckIcon>
+          <BoolCheckIcon
+            value={enabledWorkEmailNotifications?.includes(
+              NotificationFamily.JobAlert,
+            )}
+          >
+            {intl.formatMessage(accountSettingsMessages.workEmail)}
+          </BoolCheckIcon>
+        </div>
+        <CardSeparator />
+        <div className="mt-6">
+          <ToggleSection.Trigger>
+            <Button mode="inline">
+              {intl.formatMessage({
+                defaultMessage: "Update notification settings",
+                id: "IgRUOu",
+                description: "Button to update your notification settings",
+              })}
+            </Button>
+          </ToggleSection.Trigger>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default NotificationSettingsDisplay;
