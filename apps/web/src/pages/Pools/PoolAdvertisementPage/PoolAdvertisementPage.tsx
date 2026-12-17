@@ -920,18 +920,6 @@ export const PoolPoster = ({
                     )}
                   </>
                 )}
-                <DataRow
-                  label={
-                    intl.formatMessage({
-                      defaultMessage: "Work location",
-                      id: "2aE/gp",
-                      description:
-                        "Label for pool advertisement location requirement",
-                    }) + intl.formatMessage(commonMessages.dividingColon)
-                  }
-                  value={workLocation}
-                  suffix={<WorkLocationDialog workLocation={workLocation} />}
-                />
                 {jobPosterPolicyCompliance ? (
                   <>
                     <DataRow

@@ -157,11 +157,9 @@ class Pool extends Model
     protected $completenessRequirements = [
         'fields' => [
             'name',
-            'opportunity_length',
             'closing_date',
             'advertisement_language',
             'security_clearance',
-            'area_of_selection',
             'contact_email',
             'key_tasks',
             'your_impact',
@@ -184,7 +182,10 @@ class Pool extends Model
 
     /** Only required while the job poster policy compliance feature is off */
     protected $deprecatedRequirements = [
-        'fields' => [],
+        'fields' => [
+            'opportunity_length',
+            'area_of_selection',
+        ],
 
         'booleans' => [
             'is_remote',
