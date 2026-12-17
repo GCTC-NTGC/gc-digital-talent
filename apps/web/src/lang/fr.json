@@ -411,10 +411,6 @@
     "defaultMessage": "Il semble que cette adresse courriel professionnelle ne soit pas liée à un profil. Les personnes nominées doivent disposer d'un compte sur Talents numériques du GC pour pouvoir être nominé. Veuillez contacter la personne nominée et leur demander de créer un profil avant de continuer.",
     "description": "Body of the error message when the profile of a nominee cannot be found"
   },
-  "/fglL0": {
-    "defaultMessage": "Femme",
-    "description": "Message for woman option in the employment equity section of the request page."
-  },
   "/fvZtZ": {
     "defaultMessage": "Cette occasion ne s’adresse qu’aux candidat(e)s autochtones seulement.",
     "description": "Error message displayed when a user's equity information does not match an opportunity"
@@ -1641,10 +1637,6 @@
   "4RE3DP": {
     "defaultMessage": "Compétences constituant un atout",
     "description": "Label for 'asset skills' input on the assessment details dialog"
-  },
-  "4RK/oW": {
-    "defaultMessage": "Minorité visible",
-    "description": "Message for visible minority option in the employment equity section of the request page."
   },
   "4SNVtn": {
     "defaultMessage": "{poolCandidateName} possède 0 des 0 compétences",
@@ -4585,10 +4577,6 @@
   "GF8FPy": {
     "defaultMessage": "Autres commentaires",
     "description": "Title for the additional comments block for a search request"
-  },
-  "GHlK/f": {
-    "defaultMessage": "Handicap",
-    "description": "Message for disability option in the employment equity section of the request page."
   },
   "GHvRHc": {
     "defaultMessage": "Pour soumettre une demande, veuillez fournir les renseignements suivants afin que nous puissions communiquer avec vous.",
@@ -9227,10 +9215,6 @@
   "Yo8gFh": {
     "defaultMessage": "Raison de l'interruption",
     "description": "Label for pause referral status dialog reason input"
-  },
-  "YoIRbn": {
-    "defaultMessage": "Autochtone",
-    "description": "Title for Indigenous"
   },
   "YqQuy8": {
     "defaultMessage": "Vous n’avez pas encore d’expérience de parcours professionnel.",
