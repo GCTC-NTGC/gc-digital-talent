@@ -203,6 +203,16 @@ class TalentRequestTrackedUserTest extends TestCase
         return TalentRequest::factory()->create(['community_id' => $this->community->id]);
     }
 
+    // a user the recruiter can view: an applicant to a published pool in the request's community
+    private function createViewableUser(): User
+    {
+        $pool = Pool::factory()->published()->create(['community_id' => $this->community->id]);
+        $user = User::factory()->create();
+        PoolCandidate::factory()->for($user)->for($pool)->create(['submitted_at' => CarbonImmutable::now()]);
+
+        return $user;
+    }
+
     public function testReturnsEmptyArrayWhenNoTrackedUsers(): void
     {
         $request = $this->createRequest();
@@ -817,7 +827,7 @@ class TalentRequestTrackedUserTest extends TestCase
     public function testUpdateTrackedUsersReferredBulkIdsMutation(): void
     {
         $request = $this->createRequest();
-        $users = User::factory()->count(3)->create();
+        $users = collect(range(1, 3))->map(fn () => $this->createViewableUser());
 
         $toUpdateA = TalentRequestTrackedUser::factory()->notSelected(TalentRequestTrackedUserNotSelectedReason::OTHER)->create([
             'talent_request_id' => $request->id,
@@ -899,7 +909,7 @@ class TalentRequestTrackedUserTest extends TestCase
     public function testCreateTrackedUsersReferred(): void
     {
         $request = $this->createRequest();
-        $users = User::factory()->count(3)->create();
+        $users = collect(range(1, 3))->map(fn () => $this->createViewableUser());
 
         $existing = TalentRequestTrackedUser::factory()->selected()->create([
             'talent_request_id' => $request->id,
@@ -960,7 +970,7 @@ class TalentRequestTrackedUserTest extends TestCase
     public function testCreateTrackedUsersNotReferred(): void
     {
         $request = $this->createRequest();
-        $users = User::factory()->count(3)->create();
+        $users = collect(range(1, 3))->map(fn () => $this->createViewableUser());
 
         $existing = TalentRequestTrackedUser::factory()->selected()->create([
             'talent_request_id' => $request->id,
@@ -1025,7 +1035,7 @@ class TalentRequestTrackedUserTest extends TestCase
     public function testUpdateTrackedUsersNotReferredBulkIdsMutation(): void
     {
         $request = $this->createRequest();
-        $users = User::factory()->count(3)->create();
+        $users = collect(range(1, 3))->map(fn () => $this->createViewableUser());
 
         $toUpdateA = TalentRequestTrackedUser::factory()->selected()->create([
             'talent_request_id' => $request->id,
@@ -1109,7 +1119,7 @@ class TalentRequestTrackedUserTest extends TestCase
     public function testUpdateTrackedUsersSelectedBulkIdsMutation(): void
     {
         $request = $this->createRequest();
-        $users = User::factory()->count(3)->create();
+        $users = collect(range(1, 3))->map(fn () => $this->createViewableUser());
 
         $toUpdateA = TalentRequestTrackedUser::factory()->notSelected(TalentRequestTrackedUserNotSelectedReason::OTHER)->create([
             'talent_request_id' => $request->id,
@@ -1186,7 +1196,7 @@ class TalentRequestTrackedUserTest extends TestCase
     public function testUpdateTrackedUsersNotSelectedBulkIdsMutation(): void
     {
         $request = $this->createRequest();
-        $users = User::factory()->count(3)->create();
+        $users = collect(range(1, 3))->map(fn () => $this->createViewableUser());
 
         $toUpdateA = TalentRequestTrackedUser::factory()->selected()->create([
             'talent_request_id' => $request->id,
@@ -1290,7 +1300,7 @@ class TalentRequestTrackedUserTest extends TestCase
     public function testCreateSingleTrackedUserWithNoDecision(): void
     {
         $request = $this->createRequest();
-        $user = User::factory()->create();
+        $user = $this->createViewableUser();
 
         $this->actingAs($this->recruiter, 'api')
             ->graphQL($this->createSingleMutation, [
@@ -1317,7 +1327,7 @@ class TalentRequestTrackedUserTest extends TestCase
     public function testCreateSingleTrackedUserWithReferredDecision(): void
     {
         $request = $this->createRequest();
-        $user = User::factory()->create();
+        $user = $this->createViewableUser();
 
         $this->actingAs($this->recruiter, 'api')
             ->graphQL($this->createSingleMutation, [
@@ -1344,7 +1354,7 @@ class TalentRequestTrackedUserTest extends TestCase
     public function testCreateSingleTrackedUserWithNotReferredAndReason(): void
     {
         $request = $this->createRequest();
-        $user = User::factory()->create();
+        $user = $this->createViewableUser();
 
         $this->actingAs($this->recruiter, 'api')
             ->graphQL($this->createSingleMutation, [
@@ -1418,7 +1428,7 @@ class TalentRequestTrackedUserTest extends TestCase
         $request = $this->createRequest();
         $trackedUser = TalentRequestTrackedUser::factory()->notReferred(TalentRequestTrackedUserNotReferredReason::OTHER)->create([
             'talent_request_id' => $request->id,
-            'user_id' => User::factory()->create()->id,
+            'user_id' => $this->createViewableUser()->id,
         ]);
 
         $this->actingAs($this->recruiter, 'api')
@@ -1450,7 +1460,7 @@ class TalentRequestTrackedUserTest extends TestCase
         $request = $this->createRequest();
         $trackedUser = TalentRequestTrackedUser::factory()->referred()->create([
             'talent_request_id' => $request->id,
-            'user_id' => User::factory()->create()->id,
+            'user_id' => $this->createViewableUser()->id,
         ]);
 
         $this->actingAs($this->recruiter, 'api')
@@ -1482,7 +1492,7 @@ class TalentRequestTrackedUserTest extends TestCase
         $request = $this->createRequest();
         $trackedUser = TalentRequestTrackedUser::factory()->referred()->create([
             'talent_request_id' => $request->id,
-            'user_id' => User::factory()->create()->id,
+            'user_id' => $this->createViewableUser()->id,
         ]);
 
         $this->actingAs($this->recruiter, 'api')
@@ -1516,7 +1526,7 @@ class TalentRequestTrackedUserTest extends TestCase
         $request = $this->createRequest();
         $trackedUser = TalentRequestTrackedUser::factory()->referred()->create([
             'talent_request_id' => $request->id,
-            'user_id' => User::factory()->create()->id,
+            'user_id' => $this->createViewableUser()->id,
         ]);
 
         $this->actingAs($this->recruiter, 'api')
@@ -1810,7 +1820,7 @@ class TalentRequestTrackedUserTest extends TestCase
         };
         $trackedUser = $factory
             ->for($this->createRequest())
-            ->for(User::factory())
+            ->for($this->createViewableUser())
             ->create();
 
         $this->actingAs($this->recruiter, 'api')
