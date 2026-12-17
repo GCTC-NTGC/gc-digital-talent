@@ -207,12 +207,12 @@ exports[`message files > should have no changes to duplicate strings 1`] = `
     ]
   },
   {
-+     "en": "Indeterminate",
-+     "fr": [
-+       "Durée indéterminée",
-+       "Indéterminé"
-+     ]
-+   },
+    "en": "Indeterminate",
+    "fr": [
+      "Durée indéterminée",
+      "Indéterminé"
+    ]
+  },
   {
     "en": "The skills library is a centralized resource that defines and organizes key skills of the functional communities using the platform. It provides clear descriptions of each skill, helping create a shared understanding for hiring managers, HR professionals, and candidates alike.",
     "fr": [
@@ -235,12 +235,12 @@ exports[`message files > should have no changes to duplicate strings 1`] = `
     ]
   },
   {
-+     "en": "Employment length",
-+     "fr": [
-+       "Durée de l’emploi",
-+       "Durée de l'emploi"
-+     ]
-+   },
+    "en": "Employment length",
+    "fr": [
+      "Durée de l’emploi",
+      "Durée de l'emploi"
+    ]
+  },
   {
     "en": "About this role",
     "fr": [
