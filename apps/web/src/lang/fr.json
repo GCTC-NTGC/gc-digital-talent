@@ -7877,6 +7877,10 @@
     "defaultMessage": "Étant donné que les plateformes de médias sociaux sont gérées par des tiers fournisseurs de services, elles n’ont pas à être conformes aux normes du gouvernement du Canada en matière d’accessibilité du Web.",
     "description": "Paragraph for comments and interaction section"
   },
+  "TMMTWm": {
+    "defaultMessage": "Vous pouvez demander des personnes candidates appartenant à des groupes d’équité en matière d’emploi afin de combler certaines lacunes actuelles ou futures en matière de représentation dans les effectifs.",
+    "description": "Message describing the employment equity filter in the search form."
+  },
   "TOnXeM": {
     "defaultMessage": "Employé(e)s",
     "description": "Combined eligibility string for 'employees only' with no other limitations"
@@ -9828,10 +9832,6 @@
     "defaultMessage": "est en mesure de consulter les profils des membres du personnel qui montrent un intérêt concernant des possibilités d’emploi et de formation dans leur collectivité;",
     "description": "Description of the permission to view users who expressed interest in their community"
   },
-  "bhLaJ0": {
-    "defaultMessage": "Vous pouvez demander des personnes candidates appartenant à des groupes d’équité en matière d’emploi afin de combler certaines lacunes actuelles ou futures en matière de représentation dans les effectifs. Ces groupes correspondent à ceux définis et collectés conformément à la Loi sur l’emploi dans la fonction publique.",
-    "description": "Message describing the employment equity filter in the search form."
-  },
   "bhXSKc": {
     "defaultMessage": "Note spéciale<hidden> relative aux compétences comportementales essentielles</hidden>",
     "description": "The essential behavioural skills special note for a job poster template"
@@ -10322,10 +10322,6 @@
   "da/TLc": {
     "defaultMessage": "Modifier<hidden> le volet de travail</hidden>",
     "description": "Breadcrumb title for the edit work stream page link."
-  },
-  "dcV5qH": {
-    "defaultMessage": "La <actLink>Loi sur l'équité en matière d'emploi</actLink> est actuellement <reviewLink>en cours de révision</reviewLink>.",
-    "description": "Text that appears in Employment equity dialogs explaining the act is under review."
   },
   "dcvRbO": {
     "defaultMessage": "Veuillez préciser si vous souhaitez exclure une ville d'une région.",

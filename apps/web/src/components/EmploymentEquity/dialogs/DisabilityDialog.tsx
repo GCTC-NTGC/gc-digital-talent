@@ -54,7 +54,6 @@ const DisabilityDialog = ({
           )}
         </Dialog.Header>
         <Dialog.Body>
-          <UnderReview />
           <Notice.Root>
             <Notice.Content>
               {

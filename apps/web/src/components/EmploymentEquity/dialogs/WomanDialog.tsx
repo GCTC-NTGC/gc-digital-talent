@@ -55,7 +55,6 @@ const WomanDialog = ({
           )}
         </Dialog.Header>
         <Dialog.Body>
-          <UnderReview />
           <Definition
             url={
               intl.locale === "en"

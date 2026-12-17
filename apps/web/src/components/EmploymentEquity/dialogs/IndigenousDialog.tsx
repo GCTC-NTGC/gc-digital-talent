@@ -81,7 +81,6 @@ const IndigenousDialog = ({
           )}
         </Dialog.Header>
         <Dialog.Body>
-          <UnderReview />
           <Notice.Root>
             <Notice.Content>
               {intl.formatMessage({
