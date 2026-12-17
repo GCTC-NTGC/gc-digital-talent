@@ -60,7 +60,7 @@ class PscQuestionnaire
                 assert($response instanceof Response);
                 if ($response->created()) {
                     $campaignToken = $response->json('token');
-                    // If response doesn't include expires_at, Carbon::parse(null) returns now(), and effectively nothing gets cached 
+                    // If response doesn't include expires_at, Carbon::parse(null) returns now(), and effectively nothing gets cached
                     Cache::put($campaignTokenKey, $campaignToken, Carbon::parse($response->json('expires_at')));
                 } else {
                     Log::error('Error when trying to generate a state token (campaign-tokens): '.$response->body());

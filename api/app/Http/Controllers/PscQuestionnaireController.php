@@ -29,6 +29,7 @@ class PscQuestionnaireController extends Controller
             ], 400);
         } catch (Throwable $error) {
             Log::error('PSC Questionnaire error: '.$error->getMessage());
+
             return response()->json([
                 'message' => 'Unknown error',
             ], 500);
