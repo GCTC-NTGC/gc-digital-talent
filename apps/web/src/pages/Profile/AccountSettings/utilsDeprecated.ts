@@ -4,7 +4,7 @@ import type {
   FormValues,
   UpdateNotificationInput,
   NotificationType,
-} from "./types";
+} from "./typesDeprecated";
 
 const inputNameToFamilyMap: Record<keyof FormValues, NotificationFamily> = {
   systemMessages: NotificationFamily.SystemMessage,
