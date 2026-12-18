@@ -2469,6 +2469,7 @@ type Pool implements HasRoleAssignments {
   department: Department
   areaOfSelection: LocalizedPoolAreaOfSelection
   selectionLimitations: [LocalizedPoolSelectionLimitation!]
+  atLevel: Boolean
   contactEmail: String
   additionalInformation: LocalizedString
   selectionScope: LocalizedSelectionScope
@@ -4426,6 +4427,7 @@ input UpdateProcessAreaOfSelectionInput {
   specificStaffingType: [SpecificStaffingType!]
   employmentLengthYears: Int
   employmentLengthMonths: Int
+  atLevel: Boolean
 }
 
 input UpdateProcessCoreRequirementsInput {

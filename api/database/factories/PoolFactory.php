@@ -160,6 +160,12 @@ class PoolFactory extends BaseFactory
                         $this->faker->numberBetween(0, count($possibleLimitations))
                     );
                 },
+                'at_level' => function (array $attributes) {
+                    return in_array(
+                        PoolSelectionLimitation::AT_LEVEL_ONLY->name,
+                        $attributes['selection_limitations'] ?? []
+                    );
+                },
             ];
         });
     }

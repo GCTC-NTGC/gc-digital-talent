@@ -548,6 +548,7 @@ type Pool implements HasRoleAssignments {
     @rename(attribute: "area_of_selection")
   selectionLimitations: [LocalizedPoolSelectionLimitation!]
     @rename(attribute: "selection_limitations")
+  atLevel: Boolean @rename(attribute: "at_level")
   contactEmail: String @rename(attribute: "contact_email")
   additionalInformation: LocalizedString
     @rename(attribute: "additional_information")
@@ -3224,6 +3225,7 @@ input UpdateProcessAreaOfSelectionInput @validator {
     @rename(attribute: "specific_staffing_type")
   employmentLengthYears: Int @rename(attribute: "employment_length_years")
   employmentLengthMonths: Int @rename(attribute: "employment_length_months")
+  atLevel: Boolean @rename(attribute: "at_level")
 }
 
 input UpdateProcessCoreRequirementsInput @validator {

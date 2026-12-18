@@ -53,7 +53,7 @@ export const dataToFormValues = (
     pool.employmentLengthMonths != null
       ? String(pool.employmentLengthMonths)
       : undefined,
-  atLevelOpportunity: [],
+  atLevelOpportunity: pool.atLevel ? ["atLevelOpportunity"] : [],
 });
 
 export type AreaOfSelectionSubmitData = Pick<
@@ -69,6 +69,7 @@ export type AreaOfSelectionSubmitData = Pick<
   | "specificStaffingType"
   | "employmentLengthYears"
   | "employmentLengthMonths"
+  | "atLevel"
 >;
 
 const getIndeterminateType = (formValues: FormValues): IndeterminateType[] => {
@@ -130,6 +131,10 @@ export const formValuesToSubmitData = (
       isTemporary && formValues.employmentLengthMonths
         ? Number(formValues.employmentLengthMonths)
         : null,
+    atLevel:
+      formValues.selectionScope === SelectionScope.Internal
+        ? !!formValues.atLevelOpportunity?.includes("atLevelOpportunity")
+        : false,
   };
 };
 

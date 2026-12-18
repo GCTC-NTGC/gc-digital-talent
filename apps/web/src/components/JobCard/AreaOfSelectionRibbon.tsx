@@ -57,6 +57,7 @@ const level = new Map<number, RibbonLevel>([
 const whoCanApplyMessages = (
   areaOfSelection: PoolAreaOfSelection,
   selectionLimitations: PoolSelectionLimitation[],
+  atLevel: boolean,
   intl: IntlShape,
   jobPosterPolicyCompliance: boolean,
 ): string[] | null => {
@@ -96,7 +97,11 @@ const whoCanApplyMessages = (
       }),
     );
 
-    if (selectionLimitations?.includes(PoolSelectionLimitation.AtLevelOnly)) {
+    const showAtLevel = jobPosterPolicyCompliance
+      ? atLevel
+      : selectionLimitations?.includes(PoolSelectionLimitation.AtLevelOnly);
+
+    if (showAtLevel) {
       whoCanApply.push(
         intl.formatMessage({
           defaultMessage: "At-level",
@@ -130,15 +135,18 @@ const whoCanApplyMessages = (
 const AreaOfSelectionRibbon = ({
   areaOfSelection,
   selectionLimitations,
+  atLevel,
 }: {
   areaOfSelection: PoolAreaOfSelection;
   selectionLimitations: PoolSelectionLimitation[];
+  atLevel: boolean;
 }) => {
   const intl = useIntl();
   const { jobPosterPolicyCompliance } = useFeatureFlags();
   const whoCanApply = whoCanApplyMessages(
     areaOfSelection,
     selectionLimitations,
+    atLevel,
     intl,
     jobPosterPolicyCompliance,
   );

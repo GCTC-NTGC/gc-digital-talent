@@ -22,6 +22,7 @@ import {
   slidingAreaMessages,
   specifiedPeriodStaffingLegend,
   indeterminateStaffingLegend,
+  atLevelOpportunityMessages,
 } from "./utils";
 
 const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
@@ -39,6 +40,7 @@ const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
     indeterminateType,
     employmentLengthYears,
     employmentLengthMonths,
+    atLevel,
   } = pool;
 
   const showAreaOfSelectionDetails =
@@ -176,6 +178,14 @@ const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
       >
         {employmentLengthDisplay}
       </ToggleForm.FieldDisplay>
+      {atLevel && (
+        <ToggleForm.FieldDisplay
+          label={intl.formatMessage(atLevelOpportunityMessages.legend)}
+          className="xs:col-span-2"
+        >
+          {intl.formatMessage(atLevelOpportunityMessages.option)}
+        </ToggleForm.FieldDisplay>
+      )}
     </div>
   );
 };
