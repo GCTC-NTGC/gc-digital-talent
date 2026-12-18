@@ -8,7 +8,7 @@ import {
   graphql,
   type FragmentType,
 } from "@gc-digital-talent/graphql";
-import { unpackMaybes } from "@gc-digital-talent/helpers";
+import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
 import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import {
@@ -64,6 +64,8 @@ const NotificationSettingsForm = ({
     user.enabledWorkEmailNotifications,
   );
 
+  const showWorkEmailContent = !!user.isWorkEmailVerified;
+
   const [, executeMutation] = useMutation(UpdateEnabledNotifications_Mutation);
 
   const methods = useForm<FormValues>({
@@ -90,7 +92,7 @@ const NotificationSettingsForm = ({
   const handleFormSubmit: SubmitHandler<FormValues> = async (
     values: FormValues,
   ) => {
-    const data = formValuesToData(values);
+    const data = formValuesToData(values, showWorkEmailContent);
     await executeMutation(data)
       .then((result) => {
         if (result.data?.updateEnabledNotifications) {
@@ -124,29 +126,43 @@ const NotificationSettingsForm = ({
                 description: "Title for system messages checklist",
               })}
             </p>
-            <p className="mb-3 text-gray-600 dark:text-gray-100">
-              {intl.formatMessage({
-                defaultMessage:
-                  "These notifications are always enabled and include email verification and other important communications. You can choose to also have them sent to a verified work email.",
-                id: "XStmKQ",
-                description: "Subtitle for system messages checklist",
-              })}
+            <p className="text-gray-600 dark:text-gray-100">
+              {showWorkEmailContent
+                ? intl.formatMessage({
+                    defaultMessage:
+                      "These notifications are always enabled and include email verification and other important communications. You can choose to also have them sent to a verified work email.",
+                    id: "O/cRBi",
+                    description:
+                      "Subtitle for system messages checklist with work email",
+                  })
+                : intl.formatMessage({
+                    defaultMessage:
+                      "These notifications are always enabled and include email verification and other important communications.",
+                    id: "f/Dl7M",
+                    description:
+                      "Subtitle for system messages checklist without work email",
+                  })}
             </p>
-            <Checklist
-              idPrefix="systemMessages"
-              name="systemMessages"
-              legend={intl.formatMessage({
-                defaultMessage: "System message options",
-                id: "YqWWOZ",
-                description: "Legend for system messages checklist",
-              })}
-              items={[
-                {
-                  value: "workEmail",
-                  label: intl.formatMessage(accountSettingsMessages.workEmail),
-                },
-              ]}
-            />
+            {showWorkEmailContent ? (
+              <Checklist
+                idPrefix="systemMessages"
+                name="systemMessages"
+                legend={intl.formatMessage({
+                  defaultMessage: "System message options",
+                  id: "YqWWOZ",
+                  description: "Legend for system messages checklist",
+                })}
+                items={[
+                  {
+                    value: "workEmail",
+                    label: intl.formatMessage(
+                      accountSettingsMessages.workEmail,
+                    ),
+                  },
+                ]}
+                className="mt-3"
+              />
+            ) : null}
           </div>
           <div>
             <p className="font-bold">
@@ -156,7 +172,7 @@ const NotificationSettingsForm = ({
                 description: "Title for application updates checklist",
               })}
             </p>
-            <p className="mb-3 text-gray-600 dark:text-gray-100">
+            <p className="text-gray-600 dark:text-gray-100">
               {intl.formatMessage({
                 defaultMessage:
                   "These notifications include updates to applications you’ve started or submitted.",
@@ -183,11 +199,16 @@ const NotificationSettingsForm = ({
                     accountSettingsMessages.contactEmail,
                   ),
                 },
-                {
-                  value: "workEmail",
-                  label: intl.formatMessage(accountSettingsMessages.workEmail),
-                },
-              ]}
+                showWorkEmailContent
+                  ? {
+                      value: "workEmail",
+                      label: intl.formatMessage(
+                        accountSettingsMessages.workEmail,
+                      ),
+                    }
+                  : null,
+              ].filter(notEmpty)}
+              className="mt-3"
             />
           </div>
           <div>
@@ -198,7 +219,7 @@ const NotificationSettingsForm = ({
                 description: "Title for job alerts checklist",
               })}
             </p>
-            <p className="mb-3 text-gray-600 dark:text-gray-100">
+            <p className="text-gray-600 dark:text-gray-100">
               {intl.formatMessage({
                 defaultMessage:
                   "These notifications are sent based on job alerts you’ve created. You can pause or delete job alerts in the job alerts section.",
@@ -225,11 +246,16 @@ const NotificationSettingsForm = ({
                     accountSettingsMessages.contactEmail,
                   ),
                 },
-                {
-                  value: "workEmail",
-                  label: intl.formatMessage(accountSettingsMessages.workEmail),
-                },
-              ]}
+                showWorkEmailContent
+                  ? {
+                      value: "workEmail",
+                      label: intl.formatMessage(
+                        accountSettingsMessages.workEmail,
+                      ),
+                    }
+                  : null,
+              ].filter(notEmpty)}
+              className="mt-3"
             />
             <CardSeparator />
             <div className="mt-6 flex flex-row gap-6">

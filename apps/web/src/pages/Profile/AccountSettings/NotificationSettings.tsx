@@ -9,6 +9,7 @@ import NotificationSettingsForm from "./NotificationSettingsForm";
 export const NotificationSettings_Fragment = graphql(/** GraphQL */ `
   fragment NotificationSettings on User {
     id
+    isWorkEmailVerified
     enabledEmailNotifications
     enabledWorkEmailNotifications
     enabledInAppNotifications
