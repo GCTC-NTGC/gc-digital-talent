@@ -103,28 +103,37 @@ fragment SkillBrowser on Skill {
 
 SearchRequestOptions = """
 query SearchRequestOptions {
-  languageAbilities: localizedEnumStrings(enumName: "LanguageAbility") {
-    value
-    label {
-      en
-      fr
+  languageAbilities: localizedEnumOptions(enumName: "LanguageAbility") {
+    ... on LocalizedLanguageAbility {
+      value
+      label {
+        en
+        fr
+        __typename
+      }
       __typename
     }
     __typename
   }
-  workRegions: localizedEnumStrings(enumName: "WorkRegion") {
-    value
-    label {
-      en
-      fr
+  workRegions: localizedEnumOptions(enumName: "WorkRegion") {
+    ... on LocalizedWorkRegion {
+      value
+      label {
+        en
+        fr
+        __typename
+      }
       __typename
     }
     __typename
   }
-  flexibleWorkLocations: localizedEnumStrings(enumName: "FlexibleWorkLocation") {
-    value
-    label {
-      localized
+  flexibleWorkLocations: localizedEnumOptions(enumName: "FlexibleWorkLocation") {
+    ... on LocalizedFlexibleWorkLocation {
+      value
+      label {
+        localized
+        __typename
+      }
       __typename
     }
     __typename
@@ -145,13 +154,16 @@ query SearchRequestOptions {
 
 AdvancedFilterOptions = """
 query AdvancedFilterOptions {
-  operationalRequirements: localizedEnumStrings(
+  operationalRequirements: localizedEnumOptions(
     enumName: "OperationalRequirement"
   ) {
-    value
-    label {
-      en
-      fr
+    ... on LocalizedOperationalRequirement {
+      value
+      label {
+        en
+        fr
+        __typename
+      }
       __typename
     }
     __typename
@@ -508,16 +520,6 @@ query PoolAdvertisementPage($id: UUID!) {
   }
 }
 
-fragment GenericJobTitleAccordion on GenericJobTitle {
-  id
-  key
-  name {
-    localized
-    __typename
-  }
-  __typename
-}
-
 fragment PoolSkillAccordion on PoolSkill {
   id
   requiredLevel
@@ -659,11 +661,6 @@ fragment PoolAdvertisement on Pool {
     groupAndLevel
     minSalary
     maxSalary
-    genericJobTitles {
-      id
-      ...GenericJobTitleAccordion
-      __typename
-    }
     __typename
   }
   yourImpact {

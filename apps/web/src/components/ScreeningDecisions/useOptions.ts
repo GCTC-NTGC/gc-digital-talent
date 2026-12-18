@@ -17,7 +17,8 @@ import {
   AssessmentResultJustification,
   graphql,
 } from "@gc-digital-talent/graphql";
-import { getLocalizedEnumStringByValue } from "@gc-digital-talent/i18n";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
+import { commonMessages, narrowEnumType } from "@gc-digital-talent/i18n";
 
 import { NO_DECISION } from "~/utils/assessmentResults";
 
@@ -37,27 +38,30 @@ import type { DialogType } from "./utils";
 
 const ScreeningOptions_Query = graphql(/* GraphQL */ `
   query ScreeningOptions {
-    justifications: localizedEnumStrings(
+    justifications: localizedEnumOptions(
       enumName: "AssessmentResultJustification"
     ) {
-      value
-      label {
-        en
-        fr
+      ... on LocalizedAssessmentResultJustification {
+        value
+        label {
+          localized
+        }
       }
     }
-    decisions: localizedEnumStrings(enumName: "AssessmentDecision") {
-      value
-      label {
-        en
-        fr
+    decisions: localizedEnumOptions(enumName: "AssessmentDecision") {
+      ... on LocalizedAssessmentDecision {
+        value
+        label {
+          localized
+        }
       }
     }
-    decisionLevels: localizedEnumStrings(enumName: "AssessmentDecisionLevel") {
-      value
-      label {
-        en
-        fr
+    decisionLevels: localizedEnumOptions(enumName: "AssessmentDecisionLevel") {
+      ... on LocalizedAssessmentDecisionLevel {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -73,6 +77,7 @@ const useOptions = (
 } => {
   const intl = useIntl();
   const [{ data, fetching }] = useQuery({ query: ScreeningOptions_Query });
+  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
 
   const assessmentDecisionItems: CardOption[] = [
     {
@@ -87,33 +92,36 @@ const useOptions = (
       value: NO_DECISION,
     },
     {
-      label: getLocalizedEnumStringByValue(
-        AssessmentDecision.Successful,
-        data?.decisions,
-        intl,
-      ),
+      label:
+        narrowEnumType(
+          unpackMaybes(data?.decisions),
+          "AssessmentDecision",
+        ).find((option) => option.value === AssessmentDecision.Successful)
+          ?.label.localized ?? notAvailable,
       selectedIcon: SolidCheckCircleIcon,
       selectedIconColor: "success",
       unselectedIcon: OutlineCheckCircleIcon,
       value: AssessmentDecision.Successful,
     },
     {
-      label: getLocalizedEnumStringByValue(
-        AssessmentDecision.Unsuccessful,
-        data?.decisions,
-        intl,
-      ),
+      label:
+        narrowEnumType(
+          unpackMaybes(data?.decisions),
+          "AssessmentDecision",
+        ).find((option) => option.value === AssessmentDecision.Unsuccessful)
+          ?.label.localized ?? notAvailable,
       selectedIcon: SolidXCircleIcon,
       selectedIconColor: "error",
       unselectedIcon: OutlineXCircleIcon,
       value: AssessmentDecision.Unsuccessful,
     },
     {
-      label: getLocalizedEnumStringByValue(
-        AssessmentDecision.Hold,
-        data?.decisions,
-        intl,
-      ),
+      label:
+        narrowEnumType(
+          unpackMaybes(data?.decisions),
+          "AssessmentDecision",
+        ).find((option) => option.value === AssessmentDecision.Hold)?.label
+          .localized ?? notAvailable,
       selectedIcon: SolidPauseCircleIcon,
       selectedIconColor: "warning",
       unselectedIcon: OutlinePauseCircleIcon,
@@ -125,22 +133,30 @@ const useOptions = (
     dialogType === "EDUCATION"
       ? [
           {
-            label: getLocalizedEnumStringByValue(
-              AssessmentResultJustification.EducationAcceptedInformation,
-              data?.justifications,
-              intl,
-            ),
+            label:
+              narrowEnumType(
+                unpackMaybes(data?.justifications),
+                "AssessmentResultJustification",
+              ).find(
+                (option) =>
+                  option.value ===
+                  AssessmentResultJustification.EducationAcceptedInformation,
+              )?.label.localized ?? notAvailable,
             selectedIcon: SolidEducationIcon,
             selectedIconColor: "success",
             unselectedIcon: OutlineEducationIcon,
             value: AssessmentResultJustification.EducationAcceptedInformation,
           },
           {
-            label: getLocalizedEnumStringByValue(
-              AssessmentResultJustification.EducationAcceptedCombinationEducationWorkExperience,
-              data?.justifications,
-              intl,
-            ),
+            label:
+              narrowEnumType(
+                unpackMaybes(data?.justifications),
+                "AssessmentResultJustification",
+              ).find(
+                (option) =>
+                  option.value ===
+                  AssessmentResultJustification.EducationAcceptedCombinationEducationWorkExperience,
+              )?.label.localized ?? notAvailable,
             selectedIcon: SolidEducationWorkIcon,
             selectedIconColor: "success",
             unselectedIcon: OutlineEducationWorkIcon,
@@ -148,11 +164,15 @@ const useOptions = (
               AssessmentResultJustification.EducationAcceptedCombinationEducationWorkExperience,
           },
           {
-            label: getLocalizedEnumStringByValue(
-              AssessmentResultJustification.EducationAcceptedWorkExperienceEquivalency,
-              data?.justifications,
-              intl,
-            ),
+            label:
+              narrowEnumType(
+                unpackMaybes(data?.justifications),
+                "AssessmentResultJustification",
+              ).find(
+                (option) =>
+                  option.value ===
+                  AssessmentResultJustification.EducationAcceptedWorkExperienceEquivalency,
+              )?.label.localized ?? notAvailable,
             selectedIcon: SolidWorkIcon,
             selectedIconColor: "success",
             unselectedIcon: OutlineWorkIcon,
@@ -162,33 +182,42 @@ const useOptions = (
         ]
       : [
           {
-            label: getLocalizedEnumStringByValue(
-              AssessmentDecisionLevel.AtRequired,
-              data?.decisionLevels,
-              intl,
-            ),
+            label:
+              narrowEnumType(
+                unpackMaybes(data?.decisionLevels),
+                "AssessmentDecisionLevel",
+              ).find(
+                (option) => option.value === AssessmentDecisionLevel.AtRequired,
+              )?.label.localized ?? notAvailable,
             selectedIcon: SolidOneBarIcon,
             selectedIconColor: "success",
             unselectedIcon: OutlineOneBarIcon,
             value: AssessmentDecisionLevel.AtRequired,
           },
           {
-            label: getLocalizedEnumStringByValue(
-              AssessmentDecisionLevel.AboveRequired,
-              data?.decisionLevels,
-              intl,
-            ),
+            label:
+              narrowEnumType(
+                unpackMaybes(data?.decisionLevels),
+                "AssessmentDecisionLevel",
+              ).find(
+                (option) =>
+                  option.value === AssessmentDecisionLevel.AboveRequired,
+              )?.label.localized ?? notAvailable,
             selectedIcon: SolidTwoBarsIcon,
             selectedIconColor: "success",
             unselectedIcon: OutlineTwoBarsIcon,
             value: AssessmentDecisionLevel.AboveRequired,
           },
           {
-            label: getLocalizedEnumStringByValue(
-              AssessmentDecisionLevel.AboveAndBeyondRequired,
-              data?.decisionLevels,
-              intl,
-            ),
+            label:
+              narrowEnumType(
+                unpackMaybes(data?.decisionLevels),
+                "AssessmentDecisionLevel",
+              ).find(
+                (option) =>
+                  option.value ===
+                  AssessmentDecisionLevel.AboveAndBeyondRequired,
+              )?.label.localized ?? notAvailable,
             selectedIcon: SolidThreeBarsIcon,
             selectedIconColor: "success",
             unselectedIcon: OutlineThreeBarsIcon,
@@ -211,9 +240,10 @@ const useOptions = (
         ]; // list of justifications in sorted order
 
   const unsuccessfulOptions: CheckboxOption[] = localizedEnumToOptions(
-    data?.justifications?.filter((justification) =>
-      justifications.includes(justification.value),
-    ),
+    narrowEnumType(
+      unpackMaybes(data?.justifications),
+      "AssessmentResultJustification",
+    ).filter((justification) => justifications.includes(justification.value)),
     intl,
   );
 

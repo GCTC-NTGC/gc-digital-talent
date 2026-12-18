@@ -46,12 +46,24 @@ const nullPool = {
   specialNote: null,
   whatToExpectAdmission: null,
   aboutUs: null,
+  additionalInformation: null,
   poolSkills: null,
   isRemote: null,
   location: null,
   processNumber: null,
   community: null,
   contactEmail: null,
+  positionDuration: null,
+  indeterminateType: null,
+  specificStaffingType: null,
+  employmentLengthYears: null,
+  employmentLengthMonths: null,
+  processIntent: null,
+  knownNumberOfPositions: null,
+  numberOfPositions: null,
+  officePresence: null,
+  exceedsLocationLimit: null,
+  locations: null,
 };
 nullPool.id = fakePool.id; // pool will never have a null id
 
@@ -90,4 +102,12 @@ Null.args = {
 export const ClosedEarly = Template.bind({});
 ClosedEarly.args = {
   poolQuery: makeFragmentData(closedEarlyPool, PoolAdvertisement_Fragment),
+};
+
+export const JobPosterPolicyCompliance = Template.bind({});
+JobPosterPolicyCompliance.args = {
+  poolQuery: makeFragmentData(openPool, PoolAdvertisement_Fragment),
+};
+JobPosterPolicyCompliance.parameters = {
+  featureFlags: { jobPosterPolicyCompliance: true },
 };

@@ -1,9 +1,4 @@
-import type { IntlShape } from "react-intl";
-
-import type {
-  LocalizedEnumString,
-  LocalizedString,
-} from "@gc-digital-talent/graphql";
+import type { LocalizedString } from "@gc-digital-talent/graphql";
 import {
   ApplicationStatus,
   AwardedScope,
@@ -27,15 +22,11 @@ import {
   PoolPublishedRange,
   LanguageAbility,
   SalaryRange,
+  ProcessIntent,
+  NumberOfPositions,
+  OfficePresence,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-
-import { getLocalizedName } from "./localize";
-
-export type MaybeLocalizedEnums =
-  | (LocalizedEnumString | null | undefined)[]
-  | null
-  | undefined;
 
 export interface GenericLocalizedEnum<T> {
   value: T;
@@ -43,62 +34,6 @@ export interface GenericLocalizedEnum<T> {
 }
 
 export type LocalizedEnumValue<T> = Pick<GenericLocalizedEnum<T>, "value">;
-
-/**
- * Retrieve the full localized enum from an array
- * of them based of a value
- *
- * @param value - The value of the enum case
- * @param localizedEnumArray - Array of localized enums strings
- * @returns The full localized enum found, or null
- */
-export function getLocalizedEnumByValue(
-  value: string | null | undefined,
-  localizedEnumArray: MaybeLocalizedEnums | undefined,
-) {
-  return localizedEnumArray?.find(
-    (localizedEnum) => localizedEnum?.value === value,
-  );
-}
-
-/**
- * Get the current locale string of an enum by value
- *
- * @param value - The value of the enum case
- * @param localizedEnumArray - Array of localized enum strings
- * @param intl react-intl object
- * @param [emptyNotFound=false] - If true, return empty string when not found instead of message
- * @returns string
- */
-export function getLocalizedEnumStringByValue(
-  value: string | null | undefined,
-  localizedEnumArray: MaybeLocalizedEnums | undefined,
-  intl: IntlShape,
-  emptyNotFound = false,
-) {
-  return getLocalizedName(
-    getLocalizedEnumByValue(value, localizedEnumArray)?.label,
-    intl,
-    emptyNotFound,
-  );
-}
-
-/**
- * Sorts an array of localized enums
- * based on a sorted array of values
- *
- * @param orderArray - Array with target sorting of values
- * @param localizedEnumArray  - Array of localized enums to be sorted
- * @returns The sorted array of localized enums
- */
-function sortLocalizedEnums(
-  orderArray: string[],
-  localizedEnumArray?: MaybeLocalizedEnums,
-) {
-  return unpackMaybes(localizedEnumArray).sort(
-    (a, b) => orderArray.indexOf(a.value) - orderArray.indexOf(b.value),
-  );
-}
 
 /**
  * Sorts an array of localized enums where we know the value (not just a string)
@@ -117,53 +52,6 @@ export function sortLocalizedEnumOptions<T extends string>(
   );
 }
 
-/**
- * Converts an a form input value to a typecast localized enum
- *
- * @param input - The input value
- * @param localizedEnumArray - Array of localized enum strings
- * @returns The found localized enum
- */
-export function enumInputToLocalizedEnum<T extends string>(
-  input: T | null | undefined,
-  localizedEnumArray?: MaybeLocalizedEnums,
-) {
-  return input
-    ? (getLocalizedEnumByValue(input, localizedEnumArray) as
-        | GenericLocalizedEnum<T>
-        | null
-        | undefined)
-    : undefined;
-}
-
-/**
- * Get the value from a localized enum for graphql inputs
- *
- * @param localizedEnum - The localized enum
- * @returns string
- */
-export function localizedEnumToInput<T>(
-  localizedEnum?: GenericLocalizedEnum<T> | null,
-): T | null | undefined {
-  return localizedEnum?.value;
-}
-
-/**
- * Converts an array of localized enums to graphql input values
- *
- * @param localizedEnumArray - Array of localized enums
- * @returns Input values
- */
-export function localizedEnumArrayToInput<T>(
-  localizedEnumArray?: (GenericLocalizedEnum<T> | null | undefined)[] | null,
-): T[] {
-  return unpackMaybes(
-    localizedEnumArray?.map((localizedEnum) =>
-      localizedEnumToInput(localizedEnum),
-    ),
-  );
-}
-
 export const ENUM_SORT_ORDER = {
   APPLICATION_STATUS: [
     ApplicationStatus.Draft,
@@ -171,6 +59,21 @@ export const ENUM_SORT_ORDER = {
     ApplicationStatus.Qualified,
     ApplicationStatus.Disqualified,
     ApplicationStatus.Removed,
+  ],
+  AWARDED_SCOPE: [
+    AwardedScope.Local,
+    AwardedScope.Community,
+    AwardedScope.SubOrganizational,
+    AwardedScope.Organizational,
+    AwardedScope.Provincial,
+    AwardedScope.National,
+    AwardedScope.International,
+  ],
+  AWARDED_TO: [
+    AwardedTo.Me,
+    AwardedTo.MyTeam,
+    AwardedTo.MyProject,
+    AwardedTo.MyOrganization,
   ],
   CANDIDATE_STATUS: [
     CandidateStatus.Draft,
@@ -183,15 +86,40 @@ export const ENUM_SORT_ORDER = {
     CandidateStatus.Expired,
     null,
   ],
+  EVALUATED_LANGUAGE_ABILITY: [
+    EvaluatedLanguageAbility.P,
+    EvaluatedLanguageAbility.E,
+    EvaluatedLanguageAbility.C,
+    EvaluatedLanguageAbility.B,
+    EvaluatedLanguageAbility.A,
+    EvaluatedLanguageAbility.X,
+    EvaluatedLanguageAbility.NotAssessed,
+  ],
   FLEXIBLE_WORK_LOCATION: [
     FlexibleWorkLocation.Remote,
     FlexibleWorkLocation.Hybrid,
     FlexibleWorkLocation.Onsite,
   ],
+  KNOWN_NUMBER_OF_POSITIONS: [
+    NumberOfPositions.Specified,
+    NumberOfPositions.Unspecified,
+  ],
   LANGUAGE_ABILITY: [
     LanguageAbility.English,
     LanguageAbility.French,
     LanguageAbility.Bilingual,
+  ],
+  POOL_OPPORTUNITY_LENGTH: [
+    PoolOpportunityLength.TermSixMonths,
+    PoolOpportunityLength.TermOneYear,
+    PoolOpportunityLength.TermTwoYears,
+    PoolOpportunityLength.Indeterminate,
+    PoolOpportunityLength.Various,
+  ],
+  OFFICE_PRESENCE: [
+    OfficePresence.OnSite,
+    OfficePresence.Hybrid,
+    OfficePresence.Remote,
   ],
   PLACEMENT_TYPE: [
     PlacementType.NotPlaced,
@@ -206,6 +134,14 @@ export const ENUM_SORT_ORDER = {
     PoolAreaOfSelection.Public,
     PoolAreaOfSelection.Employees,
   ],
+  POOL_LANGUAGE: [
+    PoolLanguage.Various,
+    PoolLanguage.English,
+    PoolLanguage.French,
+    PoolLanguage.VariousBilingual,
+    PoolLanguage.BilingualIntermediate,
+    PoolLanguage.BilingualAdvanced,
+  ],
   POOL_PUBLISHED_RANGE: [
     PoolPublishedRange.Under_48Hours,
     PoolPublishedRange.Under_30Days,
@@ -216,6 +152,11 @@ export const ENUM_SORT_ORDER = {
     PriorityWeight.Veteran,
     PriorityWeight.CitizenOrPermanentResident,
     PriorityWeight.Other,
+  ],
+  PROCESS_INTENT: [
+    ProcessIntent.SpecificPositions,
+    ProcessIntent.PoolCandidates,
+    ProcessIntent.Anticipatory,
   ],
   REMOVAL_REASON: [
     CandidateRemovalReason.RequestedToBeWithdrawn,
@@ -229,13 +170,25 @@ export const ENUM_SORT_ORDER = {
     SalaryRange.Between_60000_79999,
     SalaryRange.Between_80000_99999,
     SalaryRange.Between_100000_119999,
-    SalaryRange.Over_120000,
+    SalaryRange.Between_120000_149999,
+    SalaryRange.Over_150000,
   ],
   SCREENING_STAGE: [
     ScreeningStage.NewApplication,
     ScreeningStage.ApplicationReview,
     ScreeningStage.ScreenedIn,
     ScreeningStage.UnderAssessment,
+  ],
+  SECURITY_STATUS: [
+    SecurityStatus.Reliability,
+    SecurityStatus.Secret,
+    SecurityStatus.TopSecret,
+  ],
+  TALENT_REQUEST_REASON: [
+    TalentRequestReason.ImmediateHire,
+    TalentRequestReason.UpcomingNeed,
+    TalentRequestReason.GeneralInterest,
+    TalentRequestReason.RequiredByDirective,
   ],
   TALENT_REQUEST_STATUS: [
     TalentRequestStatus.New,
@@ -288,172 +241,5 @@ export function narrowEnumType<
   return items.filter(
     (item): item is Extract<T, { __typename?: `Localized${EnumName}` }> =>
       typeof item.__typename === "string" && item.__typename === typename,
-  );
-}
-
-export function sortAwardedTo(awardTo?: MaybeLocalizedEnums) {
-  return sortLocalizedEnums(
-    [
-      AwardedTo.Me,
-      AwardedTo.MyTeam,
-      AwardedTo.MyProject,
-      AwardedTo.MyOrganization,
-    ],
-    awardTo,
-  );
-}
-
-export function sortAwardedScope(awardedScopes?: MaybeLocalizedEnums) {
-  return sortLocalizedEnums(
-    [
-      AwardedScope.Local,
-      AwardedScope.Community,
-      AwardedScope.SubOrganizational,
-      AwardedScope.Organizational,
-      AwardedScope.Provincial,
-      AwardedScope.National,
-      AwardedScope.International,
-    ],
-    awardedScopes,
-  );
-}
-
-export function sortCandidateRemovalReason(
-  removalReasons?: MaybeLocalizedEnums,
-) {
-  return sortLocalizedEnums(
-    [
-      CandidateRemovalReason.RequestedToBeWithdrawn,
-      CandidateRemovalReason.NotResponsive,
-      CandidateRemovalReason.Ineligible,
-      CandidateRemovalReason.Other,
-    ],
-    removalReasons,
-  );
-}
-
-export function sortEvaluatedLanguageAbility(
-  evaluatedLanguageAbilities?: MaybeLocalizedEnums,
-) {
-  return sortLocalizedEnums(
-    [
-      EvaluatedLanguageAbility.P,
-      EvaluatedLanguageAbility.E,
-      EvaluatedLanguageAbility.C,
-      EvaluatedLanguageAbility.B,
-      EvaluatedLanguageAbility.A,
-      EvaluatedLanguageAbility.X,
-      EvaluatedLanguageAbility.NotAssessed,
-    ],
-    evaluatedLanguageAbilities,
-  );
-}
-
-export function sortOpportunityLength(
-  opportunityLengths?: MaybeLocalizedEnums,
-) {
-  return sortLocalizedEnums(
-    [
-      PoolOpportunityLength.TermSixMonths,
-      PoolOpportunityLength.TermOneYear,
-      PoolOpportunityLength.TermTwoYears,
-      PoolOpportunityLength.Indeterminate,
-      PoolOpportunityLength.Various,
-    ],
-    opportunityLengths,
-  );
-}
-
-export function sortPlacementType(placementTypes?: MaybeLocalizedEnums) {
-  return sortLocalizedEnums(
-    [
-      PlacementType.NotPlaced,
-      PlacementType.UnderConsideration,
-      PlacementType.PlacedTentative,
-      PlacementType.PlacedCasual,
-      PlacementType.PlacedTerm,
-      PlacementType.PlacedIndeterminate,
-    ],
-    placementTypes,
-  );
-}
-
-export function sortTalentRequestReason(
-  TalentRequestReasons?: MaybeLocalizedEnums,
-) {
-  return sortLocalizedEnums(
-    [
-      TalentRequestReason.ImmediateHire,
-      TalentRequestReason.UpcomingNeed,
-      TalentRequestReason.GeneralInterest,
-      TalentRequestReason.RequiredByDirective,
-    ],
-    TalentRequestReasons,
-  );
-}
-
-export function sortPoolLanguage(poolLanguages?: MaybeLocalizedEnums) {
-  return sortLocalizedEnums(
-    [
-      PoolLanguage.Various,
-      PoolLanguage.English,
-      PoolLanguage.French,
-      PoolLanguage.VariousBilingual,
-      PoolLanguage.BilingualIntermediate,
-      PoolLanguage.BilingualAdvanced,
-    ],
-    poolLanguages,
-  );
-}
-
-export function sortPriorityWeight(priorityWeights?: MaybeLocalizedEnums) {
-  return sortLocalizedEnums(
-    [
-      PriorityWeight.PriorityEntitlement,
-      PriorityWeight.Veteran,
-      PriorityWeight.CitizenOrPermanentResident,
-      PriorityWeight.Other,
-    ],
-    priorityWeights,
-  );
-}
-
-export function sortSecurityStatus(securityStatuses?: MaybeLocalizedEnums) {
-  return sortLocalizedEnums(
-    [
-      SecurityStatus.Reliability,
-      SecurityStatus.Secret,
-      SecurityStatus.TopSecret,
-    ],
-    securityStatuses,
-  );
-}
-
-export function sortWorkRegion(workRegions?: MaybeLocalizedEnums) {
-  return sortLocalizedEnums(
-    [
-      WorkRegion.Telework,
-      WorkRegion.NationalCapital,
-      WorkRegion.Atlantic,
-      WorkRegion.Quebec,
-      WorkRegion.Ontario,
-      WorkRegion.North,
-      WorkRegion.Prairie,
-      WorkRegion.BritishColumbia,
-    ],
-    workRegions,
-  );
-}
-
-export function sortFlexibleWorkLocations(
-  flexibleWorkLocationOptions?: MaybeLocalizedEnums,
-) {
-  return sortLocalizedEnums(
-    [
-      FlexibleWorkLocation.Remote,
-      FlexibleWorkLocation.Hybrid,
-      FlexibleWorkLocation.Onsite,
-    ],
-    flexibleWorkLocationOptions,
   );
 }

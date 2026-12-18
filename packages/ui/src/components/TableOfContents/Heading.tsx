@@ -14,7 +14,7 @@ const TOCHeading = ({
   icon,
   children,
   as = "h2",
-  size = "h3",
+  size,
   ...rest
 }: TocHeadingProps & Omit<HTMLAttributes<HTMLHeadingElement>, "color">) => (
   <Heading rank={as} size={size} icon={icon} {...rest}>

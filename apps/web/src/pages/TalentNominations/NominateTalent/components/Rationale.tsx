@@ -112,7 +112,7 @@ const Rationale = ({ rationaleQuery, skillsQuery }: RationaleProps) => {
       }}
       isPastEvent={isPastEvent}
     >
-      <SubHeading icon={ChatBubbleBottomCenterTextIcon}>
+      <SubHeading rank="h2" icon={ChatBubbleBottomCenterTextIcon}>
         {intl.formatMessage(messages.rationale)}
       </SubHeading>
       <p className="my-6">

@@ -7,6 +7,7 @@ import type {
   Pool,
   PoolSkill,
   UpdatePoolInput,
+  UpdateProcessCoreRequirementsInput,
 } from "@gc-digital-talent/graphql/schema-types";
 import {
   AssessmentStepType,
@@ -14,6 +15,7 @@ import {
   PoolLanguage,
   PoolOpportunityLength,
   PoolSkillType,
+  ProcessIntent,
   SecurityStatus,
   SkillCategory,
   SkillLevel,
@@ -143,6 +145,42 @@ export const updatePool: GraphQLRequestFunc<Pool, UpdatePoolArgs> = async (
     )
     .then((res) => {
       return res.updatePool;
+    });
+};
+
+const Test_UpdateProcessCoreRequirementsMutationDocument = /* GraphQL */ `
+  mutation Test_UpdateProcessCoreRequirements(
+    $poolId: UUID!
+    $pool: UpdateProcessCoreRequirementsInput!
+  ) {
+    updateProcessCoreRequirements(id: $poolId, pool: $pool) {
+      id
+    }
+  }
+`;
+
+interface UpdateProcessCoreRequirementsArgs {
+  poolId: string;
+  pool: UpdateProcessCoreRequirementsInput;
+}
+
+export const updateProcessCoreRequirements: GraphQLRequestFunc<
+  Pool,
+  UpdateProcessCoreRequirementsArgs
+> = async (ctx, { poolId, pool }) => {
+  return ctx
+    .post<GraphQLResponse<"updateProcessCoreRequirements", Pool>>(
+      Test_UpdateProcessCoreRequirementsMutationDocument,
+      {
+        isPrivileged: true,
+        variables: {
+          poolId,
+          pool,
+        },
+      },
+    )
+    .then((res) => {
+      return res.updateProcessCoreRequirements;
     });
 };
 
@@ -353,6 +391,11 @@ export const createAndPublishPool: GraphQLRequestFunc<
         ...input,
         workStream: { connect: selectedWorkStreamId },
       },
+    });
+
+    await updateProcessCoreRequirements(ctx, {
+      poolId: pool.id,
+      pool: { processIntent: ProcessIntent.PoolCandidates },
     });
 
     if (skillIds) {
@@ -568,5 +611,183 @@ export const getPublishedPoolWithCandidates: GraphQLRequestFunc<Pool> = async (
   if (!pool) {
     throw new Error("No published process with candidates");
   }
+  return pool;
+};
+
+const Test_GetPoolsDocument = /* GraphQL */ `
+  query Test_GetClosedPools {
+    poolsPaginated(
+      where: { statuses: [CLOSED], isHidden: false }
+      first: 10
+      orderBy: { column: CLOSING_DATE, order: DESC }
+    ) {
+      data {
+        id
+        name {
+          en
+          fr
+        }
+        closingDate
+        classification {
+          group
+          groupAndLevel
+          minSalary
+          maxSalary
+        }
+        department {
+          name {
+            en
+            fr
+          }
+        }
+        workStream {
+          name {
+            en
+            fr
+          }
+        }
+        opportunityLength {
+          label {
+            en
+            fr
+          }
+        }
+        positionDuration {
+          value
+        }
+        indeterminateType {
+          label {
+            en
+            fr
+          }
+        }
+        specificStaffingType {
+          label {
+            en
+            fr
+          }
+        }
+        employmentLengthYears
+        isRemote
+        location {
+          en
+          fr
+        }
+        language {
+          label {
+            en
+            fr
+          }
+        }
+        securityClearance {
+          label {
+            en
+            fr
+          }
+        }
+        processIntent {
+          value
+          label {
+            en
+            fr
+          }
+        }
+        numberOfPositions
+        knownNumberOfPositions {
+          label {
+            en
+            fr
+          }
+        }
+        exceedsLocationLimit
+        locations {
+          name {
+            en
+            fr
+          }
+          provinceTerritory {
+            label {
+              en
+              fr
+            }
+          }
+          isMainOffice
+        }
+        officePresence {
+          label {
+            en
+            fr
+          }
+        }
+        processNumber
+        contactEmail
+        specialNote {
+          en
+          fr
+        }
+        yourImpact {
+          en
+          fr
+        }
+        keyTasks {
+          en
+          fr
+        }
+        aboutUs {
+          en
+          fr
+        }
+        whatToExpect {
+          en
+          fr
+        }
+        whatToExpectAdmission {
+          en
+          fr
+        }
+        poolSkills {
+          type {
+            value
+          }
+          requiredLevel
+          skill {
+            name {
+              en
+              fr
+            }
+            description {
+              en
+              fr
+            }
+            category {
+              value
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+// Closed pools are archived by a daily job, so skip pools closed in the last day
+export const getClosedPool: GraphQLRequestFunc<
+  Pool,
+  { classificationGroup: string }
+> = async (ctx, { classificationGroup }) => {
+  const oneDayAgo = Date.now() - 24 * 60 * 60 * 1000;
+  const pool = await ctx
+    .post<GraphQLResponse<"poolsPaginated", { data: Pool[] }>>(
+      Test_GetPoolsDocument,
+      {},
+    )
+    .then((res) =>
+      res.poolsPaginated.data.find(
+        (p) =>
+          p.classification?.group === classificationGroup &&
+          Date.parse(`${p.closingDate}Z`) < oneDayAgo,
+      ),
+    );
+  if (!pool)
+    throw new Error(`No ${classificationGroup} pool closed over a day ago`);
   return pool;
 };

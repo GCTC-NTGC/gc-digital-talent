@@ -379,6 +379,43 @@ describe("DateInput", () => {
     });
   });
 
+  it("submits an empty optional date after clearing a rounded month and year input", async () => {
+    const submitFn = vi.fn();
+
+    renderDateInput({
+      formProps: {
+        ...defaultProps.formProps,
+        onSubmit: submitFn,
+      },
+      inputProps: {
+        ...defaultProps.inputProps,
+        show: ["YEAR", "MONTH"],
+        round: "ceil",
+      },
+    });
+
+    const year = screen.getByRole("spinbutton", { name: /year/i });
+    const month = screen.getByRole("combobox", { name: /month/i });
+
+    await user.type(year, "2030");
+    await user.selectOptions(
+      month,
+      screen.getByRole("option", { name: /january/i }),
+    );
+
+    await user.clear(year);
+    await user.selectOptions(
+      month,
+      screen.getByRole("option", { name: /select a month/i }),
+    );
+
+    await user.click(screen.getByRole("button", { name: /submit/i }));
+
+    await waitFor(() => {
+      expect(submitFn).toHaveBeenCalledWith({ date: "" });
+    });
+  });
+
   it("clears visible segments when reset without unmounting", async () => {
     const submitFn = vi.fn();
 

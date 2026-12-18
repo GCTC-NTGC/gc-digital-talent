@@ -28,6 +28,7 @@ import {
   commonMessages,
   errorMessages,
   formMessages,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Dialog, Button, IconButton } from "@gc-digital-talent/ui";
@@ -53,11 +54,12 @@ export const OffPlatformProcessDialog_Fragment = graphql(/* GraphQL */ `
 
       groupAndLevel
     }
-    hiringPlatforms: localizedEnumStrings(enumName: "HiringPlatform") {
-      value
-      label {
-        en
-        fr
+    hiringPlatforms: localizedEnumOptions(enumName: "HiringPlatform") {
+      ... on LocalizedHiringPlatform {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -159,7 +161,10 @@ const OffPlatformProcessDialog = ({
   const data = getFragment(OffPlatformProcessDialog_Fragment, query);
   const user = data?.me;
   const departments = unpackMaybes(data?.departments);
-  const hiringPlatforms = data?.hiringPlatforms;
+  const hiringPlatforms = narrowEnumType(
+    unpackMaybes(data?.hiringPlatforms),
+    "HiringPlatform",
+  );
 
   const [{ fetching: fetchingCreate }, executeCreateMutation] = useMutation(
     CreateOffPlatformProcess_Mutation,

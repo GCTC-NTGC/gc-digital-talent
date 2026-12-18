@@ -11,7 +11,12 @@ import {
 } from "@gc-digital-talent/forms";
 import type { SupervisoryFieldOptionsQuery } from "@gc-digital-talent/graphql";
 import { CSuiteRoleTitle, graphql } from "@gc-digital-talent/graphql";
-import { errorMessages, uiMessages } from "@gc-digital-talent/i18n";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
+import {
+  errorMessages,
+  uiMessages,
+  narrowEnumType,
+} from "@gc-digital-talent/i18n";
 import { Loading } from "@gc-digital-talent/ui";
 
 import type {
@@ -21,10 +26,12 @@ import type {
 
 const SupervisoryFieldOptions_Query = graphql(/* GraphQL */ `
   query SupervisoryFieldOptions {
-    cSuiteRoleTitles: localizedEnumStrings(enumName: "cSuiteRoleTitle") {
-      value
-      label {
-        localized
+    cSuiteRoleTitles: localizedEnumOptions(enumName: "CSuiteRoleTitle") {
+      ... on LocalizedCSuiteRoleTitle {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -203,7 +210,13 @@ const SupervisoryFields = ({ labels }: SubExperienceFormProps) => {
                   rules={{
                     required: intl.formatMessage(errorMessages.required),
                   }}
-                  options={localizedEnumToOptions(data?.cSuiteRoleTitles, intl)}
+                  options={localizedEnumToOptions(
+                    narrowEnumType(
+                      unpackMaybes(data?.cSuiteRoleTitles),
+                      "CSuiteRoleTitle",
+                    ),
+                    intl,
+                  )}
                   doNotSort
                 />
               )}
