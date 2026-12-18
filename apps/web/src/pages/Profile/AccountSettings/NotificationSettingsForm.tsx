@@ -19,7 +19,7 @@ import {
 } from "@gc-digital-talent/ui";
 
 import accountSettingsMessages from "./accountSettingsMessages";
-import { sections } from "./AccountSettingsPage";
+import { sections } from "./nav";
 import { NotificationSettings_Fragment } from "./NotificationSettings";
 import type { FormValues } from "./types";
 import { dataValuesToFormValues, formValuesToData } from "./utils";
