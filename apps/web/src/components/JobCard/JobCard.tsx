@@ -99,6 +99,7 @@ export const JobCard_Fragment = graphql(/* GraphQL */ `
     selectionLimitations {
       value
     }
+    atLevel
     isRemote
     location {
       localized
@@ -260,6 +261,7 @@ const JobCard = ({ poolQuery, headingRank = "h3" }: JobCardProps) => {
               selectionLimitations={unpackMaybes(pool.selectionLimitations).map(
                 (l) => l.value,
               )}
+              atLevel={pool.atLevel ?? false}
             />
           </div>
         )}
