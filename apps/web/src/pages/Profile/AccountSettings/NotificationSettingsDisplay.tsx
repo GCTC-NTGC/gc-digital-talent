@@ -89,7 +89,7 @@ const NotificationSettingsDisplay = ({
           {showWorkEmailContent ? (
             <BoolCheckIcon
               {...boolCheckLabels}
-              value={enabledWorkEmailNotifications?.includes(
+              value={enabledWorkEmailNotifications.includes(
                 NotificationFamily.SystemMessage,
               )}
             >
@@ -117,7 +117,7 @@ const NotificationSettingsDisplay = ({
         <div className="mt-3 flex flex-col xs:flex-row xs:gap-6">
           <BoolCheckIcon
             {...boolCheckLabels}
-            value={enabledInAppNotifications?.includes(
+            value={enabledInAppNotifications.includes(
               NotificationFamily.ApplicationUpdate,
             )}
           >
@@ -125,7 +125,7 @@ const NotificationSettingsDisplay = ({
           </BoolCheckIcon>
           <BoolCheckIcon
             {...boolCheckLabels}
-            value={enabledContactEmailNotifications?.includes(
+            value={enabledContactEmailNotifications.includes(
               NotificationFamily.ApplicationUpdate,
             )}
           >
@@ -134,7 +134,7 @@ const NotificationSettingsDisplay = ({
           {showWorkEmailContent ? (
             <BoolCheckIcon
               {...boolCheckLabels}
-              value={enabledWorkEmailNotifications?.includes(
+              value={enabledWorkEmailNotifications.includes(
                 NotificationFamily.ApplicationUpdate,
               )}
             >
@@ -171,7 +171,7 @@ const NotificationSettingsDisplay = ({
         <div className="mt-3 mb-9 flex flex-col xs:flex-row xs:gap-6">
           <BoolCheckIcon
             {...boolCheckLabels}
-            value={enabledInAppNotifications?.includes(
+            value={enabledInAppNotifications.includes(
               NotificationFamily.JobAlert,
             )}
           >
@@ -179,7 +179,7 @@ const NotificationSettingsDisplay = ({
           </BoolCheckIcon>
           <BoolCheckIcon
             {...boolCheckLabels}
-            value={enabledContactEmailNotifications?.includes(
+            value={enabledContactEmailNotifications.includes(
               NotificationFamily.JobAlert,
             )}
           >
@@ -188,7 +188,7 @@ const NotificationSettingsDisplay = ({
           {showWorkEmailContent ? (
             <BoolCheckIcon
               {...boolCheckLabels}
-              value={enabledWorkEmailNotifications?.includes(
+              value={enabledWorkEmailNotifications.includes(
                 NotificationFamily.JobAlert,
               )}
             >
