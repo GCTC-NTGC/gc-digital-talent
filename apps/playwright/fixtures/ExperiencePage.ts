@@ -18,6 +18,20 @@ export type ExperienceType =
   | "personal"
   | "work";
 
+const FIELD = {
+  LINK_EXISTING_EXPERIENCE: "linkExistingExperience",
+  ADD_NEW_EXPERIENCE: "addNewExperience",
+  EDIT_LINKED_EXPERIENCE: "editLinkedExperience",
+  SWAP_EXPERIENCE: "swapExperience",
+  REMOVE_EXPERIENCE: "removeExperience",
+  LINK_EXPERIENCE_DIALOG: "linkExperienceDialog",
+  EXPERIENCE_SELECT: "experienceSelect",
+  LINK_EXPERIENCE: "linkExperience",
+} as const;
+
+type ObjectValues<T> = T[keyof T];
+export type Field = ObjectValues<typeof FIELD>;
+
 /**
  * Experience Page
  *
@@ -25,10 +39,36 @@ export type ExperienceType =
  */
 class ExperiencePage extends AppPage {
   readonly typeLocator: Locator;
+  readonly locators: Record<Field, Locator>;
 
   constructor(page: Page) {
     super(page);
     this.typeLocator = page.getByRole("combobox", { name: /experience type/i });
+    const linkExperienceDialog = page.getByRole("dialog");
+    this.locators = {
+      [FIELD.LINK_EXISTING_EXPERIENCE]: page.getByRole("button", {
+        name: /link existing experience/i,
+      }),
+      [FIELD.ADD_NEW_EXPERIENCE]: page.getByRole("link", {
+        name: /add a new experience/i,
+      }),
+      [FIELD.EDIT_LINKED_EXPERIENCE]: page.getByRole("button", {
+        name: /edit linked education experience/i,
+      }),
+      [FIELD.SWAP_EXPERIENCE]: page.getByRole("menuitem", {
+        name: /swap experience/i,
+      }),
+      [FIELD.REMOVE_EXPERIENCE]: page.getByRole("menuitem", {
+        name: /remove experience/i,
+      }),
+      [FIELD.LINK_EXPERIENCE_DIALOG]: linkExperienceDialog,
+      [FIELD.EXPERIENCE_SELECT]: linkExperienceDialog.getByRole("combobox", {
+        name: /select education or certificate experience/i,
+      }),
+      [FIELD.LINK_EXPERIENCE]: linkExperienceDialog.getByRole("button", {
+        name: /link experience/i,
+      }),
+    };
   }
 
   async goToIndex() {
@@ -803,6 +843,44 @@ class ExperiencePage extends AppPage {
     await expect(this.page.getByRole("alert").last()).toContainText(
       /experience deleted/i,
     );
+  }
+
+  async openLinkExperienceDialog(action: "link" | "swap") {
+    switch (action) {
+      case "swap":
+        await this.locators[FIELD.EDIT_LINKED_EXPERIENCE].click();
+        await this.locators[FIELD.SWAP_EXPERIENCE].click();
+        break;
+      default:
+        await this.locators[FIELD.LINK_EXISTING_EXPERIENCE].click();
+        break;
+    }
+    await expect(this.locators[FIELD.LINK_EXPERIENCE_DIALOG]).toBeVisible();
+  }
+
+  async selectAndLinkEducationExperience(experienceLabel: string) {
+    await this.locators[FIELD.EXPERIENCE_SELECT].selectOption({
+      label: experienceLabel,
+    });
+    await this.locators[FIELD.LINK_EXPERIENCE].click();
+    await expect(this.locators[FIELD.LINK_EXPERIENCE_DIALOG]).toBeHidden();
+  }
+
+  linkedEducationExperience(areaOfStudy: string): Locator {
+    return this.page.getByRole("heading", { name: new RegExp(areaOfStudy) });
+  }
+
+  async removeLinkedEducationExperience() {
+    await this.locators[FIELD.EDIT_LINKED_EXPERIENCE].click();
+    await this.locators[FIELD.REMOVE_EXPERIENCE].click();
+  }
+
+  async openAddNewExperienceTab(): Promise<Page> {
+    const [experienceTab] = await Promise.all([
+      this.page.waitForEvent("popup"),
+      this.locators[FIELD.ADD_NEW_EXPERIENCE].click(),
+    ]);
+    return experienceTab;
   }
 }
 
