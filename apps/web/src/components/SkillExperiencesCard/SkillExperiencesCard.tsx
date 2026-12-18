@@ -5,7 +5,7 @@ import { tv } from "tailwind-variants";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import {
   Button,
@@ -34,18 +34,45 @@ export const SkillExperiencesCardExperience_Fragment = graphql(/** GraphQL */ `
     ...ExperienceSkillFormDialogExperience
     ...ExperienceSkillFormExperience
     ... on AwardExperience {
+      issuedBy
+      awardedDate
       ...AwardExperienceItem
     }
     ... on CommunityExperience {
+      organization
+      startDate
+      endDate
       ...CommunityExperienceItem
     }
     ... on EducationExperience {
+      institution
+      startDate
+      endDate
       ...EducationExperienceItem
     }
     ... on PersonalExperience {
+      organization
+      startDate
+      endDate
       ...PersonalExperienceItem
     }
     ... on WorkExperience {
+      organization
+      startDate
+      endDate
+      employmentCategory {
+        value
+      }
+      department {
+        name {
+          localized
+        }
+      }
+      cafForce {
+        label {
+          localized
+        }
+      }
       ...WorkExperienceItem
     }
   }
@@ -85,7 +112,8 @@ const SkillExperiencesCard = ({
     experiencesQuery,
   );
 
-  const title = getLocalizedName(skill.name, intl);
+  const title =
+    skill.name?.localized ?? intl.formatMessage(commonMessages.notAvailable);
   const skillExperiences = getExperienceSkills(experiences, skill);
   const availableExperiences = experiences.filter(
     (experience) =>
@@ -101,8 +129,8 @@ const SkillExperiencesCard = ({
         <Heading rank={headingAs} size="h6" className="mt-0">
           {title}
         </Heading>
-        {skill.description && (
-          <p className="mt-3">{getLocalizedName(skill.description, intl)}</p>
+        {skill.description?.localized && (
+          <p className="mt-3">{skill.description.localized}</p>
         )}
         {skillExperiences.length === 0 && showDisclaimer && (
           <Notice.Root color="warning" className="mt-6">
@@ -126,7 +154,7 @@ const SkillExperiencesCard = ({
           {skillExperiences.map((experience) => (
             <SkillExperienceRow
               key={experience.id}
-              experience={experience}
+              experiences={[experience]}
               skill={skill}
               headingAs={incrementHeadingRank(headingAs)}
               readOnly={readOnly}

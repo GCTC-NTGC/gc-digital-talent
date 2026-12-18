@@ -18,11 +18,10 @@ import {
   getFragment,
   graphql,
 } from "@gc-digital-talent/graphql";
-import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
+import { groupBy, notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
   commonMessages,
   formMessages,
-  getLocalizedName,
   navigationMessages,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
@@ -35,17 +34,23 @@ import {
   Dialog,
   Ul,
   Container,
+  Card,
 } from "@gc-digital-talent/ui";
 
-import ExperienceCard from "~/components/ExperienceCard/ExperienceCard";
 import ExperienceSkillFormDialog from "~/components/ExperienceSkillFormDialog/ExperienceSkillFormDialog";
 import Hero from "~/components/Hero";
 import RequireAuth from "~/components/RequireAuth/RequireAuth";
 import SEO from "~/components/SEO/SEO";
+import SkillExperienceRow from "~/components/SkillExperiencesCard/SkillExperienceRow";
+import { SkillExperiencesCardExperience_Fragment } from "~/components/SkillExperiencesCard/SkillExperiencesCard";
 import UserSkillFormFields from "~/components/UserSkillFormFields/UserSkillFormFields";
 import useBreadcrumbs from "~/hooks/useBreadcrumbs";
 import useRequiredParams from "~/hooks/useRequiredParams";
 import useRoutes from "~/hooks/useRoutes";
+import {
+  compareByDate,
+  getExperienceOrganization,
+} from "~/utils/experienceUtils";
 
 import {
   CreateUserSkill_Mutation,
@@ -135,10 +140,12 @@ export const UpdateUserSkillSkill_Fragment = graphql(/* GraphQL */ `
     name {
       en
       fr
+      localized
     }
     description {
       en
       fr
+      localized
     }
   }
 `);
@@ -177,7 +184,7 @@ export const UpdateUserSkill_Fragment = graphql(/* GraphQL */ `
     }
     experiences {
       id
-      ...ExperienceCard
+      ...SkillExperiencesCardExperience
     }
   }
 `);
@@ -205,10 +212,18 @@ export const UpdateUserSkillForm = ({
     experiencesQuery,
   );
   const userSkill = getFragment(UpdateUserSkill_Fragment, userSkillQuery);
-  const skillName = getLocalizedName(skill.name, intl);
-  const skillDescription = getLocalizedName(skill.description, intl);
+  const skillName =
+    skill.name.localized ?? intl.formatMessage(commonMessages.notAvailable);
+  const skillDescription = skill.description?.localized;
   const hasUserSkill = notEmpty(userSkill);
   const linkedExperiences = unpackMaybes(userSkill?.experiences);
+  const groupedLinkedExperiences = groupBy(
+    getFragment(
+      SkillExperiencesCardExperience_Fragment,
+      linkedExperiences,
+    ).toSorted(compareByDate),
+    (experience) => getExperienceOrganization(experience, intl),
+  );
   const from = searchParams.get("from");
   const fromShowcase = from && from === "showcase";
   const returnPath = fromShowcase
@@ -603,19 +618,19 @@ export const UpdateUserSkillForm = ({
                   />
                 </div>
               ) : null}
-              {linkedExperiences?.length ? (
-                <div className="flex flex-col gap-y-3">
-                  {linkedExperiences.map((experience) => (
-                    <ExperienceCard
-                      key={experience.id}
-                      experienceQuery={experience}
-                      headingRank="h3"
-                      editMode="dialog"
-                      showSkills={skill}
-                      linkTo={skill}
+              {linkedExperiences.length ? (
+                <Card className="overflow-hidden p-0">
+                  {Object.keys(groupedLinkedExperiences).map((organization) => (
+                    <SkillExperienceRow
+                      key={organization}
+                      heading={organization}
+                      experiences={groupedLinkedExperiences[organization]}
+                      skill={skill}
+                      headingAs="h3"
+                      readOnly={false}
                     />
                   ))}
-                </div>
+                </Card>
               ) : (
                 <NullExperienceMessage
                   hasExperiences={availableExperiences.length > 0}

@@ -2,18 +2,17 @@ import { useIntl } from "react-intl";
 import { Fragment } from "react/jsx-runtime";
 
 import {
-  EmploymentCategory,
   getFragment,
   graphql,
   type FragmentType,
 } from "@gc-digital-talent/graphql";
 import { groupBy } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
 import { CardSeparator, PreviewList } from "@gc-digital-talent/ui";
 
 import useRoutes from "~/hooks/useRoutes";
 import {
   compareByDate,
+  getExperienceOrganization,
   isAwardExperience,
   isCommunityExperience,
   isEducationExperience,
@@ -53,14 +52,12 @@ export const GroupedExperiencePreviewList_Fragment = graphql(/* GraphQL */ `
       }
       department {
         name {
-          en
-          fr
+          localized
         }
       }
       cafForce {
         label {
-          en
-          fr
+          localized
         }
       }
       ...WorkExperienceItem
@@ -90,39 +87,9 @@ const GroupedExperiencePreviewList = ({
   );
 
   const sortedExperiences = experiences?.toSorted(compareByDate) ?? [];
-  const groupedExperiences = groupBy(sortedExperiences, (exp) => {
-    if (isAwardExperience(exp)) {
-      return exp.issuedBy ?? intl.formatMessage(commonMessages.notAvailable);
-    }
-    if (isCommunityExperience(exp)) {
-      return (
-        exp.organization ?? intl.formatMessage(commonMessages.notAvailable)
-      );
-    }
-    if (isEducationExperience(exp)) {
-      return exp.institution ?? intl.formatMessage(commonMessages.notAvailable);
-    }
-    if (isPersonalExperience(exp)) {
-      return (
-        exp.organization ?? intl.formatMessage(commonMessages.notAvailable)
-      );
-    }
-    if (isWorkExperience(exp)) {
-      switch (exp.employmentCategory?.value) {
-        case EmploymentCategory.ExternalOrganization:
-          return (
-            exp.organization ?? intl.formatMessage(commonMessages.notAvailable)
-          );
-        case EmploymentCategory.GovernmentOfCanada:
-          return getLocalizedName(exp.department?.name, intl);
-        case EmploymentCategory.CanadianArmedForces:
-          return getLocalizedName(exp.cafForce?.label, intl);
-      }
-    }
-
-    // This should be impossible
-    return intl.formatMessage(commonMessages.notAvailable);
-  });
+  const groupedExperiences = groupBy(sortedExperiences, (exp) =>
+    getExperienceOrganization(exp, intl),
+  );
 
   return Object.keys(groupedExperiences).map((organization, index) => (
     <Fragment key={organization}>
