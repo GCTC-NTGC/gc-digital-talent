@@ -5,7 +5,12 @@ import { useIntl } from "react-intl";
 import { getRuntimeVariable } from "@gc-digital-talent/env";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { Card, Link, Separator, TableOfContents } from "@gc-digital-talent/ui";
+import {
+  Card,
+  CardSeparator,
+  Link,
+  TableOfContents,
+} from "@gc-digital-talent/ui";
 
 import {
   PersonalInfoName,
@@ -63,16 +68,14 @@ const AccountAndContactInformation = ({
         )}
       </div>
       <div className="mb-9">
-        <Card space="lg">
+        <Card>
           <div className="mb-3 font-bold">
             <PersonalInfoName query={data} />
           </div>
           <div className="mb-9">
             <PersonalInfoDetails query={data} />
           </div>
-          <div className="-mx-6 sm:-mx-9" /*Match card padding*/>
-            <Separator space="none" orientation="horizontal" decorative />
-          </div>
+          <CardSeparator />
           <div className="mt-6">
             <Link href={manageAccountUri} external newTab className="font-bold">
               {intl.formatMessage({
