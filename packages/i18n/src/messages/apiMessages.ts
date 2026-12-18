@@ -422,6 +422,13 @@ export const apiMessages: Record<string, MessageDescriptor> = defineMessages({
     description:
       "Message displayed when user attempts to apply to a pool with incomplete education requirement",
   },
+  [ErrorCode.UnsubscribeLinkInvalid]: {
+    defaultMessage:
+      "This unsubscribe link isn't valid. Sign in to change your notification settings.",
+    id: "cNfKlz",
+    description:
+      "Error message when an unsubscribe link has a bad signature or no user has its email address",
+  },
   RATE_LIMIT: {
     defaultMessage: "Too many requests, please wait a minute and try again.",
     id: "SUYPIt",

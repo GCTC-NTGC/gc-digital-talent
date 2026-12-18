@@ -82,6 +82,7 @@ enum ErrorCode
     // Notifications
     case CANNOT_ENABLE_NOTIFICATION_FAMILY;
     case NEED_VERIFIED_WORK_EMAIL;
+    case UNSUBSCRIBE_LINK_INVALID;
 
     // Pool
     case CLOSING_DATE_REQUIRED;

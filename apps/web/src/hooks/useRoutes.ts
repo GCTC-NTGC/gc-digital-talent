@@ -376,6 +376,7 @@ const getRoutes = (lang: Locales) => {
 
     // Notifications
     notifications: () => [applicantUrl, "notifications"].join("/"),
+    unsubscribe: () => [baseUrl, "notifications", "unsubscribe"].join("/"),
 
     // Account Settings
     accountSettings: () => [applicantUrl, "settings"].join("/"),
