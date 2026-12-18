@@ -1,4 +1,4 @@
-import type { IntlShape } from "react-intl";
+import type { IntlShape, MessageDescriptor } from "react-intl";
 
 import type { Locales } from "../types";
 import {
@@ -47,8 +47,36 @@ describe("localize helper tests", () => {
       expect(localizedString(null, { intl })).toBe("Not available");
       expect(localizedString(undefined, { intl })).toBe("Not available");
     });
+    test("returns the localized property when passed an object", () => {
+      expect(localizedString({ localized: "Analyst" }, { intl })).toBe(
+        "Analyst",
+      );
+    });
+    test("returns the default fallback when the object has no localized text", () => {
+      expect(localizedString({ localized: null }, { intl })).toBe(
+        "Not available",
+      );
+      expect(localizedString({}, { intl })).toBe("Not available");
+    });
     test("returns the picked fallback instead of the default fallback", () => {
       expect(localizedString("", { intl, fallback: "" })).toBe("");
+    });
+    test("formats a fallback message descriptor", () => {
+      const formattingIntl = {
+        formatMessage: (message: MessageDescriptor) => message.defaultMessage,
+      } as unknown as IntlShape;
+
+      expect(
+        localizedString("", {
+          intl: formattingIntl,
+          fallback: { id: "test", defaultMessage: "Not found" },
+        }),
+      ).toBe("Not found");
+    });
+    test("returns a string fallback when no intl is passed", () => {
+      expect(localizedString(null, { fallback: "Not found" })).toBe(
+        "Not found",
+      );
     });
   });
   describe("localizePath", () => {

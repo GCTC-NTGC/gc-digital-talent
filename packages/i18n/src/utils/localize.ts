@@ -1,6 +1,6 @@
 import type { Path } from "history";
 import { createPath, parsePath } from "history";
-import type { IntlShape } from "react-intl";
+import type { IntlShape, MessageDescriptor } from "react-intl";
 
 import { commonMessages } from "../messages";
 import type { Locales } from "../types";
@@ -57,20 +57,28 @@ export function localeRedirect(locale: Locales) {
   window.location.replace(localizePath(window.location, locale));
 }
 
-interface LocalizedStringOptions {
-  intl: IntlShape;
-  fallback?: string;
-}
+type LocalizedStringOptions =
+  | { intl: IntlShape; fallback?: string | MessageDescriptor }
+  | { intl?: never; fallback: string };
+
+type Localized = { localized?: string | null; en?: never; fr?: never };
 
 export const localizedString = (
-  localized: string | null | undefined,
+  localized: string | Localized | null | undefined,
   { intl, fallback }: LocalizedStringOptions,
 ): string => {
-  if (localized) {
-    return localized;
+  const value =
+    typeof localized === "string" ? localized : localized?.localized;
+
+  if (value) {
+    return value;
   }
 
-  return fallback ?? intl.formatMessage(commonMessages.notAvailable);
+  if (typeof fallback === "string") {
+    return fallback;
+  }
+
+  return intl?.formatMessage(fallback ?? commonMessages.notAvailable) ?? "";
 };
 
 export const localizeCurrency = (
