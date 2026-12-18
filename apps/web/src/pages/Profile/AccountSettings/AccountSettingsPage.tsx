@@ -28,10 +28,11 @@ import messages from "~/messages/profileMessages";
 
 import AccountAndContactInformation from "./AccountAndContactInformation";
 import { AccountSettingsPage as AccountSettingsPageDeprecated } from "./AccountSettingsPageDeprecated";
+import { sections } from "./nav";
 import NotificationSettings from "./NotificationSettings";
 
-export const PersonalInformation_Fragment = graphql(/** GraphQL */ `
-  fragment PersonalInformation on User {
+export const AccountSettings_Fragment = graphql(/** GraphQL */ `
+  fragment AccountSettings on User {
     id
     enabledEmailNotifications
     enabledInAppNotifications
@@ -47,66 +48,35 @@ const pageTitle = defineMessage({
 
 const subTitle = defineMessage({
   defaultMessage:
-    "Manage account information, notification settings and job alerts",
-  id: "FBA2cQ",
+    "Manage account information, notification settings, and job alerts",
+  id: "BGg6Cb",
   description: "Subtitle for the account settings page.",
 });
 
 interface AccountSettingsProps {
-  personalInfoQuery: FragmentType<typeof PersonalInformation_Fragment>;
+  userInfoQuery: FragmentType<typeof AccountSettings_Fragment>;
   canMigrateMyAccount: boolean;
 }
 
 export const AccountSettings = ({
-  personalInfoQuery,
+  userInfoQuery,
   canMigrateMyAccount,
 }: AccountSettingsProps) => {
   const intl = useIntl();
   const paths = useRoutes();
   const featureFlags = useFeatureFlags();
 
-  const personalInfo = getFragment(
-    PersonalInformation_Fragment,
-    personalInfoQuery,
-  );
+  const user = getFragment(AccountSettings_Fragment, userInfoQuery);
 
   const enabledEmailNotifications = unpackMaybes(
-    personalInfo.enabledEmailNotifications,
+    user.enabledEmailNotifications,
   );
   const enabledInAppNotifications = unpackMaybes(
-    personalInfo.enabledInAppNotifications,
+    user.enabledInAppNotifications,
   );
 
   const formattedPageTitle = intl.formatMessage(pageTitle);
   const formattedSubTitle = intl.formatMessage(subTitle);
-
-  const sections = {
-    accountAndContact: {
-      id: "account-and-contact",
-      title: intl.formatMessage({
-        defaultMessage: "Account and contact information",
-        id: "sx79Vq",
-        description:
-          "Title for the account and contact information information section",
-      }),
-    },
-    notificationsAndAlerts: {
-      id: "notifications-and-alerts",
-      title: intl.formatMessage({
-        defaultMessage: "Notifications and alerts",
-        id: "6EqvlL",
-        description: "Title for the notifications and alerts.",
-      }),
-    },
-    notificationSettings: {
-      id: "notification-settings",
-      title: intl.formatMessage({
-        defaultMessage: "Notification settings",
-        id: "mZ1C/0",
-        description: "Title for the notification settings.",
-      }),
-    },
-  };
 
   const crumbs = useBreadcrumbs({
     crumbs: [
@@ -131,21 +101,21 @@ export const AccountSettings = ({
             <TableOfContents.List>
               <TableOfContents.ListItem>
                 <TableOfContents.AnchorLink id={sections.accountAndContact.id}>
-                  {sections.accountAndContact.title}
+                  {intl.formatMessage(sections.accountAndContact.title)}
                 </TableOfContents.AnchorLink>
               </TableOfContents.ListItem>
               <TableOfContents.ListItem>
                 <TableOfContents.AnchorLink
                   id={sections.notificationsAndAlerts.id}
                 >
-                  {sections.notificationsAndAlerts.title}
+                  {intl.formatMessage(sections.notificationsAndAlerts.title)}
                 </TableOfContents.AnchorLink>
                 <TableOfContents.List space="sm">
                   <TableOfContents.ListItem>
                     <TableOfContents.AnchorLink
                       id={sections.notificationSettings.id}
                     >
-                      {sections.notificationSettings.title}
+                      {intl.formatMessage(sections.notificationSettings.title)}
                     </TableOfContents.AnchorLink>
                   </TableOfContents.ListItem>
                 </TableOfContents.List>
@@ -163,7 +133,7 @@ export const AccountSettings = ({
           </TableOfContents.Navigation>
           <TableOfContents.Content>
             <TableOfContents.Section id={sections.accountAndContact.id}>
-              <AccountAndContactInformation query={personalInfo} />
+              <AccountAndContactInformation query={user} />
             </TableOfContents.Section>
             {featureFlags.authInAppMigration ? (
               <div className="mt-12 xs:mt-18">
@@ -183,7 +153,7 @@ export const AccountSettings = ({
                 color="primary"
                 className="mt-0 mb-6"
               >
-                {sections.notificationsAndAlerts.title}
+                {intl.formatMessage(sections.notificationsAndAlerts.title)}
               </TableOfContents.Heading>
               <p className="mb-6">
                 {intl.formatMessage({
@@ -208,9 +178,9 @@ export const AccountSettings = ({
 };
 
 const AccountSettings_Query = graphql(/* GraphQL */ `
-  query AccountSettings {
+  query AccountSettingsPage {
     me {
-      ...PersonalInformation
+      ...AccountSettings
     }
     canMigrateMyAccount
   }
@@ -226,7 +196,7 @@ const AccountSettingsPage = () => {
     <Pending fetching={fetching} error={error}>
       {data?.me ? (
         <AccountSettings
-          personalInfoQuery={data?.me}
+          userInfoQuery={data?.me}
           canMigrateMyAccount={data.canMigrateMyAccount}
         />
       ) : (
