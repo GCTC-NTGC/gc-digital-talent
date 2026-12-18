@@ -12,10 +12,10 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
 import {
-  errorMessages,
+  localizedString,
   commonMessages,
+  errorMessages,
   formMessages,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import {
@@ -356,8 +356,7 @@ const UpdateCommunityPage_Query = graphql(/* GraphQL */ `
   query UpdateCommunityPage($id: UUID!) {
     community(id: $id) {
       name {
-        en
-        fr
+        localized
       }
       ...UpdateCommunityPage_Community
     }
@@ -423,9 +422,10 @@ export const UpdateCommunityPage = () => {
       description: "Description for update community",
     },
     {
-      name:
-        getLocalizedName(data?.community?.name, intl) ??
-        intl.formatMessage(commonMessages.notFound),
+      name: localizedString(data?.community?.name, {
+        intl,
+        fallback: commonMessages.notFound,
+      }),
     },
   );
 

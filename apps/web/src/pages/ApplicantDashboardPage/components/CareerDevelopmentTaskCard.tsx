@@ -5,7 +5,11 @@ import { useIntl } from "react-intl";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { empty, unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, narrowEnumType } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  narrowEnumType,
+} from "@gc-digital-talent/i18n";
 import type { AccordionMetaData } from "@gc-digital-talent/ui";
 import {
   Accordion,
@@ -325,10 +329,10 @@ const CareerDevelopmentTaskCard = ({
                                         "Label for user expressing they are not interested in a specific work stream",
                                     })}
                                   >
-                                    {x.label.localized ??
-                                      intl.formatMessage(
-                                        commonMessages.notFound,
-                                      )}
+                                    {localizedString(x.label, {
+                                      intl,
+                                      fallback: commonMessages.notFound,
+                                    })}
                                   </BoolCheckIcon>
                                 </li>
                               );
@@ -404,10 +408,10 @@ const CareerDevelopmentTaskCard = ({
                                         "Label for user expressing they are not interested in a specific work stream",
                                     })}
                                   >
-                                    {x.label.localized ??
-                                      intl.formatMessage(
-                                        commonMessages.notFound,
-                                      )}
+                                    {localizedString(x.label, {
+                                      intl,
+                                      fallback: commonMessages.notFound,
+                                    })}
                                   </BoolCheckIcon>
                                 </li>
                               );

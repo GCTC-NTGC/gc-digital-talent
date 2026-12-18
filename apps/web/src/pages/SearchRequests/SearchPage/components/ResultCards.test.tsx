@@ -25,8 +25,7 @@ const pool = {
   id: "privacy-pool",
   name: {
     __typename: "LocalizedString" as const,
-    en: "Privacy analyst",
-    fr: "Analyste de la confidentialité",
+    localized: "Privacy analyst",
   },
   community,
   workStream: null,

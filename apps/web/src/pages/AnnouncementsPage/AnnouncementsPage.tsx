@@ -37,12 +37,10 @@ const UpdateSitewideAnnouncement_Mutation = graphql(/* GraphQL */ `
       publishDate
       expiryDate
       title {
-        en
-        fr
+        localized
       }
       message {
-        en
-        fr
+        localized
       }
     }
   }

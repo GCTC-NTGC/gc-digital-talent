@@ -7,7 +7,7 @@ import {
   graphql,
   type FragmentType,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Link, Notice } from "@gc-digital-talent/ui";
 
 import { getFullNameLabel } from "~/utils/nameUtils";
@@ -72,8 +72,10 @@ const PersonalInfoBox = ({
               "Legend text for required language preference in getting started form",
           }) +
             intl.formatMessage(commonMessages.dividingColon) +
-            (personalInfo.preferredLang?.label.localized ??
-              intl.formatMessage(commonMessages.notProvided))}
+            localizedString(personalInfo.preferredLang?.label, {
+              intl,
+              fallback: commonMessages.notProvided,
+            })}
         </p>
       </Notice.Content>
       {footer ? (

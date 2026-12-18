@@ -13,9 +13,9 @@ import {
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import type { Locales } from "@gc-digital-talent/i18n";
 import {
+  localizedString,
   commonMessages,
   getLocale,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 import { Link, Notice } from "@gc-digital-talent/ui";
 
@@ -31,8 +31,7 @@ const PoolAreaOfSelectionNote_Fragment = graphql(/* GraphQL */ `
     }
     department {
       name {
-        en
-        fr
+        localized
       }
     }
     areaOfSelection {
@@ -326,7 +325,9 @@ const AreaOfSelectionWell = ({ poolQuery }: AreaOfSelectionNoticeProps) => {
     pool.classification?.groupAndLevel ??
     intl.formatMessage(commonMessages.notProvided);
 
-  const departmentString = getLocalizedName(pool.department?.name, intl, true);
+  const departmentString = localizedString(pool.department?.name, {
+    fallback: "",
+  });
   if (!departmentString) {
     return null;
   }

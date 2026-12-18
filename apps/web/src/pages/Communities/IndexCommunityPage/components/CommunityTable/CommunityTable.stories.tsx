@@ -22,6 +22,7 @@ const mockRolesAndTeams: MyRoleTeam[] = [
       __typename: "LocalizedString",
       en: "Role 1 EN",
       fr: "Role 1 FR",
+      localized: "Role 1 LOCALIZED",
     },
   },
   {
@@ -30,6 +31,7 @@ const mockRolesAndTeams: MyRoleTeam[] = [
       __typename: "LocalizedString",
       en: "Role 2 EN",
       fr: "Role 2 FR",
+      localized: "Role 2 LOCALIZED",
     },
   },
 ];

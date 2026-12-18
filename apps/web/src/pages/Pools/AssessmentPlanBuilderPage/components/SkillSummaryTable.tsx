@@ -17,7 +17,7 @@ import {
   getFragment,
   graphql,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Chip } from "@gc-digital-talent/ui";
 
 import cells from "~/components/Table/cells";
@@ -173,9 +173,7 @@ const assessmentStepCell = (
 
 const requirementTypeCell = ({ poolSkill, intl }: RequirementTypeCellProps) => {
   if (!poolSkill.type) return null;
-  const label =
-    poolSkill.type.label?.localized ??
-    intl.formatMessage(commonMessages.notAvailable);
+  const label = localizedString(poolSkill.type.label, { intl });
   return poolSkill.type.value === PoolSkillType.Essential ? (
     <span className="font-bold text-secondary-600 dark:text-secondary-200">
       {label}
@@ -201,20 +199,15 @@ const SkillSummaryTable = ({
   );
 
   const initialColumns = [
-    columnHelper.accessor(
-      (row) =>
-        row.skill?.name?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
-      {
-        id: "skillName",
-        header: intl.formatMessage({
-          defaultMessage: "Skill name",
-          id: "hjxxaQ",
-          description: "Skill name column header for the skill library table",
-        }),
-        enableHiding: false,
-      },
-    ),
+    columnHelper.accessor((row) => localizedString(row.skill?.name, { intl }), {
+      id: "skillName",
+      header: intl.formatMessage({
+        defaultMessage: "Skill name",
+        id: "hjxxaQ",
+        description: "Skill name column header for the skill library table",
+      }),
+      enableHiding: false,
+    }),
     columnHelper.display({
       id: "plannedAssessment",
       header: intl.formatMessage({
@@ -240,9 +233,7 @@ const SkillSummaryTable = ({
         cells.jsx(requirementTypeCell({ poolSkill, intl })),
     }),
     columnHelper.accessor(
-      ({ skill }) =>
-        skill?.category.label?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+      ({ skill }) => localizedString(skill?.category.label, { intl }),
       {
         id: "skillCategory",
         header: intl.formatMessage({

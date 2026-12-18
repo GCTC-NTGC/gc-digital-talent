@@ -16,6 +16,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   ENUM_SORT_ORDER,
   errorMessages,
@@ -154,7 +155,6 @@ const TalentRequestStatusDialog = ({
     },
   });
   const currentStatus = methods.watch("talentRequestStatus");
-  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
 
   const handleSubmit = async (values: FormValues) => {
     if (fetching) return;
@@ -225,8 +225,7 @@ const TalentRequestStatusDialog = ({
           icon={PencilSquareIcon}
           block
         >
-          {talentRequest.talentRequestStatus?.label?.localized ??
-            intl.formatMessage(commonMessages.notAvailable)}
+          {localizedString(talentRequest.talentRequestStatus?.label, { intl })}
         </StatusButton>
       </Dialog.Trigger>
       <Dialog.Content>
@@ -267,7 +266,7 @@ const TalentRequestStatusDialog = ({
                     )
                     .map((status) => ({
                       value: status.value,
-                      label: status.label?.localized ?? notAvailable,
+                      label: localizedString(status.label, { intl }),
                     }))}
                 />
                 {currentStatus === TalentRequestStatus.InProgress && (
@@ -292,7 +291,7 @@ const TalentRequestStatusDialog = ({
                         "TalentRequestInProgressDetail",
                       ).map((detail) => ({
                         value: detail.value,
-                        label: detail.label.localized ?? notAvailable,
+                        label: localizedString(detail.label, { intl }),
                       }))}
                     />
                     <DateInput
@@ -328,7 +327,7 @@ const TalentRequestStatusDialog = ({
                       "TalentRequestCompletionDetail",
                     ).map((detail) => ({
                       value: detail.value,
-                      label: detail.label.localized ?? notAvailable,
+                      label: localizedString(detail.label, { intl }),
                     }))}
                   />
                 )}

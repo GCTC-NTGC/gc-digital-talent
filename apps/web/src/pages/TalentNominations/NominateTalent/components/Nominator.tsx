@@ -24,6 +24,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes, workEmailDomainRegex } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   errorMessages,
   uiMessages,
   narrowEnumType,
@@ -321,7 +322,7 @@ const NominatorFields = ({
             nullSelection={intl.formatMessage(uiMessages.nullSelectionOption)}
             options={unpackMaybes(options?.departments).map((department) => ({
               value: department.id,
-              label: department.name.localized ?? "",
+              label: localizedString(department.name, { fallback: "" }),
             }))}
           />
         </>
