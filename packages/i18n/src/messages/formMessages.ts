@@ -29,16 +29,6 @@ const formMessages = defineMessages({
     id: "9hjEsr",
     description: "Title for unsaved changes warning on profile forms",
   },
-  deselectCheck: {
-    defaultMessage: "Deselect {label}",
-    id: "+6TuVe",
-    description: "Text to uncheck checkbox button",
-  },
-  selectCheck: {
-    defaultMessage: "Select {label}",
-    id: "/SBJ7g",
-    description: "Text to check checkbox button",
-  },
   resetCombobox: {
     defaultMessage: "Clear your selection",
     id: "U/4a27",
