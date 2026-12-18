@@ -20,7 +20,7 @@ const Display = ({
   return (
     <>
       {subtitle && <p className="mb-6">{subtitle}</p>}
-      <div className="grid gap-6 xs:col-span-2">
+      <div className="grid gap-6 xs:grid-cols-2">
         <ToggleForm.FieldDisplay
           hasError={!whatToExpectAdmission?.en}
           label={intl.formatMessage(processMessages.whatToExpect)}

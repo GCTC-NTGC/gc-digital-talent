@@ -1,11 +1,9 @@
 import CheckIcon from "@heroicons/react/24/outline/CheckIcon";
 import MinusIcon from "@heroicons/react/24/outline/MinusIcon";
 import type { ButtonHTMLAttributes, MouseEventHandler, Ref } from "react";
-import { useIntl } from "react-intl";
 import type { VariantProps } from "tailwind-variants";
 import { tv } from "tailwind-variants";
 
-import { formMessages } from "@gc-digital-talent/i18n";
 import type { IconType } from "@gc-digital-talent/ui";
 
 const checkBtn = tv({
@@ -59,17 +57,20 @@ const CheckButton = ({
   className,
   ...rest
 }: CheckButtonProps) => {
-  const intl = useIntl();
   const { btn, icon: iconStyles } = checkBtn({ color });
 
   // NOTE: Not redundant
   // oxlint-disable-next-line typescript/no-redundant-type-constituents
   let Icon: string | IconType = "span";
+  let ariaChecked: ButtonHTMLAttributes<HTMLButtonElement>["aria-checked"] =
+    "false";
   if (indeterminate) {
+    ariaChecked = "mixed";
     Icon = MinusIcon;
   }
   if (checked) {
     Icon = CheckIcon;
+    ariaChecked = "true";
   }
 
   return (
@@ -82,12 +83,11 @@ const CheckButton = ({
         onToggle();
       }}
       className={btn({ class: className })}
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
+      role="checkbox"
+      aria-checked={ariaChecked}
     >
-      <span className="sr-only">
-        {checked
-          ? intl.formatMessage(formMessages.deselectCheck, { label })
-          : intl.formatMessage(formMessages.selectCheck, { label })}
-      </span>
+      <span className="sr-only">{label}</span>
       <span className={iconStyles()}>
         <Icon className="block size-3 stroke-3" />
       </span>

@@ -2,6 +2,7 @@ import type { JSX, ReactNode } from "react";
 import type { IntlShape } from "react-intl";
 import { useIntl } from "react-intl";
 
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
   getFragment,
@@ -60,6 +61,7 @@ const deriveWhoCanApplyMessages = (
   classificationString: string,
   departmentName: string,
   intl: IntlShape,
+  jobPosterPolicyCompliance: boolean,
 ): {
   body: ReactNode;
   finePrint?: ReactNode;
@@ -113,6 +115,7 @@ const deriveWhoCanApplyMessages = (
         )
       : null;
   } else if (
+    !jobPosterPolicyCompliance &&
     areaOfSelection == PoolAreaOfSelection.Public &&
     selectionLimitations?.includes(PoolSelectionLimitation.CanadianCitizens)
   ) {
@@ -147,6 +150,7 @@ interface WhoCanApplyTextProps {
 
 const WhoCanApplyText = ({ poolQuery }: WhoCanApplyTextProps) => {
   const intl = useIntl();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const pool = getFragment(PoolWhoCanApplyText_Fragment, poolQuery);
 
   const areaOfSelection =
@@ -169,6 +173,7 @@ const WhoCanApplyText = ({ poolQuery }: WhoCanApplyTextProps) => {
     classificationString,
     departmentName,
     intl,
+    jobPosterPolicyCompliance,
   );
 
   return (

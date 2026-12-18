@@ -45,6 +45,10 @@ class UpdateProcessAreaOfSelectionInputValidator extends Validator
             'areaOfSelectionCriteria' => [
                 'nullable',
                 'required_if:areaOfSelectionScope,'.$exception.','.$custom,
+                'array',
+            ],
+            'areaOfSelectionCriteria.*' => [
+                'distinct',
                 Rule::in(array_column(AreaOfSelectionCriteria::cases(), 'name')),
             ],
             'includesSlidingArea' => ['nullable', 'boolean'],

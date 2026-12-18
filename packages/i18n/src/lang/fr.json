@@ -3,10 +3,6 @@
     "defaultMessage": "Supprimer",
     "description": "Button text for a dismissible chip"
   },
-  "+6TuVe": {
-    "defaultMessage": "Désélectionner {label}",
-    "description": "Text to uncheck checkbox button"
-  },
   "+9VBmQ": {
     "defaultMessage": "Je m'identifie en tant que femme.",
     "description": "Statement for when someone indicates they are a woman"
@@ -38,10 +34,6 @@
   "/OQLmo": {
     "defaultMessage": "Maîtrise approfondie",
     "description": "The behavioural skill level for lead"
-  },
-  "/SBJ7g": {
-    "defaultMessage": "Sélectionnez {label}",
-    "description": "Text to check checkbox button"
   },
   "/pptJd": {
     "defaultMessage": "Commis aux écritures et aux règlements",

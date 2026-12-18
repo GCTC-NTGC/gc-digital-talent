@@ -15,8 +15,15 @@ import {
   formatDate,
   parseDateTimeUtc,
 } from "@gc-digital-talent/date-helpers";
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import type { FragmentType } from "@gc-digital-talent/graphql";
-import { getFragment, graphql, PoolLanguage } from "@gc-digital-talent/graphql";
+import {
+  getFragment,
+  graphql,
+  PoolLanguage,
+  PoolAreaOfSelection,
+  SelectionScope,
+} from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
@@ -94,6 +101,10 @@ export const JobCard_Fragment = graphql(/* GraphQL */ `
     selectionLimitations {
       value
     }
+    selectionScope {
+      value
+    }
+    atLevel
     isRemote
     location {
       localized
@@ -169,6 +180,22 @@ const closeDate = tv({
   },
 });
 
+// When the jobPosterPolicyCompliance flag is on, a pool's eligibility comes
+// from `selectionScope`; otherwise it uses the legacy `areaOfSelection` field.
+// This maps the new field onto the old enum so the ribbon logic stays the same.
+const selectionScopeToAreaOfSelection = (
+  selectionScope?: SelectionScope | null,
+): PoolAreaOfSelection | null => {
+  switch (selectionScope) {
+    case SelectionScope.External:
+      return PoolAreaOfSelection.Public;
+    case SelectionScope.Internal:
+      return PoolAreaOfSelection.Employees;
+    default:
+      return null;
+  }
+};
+
 interface JobCardProps {
   poolQuery: FragmentType<typeof JobCard_Fragment>;
   headingRank?: HeadingRank;
@@ -178,8 +205,13 @@ const JobCard = ({ poolQuery, headingRank = "h3" }: JobCardProps) => {
   const intl = useIntl();
   const locale = getLocale(intl);
   const paths = useRoutes();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const pool = getFragment(JobCard_Fragment, poolQuery);
   const now = useStableDate();
+
+  const areaOfSelection = jobPosterPolicyCompliance
+    ? selectionScopeToAreaOfSelection(pool.selectionScope?.value)
+    : pool.areaOfSelection?.value;
 
   const department = pool.department?.name.localized;
   const location = pool.isRemote
@@ -248,13 +280,14 @@ const JobCard = ({ poolQuery, headingRank = "h3" }: JobCardProps) => {
   return (
     <Card className="@container relative mt-1.5 pb-10">
       <div className="mr-6 mb-6 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
-        {pool.areaOfSelection && (
+        {areaOfSelection && (
           <div className="-ml-8 flex flex-1 flex-wrap gap-y-1.5 pl-6">
             <AreaOfSelectionFlag
-              areaOfSelection={pool.areaOfSelection?.value}
+              areaOfSelection={areaOfSelection}
               selectionLimitations={unpackMaybes(pool.selectionLimitations).map(
                 (l) => l.value,
               )}
+              atLevel={pool.atLevel ?? false}
             />
           </div>
         )}
