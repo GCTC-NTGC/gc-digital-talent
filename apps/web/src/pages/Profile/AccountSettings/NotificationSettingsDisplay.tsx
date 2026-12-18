@@ -6,6 +6,7 @@ import {
   type FragmentType,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
+import { commonMessages } from "@gc-digital-talent/i18n";
 import { Button, CardSeparator, ToggleSection } from "@gc-digital-talent/ui";
 
 import BoolCheckIcon from "~/components/BoolCheckIcon/BoolCheckIcon";
@@ -36,6 +37,15 @@ const NotificationSettingsDisplay = ({
 
   const showWorkEmailContent = !!user.isWorkEmailVerified;
 
+  const boolCheckLabels = {
+    trueLabel: intl.formatMessage({
+      defaultMessage: "Selected",
+      id: "W9zlhl",
+      description: "Label when an item is selected",
+    }),
+    falseLabel: intl.formatMessage(commonMessages.notSelected),
+  };
+
   return (
     <div className="flex flex-col gap-9">
       <div>
@@ -64,14 +74,15 @@ const NotificationSettingsDisplay = ({
               })}
         </p>
         <div className="mt-3 flex flex-col xs:flex-row xs:gap-6">
-          <BoolCheckIcon value={true}>
+          <BoolCheckIcon value={true} {...boolCheckLabels}>
             {intl.formatMessage(accountSettingsMessages.inApp)}
           </BoolCheckIcon>
-          <BoolCheckIcon value={true}>
+          <BoolCheckIcon value={true} {...boolCheckLabels}>
             {intl.formatMessage(accountSettingsMessages.contactEmail)}
           </BoolCheckIcon>
           {showWorkEmailContent ? (
             <BoolCheckIcon
+              {...boolCheckLabels}
               value={enabledWorkEmailNotifications?.includes(
                 NotificationFamily.SystemMessage,
               )}
@@ -99,6 +110,7 @@ const NotificationSettingsDisplay = ({
         </p>
         <div className="mt-3 flex flex-col xs:flex-row xs:gap-6">
           <BoolCheckIcon
+            {...boolCheckLabels}
             value={enabledInAppNotifications?.includes(
               NotificationFamily.ApplicationUpdate,
             )}
@@ -106,6 +118,7 @@ const NotificationSettingsDisplay = ({
             {intl.formatMessage(accountSettingsMessages.inApp)}
           </BoolCheckIcon>
           <BoolCheckIcon
+            {...boolCheckLabels}
             value={enabledContactEmailNotifications?.includes(
               NotificationFamily.ApplicationUpdate,
             )}
@@ -114,6 +127,7 @@ const NotificationSettingsDisplay = ({
           </BoolCheckIcon>
           {showWorkEmailContent ? (
             <BoolCheckIcon
+              {...boolCheckLabels}
               value={enabledWorkEmailNotifications?.includes(
                 NotificationFamily.ApplicationUpdate,
               )}
@@ -141,6 +155,7 @@ const NotificationSettingsDisplay = ({
         </p>
         <div className="mt-3 mb-9 flex flex-col xs:flex-row xs:gap-6">
           <BoolCheckIcon
+            {...boolCheckLabels}
             value={enabledInAppNotifications?.includes(
               NotificationFamily.JobAlert,
             )}
@@ -148,6 +163,7 @@ const NotificationSettingsDisplay = ({
             {intl.formatMessage(accountSettingsMessages.inApp)}
           </BoolCheckIcon>
           <BoolCheckIcon
+            {...boolCheckLabels}
             value={enabledContactEmailNotifications?.includes(
               NotificationFamily.JobAlert,
             )}
@@ -156,6 +172,7 @@ const NotificationSettingsDisplay = ({
           </BoolCheckIcon>
           {showWorkEmailContent ? (
             <BoolCheckIcon
+              {...boolCheckLabels}
               value={enabledWorkEmailNotifications?.includes(
                 NotificationFamily.JobAlert,
               )}
