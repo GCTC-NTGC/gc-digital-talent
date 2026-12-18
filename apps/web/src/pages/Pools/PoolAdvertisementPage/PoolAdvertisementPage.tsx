@@ -79,9 +79,14 @@ import ClosedEarlyDeadlineDialog from "./components/ClosedEarlyDeadlineDialog";
 import DeadlineDialog from "./components/DeadlineDialog";
 import DeadlineValue from "./components/DeadlineValue";
 import LanguageRequirementDialog from "./components/LanguageRequirementDialog";
+import OfficeLocationDialog from "./components/OfficeLocationDialog";
+import OfficePresenceDialog from "./components/OfficePresenceDialog";
+import PositionDurationDialog from "./components/PositionDurationDialog";
+import ProcessIntentDialog from "./components/ProcessIntentDialog";
 import SalaryRangeDialog from "./components/SalaryRangeDialog";
 import SecurityClearanceDialog from "./components/SecurityClearanceDialog";
 import SkillLevelDialog from "./components/SkillLevelDialog";
+import StaffingMechanismDialog from "./components/StaffingMechanismDialog";
 import Text from "./components/Text";
 import WhoCanApplySection from "./components/WhoCanApplySection";
 import WhoCanApplyText from "./components/WhoCanApplyText";
@@ -855,26 +860,7 @@ export const PoolPoster = ({
                         }) + intl.formatMessage(commonMessages.dividingColon)
                       }
                       value={positionDuration}
-                      suffix={
-                        <IconLink
-                          newTab
-                          external
-                          color="primary"
-                          icon={InformationCircleIcon}
-                          href={
-                            locale === "fr"
-                              ? "https://www.canada.ca/fr/services-publics-approvisionnement/services/paye-pension/communaute-remuneration/procedures-soutien-employeur/emploi-fonction-publique-federale.html#a4"
-                              : "https://www.canada.ca/en/public-services-procurement/services/pay-pension/compensation-community/employer-support-procedures/employment-federal-public-service.html#a4"
-                          }
-                          label={intl.formatMessage({
-                            defaultMessage:
-                              "Learn more about employment durations (opens in new tab)",
-                            id: "RuLbg4",
-                            description:
-                              "Link text for employment durations information",
-                          })}
-                        />
-                      }
+                      suffix={<PositionDurationDialog />}
                     />
                     {hasIndeterminateDuration && (
                       <DataRow
@@ -888,6 +874,7 @@ export const PoolPoster = ({
                           }) + intl.formatMessage(commonMessages.dividingColon)
                         }
                         value={indeterminateStaffing}
+                        suffix={<StaffingMechanismDialog />}
                       />
                     )}
                     {hasSpecifiedPeriodDuration && (
@@ -921,6 +908,7 @@ export const PoolPoster = ({
                       value={
                         pool.processIntent?.label.localized ?? notAvailable
                       }
+                      suffix={<ProcessIntentDialog />}
                     />
 
                     {!isForPoolCandidates && (
@@ -953,6 +941,7 @@ export const PoolPoster = ({
                           ? locations.join(". ")
                           : notAvailable
                       }
+                      suffix={<OfficeLocationDialog />}
                     />
 
                     {!isForPoolCandidates && (
@@ -967,6 +956,7 @@ export const PoolPoster = ({
                               presence.label.localized ?? notAvailable,
                           )
                           .join(", ")}
+                        suffix={<OfficePresenceDialog />}
                       />
                     )}
                   </>
