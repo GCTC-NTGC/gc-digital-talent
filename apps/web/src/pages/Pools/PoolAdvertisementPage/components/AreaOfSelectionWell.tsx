@@ -2,6 +2,7 @@ import type { JSX, ReactNode } from "react";
 import type { IntlShape } from "react-intl";
 import { useIntl } from "react-intl";
 
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
   getFragment,
@@ -85,6 +86,7 @@ const deriveAreaOfSelectionMessages = (
   classificationString: string,
   departmentString: string,
   intl: IntlShape,
+  jobPosterPolicyCompliance: boolean,
 ): {
   title: ReactNode;
   body: ReactNode;
@@ -93,6 +95,7 @@ const deriveAreaOfSelectionMessages = (
   const locale = getLocale(intl);
   if (areaOfSelection == PoolAreaOfSelection.Employees) {
     if (
+      !jobPosterPolicyCompliance &&
       selectionLimitations?.includes(PoolSelectionLimitation.AtLevelOnly) &&
       selectionLimitations?.includes(
         PoolSelectionLimitation.DepartmentalPreference,
@@ -181,6 +184,7 @@ const deriveAreaOfSelectionMessages = (
       };
     }
     if (
+      !jobPosterPolicyCompliance &&
       selectionLimitations?.includes(
         PoolSelectionLimitation.DepartmentalPreference,
       )
@@ -250,6 +254,7 @@ const deriveAreaOfSelectionMessages = (
 
   if (areaOfSelection == PoolAreaOfSelection.Public) {
     if (
+      !jobPosterPolicyCompliance &&
       selectionLimitations?.includes(PoolSelectionLimitation.CanadianCitizens)
     ) {
       return {
@@ -305,6 +310,7 @@ interface AreaOfSelectionNoticeProps {
 
 const AreaOfSelectionWell = ({ poolQuery }: AreaOfSelectionNoticeProps) => {
   const intl = useIntl();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const pool = getFragment(PoolAreaOfSelectionNote_Fragment, poolQuery);
 
   const areaOfSelection = pool.areaOfSelection?.value;
@@ -331,6 +337,7 @@ const AreaOfSelectionWell = ({ poolQuery }: AreaOfSelectionNoticeProps) => {
     classificationString,
     departmentString,
     intl,
+    jobPosterPolicyCompliance,
   );
   if (!areaOfSelectionMessages) {
     return null;
