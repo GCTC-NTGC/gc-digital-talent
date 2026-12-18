@@ -1,4 +1,4 @@
-import Cog8ToothIcon from "@heroicons/react/24/outline/Cog8ToothIcon";
+import BellAlertIcon from "@heroicons/react/24/outline/BellAlertIcon";
 import { useIntl, defineMessage } from "react-intl";
 import { useQuery } from "urql";
 
@@ -22,31 +22,23 @@ import MigrationNotPossibleNotice from "~/components/InAppMigration/MigrationNot
 import MigrationPossibleNotice from "~/components/InAppMigration/MigrationPossibleNotice";
 import RequireAuth from "~/components/RequireAuth/RequireAuth";
 import SEO from "~/components/SEO/SEO";
-import type { Status } from "~/components/StatusItem/StatusItem";
-import StatusItem from "~/components/StatusItem/StatusItem";
 import useBreadcrumbs from "~/hooks/useBreadcrumbs";
 import useRoutes from "~/hooks/useRoutes";
 import messages from "~/messages/profileMessages";
 
 import AccountAndContactInformation from "./AccountAndContactInformation";
+import { AccountSettingsPage as AccountSettingsPageDeprecated } from "./AccountSettingsPageDeprecated";
+import { sections } from "./nav";
 import NotificationSettings from "./NotificationSettings";
 
-export const PersonalInformation_Fragment = graphql(/** GraphQL */ `
-  fragment PersonalInformation on User {
+export const AccountSettings_Fragment = graphql(/** GraphQL */ `
+  fragment AccountSettings on User {
     id
     enabledEmailNotifications
     enabledInAppNotifications
     ...AccountAndContactInformation
   }
 `);
-
-export type SectionKey = "accountAndContact" | "notificationSettings";
-
-interface Section {
-  id: string;
-  title: string;
-  status?: Status;
-}
 
 const pageTitle = defineMessage({
   defaultMessage: "Account settings",
@@ -56,58 +48,35 @@ const pageTitle = defineMessage({
 
 const subTitle = defineMessage({
   defaultMessage:
-    "Update your personal and employee information, manage notifications, and update your availability.",
-  id: "SdglrJ",
+    "Manage account information, notification settings, and job alerts",
+  id: "BGg6Cb",
   description: "Subtitle for the account settings page.",
 });
 
 interface AccountSettingsProps {
-  personalInfoQuery: FragmentType<typeof PersonalInformation_Fragment>;
+  userQuery: FragmentType<typeof AccountSettings_Fragment>;
   canMigrateMyAccount: boolean;
 }
 
 export const AccountSettings = ({
-  personalInfoQuery,
+  userQuery,
   canMigrateMyAccount,
 }: AccountSettingsProps) => {
   const intl = useIntl();
   const paths = useRoutes();
   const featureFlags = useFeatureFlags();
 
-  const personalInfo = getFragment(
-    PersonalInformation_Fragment,
-    personalInfoQuery,
-  );
+  const user = getFragment(AccountSettings_Fragment, userQuery);
 
   const enabledEmailNotifications = unpackMaybes(
-    personalInfo.enabledEmailNotifications,
+    user.enabledEmailNotifications,
   );
   const enabledInAppNotifications = unpackMaybes(
-    personalInfo.enabledInAppNotifications,
+    user.enabledInAppNotifications,
   );
 
   const formattedPageTitle = intl.formatMessage(pageTitle);
   const formattedSubTitle = intl.formatMessage(subTitle);
-
-  const sections: Record<SectionKey, Section> = {
-    accountAndContact: {
-      id: "account-and-contact",
-      title: intl.formatMessage({
-        defaultMessage: "Account and contact information",
-        id: "sx79Vq",
-        description:
-          "Title for the account and contact information information section",
-      }),
-    },
-    notificationSettings: {
-      id: "notification-settings",
-      title: intl.formatMessage({
-        defaultMessage: "Notification settings",
-        id: "mZ1C/0",
-        description: "Title for the notification settings.",
-      }),
-    },
-  };
 
   const crumbs = useBreadcrumbs({
     crumbs: [
@@ -130,41 +99,41 @@ export const AccountSettings = ({
         <TableOfContents.Wrapper>
           <TableOfContents.Navigation>
             <TableOfContents.List>
-              {Object.values(sections).map((section) => {
-                if (section.status) {
-                  return (
-                    <TableOfContents.ListItem key={section.id}>
-                      <StatusItem
-                        asListItem={false}
-                        title={section.title}
-                        status={section.status}
-                        scrollTo={section.id}
-                      />
-                    </TableOfContents.ListItem>
-                  );
-                }
-                return (
-                  <TableOfContents.ListItem key={section.id}>
-                    <TableOfContents.AnchorLink id={section.id}>
-                      {section.title}
+              <TableOfContents.ListItem>
+                <TableOfContents.AnchorLink id={sections.accountAndContact.id}>
+                  {intl.formatMessage(sections.accountAndContact.title)}
+                </TableOfContents.AnchorLink>
+              </TableOfContents.ListItem>
+              <TableOfContents.ListItem>
+                <TableOfContents.AnchorLink
+                  id={sections.notificationsAndAlerts.id}
+                >
+                  {intl.formatMessage(sections.notificationsAndAlerts.title)}
+                </TableOfContents.AnchorLink>
+                <TableOfContents.List space="sm">
+                  <TableOfContents.ListItem>
+                    <TableOfContents.AnchorLink
+                      id={sections.notificationSettings.id}
+                    >
+                      {intl.formatMessage(sections.notificationSettings.title)}
                     </TableOfContents.AnchorLink>
                   </TableOfContents.ListItem>
-                );
-              })}
+                </TableOfContents.List>
+              </TableOfContents.ListItem>
             </TableOfContents.List>
             <Separator space="sm" />
             <div className="flex flex-col gap-y-3">
-              <Link href={paths.profile()}>
+              <Link href={paths.profile()} className="font-bold">
                 {intl.formatMessage(navigationMessages.applicantProfile)}
               </Link>
-              <Link href={paths.employeeVerification()}>
+              <Link href={paths.employeeVerification()} className="font-bold">
                 {intl.formatMessage(navigationMessages.employeeProfileGC)}
               </Link>
             </div>
           </TableOfContents.Navigation>
           <TableOfContents.Content>
             <TableOfContents.Section id={sections.accountAndContact.id}>
-              <AccountAndContactInformation query={personalInfo} />
+              <AccountAndContactInformation query={user} />
             </TableOfContents.Section>
             {featureFlags.authInAppMigration ? (
               <div className="mt-12 xs:mt-18">
@@ -176,15 +145,15 @@ export const AccountSettings = ({
               </div>
             ) : null}
             <TableOfContents.Section
-              id={sections.notificationSettings.id}
+              id={sections.notificationsAndAlerts.id}
               className="mt-12 xs:mt-18"
             >
               <TableOfContents.Heading
-                icon={Cog8ToothIcon}
-                color="secondary"
+                icon={BellAlertIcon}
+                color="primary"
                 className="mt-0 mb-6"
               >
-                {sections.notificationSettings.title}
+                {intl.formatMessage(sections.notificationsAndAlerts.title)}
               </TableOfContents.Heading>
               <p className="mb-6">
                 {intl.formatMessage({
@@ -196,6 +165,7 @@ export const AccountSettings = ({
                 })}
               </p>
               <NotificationSettings
+                id={sections.notificationSettings.id}
                 enabledEmailNotifications={enabledEmailNotifications}
                 enabledInAppNotifications={enabledInAppNotifications}
               />
@@ -208,9 +178,9 @@ export const AccountSettings = ({
 };
 
 const AccountSettings_Query = graphql(/* GraphQL */ `
-  query AccountSettings {
+  query AccountSettingsPage {
     me {
-      ...PersonalInformation
+      ...AccountSettings
     }
     canMigrateMyAccount
   }
@@ -226,7 +196,7 @@ const AccountSettingsPage = () => {
     <Pending fetching={fetching} error={error}>
       {data?.me ? (
         <AccountSettings
-          personalInfoQuery={data?.me}
+          userQuery={data?.me}
           canMigrateMyAccount={data.canMigrateMyAccount}
         />
       ) : (
@@ -238,11 +208,19 @@ const AccountSettingsPage = () => {
   );
 };
 
-const Component = () => (
-  <RequireAuth roles={[ROLE_NAME.BaseUser]}>
-    <AccountSettingsPage />
-  </RequireAuth>
-);
+const Component = () => {
+  const featureFlags = useFeatureFlags();
+
+  return (
+    <RequireAuth roles={[ROLE_NAME.BaseUser]}>
+      {featureFlags.jobAlerts2 ? (
+        <AccountSettingsPage />
+      ) : (
+        <AccountSettingsPageDeprecated />
+      )}
+    </RequireAuth>
+  );
+};
 
 Component.displayName = "AccountSettingsPage";
 
