@@ -12,8 +12,8 @@ import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Card } from "@gc-digital-talent/ui";
 
-import type { FormValues } from "./types";
-import { dataValuesToFormValues, formValuesToData } from "./utils";
+import type { FormValues } from "./typesDeprecated";
+import { dataValuesToFormValues, formValuesToData } from "./utilsDeprecated";
 
 interface NotificationChecklistProps {
   id: string;
@@ -127,7 +127,7 @@ interface NotificationSettingsProps {
 }
 
 const UpdateEnabledNotifications_Mutation = graphql(/* GraphQL */ `
-  mutation UpdateEnabledNotifications(
+  mutation UpdateEnabledNotificationsDeprecated(
     $enabledEmailNotifications: [NotificationFamily]
     $enabledInAppNotifications: [NotificationFamily]
   ) {
