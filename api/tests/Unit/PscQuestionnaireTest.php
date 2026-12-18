@@ -20,7 +20,7 @@ class PscQuestionnaireTest extends TestCase
 
     const locale = 'fr';
 
-    const campaign_token = '';
+    const campaign_token = 'test-campaign-token-1234';
 
     protected function setUp(): void
     {
