@@ -123,4 +123,20 @@ class PscQuestionnaireTest extends TestCase
             $this->assertFalse(Cache::has('psc_questionnaire_state_'.self::locale.'_'.$this->user->id));
         }
     }
+
+    public function testPscQuestionnaireCacheSkipsHttpRequests()
+    {
+        $this->fakePsc(201);
+
+        $this->be($this->user, 'api');
+
+        Cache::put('psc_questionnaire_campaign_token_'.$this->user->id, 'campaign-token-invalid-state');
+        Cache::put('psc_questionnaire_state_'.self::locale.'_'.$this->user->id, 'state-invalid-state');
+
+        PscQuestionnaire::generateStateToken(self::locale);
+
+        Http::assertNotSent(function ($request) {
+            return str_contains($request->url(), '/campaign-tokens') || str_contains($request->url(), '/launch-sessions');
+        });
+    }
 }
