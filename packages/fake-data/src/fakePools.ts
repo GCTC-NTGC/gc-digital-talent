@@ -218,6 +218,10 @@ const generatePool = (
             ),
           )
         : [],
+    atLevel:
+      areaOfSelection.value == PoolAreaOfSelection.Employees
+        ? faker.datatype.boolean()
+        : false,
     activities: {
       __typename: "ActivityPaginator" as const,
       paginatorInfo: fakePaginatorInfo(0),

@@ -111,6 +111,7 @@ const EditPoolAreaOfSelection_Fragment = graphql(/* GraphQL */ `
       }
     }
     includesSlidingArea
+    atLevel
     positionDuration {
       value
     }
