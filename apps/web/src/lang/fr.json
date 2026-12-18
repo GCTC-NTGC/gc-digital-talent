@@ -339,6 +339,10 @@
     "defaultMessage": "Votre nomination pour un transfert latéral signifie qu’il pourrait être avantageux pour vous de diversifier votre expérience en occupant des postes similaires au vôtre, ce qui vous permettra d’approfondir votre connaissance du gouvernement, et de ses programmes et services. Les mutations latérales peuvent vous aider à atteindre vos objectifs professionnels : elles vous permettent de connaître de nouvelles perspectives, de renforcer vos compétences et d’acquérir toute l’expérience nécessaire en vue de futures promotions.",
     "description": "Description for lateral movement nomination meaning"
   },
+  "/QfyI9": {
+    "defaultMessage": "Elle pense qu’elle risque d’être classée dans cette catégorie par son employeur ou par d’éventuels employeurs en raison d’une telle déficience.",
+    "description": "Definition of Person with a disability 3"
+  },
   "/SOIpV": {
     "defaultMessage": "En indiquant que la formation ou le perfectionnement vous intéresse, vous acceptez de partager les informations de votre profil avec l'équipe de recrutement et les gestionnaires d'embauche de cette collectivité fonctionnelle.",
     "description": "Context for the 'I'm interested in training opportunities within this community' radio option"
