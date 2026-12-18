@@ -64,7 +64,7 @@ class PscQuestionnaireTest extends TestCase
         Http::assertSent(function ($request) {
 
             if ($request->method() !== 'POST' || ! str_contains($request->url(), '/launch-sessions')) {
-                return true;
+                return false;
             }
 
             $actualBody = $request->data();
@@ -81,7 +81,7 @@ class PscQuestionnaireTest extends TestCase
 
             $this->assertSame($actualBody['campaign_token'], Cache::get('psc_questionnaire_campaign_token_'.$this->user->id));
 
-            return str_contains($request->url(), '/launch-sessions');
+            return true;
         });
 
         $this->assertSame($state, Cache::get('psc_questionnaire_state_'.self::locale.'_'.$this->user->id));
