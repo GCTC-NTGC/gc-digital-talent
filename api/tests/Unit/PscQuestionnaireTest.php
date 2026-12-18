@@ -50,7 +50,7 @@ class PscQuestionnaireTest extends TestCase
 
         PscQuestionnaire::generateStateToken(self::locale);
 
-        $this->assertEquals(self::campaign_token, Cache::get('psc_questionnaire_campaign_token_'.$this->user->id));
+        $this->assertSame(self::campaign_token, Cache::get('psc_questionnaire_campaign_token_'.$this->user->id));
     }
 
     public function testPscQuestionnaireGenerateStateToken()
@@ -75,14 +75,14 @@ class PscQuestionnaireTest extends TestCase
                 'return_url' => config('oauth.post_login_redirect'),
             ];
 
-            $this->assertEquals($expectedBody['campaign_token'], $actualBody['campaign_token'], 'Campaign token mismatch');
-            $this->assertEquals($expectedBody['external_applicant_id'], $actualBody['external_applicant_id'], 'External applicant ID mismatch');
-            $this->assertEquals($expectedBody['lang'], $actualBody['lang'], 'Lang mismatch');
+            $this->assertSame($expectedBody['campaign_token'], $actualBody['campaign_token'], 'Campaign token mismatch');
+            $this->assertSame($expectedBody['external_applicant_id'], $actualBody['external_applicant_id'], 'External applicant ID mismatch');
+            $this->assertSame($expectedBody['lang'], $actualBody['lang'], 'Lang mismatch');
 
-            $this->assertEquals($actualBody['campaign_token'], Cache::get('psc_questionnaire_campaign_token_'.$this->user->id));
+            $this->assertSame($actualBody['campaign_token'], Cache::get('psc_questionnaire_campaign_token_'.$this->user->id));
         });
 
-        $this->assertEquals($state, Cache::get('psc_questionnaire_state_'.self::locale.'_'.$this->user->id));
+        $this->assertSame($state, Cache::get('psc_questionnaire_state_'.self::locale.'_'.$this->user->id));
     }
 
     public function testPscQuestionnaireCacheInvalidatesCampaignToken()
