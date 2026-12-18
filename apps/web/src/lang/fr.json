@@ -11098,6 +11098,10 @@
     "defaultMessage": "Plus récente",
     "description": "Order by newest"
   },
+  "fcyUCF": {
+    "defaultMessage": "<strong>Période indéterminée :</strong> l’emploi n’a pas de date de fin préétablie ni de durée fixe.",
+    "description": "Explaining indeterminate position duration"
+  },
   "fdSRLv": {
     "defaultMessage": "Vous pouvez les ajouter en cliquant sur le bouton « Ajouter des volets de travail ».",
     "description": "Subtitle when no work streams have been attached to experience"

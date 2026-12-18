@@ -35,6 +35,14 @@ const PositionDurationDialog = () => {
           <p className="mb-3">
             {intl.formatMessage({
               defaultMessage:
+                "<strong>Indeterminate:</strong> The job has no preset end date and no fixed duration.",
+              id: "fcyUCF",
+              description: "Explaining indeterminate position duration",
+            })}
+          </p>
+          <p className="mb-3">
+            {intl.formatMessage({
+              defaultMessage:
                 "<strong>Specified period:</strong> The job is for a definite period of time with a preset end date.",
               id: "yP3pyC",
               description: "Explaining specific period position duration",
