@@ -54,19 +54,19 @@ const subTitle = defineMessage({
 });
 
 interface AccountSettingsProps {
-  userInfoQuery: FragmentType<typeof AccountSettings_Fragment>;
+  userQuery: FragmentType<typeof AccountSettings_Fragment>;
   canMigrateMyAccount: boolean;
 }
 
 export const AccountSettings = ({
-  userInfoQuery,
+  userQuery,
   canMigrateMyAccount,
 }: AccountSettingsProps) => {
   const intl = useIntl();
   const paths = useRoutes();
   const featureFlags = useFeatureFlags();
 
-  const user = getFragment(AccountSettings_Fragment, userInfoQuery);
+  const user = getFragment(AccountSettings_Fragment, userQuery);
 
   const enabledEmailNotifications = unpackMaybes(
     user.enabledEmailNotifications,
@@ -123,10 +123,10 @@ export const AccountSettings = ({
             </TableOfContents.List>
             <Separator space="sm" />
             <div className="flex flex-col gap-y-3">
-              <Link href={paths.profile()}>
+              <Link href={paths.profile()} className="font-bold">
                 {intl.formatMessage(navigationMessages.applicantProfile)}
               </Link>
-              <Link href={paths.employeeVerification()}>
+              <Link href={paths.employeeVerification()} className="font-bold">
                 {intl.formatMessage(navigationMessages.employeeProfileGC)}
               </Link>
             </div>
@@ -196,7 +196,7 @@ const AccountSettingsPage = () => {
     <Pending fetching={fetching} error={error}>
       {data?.me ? (
         <AccountSettings
-          userInfoQuery={data?.me}
+          userQuery={data?.me}
           canMigrateMyAccount={data.canMigrateMyAccount}
         />
       ) : (

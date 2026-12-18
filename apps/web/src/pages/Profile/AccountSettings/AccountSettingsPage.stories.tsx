@@ -10,7 +10,7 @@ import { PersonalInfoBox_Fragment } from "~/components/PersonalInfoBox/PersonalI
 import { AccountAndContactInformation_Fragment } from "./AccountAndContactInformation";
 import {
   AccountSettings,
-  PersonalInformation_Fragment,
+  AccountSettings_Fragment,
 } from "./AccountSettingsPage";
 
 faker.seed(0);
@@ -34,7 +34,8 @@ type Story = StoryObj<typeof AccountSettings>;
 
 export const Default: Story = {
   args: {
-    personalInfoQuery: makeFragmentData(
+    canMigrateMyAccount: false,
+    userQuery: makeFragmentData(
       {
         __typename: "User",
         id: "00000000-0000-0000-0000-000000000000",
@@ -66,7 +67,7 @@ export const Default: Story = {
           AccountAndContactInformation_Fragment,
         ),
       },
-      PersonalInformation_Fragment,
+      AccountSettings_Fragment,
     ),
   },
 };
