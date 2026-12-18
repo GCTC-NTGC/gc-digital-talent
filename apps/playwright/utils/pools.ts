@@ -652,6 +652,22 @@ const Test_GetPoolsDocument = /* GraphQL */ `
             fr
           }
         }
+        positionDuration {
+          value
+        }
+        indeterminateType {
+          label {
+            en
+            fr
+          }
+        }
+        specificStaffingType {
+          label {
+            en
+            fr
+          }
+        }
+        employmentLengthYears
         isRemote
         location {
           en

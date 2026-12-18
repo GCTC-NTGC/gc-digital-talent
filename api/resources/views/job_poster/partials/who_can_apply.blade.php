@@ -28,7 +28,8 @@
         </p>
     @endif
 @elseif (
-    $areaOfSelection === PoolAreaOfSelection::PUBLIC->name &&
+    ! $policyCompliance &&
+        $areaOfSelection === PoolAreaOfSelection::PUBLIC->name &&
         in_array(PoolSelectionLimitation::CANADIAN_CITIZENS->name, $limitations))
     <p>@lang('job_poster.who_can_apply.canadian_citizens.content')</p>
 @else

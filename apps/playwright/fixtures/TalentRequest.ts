@@ -206,7 +206,7 @@ class TalentRequest extends AppPage {
   }
 
   async selectMatchingCandidate(name: string) {
-    await this.page.getByRole("button", { name: `Select ${name}` }).click();
+    await this.page.getByRole("checkbox", { name }).click();
   }
 
   trackedCandidateRow(name: string) {

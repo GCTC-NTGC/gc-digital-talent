@@ -4,6 +4,7 @@ import type { Locator, Page } from "@playwright/test";
 import type { Pool, PoolSkill } from "@gc-digital-talent/graphql/schema-types";
 import {
   PoolSkillType,
+  PositionDuration,
   ProcessIntent,
   SkillCategory,
   SkillLevel,
@@ -172,6 +173,42 @@ class JobPosterPage extends AppPage {
       const officePresenceItem = `
               - listitem:
                 - paragraph: ${JSON.stringify({ en: `In-office presence: ${officePresence}`, fr: `Présence au bureau : ${officePresence}` }[locale].trim())}`;
+      const positionDurationValues = (pool.positionDuration ?? []).map(
+        (duration) => duration?.value,
+      );
+      const isPermanent = positionDurationValues.includes(
+        PositionDuration.Permanent,
+      );
+      const isTemporary = positionDurationValues.includes(
+        PositionDuration.Temporary,
+      );
+      const positionDurationLabel = [
+        isPermanent
+          ? { en: "Indeterminate", fr: "Durée indéterminée" }[locale]
+          : null,
+        isTemporary
+          ? { en: "Specified period", fr: "Période déterminée" }[locale]
+          : null,
+      ]
+        .filter(Boolean)
+        .join(", ");
+      const indeterminateStaffing = (pool.indeterminateType ?? [])
+        .map((type) => type?.label?.[locale])
+        .join(", ");
+      const specificStaffing = (pool.specificStaffingType ?? [])
+        .map((type) => type?.label?.[locale])
+        .join(", ");
+      const positionDurationItem = `
+              - listitem:
+                - paragraph: ${JSON.stringify({ en: `Position duration: ${positionDurationLabel}`, fr: `Durée du poste : ${positionDurationLabel}` }[locale].trim())}`;
+      const indeterminateStaffingItem = `
+              - listitem:
+                - paragraph: ${JSON.stringify({ en: `Indeterminate Staffing mechanism: ${indeterminateStaffing}`, fr: `Mécanisme de dotation pour une durée indéterminée : ${indeterminateStaffing}` }[locale].trim())}`;
+      const specifiedPeriodItems = `
+              - listitem:
+                - paragraph: ${JSON.stringify({ en: `Specified period staffing mechanism: ${specificStaffing}`, fr: `Mécanismes de dotation pour une période déterminée : ${specificStaffing}` }[locale].trim())}
+              - listitem:
+                - paragraph: ${JSON.stringify({ en: `Employment length: ${pool.employmentLengthYears ?? ""} years`, fr: `Durée de l'emploi : ${pool.employmentLengthYears ?? ""} ans` }[locale].trim())}`;
       await expect(this.locators[FIELD.ARCHIVE]).toMatchAriaSnapshot(
         {
           en: `
@@ -190,12 +227,7 @@ class JobPosterPage extends AppPage {
                 - paragraph:
                   - text: "/Deadline: .+/"
                   - link "[2]":
-                    - /url: /en/jobs/closed/${pool.id}#footnote-2
-              - listitem:
-                - paragraph:
-                  - text: ${JSON.stringify(`Employment length: ${pool.opportunityLength?.label?.en}`)}
-                  - link "Learn more about employment durations (opens in new tab)":
-                    - /url: https://www.canada.ca/en/public-services-procurement/services/pay-pension/compensation-community/employer-support-procedures/employment-federal-public-service.html#a4
+                    - /url: /en/jobs/closed/${pool.id}#footnote-2${positionDurationItem}${isPermanent ? indeterminateStaffingItem : ""}${isTemporary ? specifiedPeriodItems : ""}
               - listitem:
                 - paragraph: ${JSON.stringify(`Intent of this process: ${processIntent}`.trim())}${isForPoolCandidates ? "" : numberOfPositionsItem}
               - listitem:
@@ -229,12 +261,7 @@ class JobPosterPage extends AppPage {
                 - paragraph:
                   - text: "/Date limite : .+/"
                   - link "[2]":
-                    - /url: /fr/jobs/closed/${pool.id}#footnote-2
-              - listitem:
-                - paragraph:
-                  - text: ${JSON.stringify(`Durée de l'emploi : ${pool.opportunityLength?.label?.fr}`)}
-                  - link "Apprenez-en davantage sur les durées d'emploi (s'ouvre dans un nouvel onglet)":
-                    - /url: https://www.canada.ca/fr/services-publics-approvisionnement/services/paye-pension/communaute-remuneration/procedures-soutien-employeur/emploi-fonction-publique-federale.html#a4
+                    - /url: /fr/jobs/closed/${pool.id}#footnote-2${positionDurationItem}${isPermanent ? indeterminateStaffingItem : ""}${isTemporary ? specifiedPeriodItems : ""}
               - listitem:
                 - paragraph: ${JSON.stringify(`Objectif du processus : ${processIntent}`.trim())}${isForPoolCandidates ? "" : numberOfPositionsItem}
               - listitem:

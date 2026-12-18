@@ -16,12 +16,8 @@ import ExperienceCard, {
   ExperienceCard_Fragment,
 } from "~/components/ExperienceCard/ExperienceCard";
 import ExperienceCardV1 from "~/components/ExperienceCard/SnapshotV1/ExperienceCardV1";
-import ExperienceListCard, {
-  ExperienceListCard_Fragment,
-} from "~/components/ExperienceListCard/ExperienceListCard";
-import ExperienceListSortSelector, {
-  type SortValue,
-} from "~/components/ExperienceListCard/ExperienceListSortSelector";
+import { ExperienceListCard_Fragment } from "~/components/ExperienceListCard/ExperienceListCard";
+import SortableExperienceList from "~/components/ExperienceListCard/SortableExperienceList";
 import type { FormValues as ExperienceSortAndFilterFormValues } from "~/components/ExperienceSortAndFilter/ExperienceSortAndFilter";
 import ExperienceSortAndFilter from "~/components/ExperienceSortAndFilter/ExperienceSortAndFilter";
 import { sortAndFilterExperiences } from "~/components/ExperienceSortAndFilter/sortAndFilterUtil";
@@ -54,9 +50,6 @@ const CareerTimelineSnapshot = ({
     intl,
   );
   const snapshotV1 = !snapshotVersion || snapshotVersion === 1;
-
-  // Used by the new cards behind the careerExperience flag
-  const [sortBy, setSortBy] = useState<SortValue>("type");
   // This comes from the snapshot so we cant fragmentize it so we are tricking typescript :(
   const experiencesQuery = experiences.map((exp) =>
     makeFragmentData(
@@ -75,42 +68,10 @@ const CareerTimelineSnapshot = ({
       </Heading>
       {featureFlags.careerExperience && !snapshotV1 ? (
         <>
-          <ExperienceListSortSelector sortBy={sortBy} setSortBy={setSortBy} />
-          {sortBy === "type" ? (
-            <div className="grid gap-6">
-              <ExperienceListCard
-                type={"work"}
-                experiencesQuery={experiencesQuery}
-                showEdit={false}
-              />
-              <ExperienceListCard
-                type={"education"}
-                experiencesQuery={experiencesQuery}
-                showEdit={false}
-              />
-              <ExperienceListCard
-                type={"community"}
-                experiencesQuery={experiencesQuery}
-                showEdit={false}
-              />
-              <ExperienceListCard
-                type={"personal"}
-                experiencesQuery={experiencesQuery}
-                showEdit={false}
-              />
-              <ExperienceListCard
-                type={"award"}
-                experiencesQuery={experiencesQuery}
-                showEdit={false}
-              />
-            </div>
-          ) : (
-            <ExperienceListCard
-              type={"timeline"}
-              experiencesQuery={experiencesQuery}
-              showEdit={false}
-            />
-          )}
+          <SortableExperienceList
+            experiencesQuery={experiencesQuery}
+            showEdit={false}
+          />
         </>
       ) : (
         <>

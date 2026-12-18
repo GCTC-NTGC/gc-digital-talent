@@ -117,7 +117,7 @@ class PoolFactory extends BaseFactory
                 },
                 'area_of_selection_criteria' => function (array $attributes) {
                     return $this->needsCustomAreaOfSelection($attributes['area_of_selection_scope'])
-                        ? $this->faker->enum(AreaOfSelectionCriteria::class)
+                        ? $this->faker->enums(AreaOfSelectionCriteria::class)
                         : null;
                 },
                 'custom_area_of_selection' => function (array $attributes) {
@@ -158,6 +158,12 @@ class PoolFactory extends BaseFactory
                     return $this->faker->randomElements(
                         array_column($possibleLimitations, 'name'),
                         $this->faker->numberBetween(0, count($possibleLimitations))
+                    );
+                },
+                'at_level' => function (array $attributes) {
+                    return in_array(
+                        PoolSelectionLimitation::AT_LEVEL_ONLY->name,
+                        $attributes['selection_limitations'] ?? []
                     );
                 },
             ];

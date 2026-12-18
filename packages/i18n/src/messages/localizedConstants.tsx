@@ -4,7 +4,6 @@ import { defineMessage, defineMessages } from "react-intl";
 import {
   WorkRegion,
   SkillCategory,
-  GenericJobTitleKey,
   OperationalRequirement,
   GovEmployeeType,
   CitizenshipStatus,
@@ -462,15 +461,6 @@ export const OperationalRequirements = [
   OperationalRequirement.TransportEquipment,
   OperationalRequirement.DriversLicense,
 ] as const;
-
-export const GenericJobTitlesSorted = [
-  GenericJobTitleKey.TechnicianIt01,
-  GenericJobTitleKey.AnalystIt02,
-  GenericJobTitleKey.TechnicalAdvisorIt03,
-  GenericJobTitleKey.TeamLeaderIt03,
-  GenericJobTitleKey.SeniorAdvisorIt04,
-  GenericJobTitleKey.ManagerIt04,
-];
 
 const operationalRequirementLabelFull = defineMessages({
   [OperationalRequirement.ShiftWork]: {
