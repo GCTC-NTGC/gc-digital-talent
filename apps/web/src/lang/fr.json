@@ -3038,10 +3038,6 @@
     "defaultMessage": "Sauter pour le moment",
     "description": "Button to dismiss the message"
   },
-  "A+7N3f": {
-    "defaultMessage": "Ouvert aux employés",
-    "description": "Combined eligibility string for 'employees only' with no other limitations"
-  },
   "A/uMD+": {
     "defaultMessage": "est en mesure d’attribuer le rôle de responsable des processus;",
     "description": "Description of the permission to assign users as a process operator"
@@ -11770,7 +11766,7 @@
     "description": "Title for career objective dialog"
   },
   "iKN6ln": {
-    "defaultMessage": "À niveau",
+    "defaultMessage": "Même niveau",
     "description": "Combined eligibility string for 'employees only' and 'at-level only'"
   },
   "iKWOl+": {
@@ -14584,6 +14580,10 @@
   "twNn98": {
     "defaultMessage": "La mise à jour des compétences comportementales essentielles a échoué.",
     "description": "Message displayed when a user fails to update the essential behavioural skills"
+  },
+  "tx6VTh": {
+    "defaultMessage": "Emploi à l'interne",
+    "description": "Combined eligibility string for 'employees only' with no other limitations"
   },
   "u+3kse": {
     "defaultMessage": "Pour empêcher temporairement cette candidature de figurer dans les demandes de talents, utilisez l'option suivante.",
