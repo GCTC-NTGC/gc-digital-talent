@@ -1,6 +1,9 @@
 import { useIntl } from "react-intl";
 
-import type { FragmentType } from "@gc-digital-talent/graphql";
+import type {
+  FragmentType,
+  GroupedExperiencePreviewListFragment,
+} from "@gc-digital-talent/graphql";
 import {
   getFragment,
   graphql,
@@ -12,9 +15,9 @@ import {
   getEducationRequirementOption,
 } from "@gc-digital-talent/i18n";
 
-import EducationRequirementExperiences, {
-  EducationRequirementExperiences_Fragment,
-} from "~/components/ApplicationSnapshot/Sections/EducationRequirement/EducationRequirementExperiences";
+import GroupedExperiencePreviewList, {
+  GroupedExperiencePreviewList_Fragment,
+} from "~/components/ExperienceListCard/GroupedExperiencePreviewList";
 import type { SnapshotExperience } from "~/utils/experienceUtils";
 
 import type { SnapshotProps } from "../types";
@@ -95,13 +98,17 @@ const EducationRequirementV1 = ({
                 "Lead in text for experiences that demonstrate minimum education experience",
             })}
           </p>
-          <EducationRequirementExperiences
+          <GroupedExperiencePreviewList
             experiencesQuery={unpackMaybes(educationExperiences).map((e) =>
               makeFragmentData(
-                { ...e, __typename: e.__typename ?? "EducationExperience" },
-                EducationRequirementExperiences_Fragment,
+                {
+                  ...e,
+                  __typename: e.__typename ?? "EducationExperience",
+                } as GroupedExperiencePreviewListFragment,
+                GroupedExperiencePreviewList_Fragment,
               ),
             )}
+            showEdit={false}
           />
         </>
       ) : null}
