@@ -5,55 +5,34 @@ import {
 
 import type { FormValues, NotificationType } from "./types";
 
-const inputNameToFamilyMap: Record<keyof FormValues, NotificationFamily> = {
-  systemMessages: NotificationFamily.SystemMessage,
-  applicationUpdates: NotificationFamily.ApplicationUpdate,
-  jobAlerts: NotificationFamily.JobAlert,
-};
-
 export const formValuesToData = (
-  values: FormValues,
+  { systemMessages, applicationUpdates, jobAlerts }: FormValues,
   includeWorkEmail: boolean,
 ): UpdateEnabledNotificationsMutationVariables => {
-  const data = {
-    enabledInAppNotifications: [] as NotificationFamily[],
-    enabledContactEmailNotifications: [] as NotificationFamily[],
-    enabledWorkEmailNotifications: [] as NotificationFamily[],
-  };
+  const inApp: NotificationFamily[] = [];
+  const contactEmail: NotificationFamily[] = [];
+  const workEmail: NotificationFamily[] = [];
 
-  const keys = Object.keys(values) as (keyof FormValues)[];
-  keys.forEach((key) => {
-    const family = inputNameToFamilyMap[key];
-    const enabledTypes = values[key];
+  if (systemMessages.includes("workEmail"))
+    workEmail.push(NotificationFamily.SystemMessage);
 
-    if (family) {
-      if (enabledTypes.includes("inApp")) {
-        data.enabledInAppNotifications = [
-          ...data.enabledInAppNotifications,
-          family,
-        ];
-      }
-      if (enabledTypes.includes("contactEmail")) {
-        data.enabledContactEmailNotifications = [
-          ...data.enabledContactEmailNotifications,
-          family,
-        ];
-      }
-      if (enabledTypes.includes("workEmail")) {
-        data.enabledWorkEmailNotifications = [
-          ...data.enabledWorkEmailNotifications,
-          family,
-        ];
-      }
-    }
-  });
+  if (applicationUpdates.includes("inApp"))
+    inApp.push(NotificationFamily.ApplicationUpdate);
+  if (applicationUpdates.includes("contactEmail"))
+    contactEmail.push(NotificationFamily.ApplicationUpdate);
+  if (applicationUpdates.includes("workEmail"))
+    workEmail.push(NotificationFamily.ApplicationUpdate);
+
+  if (jobAlerts.includes("inApp")) inApp.push(NotificationFamily.JobAlert);
+  if (jobAlerts.includes("contactEmail"))
+    contactEmail.push(NotificationFamily.JobAlert);
+  if (jobAlerts.includes("workEmail"))
+    workEmail.push(NotificationFamily.JobAlert);
 
   return {
-    enabledInAppNotifications: data.enabledInAppNotifications,
-    enabledEmailNotifications: data.enabledContactEmailNotifications,
-    ...(includeWorkEmail && {
-      enabledWorkEmailNotifications: data.enabledWorkEmailNotifications,
-    }),
+    enabledInAppNotifications: inApp,
+    enabledEmailNotifications: contactEmail,
+    ...(includeWorkEmail && { enabledWorkEmailNotifications: workEmail }),
   };
 };
 
