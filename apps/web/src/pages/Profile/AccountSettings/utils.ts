@@ -26,7 +26,7 @@ export const formValuesToData = (
     const family = inputNameToFamilyMap[key];
     const enabledTypes = values[key];
 
-    if (family && family !== NotificationFamily.SystemMessage) {
+    if (family) {
       if (enabledTypes.includes("inApp")) {
         data.enabledInAppNotifications = [
           ...data.enabledInAppNotifications,
