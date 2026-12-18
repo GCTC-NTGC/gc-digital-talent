@@ -1,10 +1,9 @@
-import { NotificationFamily } from "@gc-digital-talent/graphql";
+import {
+  NotificationFamily,
+  type UpdateEnabledNotificationsMutationVariables,
+} from "@gc-digital-talent/graphql";
 
-import type {
-  FormValues,
-  UpdateNotificationInput,
-  NotificationType,
-} from "./types";
+import type { FormValues, NotificationType } from "./types";
 
 const inputNameToFamilyMap: Record<keyof FormValues, NotificationFamily> = {
   systemMessages: NotificationFamily.SystemMessage,
@@ -12,11 +11,14 @@ const inputNameToFamilyMap: Record<keyof FormValues, NotificationFamily> = {
   jobAlerts: NotificationFamily.JobAlert,
 };
 
-export const formValuesToData = (values: FormValues) => {
-  const data: UpdateNotificationInput = {
-    enabledInAppNotifications: [],
-    enabledContactEmailNotifications: [],
-    enabledWorkEmailNotifications: [],
+export const formValuesToData = (
+  values: FormValues,
+  includeWorkEmail: boolean,
+): UpdateEnabledNotificationsMutationVariables => {
+  const data = {
+    enabledInAppNotifications: [] as NotificationFamily[],
+    enabledContactEmailNotifications: [] as NotificationFamily[],
+    enabledWorkEmailNotifications: [] as NotificationFamily[],
   };
 
   const keys = Object.keys(values) as (keyof FormValues)[];
@@ -46,7 +48,13 @@ export const formValuesToData = (values: FormValues) => {
     }
   });
 
-  return data;
+  return {
+    enabledInAppNotifications: data.enabledInAppNotifications,
+    enabledEmailNotifications: data.enabledContactEmailNotifications,
+    ...(includeWorkEmail && {
+      enabledWorkEmailNotifications: data.enabledWorkEmailNotifications,
+    }),
+  };
 };
 
 interface EnabledNotifications {
