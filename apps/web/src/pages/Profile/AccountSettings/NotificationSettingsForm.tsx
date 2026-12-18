@@ -14,10 +14,12 @@ import { toast } from "@gc-digital-talent/toast";
 import {
   Button,
   CardSeparator,
+  ScrollToLink,
   useToggleSectionContext,
 } from "@gc-digital-talent/ui";
 
 import accountSettingsMessages from "./accountSettingsMessages";
+import { sections } from "./AccountSettingsPage";
 import { NotificationSettings_Fragment } from "./NotificationSettings";
 import type { FormValues } from "./types";
 import { dataValuesToFormValues, formValuesToData } from "./utils";
@@ -220,12 +222,21 @@ const NotificationSettingsForm = ({
               })}
             </p>
             <p className="text-gray-600 dark:text-gray-100">
-              {intl.formatMessage({
-                defaultMessage:
-                  "These notifications are sent based on job alerts you’ve created. You can pause or delete job alerts in the job alerts section.",
-                id: "4VCrnU",
-                description: "Subtitle for job alerts checklist",
-              })}
+              {intl.formatMessage(
+                {
+                  defaultMessage:
+                    "These notifications are sent based on job alerts you’ve created. You can pause or delete job alerts in the <link>job alerts section</link>.",
+                  id: "7k74PH",
+                  description: "Subtitle for job alerts checklist",
+                },
+                {
+                  link: (chunks) => (
+                    <ScrollToLink to={sections.manageJobAlerts.id}>
+                      {chunks}
+                    </ScrollToLink>
+                  ),
+                },
+              )}
             </p>
             <Checklist
               idPrefix="jobAlerts"
