@@ -2,29 +2,21 @@ import { useIntl } from "react-intl";
 import { Fragment } from "react/jsx-runtime";
 
 import type {
-  ExperienceCardFragment,
   FragmentType,
+  SkillExperiencesCardExperienceFragment,
 } from "@gc-digital-talent/graphql";
 import {
   getFragment,
   graphql,
   makeFragmentData,
 } from "@gc-digital-talent/graphql";
-import { nodeToString } from "@gc-digital-talent/helpers";
 import { commonMessages } from "@gc-digital-talent/i18n";
-import {
-  Heading,
-  ScrollToLink,
-  Separator,
-  Notice,
-} from "@gc-digital-talent/ui";
+import { Heading, Notice } from "@gc-digital-talent/ui";
 
-import ExperienceCard, {
-  ExperienceCard_Fragment,
-} from "~/components/ExperienceCard/ExperienceCard";
 import ExperienceCardV1 from "~/components/ExperienceCard/SnapshotV1/ExperienceCardV1";
+import SkillExperienceRow from "~/pages/Applications/ApplicationSkillsPage/components/SkillExperiencesCard/SkillExperienceRow";
+import { SkillExperiencesCardExperience_Fragment } from "~/pages/Applications/ApplicationSkillsPage/components/SkillExperiencesCard/SkillExperiencesCard";
 import type { SnapshotExperience } from "~/utils/experienceUtils";
-import { getExperienceName } from "~/utils/experienceUtils";
 import { groupExperiencesBySkill } from "~/utils/skillUtils";
 
 interface SnapshotSkill {
@@ -75,48 +67,15 @@ const SkillExperiences = ({
             hideDetails
           />
         ) : (
-          <ExperienceCard
-            id={`skill-${skill.id}-experience-${experience.id}`}
-            key={experience.id}
-            experienceQuery={makeFragmentData(
-              {
-                ...experience,
-                __typename: experience.__typename ?? "AwardExperience",
-              } as ExperienceCardFragment,
-              ExperienceCard_Fragment,
+          <SkillExperienceRow
+            key={`skill-${skill.id}-experience-${experience.id}`}
+            experience={makeFragmentData(
+              experience as SkillExperiencesCardExperienceFragment,
+              SkillExperiencesCardExperience_Fragment,
             )}
-            headingRank="h5"
-            showEdit={false}
-            showSkills={skill}
-            hideDetails
-            view={
-              <ScrollToLink
-                to={`experience-${experience.id}`}
-                mode="inline"
-                color="error"
-                aria-label={String(
-                  intl.formatMessage(
-                    {
-                      defaultMessage: "View experience for {experienceName}",
-                      id: "MsLKAj",
-                      description:
-                        "Assistive technology link text to view a specific experience",
-                    },
-                    {
-                      experienceName: nodeToString(
-                        getExperienceName(experience, intl),
-                      ),
-                    },
-                  ),
-                )}
-              >
-                {intl.formatMessage({
-                  defaultMessage: "View experience",
-                  id: "hKofhr",
-                  description: "Link text to view a specific experience",
-                })}
-              </ScrollToLink>
-            }
+            headingAs="h5"
+            skill={skill}
+            readOnly
           />
         ),
       )}
@@ -157,36 +116,22 @@ const SkillSnapshot = ({
 
   const experiencesBySkill = groupExperiencesBySkill(experiences, skills);
 
-  return (
-    <>
-      <p>
-        {intl.formatMessage({
-          defaultMessage: "Represented by the following experiences:",
-          id: "mDowK/",
-          description:
-            "Lead in text for experiences that represent the users skills",
-        })}
-      </p>
-      {experiencesBySkill.map(({ skill, experiences: exps }) => (
-        <Fragment key={skill.id}>
-          <Heading rank="h4" size="h6" className="mt-12">
-            {skill.name?.localized ?? notAvailable}
-          </Heading>
-          {skill.description?.localized && (
-            <p className="mb-6">{skill.description.localized}</p>
-          )}
+  return experiencesBySkill.map(({ skill, experiences: exps }) => (
+    <Fragment key={skill.id}>
+      <Heading rank="h4" size="h6" className="mt-6">
+        {skill.name?.localized ?? notAvailable}
+      </Heading>
+      {skill.description?.localized && (
+        <p className="mb-6">{skill.description.localized}</p>
+      )}
 
-          <Separator className="bg-error" space="sm" />
-
-          <SkillExperiences
-            skill={skill}
-            experiences={exps}
-            snapshotVersion={snapshotVersion}
-          />
-        </Fragment>
-      ))}
-    </>
-  );
+      <SkillExperiences
+        skill={skill}
+        experiences={exps}
+        snapshotVersion={snapshotVersion}
+      />
+    </Fragment>
+  ));
 };
 
 export default SkillSnapshot;

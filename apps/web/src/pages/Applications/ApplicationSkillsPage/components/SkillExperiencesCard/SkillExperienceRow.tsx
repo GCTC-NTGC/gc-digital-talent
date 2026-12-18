@@ -1,6 +1,6 @@
 import { useIntl } from "react-intl";
 
-import type { SkillExperiencesCardExperienceFragment } from "@gc-digital-talent/graphql";
+import { type SkillExperiencesCardExperienceFragment } from "@gc-digital-talent/graphql";
 import { getLocalizedName } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import {
