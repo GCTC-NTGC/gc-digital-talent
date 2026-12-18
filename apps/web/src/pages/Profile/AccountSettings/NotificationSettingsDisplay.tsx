@@ -7,11 +7,17 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import { commonMessages } from "@gc-digital-talent/i18n";
-import { Button, CardSeparator, ToggleSection } from "@gc-digital-talent/ui";
+import {
+  Button,
+  CardSeparator,
+  ScrollToLink,
+  ToggleSection,
+} from "@gc-digital-talent/ui";
 
 import BoolCheckIcon from "~/components/BoolCheckIcon/BoolCheckIcon";
 
 import accountSettingsMessages from "./accountSettingsMessages";
+import { sections } from "./AccountSettingsPage";
 import { NotificationSettings_Fragment } from "./NotificationSettings";
 
 interface NotificationSettingsDisplayProps {
@@ -146,12 +152,21 @@ const NotificationSettingsDisplay = ({
           })}
         </p>
         <p className="text-gray-600 dark:text-gray-100">
-          {intl.formatMessage({
-            defaultMessage:
-              "These notifications are sent based on job alerts you’ve created. You can pause or delete job alerts in the job alerts section.",
-            id: "4VCrnU",
-            description: "Subtitle for job alerts checklist",
-          })}
+          {intl.formatMessage(
+            {
+              defaultMessage:
+                "These notifications are sent based on job alerts you’ve created. You can pause or delete job alerts in the <link>job alerts section</link>.",
+              id: "7k74PH",
+              description: "Subtitle for job alerts checklist",
+            },
+            {
+              link: (chunks) => (
+                <ScrollToLink to={sections.manageJobAlerts.id}>
+                  {chunks}
+                </ScrollToLink>
+              ),
+            },
+          )}
         </p>
         <div className="mt-3 mb-9 flex flex-col xs:flex-row xs:gap-6">
           <BoolCheckIcon

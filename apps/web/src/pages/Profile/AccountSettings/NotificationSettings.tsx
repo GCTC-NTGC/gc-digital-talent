@@ -3,6 +3,7 @@ import { useIntl } from "react-intl";
 import { graphql, type FragmentType } from "@gc-digital-talent/graphql";
 import { TableOfContents, ToggleSection } from "@gc-digital-talent/ui";
 
+import { sections } from "./AccountSettingsPage";
 import NotificationSettingsDisplay from "./NotificationSettingsDisplay";
 import NotificationSettingsForm from "./NotificationSettingsForm";
 
@@ -17,15 +18,13 @@ export const NotificationSettings_Fragment = graphql(/** GraphQL */ `
 `);
 
 interface NotificationSettingsProps {
-  id: string;
   userQuery: FragmentType<typeof NotificationSettings_Fragment>;
 }
 
-const NotificationSettings = ({ id, userQuery }: NotificationSettingsProps) => {
+const NotificationSettings = ({ userQuery }: NotificationSettingsProps) => {
   const intl = useIntl();
-
   return (
-    <TableOfContents.Section id={id}>
+    <TableOfContents.Section id={sections.notificationSettings.id}>
       <ToggleSection.Root>
         <ToggleSection.Content>
           <ToggleSection.Header rank="h3" size="h6" className="mb-3">
