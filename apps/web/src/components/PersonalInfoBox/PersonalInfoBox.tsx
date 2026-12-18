@@ -59,7 +59,11 @@ export const PersonalInfoDetails = ({
         </p>
       ) : null}
       {personalInfo.telephone ? (
-        <p>{personalInfo.telephone}</p>
+        <p>
+          <Link href={`tel:${personalInfo.telephone}`} color="black">
+            {personalInfo.telephone}
+          </Link>
+        </p>
       ) : (
         <p>
           {intl.formatMessage(commonMessages.telephone) +
