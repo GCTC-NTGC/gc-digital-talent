@@ -26,7 +26,7 @@
     "@gc-digital-talent/vitest-helpers": "workspace:*",
     "timezone-mock": "^1.4.3",
     "tsconfig": "workspace:*",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "vitest": "^5.0.5"
   }
 }

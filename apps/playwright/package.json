@@ -27,7 +27,7 @@
     "exceljs": "^4.4.0",
     "mammoth": "^1.13.1",
     "monocart-coverage-reports": "^3.3.1",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.14.1"

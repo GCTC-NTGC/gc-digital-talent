@@ -52,7 +52,7 @@
     "react-hook-form": "^7.93.0",
     "react-intl": "^10.1.26",
     "tsconfig": "workspace:*",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "vitest": "^5.0.5"
   }
 }
