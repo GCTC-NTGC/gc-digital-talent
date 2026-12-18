@@ -80,6 +80,8 @@ class PscQuestionnaireTest extends TestCase
             $this->assertSame($expectedBody['lang'], $actualBody['lang'], 'Lang mismatch');
 
             $this->assertSame($actualBody['campaign_token'], Cache::get('psc_questionnaire_campaign_token_'.$this->user->id));
+
+            return str_contains($request->url(), '/launch-sessions');
         });
 
         $this->assertSame($state, Cache::get('psc_questionnaire_state_'.self::locale.'_'.$this->user->id));
