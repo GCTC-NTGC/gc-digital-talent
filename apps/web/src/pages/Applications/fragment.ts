@@ -170,7 +170,7 @@ const Application_PoolCandidateFragment = graphql(/* GraphQL */ `
         id
         ...ExperienceCard
         ...ExperienceListCard
-        ...SkillTreeExperience
+        ...SkillExperiencesCardExperience
         ...ApplicationSkillsExperience
       }
       workEmail
@@ -267,8 +267,7 @@ const Application_PoolCandidateFragment = graphql(/* GraphQL */ `
     }
     educationRequirementExperiences {
       id
-      ...ExperienceCard
-      ...SkillTreeExperience
+      ...GroupedExperiencePreviewList
       ...ApplicationSkillsExperience
     }
     submittedSteps
