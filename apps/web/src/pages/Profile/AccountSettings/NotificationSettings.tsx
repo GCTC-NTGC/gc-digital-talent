@@ -3,7 +3,7 @@ import { useIntl } from "react-intl";
 import { graphql, type FragmentType } from "@gc-digital-talent/graphql";
 import { TableOfContents, ToggleSection } from "@gc-digital-talent/ui";
 
-import { sections } from "./AccountSettingsPage";
+import { sections } from "./nav";
 import NotificationSettingsDisplay from "./NotificationSettingsDisplay";
 import NotificationSettingsForm from "./NotificationSettingsForm";
 
