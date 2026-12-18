@@ -81,7 +81,7 @@ const UpdateJobPosterTemplate = ({
     optionsQuery,
   );
 
-  const pageTitle = localizedString(initialData.name?.localized, { intl });
+  const pageTitle = localizedString(initialData.name, { intl });
 
   const subtitle = intl.formatMessage({
     defaultMessage: "View or update this job advertisement template.",

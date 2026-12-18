@@ -228,14 +228,8 @@ const AssessmentResultsTable = ({
       }
 
       return Intl.Collator().compare(
-        localizedString(a.poolSkill.skill?.name?.localized, {
-          intl,
-          fallback: "",
-        }),
-        localizedString(b.poolSkill.skill?.name?.localized, {
-          intl,
-          fallback: "",
-        }),
+        localizedString(a.poolSkill.skill?.name, { fallback: "" }),
+        localizedString(b.poolSkill.skill?.name, { fallback: "" }),
       );
     });
 
@@ -261,9 +255,7 @@ const AssessmentResultsTable = ({
         poolCandidate?.assessmentStatus,
       );
 
-      const typeName = localizedString(assessmentStep.type?.label?.localized, {
-        intl,
-      });
+      const typeName = localizedString(assessmentStep.type?.label, { intl });
       const header = columnHeader(typeName, status, type, intl);
 
       return [
@@ -285,8 +277,7 @@ const AssessmentResultsTable = ({
 
   // Insert skills header at top of columns order
   const requirementsColumn = columnHelper.accessor(
-    ({ poolSkill }) =>
-      localizedString(poolSkill?.skill?.name?.localized, { intl }),
+    ({ poolSkill }) => localizedString(poolSkill?.skill?.name, { intl }),
     {
       id: "requirement",
       header: intl.formatMessage({
@@ -307,14 +298,12 @@ const AssessmentResultsTable = ({
                     description: "Formatted skill name and type",
                   },
                   {
-                    skill: localizedString(
-                      original.poolSkill?.skill?.name?.localized,
-                      { intl },
-                    ),
-                    type: localizedString(
-                      original.poolSkill.type?.label?.localized,
-                      { intl },
-                    ),
+                    skill: localizedString(original.poolSkill?.skill?.name, {
+                      intl,
+                    }),
+                    type: localizedString(original.poolSkill.type?.label, {
+                      intl,
+                    }),
                   },
                 )}
               </>

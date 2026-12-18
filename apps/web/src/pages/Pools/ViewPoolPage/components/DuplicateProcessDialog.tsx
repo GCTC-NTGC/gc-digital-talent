@@ -89,7 +89,7 @@ const DuplicateProcessDialog = ({
   const departmentOptions: Option[] = departmentsToDisplay.map(
     ({ id, name }) => ({
       value: id,
-      label: localizedString(name?.localized, { intl }),
+      label: localizedString(name, { intl }),
     }),
   );
 

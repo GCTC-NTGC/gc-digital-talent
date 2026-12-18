@@ -70,7 +70,7 @@ export const getApplicationStatusChip = (
   intl: IntlShape,
 ): StatusChip => {
   return {
-    label: localizedString(status?.label.localized, { intl }),
+    label: localizedString(status?.label, { intl }),
     color: getApplicationStatusChipColor(status?.value),
   };
 };

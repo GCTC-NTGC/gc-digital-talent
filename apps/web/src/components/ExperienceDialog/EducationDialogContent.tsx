@@ -90,10 +90,7 @@ const EducationDialogContent = ({
   return (
     <div className="flex flex-col gap-y-6">
       <ContentSection headingRank={headingRank} title={labels.educationType}>
-        {localizedString(educationType?.label?.localized, {
-          intl,
-          fallback: notAvailable,
-        })}
+        {localizedString(educationType?.label, { intl })}
       </ContentSection>
       {type === EducationType.Other && (
         <ContentSection
@@ -112,10 +109,7 @@ const EducationDialogContent = ({
             headingRank={headingRank}
             title={labels.fellowshipType}
           >
-            {localizedString(fellowshipType?.label?.localized, {
-              intl,
-              fallback: notAvailable,
-            })}
+            {localizedString(fellowshipType?.label, { intl })}
           </ContentSection>
           {fellowshipType?.value === FellowshipType.Other && (
             <ContentSection
@@ -130,10 +124,7 @@ const EducationDialogContent = ({
       {isDegree ? (
         <div className="grid gap-6 sm:grid-cols-2">
           <ContentSection headingRank={headingRank} title={labels.degreeType}>
-            {localizedString(degreeType?.label?.localized, {
-              intl,
-              fallback: notAvailable,
-            })}
+            {localizedString(degreeType?.label, { intl })}
           </ContentSection>
           {showAreaOfStudy && areaOfStudySection}
         </div>
@@ -159,10 +150,7 @@ const EducationDialogContent = ({
         </ContentSection>
       )}
       <ContentSection headingRank={headingRank} title={labels.educationStatus}>
-        {localizedString(status?.label?.localized, {
-          intl,
-          fallback: notAvailable,
-        })}
+        {localizedString(status?.label, { intl })}
       </ContentSection>
       {isLicenseOrCertification ? (
         !didNotComplete && (

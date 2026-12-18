@@ -73,9 +73,9 @@ const CareerObjective = ({ careerObjectiveQuery }: CareerObjectiveProps) => {
         label={intl.formatMessage(employeeProfileMessages.targetRole)}
       >
         {careerObjectiveTargetRoleOther ??
-          localizedString(careerObjectiveTargetRole?.label.localized, {
+          localizedString(careerObjectiveTargetRole?.label, {
             intl,
-            fallback: notProvided,
+            fallback: commonMessages.missingOptionalInformation,
           })}
       </FieldDisplay>
       <FieldDisplay
@@ -91,9 +91,9 @@ const CareerObjective = ({ careerObjectiveQuery }: CareerObjectiveProps) => {
         <FieldDisplay
           label={intl.formatMessage(employeeProfileMessages.cSuiteRoleTitle)}
         >
-          {localizedString(careerObjectiveCSuiteRoleTitle?.label?.localized, {
+          {localizedString(careerObjectiveCSuiteRoleTitle?.label, {
             intl,
-            fallback: notProvided,
+            fallback: commonMessages.missingOptionalInformation,
           })}
         </FieldDisplay>
       )}

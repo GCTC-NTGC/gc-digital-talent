@@ -124,7 +124,7 @@ const TalentRequestSourcesCard = ({
                   })}
                   falseLabel={intl.formatMessage(commonMessages.notSelected)}
                 >
-                  {localizedString(source.label.localized, { intl })}
+                  {localizedString(source.label, { intl })}
                 </BoolCheckIcon>
               </li>
             ))}
@@ -141,9 +141,9 @@ const TalentRequestSourcesCard = ({
             <Ul>
               {workStreams.map(({ id, name }) => (
                 <li key={id}>
-                  {localizedString(name?.localized, {
+                  {localizedString(name, {
                     intl,
-                    fallback: notProvided,
+                    fallback: commonMessages.notProvided,
                   })}
                 </li>
               ))}
@@ -158,9 +158,9 @@ const TalentRequestSourcesCard = ({
         label={intl.formatMessage(talentRequestMessages.community)}
         className="mb-6"
       >
-        {localizedString(applicantFilter?.community?.name?.localized, {
+        {localizedString(applicantFilter?.community?.name, {
           intl,
-          fallback: notProvided,
+          fallback: commonMessages.notProvided,
         })}
       </FieldDisplay>
       <FieldDisplay
@@ -174,9 +174,9 @@ const TalentRequestSourcesCard = ({
           <Ul>
             {pools.map(({ id, displayName }) => (
               <li key={id}>
-                {localizedString(displayName?.display.localized, {
+                {localizedString(displayName?.display, {
                   intl,
-                  fallback: notProvided,
+                  fallback: commonMessages.notProvided,
                 })}
               </li>
             ))}

@@ -130,9 +130,9 @@ const RecruitmentProcessDialog = ({
               label={intl.formatMessage(talentRequestMessages.jobTitle)}
               className="xs:col-span-2"
             >
-              {localizedString(pool.name?.localized, {
+              {localizedString(pool.name, {
                 intl,
-                fallback: nullMessage,
+                fallback: commonMessages.notFound,
               })}
             </FieldDisplay>
             <FieldDisplay

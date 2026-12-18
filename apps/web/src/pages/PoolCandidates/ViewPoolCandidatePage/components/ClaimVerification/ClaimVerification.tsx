@@ -114,11 +114,8 @@ const ClaimVerification = ({ verificationQuery }: ClaimVerificationProps) => {
               </span>
               <span className="font-bold">
                 {localizedString(
-                  claimVerification.specialApplicationType?.label?.localized,
-                  {
-                    intl,
-                    fallback: intl.formatMessage(commonMessages.notFound),
-                  },
+                  claimVerification.specialApplicationType?.label,
+                  { intl, fallback: commonMessages.notFound },
                 )}
               </span>
             </p>

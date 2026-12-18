@@ -491,8 +491,7 @@ const DetailsFields = ({
                     options={unpackMaybes(options?.departments).map(
                       (department) => ({
                         value: department.id,
-                        label: localizedString(department.name.localized, {
-                          intl,
+                        label: localizedString(department.name, {
                           fallback: "",
                         }),
                       }),
@@ -631,10 +630,9 @@ const DetailsFields = ({
                   ...unpackMaybes(communityDevelopmentProgramData).map(
                     (cdp) => ({
                       value: cdp.id,
-                      label: localizedString(
-                        cdp.developmentProgram.name?.localized,
-                        { intl, fallback: "" },
-                      ),
+                      label: localizedString(cdp.developmentProgram.name, {
+                        fallback: "",
+                      }),
                       contentBelow: (
                         <>
                           {cdp.classifications &&

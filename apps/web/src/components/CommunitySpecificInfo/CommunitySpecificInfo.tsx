@@ -78,10 +78,10 @@ const CommunitySpecificInfo = ({
                 "Subtitle for community-specific information section",
             },
             {
-              communityName: localizedString(
-                communityInterest.community.name?.localized,
-                { intl, fallback: intl.formatMessage(commonMessages.notFound) },
-              ),
+              communityName: localizedString(communityInterest.community.name, {
+                intl,
+                fallback: commonMessages.notFound,
+              }),
             },
           )}
         >

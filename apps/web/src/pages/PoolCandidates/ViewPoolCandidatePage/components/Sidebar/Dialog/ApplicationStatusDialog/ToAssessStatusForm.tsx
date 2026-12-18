@@ -140,7 +140,7 @@ const ToAssessStatusForm = ({ id, onSubmit }: ApplicationStatusFormProps) => {
                   .filter((status) => status.value !== ApplicationStatus.Draft)
                   .map((status) => ({
                     value: status.value,
-                    label: localizedString(status.label?.localized, { intl }),
+                    label: localizedString(status.label, { intl }),
                     contentBelow: intl.formatMessage(
                       statusMessageMap.get(status.value) ??
                         commonMessages.notAvailable,

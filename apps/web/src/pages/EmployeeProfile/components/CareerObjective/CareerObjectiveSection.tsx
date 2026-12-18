@@ -452,9 +452,9 @@ const CareerObjectiveSection = ({
     options.communities,
   ).map((community) => ({
     value: community.id,
-    label: localizedString(community.name?.localized, {
+    label: localizedString(community.name, {
       intl,
-      fallback: intl.formatMessage(commonMessages.notProvided),
+      fallback: commonMessages.notProvided,
     }),
   }));
   communityOptions = alphaSortOptions(communityOptions);
@@ -471,18 +471,18 @@ const CareerObjectiveSection = ({
       .find((community) => community?.id === watchCommunityId)
       ?.workStreams?.map((workStream) => ({
         value: workStream.id,
-        label: localizedString(workStream.name?.localized, {
+        label: localizedString(workStream.name, {
           intl,
-          fallback: intl.formatMessage(commonMessages.notProvided),
+          fallback: commonMessages.notProvided,
         }),
       })) ?? [];
   workStreamOptions.sort(sortAlphaBy((ws) => nodeToString(ws.label)));
   const departmentOptions: ComponentProps<typeof Combobox>["options"] =
     unpackMaybes(options.departments)?.map((department) => ({
       value: department.id,
-      label: localizedString(department.name?.localized, {
+      label: localizedString(department.name, {
         intl,
-        fallback: intl.formatMessage(commonMessages.notProvided),
+        fallback: commonMessages.notProvided,
       }),
     })) ?? [];
   departmentOptions.sort(
@@ -494,9 +494,9 @@ const CareerObjectiveSection = ({
       "CSuiteRoleTitle",
     ).map((cSuiteRoleTitle) => ({
       value: cSuiteRoleTitle.value,
-      label: localizedString(cSuiteRoleTitle?.label?.localized, {
+      label: localizedString(cSuiteRoleTitle?.label, {
         intl,
-        fallback: intl.formatMessage(commonMessages.notProvided),
+        fallback: commonMessages.notProvided,
       }),
     }));
 

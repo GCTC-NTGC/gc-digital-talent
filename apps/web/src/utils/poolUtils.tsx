@@ -113,10 +113,7 @@ export const formattedPoolPosterTitle = ({
   html: ReactNode;
   label: string;
 } => {
-  const streamString = localizedString(workStream?.name?.localized, {
-    intl,
-    fallback: "",
-  });
+  const streamString = localizedString(workStream?.name, { fallback: "" });
   const groupAndLevel = classification?.groupAndLevel ?? "";
 
   const genericTitle = short
@@ -186,7 +183,7 @@ export const poolTitle = (
       label: nodeToString(fallbackTitle),
     };
 
-  const specificTitle = localizedString(pool?.name?.localized, { intl });
+  const specificTitle = localizedString(pool?.name, { intl });
 
   const formattedTitle = formattedPoolPosterTitle({
     title: specificTitle,
@@ -448,7 +445,7 @@ export const getProcessStatusBadge = (
 ): StatusBadge => {
   const statusBadge: StatusBadge = {
     color: "gray",
-    label: localizedString(status?.label.localized, { intl }),
+    label: localizedString(status?.label, { intl }),
     icon: LockClosedIcon,
   };
 

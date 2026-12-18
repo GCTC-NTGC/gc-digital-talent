@@ -54,9 +54,7 @@ const SkillExperienceRow = ({
                         "Heading for a single skill on an experience.",
                     },
                     {
-                      skillName: localizedString(skill.name?.localized, {
-                        intl,
-                      }),
+                      skillName: localizedString(skill.name, { intl }),
                     },
                   )}
                 </Heading>

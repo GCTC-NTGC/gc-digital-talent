@@ -94,13 +94,10 @@ const YourProcessesPreviewList = ({
                 {
                   key: "stream",
                   type: "text",
-                  children: localizedString(
-                    process.workStream?.name?.localized,
-                    {
-                      intl,
-                      fallback: intl.formatMessage(commonMessages.notFound),
-                    },
-                  ),
+                  children: localizedString(process.workStream?.name, {
+                    intl,
+                    fallback: commonMessages.notFound,
+                  }),
                 },
               ];
 
@@ -143,9 +140,9 @@ const YourProcessesPreviewList = ({
                     <>
                       <PreviewList.Link
                         href={paths.poolView(process.id)}
-                        label={localizedString(process.name?.localized, {
+                        label={localizedString(process.name, {
                           intl,
-                          fallback: intl.formatMessage(commonMessages.notFound),
+                          fallback: commonMessages.notFound,
                         })}
                         icon={ArrowRightStartOnRectangleIcon}
                       />

@@ -267,9 +267,9 @@ const CareerDevelopmentSection = ({
                         "Label for user expressing they are not interested in a specific work stream",
                     })}
                   >
-                    {localizedString(x.label.localized, {
+                    {localizedString(x.label, {
                       intl,
-                      fallback: intl.formatMessage(commonMessages.notFound),
+                      fallback: commonMessages.notFound,
                     })}
                   </BoolCheckIcon>
                 </li>
@@ -324,9 +324,9 @@ const CareerDevelopmentSection = ({
                         "Label for user expressing they are not interested in a specific work stream",
                     })}
                   >
-                    {localizedString(x.label.localized, {
+                    {localizedString(x.label, {
                       intl,
-                      fallback: intl.formatMessage(commonMessages.notFound),
+                      fallback: commonMessages.notFound,
                     })}
                   </BoolCheckIcon>
                 </li>

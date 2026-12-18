@@ -73,8 +73,8 @@ const TalentNominationListItem = ({
     submittedAt: talentNominationListItemFragment.submittedAt,
   });
   const nominationEventName = localizedString(
-    talentNominationListItemFragment.talentNominationEvent?.name?.localized,
-    { intl, fallback: intl.formatMessage(commonMessages.notFound) },
+    talentNominationListItemFragment.talentNominationEvent?.name,
+    { intl, fallback: commonMessages.notFound },
   );
 
   type MetaDataProps = React.ComponentProps<

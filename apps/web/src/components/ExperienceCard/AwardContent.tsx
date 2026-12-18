@@ -56,7 +56,7 @@ const AwardContent = ({
         className="sm:border-r sm:border-gray-200 dark:border-gray-500"
       >
         {awardedTo?.label
-          ? localizedString(awardedTo.label?.localized, { intl })
+          ? localizedString(awardedTo.label, { intl })
           : notAvailable}
       </ContentSection>
       <ContentSection
@@ -71,7 +71,7 @@ const AwardContent = ({
         headingRank={headingRank}
       >
         {awardedScope?.label
-          ? localizedString(awardedScope.label?.localized, { intl })
+          ? localizedString(awardedScope.label, { intl })
           : notAvailable}
       </ContentSection>
     </div>

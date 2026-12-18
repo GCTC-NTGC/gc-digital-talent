@@ -46,8 +46,8 @@ const AssetTechnicalSkills = ({
   );
 
   const note = localizedString(
-    jobPosterTemplate.nonessentialTechnicalSkillsNotes?.localized,
-    { intl, fallback: "" },
+    jobPosterTemplate.nonessentialTechnicalSkillsNotes,
+    { fallback: "" },
   );
   const templateSkills =
     getFragment(

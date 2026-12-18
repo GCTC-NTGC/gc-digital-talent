@@ -68,9 +68,7 @@ const Layout = ({ query, optionsQuery }: LayoutProps) => {
     },
     {
       fullName: talentRequest.fullName,
-      department: localizedString(talentRequest.department?.name.localized, {
-        intl,
-      }),
+      department: localizedString(talentRequest.department?.name, { intl }),
     },
   );
 

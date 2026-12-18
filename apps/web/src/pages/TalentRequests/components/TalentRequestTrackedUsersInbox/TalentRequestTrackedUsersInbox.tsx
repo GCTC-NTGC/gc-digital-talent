@@ -164,7 +164,7 @@ const TalentRequestTrackedUsersInbox = ({
     ),
   ).map((option) => ({
     value: option.value,
-    label: localizedString(option.label?.localized, { intl }),
+    label: localizedString(option.label, { intl }),
   }));
 
   const selectedUserIds = uniqueItems(

@@ -92,7 +92,7 @@ const AssessmentStepCard = ({
     assessmentStepQuery,
   );
   const skillNames = unpackMaybes(assessmentStep.poolSkills).map((poolSkill) =>
-    localizedString(poolSkill?.skill?.name?.localized, { intl }),
+    localizedString(poolSkill?.skill?.name, { intl }),
   );
   skillNames.sort();
   const screeningQuestions = unpackMaybes(pool.screeningQuestions).sort(

@@ -35,8 +35,7 @@ const IndividualRoleTable = ({ query, optionsQuery }: RoleTableProps) => {
         role ? <RemoveIndividualRoleDialog query={query} role={role} /> : null,
     }),
     columnHelper.accessor(
-      ({ role }) =>
-        localizedString(role?.displayName?.localized, { intl, fallback: "" }),
+      ({ role }) => localizedString(role?.displayName, { fallback: "" }),
       {
         id: "role",
         enableHiding: false,

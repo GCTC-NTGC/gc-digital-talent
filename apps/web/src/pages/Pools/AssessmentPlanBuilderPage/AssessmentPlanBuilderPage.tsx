@@ -87,8 +87,8 @@ export const AssessmentPlanBuilder = ({
   const routes = useRoutes();
   const pool = getFragment(AssessmentPlanBuilderPool_Fragment, poolQuery);
   pool.poolSkills?.sort((a, b) => {
-    const aName = localizedString(a?.skill?.name?.localized, { intl });
-    const bName = localizedString(b?.skill?.name?.localized, { intl });
+    const aName = localizedString(a?.skill?.name, { intl });
+    const bName = localizedString(b?.skill?.name, { intl });
     return aName.localeCompare(bName);
   });
 

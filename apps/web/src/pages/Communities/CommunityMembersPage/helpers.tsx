@@ -15,7 +15,7 @@ import RemoveCommunityMemberDialog from "./components/RemoveCommunityMemberDialo
 
 export function orderRoles(roles: AuthRole[], intl: IntlShape) {
   return orderBy(roles, ({ displayName }) => {
-    const value = localizedString(displayName?.localized, { intl });
+    const value = localizedString(displayName, { intl });
 
     return value
       ? value
@@ -49,9 +49,7 @@ export const actionCell = (
                 },
                 {
                   userName: `${user.firstName} ${user.lastName}`,
-                  communityName: localizedString(community.name?.localized, {
-                    intl,
-                  }),
+                  communityName: localizedString(community.name, { intl }),
                 },
               )}
             />
@@ -104,9 +102,7 @@ export function roleCell(
   const nonEmptyRoles = unpackMaybes(roles);
   const roleItems = nonEmptyRoles
     ? orderRoles(nonEmptyRoles, intl).map((role) => (
-        <li key={role.id}>
-          {localizedString(role.displayName?.localized, { intl })}
-        </li>
+        <li key={role.id}>{localizedString(role.displayName, { intl })}</li>
       ))
     : null;
 
@@ -121,7 +117,7 @@ export function roleAccessor(
 
   return nonEmptyRoles
     ? orderRoles(nonEmptyRoles, intl)
-        .map((role) => localizedString(role.displayName?.localized, { intl }))
+        .map((role) => localizedString(role.displayName, { intl }))
         .join(", ")
     : "";
 }

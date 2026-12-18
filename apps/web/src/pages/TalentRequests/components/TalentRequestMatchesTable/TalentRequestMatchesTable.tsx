@@ -306,7 +306,7 @@ const TalentRequestMatchesTable = ({
         row: {
           original: { user },
         },
-      }) => localizedString(user.priority?.label.localized, { intl }),
+      }) => localizedString(user.priority?.label, { intl }),
       enableSorting: false,
       enableColumnFilter: false,
     }),

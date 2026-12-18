@@ -60,7 +60,7 @@ const CandidateFlag = ({
     name: candidateName,
     processTitle:
       processTitle ??
-      localizedString(candidate.pool.displayName?.display.localized, { intl }),
+      localizedString(candidate.pool.displayName?.display, { intl }),
   });
 
   return (

@@ -195,8 +195,8 @@ const NominateTalentPage = () => {
     },
     {
       eventName: localizedString(
-        data?.talentNomination?.talentNominationEvent.name.localized,
-        { intl, fallback: "" },
+        data?.talentNomination?.talentNominationEvent.name,
+        { fallback: "" },
       ),
     },
   );

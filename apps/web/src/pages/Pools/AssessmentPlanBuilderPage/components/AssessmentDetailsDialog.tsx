@@ -742,9 +742,7 @@ const AssessmentDetailsDialog = ({
                         <Chips>
                           {missingEssentialSkills.map(({ skill }) => (
                             <Chip key={skill?.id} color="warning">
-                              {localizedString(skill?.name?.localized, {
-                                intl,
-                              })}
+                              {localizedString(skill?.name, { intl })}
                             </Chip>
                           ))}
                         </Chips>

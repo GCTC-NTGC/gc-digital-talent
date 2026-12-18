@@ -87,7 +87,7 @@ const EditDepartmentRoleDialog = ({
   );
 
   const roleOptions = departmentRoles.map((role) => ({
-    label: localizedString(role.displayName?.localized, { intl }),
+    label: localizedString(role.displayName, { intl }),
     value: role.id,
   }));
 
@@ -123,10 +123,9 @@ const EditDepartmentRoleDialog = ({
           <Ul>
             <li className="font-bold">
               <span>
-                {localizedString(
-                  assignment.department.departmentName?.localized,
-                  { intl },
-                )}
+                {localizedString(assignment.department.departmentName, {
+                  intl,
+                })}
               </span>
             </li>
           </Ul>

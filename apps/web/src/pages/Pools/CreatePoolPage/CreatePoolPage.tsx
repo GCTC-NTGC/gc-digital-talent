@@ -176,7 +176,7 @@ export const CreatePoolForm = ({
   const departmentOptions: Option[] = uniqBy(
     departments.map(({ id, departmentName }) => ({
       value: id,
-      label: localizedString(departmentName?.localized, { intl }),
+      label: localizedString(departmentName, { intl }),
     })),
     "value",
   );

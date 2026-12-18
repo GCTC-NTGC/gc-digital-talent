@@ -170,9 +170,9 @@ const ReviewApplicationDialog = ({
 
   const nullMessage = intl.formatMessage(commonMessages.notFound);
 
-  const poolName = localizedString(pool.name?.localized, {
+  const poolName = localizedString(pool.name, {
     intl,
-    fallback: nullMessage,
+    fallback: commonMessages.notFound,
   });
 
   // Separate essential and asset skills, sort them by category, and confirm they include skill data
@@ -352,9 +352,9 @@ const ReviewApplicationDialog = ({
               label={intl.formatMessage(talentRequestMessages.jobTitle)}
               className="xs:col-span-2"
             >
-              {localizedString(pool.name?.localized, {
+              {localizedString(pool.name, {
                 intl,
-                fallback: nullMessage,
+                fallback: commonMessages.notFound,
               })}
             </FieldDisplay>
             <FieldDisplay
@@ -374,26 +374,26 @@ const ReviewApplicationDialog = ({
             <FieldDisplay
               label={intl.formatMessage(talentRequestMessages.workStream)}
             >
-              {localizedString(pool.workStream?.name?.localized, {
+              {localizedString(pool.workStream?.name, {
                 intl,
-                fallback: nullMessage,
+                fallback: commonMessages.notFound,
               })}
             </FieldDisplay>
             <FieldDisplay
               label={intl.formatMessage(processMessages.languageRequirement)}
             >
-              {localizedString(pool.language?.label.localized, {
+              {localizedString(pool.language?.label, {
                 intl,
-                fallback: nullMessage,
+                fallback: commonMessages.notFound,
               })}
             </FieldDisplay>
             <FieldDisplay
               label={intl.formatMessage(commonMessages.department)}
               className="xs:col-span-2"
             >
-              {localizedString(pool.department?.name?.localized, {
+              {localizedString(pool.department?.name, {
                 intl,
-                fallback: nullMessage,
+                fallback: commonMessages.notFound,
               })}
             </FieldDisplay>
             {application?.candidateStatus?.value === CandidateStatus.Expired ? (
@@ -492,9 +492,9 @@ const ReviewApplicationDialog = ({
                     <Ul>
                       {essentialSkills.map(({ id, name }) => (
                         <li key={id}>
-                          {localizedString(name.localized, {
+                          {localizedString(name, {
                             intl,
-                            fallback: nullMessage,
+                            fallback: commonMessages.notFound,
                           })}
                         </li>
                       ))}
@@ -522,9 +522,9 @@ const ReviewApplicationDialog = ({
                     <Ul>
                       {nonessentialSkills.map(({ id, name }) => (
                         <li key={id}>
-                          {localizedString(name.localized, {
+                          {localizedString(name, {
                             intl,
-                            fallback: nullMessage,
+                            fallback: commonMessages.notFound,
                           })}
                         </li>
                       ))}

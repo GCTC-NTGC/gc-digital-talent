@@ -71,15 +71,13 @@ const BasicDetails = ({ jobPosterTemplateQuery }: BasicDetailsProps) => {
             label={intl.formatMessage(jobPosterTemplateMessages.jobTitle)}
             className="xs:col-span-2 sm:col-span-3"
           >
-            {localizedString(jobPosterTemplate.name?.localized, { intl })}
+            {localizedString(jobPosterTemplate.name, { intl })}
           </FieldDisplay>
           <FieldDisplay
             label={intl.formatMessage(jobPosterTemplateMessages.description)}
             className="xs:col-span-2 sm:col-span-3"
           >
-            {localizedString(jobPosterTemplate.description?.localized, {
-              intl,
-            })}
+            {localizedString(jobPosterTemplate.description, { intl })}
           </FieldDisplay>
           <FieldDisplay
             label={intl.formatMessage(jobPosterTemplateMessages.classification)}
@@ -90,17 +88,14 @@ const BasicDetails = ({ jobPosterTemplateQuery }: BasicDetailsProps) => {
           <FieldDisplay
             label={intl.formatMessage(jobPosterTemplateMessages.workStream)}
           >
-            {localizedString(jobPosterTemplate.workStream?.name?.localized, {
-              intl,
-            })}
+            {localizedString(jobPosterTemplate.workStream?.name, { intl })}
           </FieldDisplay>
           <FieldDisplay
             label={intl.formatMessage(jobPosterTemplateMessages.typeOfRole)}
           >
-            {localizedString(
-              jobPosterTemplate.supervisoryStatus?.label?.localized,
-              { intl },
-            )}
+            {localizedString(jobPosterTemplate.supervisoryStatus?.label, {
+              intl,
+            })}
           </FieldDisplay>
           <FieldDisplay
             label={intl.formatMessage(

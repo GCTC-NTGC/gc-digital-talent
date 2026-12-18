@@ -138,8 +138,8 @@ const NominationEventAccordionItem = ({
   ].filter((chip) => chip.count > 0);
 
   const eventName = localizedString(
-    nominationGroup.talentNominationEvent.name.localized,
-    { intl, fallback: intl.formatMessage(commonMessages.notFound) },
+    nominationGroup.talentNominationEvent.name,
+    { intl, fallback: commonMessages.notFound },
   );
 
   type AccordionMetaDataItems = React.ComponentProps<

@@ -298,7 +298,7 @@ const PoolCard = ({ poolQuery, headingRank = "h3" }: PoolCardProps) => {
             <Chips>
               {essentialSkills.map((skill) => (
                 <Chip key={skill.id}>
-                  {localizedString(skill.name?.localized, { intl })}
+                  {localizedString(skill.name, { intl })}
                 </Chip>
               ))}
             </Chips>

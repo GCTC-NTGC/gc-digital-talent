@@ -56,7 +56,7 @@ const WorkStreamContent = ({
       const community = communities.find((c) => c?.id === id);
       const streams = groupedWorkStreams[id].sort(
         sortAlphaBy((workStream) =>
-          localizedString(workStream?.name?.localized, { intl }),
+          localizedString(workStream?.name, { intl }),
         ),
       );
       if (!community || !streams?.length) {
@@ -70,7 +70,7 @@ const WorkStreamContent = ({
     }),
   ).sort(
     sortAlphaBy((workStream) =>
-      localizedString(workStream.community.name?.localized, { intl }),
+      localizedString(workStream.community.name, { intl }),
     ),
   );
 
@@ -84,12 +84,12 @@ const WorkStreamContent = ({
         <Ul>
           {workStreamsByCommunity.map((item) => (
             <li key={item.community.id} className="font-bold">
-              {localizedString(item.community.name?.localized, { intl })}
+              {localizedString(item.community.name, { intl })}
               <Ul unStyled className="mb-3 list-none! font-normal" space="md">
                 {item.workStreams.map((workStream) => (
                   <li key={workStream.id}>
                     <BoolCheckIcon value={true}>
-                      {localizedString(workStream.name?.localized, { intl })}
+                      {localizedString(workStream.name, { intl })}
                     </BoolCheckIcon>
                   </li>
                 ))}

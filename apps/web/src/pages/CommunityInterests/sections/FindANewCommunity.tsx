@@ -91,9 +91,9 @@ const FindANewCommunity = ({
       )
       .map((community) => ({
         value: community.id,
-        label: localizedString(community.name?.localized, {
+        label: localizedString(community.name, {
           intl,
-          fallback: intl.formatMessage(commonMessages.notProvided),
+          fallback: commonMessages.notProvided,
         }),
       }));
   const workStreamOptions: ComponentProps<typeof Checklist>["items"] =
@@ -101,9 +101,9 @@ const FindANewCommunity = ({
       .find((community) => community?.id === selectedCommunityId)
       ?.workStreams?.map((workStream) => ({
         value: workStream.id,
-        label: localizedString(workStream.name?.localized, {
+        label: localizedString(workStream.name, {
           intl,
-          fallback: intl.formatMessage(commonMessages.notProvided),
+          fallback: commonMessages.notProvided,
         }),
       })) ?? [];
   workStreamOptions.sort((a, b) =>

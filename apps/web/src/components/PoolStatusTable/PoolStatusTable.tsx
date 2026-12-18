@@ -147,9 +147,7 @@ const PoolStatusTable = ({
     }),
     columnHelper.accessor(
       (row) =>
-        localizedString(row.applicationStatusData?.status?.label?.localized, {
-          intl,
-        }),
+        localizedString(row.applicationStatusData?.status?.label, { intl }),
       {
         id: "status",
         enableHiding: false,
@@ -185,8 +183,7 @@ const PoolStatusTable = ({
       },
     ),
     columnHelper.accessor(
-      ({ pool: { workStream } }) =>
-        localizedString(workStream?.name?.localized, { intl }),
+      ({ pool: { workStream } }) => localizedString(workStream?.name, { intl }),
       {
         id: "application",
         enableHiding: false,

@@ -46,11 +46,7 @@ const CommunityInterestDialog = ({
     CommunityInterestDialog_Fragment,
     communityInterestQuery,
   );
-  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
-  const title = localizedString(communityInterest.community?.name?.localized, {
-    intl,
-    fallback: notAvailable,
-  });
+  const title = localizedString(communityInterest.community?.name, { intl });
 
   return (
     <Dialog.Root open={isOpen} onOpenChange={setOpen}>

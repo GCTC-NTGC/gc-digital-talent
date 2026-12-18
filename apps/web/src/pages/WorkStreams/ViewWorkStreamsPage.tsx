@@ -61,9 +61,9 @@ export const ViewWorkStream = ({ query }: ViewWorkStreamProps) => {
   const paths = useRoutes();
   const workStream = getFragment(WorkStreamView_Fragment, query);
 
-  const pageTitle = localizedString(workStream.name?.localized, {
+  const pageTitle = localizedString(workStream.name, {
     intl,
-    fallback: intl.formatMessage(commonMessages.notFound),
+    fallback: commonMessages.notFound,
   });
 
   const navigationCrumbs = useBreadcrumbs({

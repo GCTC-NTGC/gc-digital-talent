@@ -157,8 +157,8 @@ const NominationDetailsDialog = ({
             {
               nomineeName: nomination.nominee?.firstName ?? nullMessage,
               eventName: localizedString(
-                nomination.talentNominationEvent.name.localized,
-                { intl, fallback: nullMessage },
+                nomination.talentNominationEvent.name,
+                { intl, fallback: commonMessages.notFound },
               ),
             },
           )}

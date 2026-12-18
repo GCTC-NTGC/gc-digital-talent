@@ -149,7 +149,7 @@ const PoolSkillAccordion = ({
           />
         }
       >
-        {localizedString(poolSkill.skill.name?.localized, { intl })}
+        {localizedString(poolSkill.skill.name, { intl })}
       </Accordion.Trigger>
       <Accordion.Content>
         {poolSkill.skill.description && (
@@ -161,7 +161,7 @@ const PoolSkillAccordion = ({
                 description: "Label for the definition of a specific skill",
               }) + intl.formatMessage(commonMessages.dividingColon)}
             </span>
-            {localizedString(poolSkill.skill.description?.localized, { intl })}
+            {localizedString(poolSkill.skill.description, { intl })}
           </p>
         )}
         {poolSkill.requiredLevel && (

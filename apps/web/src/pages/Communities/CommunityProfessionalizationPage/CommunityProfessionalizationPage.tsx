@@ -117,8 +117,6 @@ export const CommunityProfessionalizationForm = ({
 
   const pageTitle = intl.formatMessage(adminMessages.professionalization);
 
-  const notProvided = intl.formatMessage(commonMessages.notProvided);
-
   const [editOpen, setEditOpen] = useState<string | null>(null);
   const [removeOpen, setRemoveOpen] = useState<string | null>(null);
 
@@ -184,13 +182,13 @@ export const CommunityProfessionalizationForm = ({
                     <DevelopmentProgramCard.Item
                       id={cdp.id}
                       key={cdp.developmentProgram.id}
-                      title={localizedString(
-                        cdp.developmentProgram.name.localized,
-                        { intl, fallback: notProvided },
-                      )}
+                      title={localizedString(cdp.developmentProgram.name, {
+                        intl,
+                        fallback: commonMessages.notProvided,
+                      })}
                       description={localizedString(
-                        cdp.developmentProgram.descriptionForProfile.localized,
-                        { intl, fallback: notProvided },
+                        cdp.developmentProgram.descriptionForProfile,
+                        { intl, fallback: commonMessages.notProvided },
                       )}
                       classificationRestrictions={unpackMaybes(
                         cdp.classifications,
@@ -207,8 +205,8 @@ export const CommunityProfessionalizationForm = ({
                             ),
                           }}
                           professionalizationName={localizedString(
-                            cdp.developmentProgram.name.localized,
-                            { intl, fallback: notProvided },
+                            cdp.developmentProgram.name,
+                            { intl, fallback: commonMessages.notProvided },
                           )}
                           open={editOpen === cdp.id}
                           setOpen={setEditOpen}
@@ -219,8 +217,8 @@ export const CommunityProfessionalizationForm = ({
                           community={community}
                           communityDevelopmentProgramId={cdp.id}
                           professionalizationName={localizedString(
-                            cdp.developmentProgram.name.localized,
-                            { intl, fallback: notProvided },
+                            cdp.developmentProgram.name,
+                            { intl, fallback: commonMessages.notProvided },
                           )}
                           open={removeOpen === cdp.id}
                           setOpen={setRemoveOpen}

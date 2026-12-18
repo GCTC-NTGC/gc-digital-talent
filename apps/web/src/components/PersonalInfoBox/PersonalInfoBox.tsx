@@ -72,9 +72,9 @@ const PersonalInfoBox = ({
               "Legend text for required language preference in getting started form",
           }) +
             intl.formatMessage(commonMessages.dividingColon) +
-            localizedString(personalInfo.preferredLang?.label.localized, {
+            localizedString(personalInfo.preferredLang?.label, {
               intl,
-              fallback: intl.formatMessage(commonMessages.notProvided),
+              fallback: commonMessages.notProvided,
             })}
         </p>
       </Notice.Content>

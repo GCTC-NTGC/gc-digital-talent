@@ -64,8 +64,7 @@ const DisqualifiedStatusForm = ({
           <Content
             query={application}
             reason={localizedString(
-              application.applicationStatusData?.disqualificationReason?.label
-                .localized,
+              application.applicationStatusData?.disqualificationReason?.label,
               { intl },
             )}
             submitProps={{

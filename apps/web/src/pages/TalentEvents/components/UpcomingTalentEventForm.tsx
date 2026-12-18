@@ -68,7 +68,7 @@ const UpcomingTalentEventForm = ({ query }: UpcomingTalentEventFormProps) => {
     );
 
   const communityOptions = communities.map((community) => ({
-    label: localizedString(community.name?.localized, { intl }),
+    label: localizedString(community.name, { intl }),
     value: community.id,
   }));
 

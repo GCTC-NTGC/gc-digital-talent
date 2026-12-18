@@ -161,14 +161,12 @@ const WorkPreviewListItem = ({
                 "Text about an experience with the government of Canada",
             },
             {
-              position: localizedString(
-                experience.govEmploymentType?.label?.localized,
-                { intl },
-              ),
-              department: localizedString(
-                experience.department?.name?.localized,
-                { intl },
-              ),
+              position: localizedString(experience.govEmploymentType?.label, {
+                intl,
+              }),
+              department: localizedString(experience.department?.name, {
+                intl,
+              }),
             },
           )}
         </p>
@@ -177,12 +175,8 @@ const WorkPreviewListItem = ({
         EmploymentCategory.CanadianArmedForces && (
         <p>
           {intl.formatMessage(experienceMessages.workWith, {
-            role: localizedString(experience.cafRank?.label?.localized, {
-              intl,
-            }),
-            group: localizedString(experience.cafForce?.label?.localized, {
-              intl,
-            }),
+            role: localizedString(experience.cafRank?.label, { intl }),
+            group: localizedString(experience.cafForce?.label, { intl }),
           })}
         </p>
       )}

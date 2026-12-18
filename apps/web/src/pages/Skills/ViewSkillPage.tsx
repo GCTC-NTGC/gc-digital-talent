@@ -73,7 +73,7 @@ export const ViewSkillForm = ({ query }: ViewSkillProps) => {
     skillFamilies.map((skillFamily) => {
       return {
         id: skillFamily.id,
-        name: localizedString(skillFamily.name?.localized, { intl }),
+        name: localizedString(skillFamily.name, { intl }),
       };
     });
   const skillFamilyObjectsLocalizedSorted = skillFamilyObjectsLocalized.sort(
@@ -146,7 +146,7 @@ export const ViewSkillForm = ({ query }: ViewSkillProps) => {
           <div className="xs:col-span-2">
             <FieldDisplay label={intl.formatMessage(adminMessages.category)}>
               <Chip color="secondary">
-                {localizedString(skill.category.label?.localized, { intl })}
+                {localizedString(skill.category.label, { intl })}
               </Chip>
             </FieldDisplay>
           </div>
@@ -212,9 +212,7 @@ const ViewSkillPage = () => {
     variables: { id: skillId },
   });
 
-  const skillName = localizedString(skillData?.skill?.name?.localized, {
-    intl,
-  });
+  const skillName = localizedString(skillData?.skill?.name, { intl });
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [

@@ -71,7 +71,7 @@ const SkillFilterDialog = ({
           doNotSort
           options={skillFamilies.map(({ key, name }) => ({
             value: key,
-            label: localizedString(name?.localized, { intl }),
+            label: localizedString(name, { intl }),
           }))}
         />
         <Combobox

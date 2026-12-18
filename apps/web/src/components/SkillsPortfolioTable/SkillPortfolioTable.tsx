@@ -171,34 +171,31 @@ const SkillPortfolioTable = ({
   );
 
   const columns = [
-    columnHelper.accessor(
-      (row) => localizedString(row.skill.name?.localized, { intl }),
-      {
-        id: "name",
-        header: intl.formatMessage({
-          defaultMessage: "Skill name",
-          id: "hjxxaQ",
-          description: "Skill name column header for the skill library table",
-        }),
-        sortingFn: normalizedText,
-        cell: ({
-          getValue,
-          row: {
-            original: { skill },
-          },
-        }) =>
-          readOnly ? (
-            getValue()
-          ) : (
-            <Link href={paths.editUserSkill(skill.id)}>{getValue()}</Link>
-          ),
-        enableHiding: false,
-        enableColumnFilter: false,
-        meta: {
-          isRowTitle: true,
+    columnHelper.accessor((row) => localizedString(row.skill.name, { intl }), {
+      id: "name",
+      header: intl.formatMessage({
+        defaultMessage: "Skill name",
+        id: "hjxxaQ",
+        description: "Skill name column header for the skill library table",
+      }),
+      sortingFn: normalizedText,
+      cell: ({
+        getValue,
+        row: {
+          original: { skill },
         },
+      }) =>
+        readOnly ? (
+          getValue()
+        ) : (
+          <Link href={paths.editUserSkill(skill.id)}>{getValue()}</Link>
+        ),
+      enableHiding: false,
+      enableColumnFilter: false,
+      meta: {
+        isRowTitle: true,
       },
-    ),
+    }),
     columnHelper.accessor((row) => row.experiences?.length ?? 0, {
       id: "experiences",
       header: intl.formatMessage(navigationMessages.careerExperience),

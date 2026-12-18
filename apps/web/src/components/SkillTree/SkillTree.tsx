@@ -74,7 +74,7 @@ const SkillTree = ({
     experiencesQuery,
   );
 
-  const title = localizedString(skill.name?.localized, { intl });
+  const title = localizedString(skill.name, { intl });
   const skillExperiences = getExperienceSkills(experiences, skill);
   const availableExperiences = experiences.filter(
     (exp) =>
@@ -111,7 +111,7 @@ const SkillTree = ({
             {title}
           </Heading>
           {skill.description && (
-            <p>{localizedString(skill.description?.localized, { intl })}</p>
+            <p>{localizedString(skill.description, { intl })}</p>
           )}
         </Card>
       </TreeView.Head>

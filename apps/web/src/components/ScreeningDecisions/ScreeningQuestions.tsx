@@ -35,10 +35,7 @@ const ScreeningQuestions = ({ query }: ScreeningQuestionsProps) => {
     .filter((r) => !!r.screeningQuestion)
     .map((response) => ({
       id: response.screeningQuestion?.id,
-      question: localizedString(
-        response.screeningQuestion?.question?.localized,
-        { intl },
-      ),
+      question: localizedString(response.screeningQuestion?.question, { intl }),
       answer: response.answer ?? intl.formatMessage(commonMessages.notProvided),
     }));
 

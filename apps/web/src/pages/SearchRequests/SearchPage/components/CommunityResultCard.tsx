@@ -34,7 +34,7 @@ const CommunityResultCard = ({
   const intl = useIntl();
   const { register, setValue } = useFormContext();
   const communitySubmitProps = register("communityId");
-  const communityName = localizedString(community.name?.localized, { intl });
+  const communityName = localizedString(community.name, { intl });
 
   return (
     <Card

@@ -1,6 +1,5 @@
 import type { StoryFn } from "@storybook/react-vite";
 import uniqueId from "lodash/uniqueId";
-import { useIntl } from "react-intl";
 import { action } from "storybook/actions";
 
 import { fakeDepartments, fakePools } from "@gc-digital-talent/fake-data";
@@ -24,11 +23,10 @@ export default {
 };
 
 const Template: StoryFn<SelectProps> = (args) => {
-  const intl = useIntl();
   const departments = fakeDepartments();
   const departmentOptions: Option[] = departments.map(({ id, name }) => ({
     value: id,
-    label: localizedString(name.localized, { intl, fallback: "" }),
+    label: localizedString(name, { fallback: "" }),
   }));
   return (
     <Form
@@ -42,7 +40,6 @@ const Template: StoryFn<SelectProps> = (args) => {
 };
 
 const TemplateGroups: StoryFn<SelectProps> = (args) => {
-  const intl = useIntl();
   const departments = fakeDepartments();
   const pools = fakePools();
   const groups = [
@@ -66,7 +63,7 @@ const TemplateGroups: StoryFn<SelectProps> = (args) => {
       },
       options: departments.map(({ id, name }) => ({
         value: id,
-        label: localizedString(name.localized, { intl, fallback: "" }),
+        label: localizedString(name, { fallback: "" }),
       })),
     },
     {
@@ -79,13 +76,13 @@ const TemplateGroups: StoryFn<SelectProps> = (args) => {
       },
       options: pools.map(({ id, name }) => ({
         value: id,
-        label: localizedString(name?.localized, { intl, fallback: "" }),
+        label: localizedString(name, { fallback: "" }),
       })),
     },
   ];
   const groupOptions: OptGroup[] = groups.map((group) => ({
     value: group.id,
-    label: localizedString(group.label.localized, { intl, fallback: "" }),
+    label: localizedString(group.label, { fallback: "" }),
     options: group.options,
   }));
 

@@ -86,10 +86,7 @@ const SkillShowcaseCard = ({
       <div className="mt-3 flex flex-col gap-3">
         <span className="flex justify-between" role="presentation">
           <span className="font-bold">
-            {localizedString(skill?.name?.localized, {
-              intl,
-              fallback: notAvailable,
-            })}
+            {localizedString(skill?.name, { intl })}
           </span>
           <span className="text-gray-600 dark:text-gray-200">
             {item.skillLevel
@@ -106,12 +103,7 @@ const SkillShowcaseCard = ({
         </span>
 
         <div>
-          <p>
-            {localizedString(skill?.description?.localized, {
-              intl,
-              fallback: notAvailable,
-            })}
-          </p>
+          <p>{localizedString(skill?.description, { intl })}</p>
         </div>
       </div>
     </CardRepeater.Card>

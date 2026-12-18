@@ -311,8 +311,7 @@ const UserTable = ({ title }: UserTableProps) => {
       cell: ({ getValue }) => cells.phone(getValue()),
     }),
     columnHelper.accessor(
-      ({ preferredLang }) =>
-        localizedString(preferredLang?.label?.localized, { intl }),
+      ({ preferredLang }) => localizedString(preferredLang?.label, { intl }),
       {
         id: "preferredLang",
         enableColumnFilter: false,

@@ -99,7 +99,7 @@ const FunctionalCommunityCard = ({
               size="h6"
               className="m-0 text-base font-bold"
             >
-              {localizedString(community?.name?.localized, { intl })}
+              {localizedString(community?.name, { intl })}
             </Heading>
           </Link>
           {community?.description?.localized ? (

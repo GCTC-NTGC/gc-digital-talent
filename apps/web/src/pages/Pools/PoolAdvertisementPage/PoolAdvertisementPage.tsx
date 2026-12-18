@@ -317,8 +317,7 @@ export const PoolPoster = ({
   const [linkCopied, setLinkCopied] = useState<boolean>(false);
   const pool = getFragment(PoolAdvertisement_Fragment, poolQuery);
 
-  const departmentName = localizedString(pool.department?.name?.localized, {
-    intl,
+  const departmentName = localizedString(pool.department?.name, {
     fallback: "",
   });
 
@@ -341,27 +340,24 @@ export const PoolPoster = ({
   const formattedSubTitle = intl.formatMessage(subTitle);
   const workLocation = pool.isRemote
     ? intl.formatMessage(commonMessages.remote)
-    : localizedString(pool.location?.localized, { intl });
+    : localizedString(pool.location, { intl });
 
   const showAboutUs = !!pool.aboutUs?.localized;
   const showSpecialNote = !!pool.specialNote?.localized;
   const showWhatToExpect = !!pool.whatToExpect?.localized;
   const showWhatToExpectAdmission = !!pool.whatToExpectAdmission?.localized;
 
-  const opportunityLength = localizedString(
-    pool.opportunityLength?.label?.localized,
-    { intl, fallback: "" },
-  );
-
-  const languageRequirement = localizedString(pool.language?.label?.localized, {
-    intl,
+  const opportunityLength = localizedString(pool.opportunityLength?.label, {
     fallback: "",
   });
 
-  const securityClearance = localizedString(
-    pool.securityClearance?.label?.localized,
-    { intl, fallback: "" },
-  );
+  const languageRequirement = localizedString(pool.language?.label, {
+    fallback: "",
+  });
+
+  const securityClearance = localizedString(pool.securityClearance?.label, {
+    fallback: "",
+  });
 
   // Separate essential and asset skills, sort them by category, and confirm they include skill data
   const poolSkills = unpackMaybes(pool.poolSkills);
@@ -667,7 +663,7 @@ export const PoolPoster = ({
                   <Notice.Content>
                     <RichTextRenderer
                       node={htmlToRichTextJSON(
-                        localizedString(pool.specialNote?.localized, { intl }),
+                        localizedString(pool.specialNote, { intl }),
                       )}
                     />
                   </Notice.Content>
@@ -688,9 +684,7 @@ export const PoolPoster = ({
                       description: "Label for pool advertisement stream",
                     }) + intl.formatMessage(commonMessages.dividingColon)
                   }
-                  value={localizedString(pool?.workStream?.name?.localized, {
-                    intl,
-                  })}
+                  value={localizedString(pool?.workStream?.name, { intl })}
                   suffix={
                     classification?.group === "IT" ? (
                       <IconLink
@@ -1021,7 +1015,7 @@ export const PoolPoster = ({
                   </Heading>
                   <RichTextRenderer
                     node={htmlToRichTextJSON(
-                      localizedString(pool.yourImpact?.localized, { intl }),
+                      localizedString(pool.yourImpact, { intl }),
                     )}
                   />
                 </>
@@ -1033,7 +1027,7 @@ export const PoolPoster = ({
                   </Heading>
                   <RichTextRenderer
                     node={htmlToRichTextJSON(
-                      localizedString(pool.keyTasks?.localized, { intl }),
+                      localizedString(pool.keyTasks, { intl }),
                     )}
                   />
                 </>
@@ -1050,7 +1044,7 @@ export const PoolPoster = ({
                   </Heading>
                   <RichTextRenderer
                     node={htmlToRichTextJSON(
-                      localizedString(pool.aboutUs?.localized, { intl }),
+                      localizedString(pool.aboutUs, { intl }),
                     )}
                   />
                 </>
@@ -1221,9 +1215,7 @@ export const PoolPoster = ({
                     <Accordion.Content>
                       <RichTextRenderer
                         node={htmlToRichTextJSON(
-                          localizedString(pool.whatToExpect?.localized, {
-                            intl,
-                          }),
+                          localizedString(pool.whatToExpect, { intl }),
                         )}
                       />
                     </Accordion.Content>
@@ -1246,10 +1238,7 @@ export const PoolPoster = ({
                     <Accordion.Content>
                       <RichTextRenderer
                         node={htmlToRichTextJSON(
-                          localizedString(
-                            pool.whatToExpectAdmission?.localized,
-                            { intl },
-                          ),
+                          localizedString(pool.whatToExpectAdmission, { intl }),
                         )}
                       />
                     </Accordion.Content>

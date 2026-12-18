@@ -213,11 +213,10 @@ const NominationGroupSidebar = ({
                   )}
                 >
                   {localizedString(
-                    talentNominationGroup.nominee?.preferredLang?.label
-                      ?.localized,
+                    talentNominationGroup.nominee?.preferredLang?.label,
                     {
                       intl,
-                      fallback: intl.formatMessage(commonMessages.notProvided),
+                      fallback: commonMessages.notProvided,
                     },
                   )}
                 </FieldDisplay>

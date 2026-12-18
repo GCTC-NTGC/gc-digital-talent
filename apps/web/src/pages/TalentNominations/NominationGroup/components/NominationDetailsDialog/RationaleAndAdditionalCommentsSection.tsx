@@ -78,9 +78,9 @@ const RationaleAndAdditionalCommentsSection = ({
             <Ul space="lg" className="mt-1.5">
               {nomination.skills?.filter(notEmpty).map((skill) => (
                 <li key={skill.id}>
-                  {localizedString(skill.name.localized, {
+                  {localizedString(skill.name, {
                     intl,
-                    fallback: nullMessage,
+                    fallback: commonMessages.notFound,
                   })}
                 </li>
               ))}

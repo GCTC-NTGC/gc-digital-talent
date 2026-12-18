@@ -103,9 +103,7 @@ const RemoveCommunityRoleDialog = ({
           </p>
           <Ul>
             <li className="font-bold">
-              <span>
-                {localizedString(community.name?.localized, { intl })}
-              </span>
+              <span>{localizedString(community.name, { intl })}</span>
             </li>
           </Ul>
           <p className="my-6">
@@ -120,7 +118,7 @@ const RemoveCommunityRoleDialog = ({
           <Chips>
             {roles.map((r) => (
               <Chip color="secondary" key={r.id}>
-                {localizedString(r.displayName?.localized, { intl })}
+                {localizedString(r.displayName, { intl })}
               </Chip>
             ))}
           </Chips>

@@ -83,7 +83,7 @@ const RemovePoolMembershipDialog = ({
   };
 
   const userName = getFullNameLabel(user.firstName, user.lastName, intl);
-  const poolName = localizedString(pool.name?.localized, { intl });
+  const poolName = localizedString(pool.name, { intl });
 
   const label = intl.formatMessage({
     defaultMessage: "Remove member",
@@ -144,7 +144,7 @@ const RemovePoolMembershipDialog = ({
               <Chips>
                 {user.roles.map((role) => (
                   <Chip key={role.id} color="secondary">
-                    {localizedString(role.displayName?.localized, { intl })}
+                    {localizedString(role.displayName, { intl })}
                   </Chip>
                 ))}
               </Chips>

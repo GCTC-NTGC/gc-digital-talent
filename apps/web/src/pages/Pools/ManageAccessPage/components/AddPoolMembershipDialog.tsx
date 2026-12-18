@@ -99,7 +99,7 @@ const AddPoolMembershipDialog = ({ pool }: AddPoolMembershipDialogProps) => {
   }, 300);
 
   const roleOptions = roles.map((role) => ({
-    label: localizedString(role.displayName?.localized, { intl }),
+    label: localizedString(role.displayName, { intl }),
     value: role.id,
   }));
 
@@ -129,7 +129,7 @@ const AddPoolMembershipDialog = ({ pool }: AddPoolMembershipDialogProps) => {
               description: "Subtitle for the add member to team form",
             },
             {
-              teamName: localizedString(pool.name?.localized, { intl }),
+              teamName: localizedString(pool.name, { intl }),
             },
           )}
         >

@@ -48,7 +48,7 @@ const JobPosterArchivePage = () => {
       description: "Label for an item that has been closed",
     },
     {
-      title: localizedString(data?.pool?.name?.localized, { intl }),
+      title: localizedString(data?.pool?.name, { intl }),
     },
   );
 

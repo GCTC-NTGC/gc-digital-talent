@@ -113,17 +113,17 @@ const NominationDetailsListItem = ({
       key: "community",
       type: "text",
       children: localizedString(
-        nominationGroup.talentNominationEvent?.community?.name?.localized,
-        { intl, fallback: intl.formatMessage(commonMessages.notProvided) },
+        nominationGroup.talentNominationEvent?.community?.name,
+        { intl, fallback: commonMessages.notProvided },
       ),
     },
     {
       key: "event",
       type: "text",
-      children: localizedString(
-        nominationGroup.talentNominationEvent?.name?.localized,
-        { intl, fallback: intl.formatMessage(commonMessages.notProvided) },
-      ),
+      children: localizedString(nominationGroup.talentNominationEvent?.name, {
+        intl,
+        fallback: commonMessages.notProvided,
+      }),
     },
     {
       key: "date",

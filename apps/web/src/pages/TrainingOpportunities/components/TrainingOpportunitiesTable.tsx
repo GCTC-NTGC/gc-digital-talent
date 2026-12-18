@@ -201,7 +201,7 @@ const TrainingOpportunitiesTable = ({
 
   const columns = [
     columnHelper.accessor(
-      (opportunity) => localizedString(opportunity.title?.localized, { intl }),
+      (opportunity) => localizedString(opportunity.title, { intl }),
       {
         id: "name",
         header: intl.formatMessage(commonMessages.name),
@@ -211,10 +211,10 @@ const TrainingOpportunitiesTable = ({
               href={paths.trainingOpportunityView(opportunity.id)}
               className="font-bold"
             >
-              {localizedString(opportunity.title?.localized, { intl })}
+              {localizedString(opportunity.title, { intl })}
             </Link>
           ) : (
-            localizedString(opportunity.title?.localized, { intl })
+            localizedString(opportunity.title, { intl })
           ),
         meta: {
           isRowTitle: true,
@@ -223,7 +223,7 @@ const TrainingOpportunitiesTable = ({
     ),
     columnHelper.accessor(
       (opportunity) =>
-        localizedString(opportunity.courseLanguage?.label?.localized, { intl }),
+        localizedString(opportunity.courseLanguage?.label, { intl }),
       {
         id: "language",
         header: intl.formatMessage({
@@ -232,9 +232,7 @@ const TrainingOpportunitiesTable = ({
           description: "Legend for a language input or title",
         }),
         cell: ({ row: { original: opportunity } }) =>
-          localizedString(opportunity.courseLanguage?.label?.localized, {
-            intl,
-          }),
+          localizedString(opportunity.courseLanguage?.label, { intl }),
       },
     ),
     columnHelper.accessor(
@@ -249,10 +247,9 @@ const TrainingOpportunitiesTable = ({
                 statusChipStyles[opportunity.registrationDeadlineStatus.value]
               }
             >
-              {localizedString(
-                opportunity.registrationDeadlineStatus?.label?.localized,
-                { intl },
-              )}
+              {localizedString(opportunity.registrationDeadlineStatus?.label, {
+                intl,
+              })}
             </Chip>
           ) : (
             intl.formatMessage(adminMessages.noneProvided)

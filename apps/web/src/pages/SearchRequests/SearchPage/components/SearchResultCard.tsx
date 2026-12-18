@@ -104,7 +104,7 @@ const SearchResultCard = ({
                     description: "Default team for pool",
                   }),
               workStream: pool?.workStream
-                ? localizedString(pool.workStream.name?.localized, { intl })
+                ? localizedString(pool.workStream.name, { intl })
                 : intl.formatMessage(commonMessages.notAvailable),
             },
           )}
@@ -152,7 +152,7 @@ const SearchResultCard = ({
                   key={skill.id}
                   className="text-gray-600 dark:text-gray-200"
                 >
-                  {localizedString(skill.name?.localized, { intl })}
+                  {localizedString(skill.name, { intl })}
                 </span>
               </Fragment>
             ))
@@ -180,7 +180,7 @@ const SearchResultCard = ({
                 "Button link message on search page that takes user to the request form.",
             },
             {
-              poolName: localizedString(pool.name?.localized, { intl }),
+              poolName: localizedString(pool.name, { intl }),
             },
           )}
         </Button>
@@ -199,7 +199,7 @@ const SearchResultCard = ({
                 "Link message that shows the job poster for the recruitment process.",
             },
             {
-              processTitle: localizedString(pool.name?.localized, { intl }),
+              processTitle: localizedString(pool.name, { intl }),
             },
           )}
         </Link>

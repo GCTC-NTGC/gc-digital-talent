@@ -48,8 +48,8 @@ const EssentialBehaviouralSkills = ({
   );
 
   const note = localizedString(
-    jobPosterTemplate.essentialBehaviouralSkillsNotes?.localized,
-    { intl, fallback: "" },
+    jobPosterTemplate.essentialBehaviouralSkillsNotes,
+    { fallback: "" },
   );
   const templateSkills =
     getFragment(

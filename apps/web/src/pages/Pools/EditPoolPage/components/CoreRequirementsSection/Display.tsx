@@ -49,13 +49,13 @@ const DeprecatedDisplay = ({
           hasError={!language}
           label={intl.formatMessage(processMessages.languageRequirement)}
         >
-          {localizedString(language?.label?.localized, { intl })}
+          {localizedString(language?.label, { intl })}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           hasError={!securityClearance}
           label={intl.formatMessage(processMessages.securityRequirement)}
         >
-          {localizedString(securityClearance?.label?.localized, { intl })}
+          {localizedString(securityClearance?.label, { intl })}
         </ToggleForm.FieldDisplay>
         {isRemote ? (
           <ToggleForm.FieldDisplay

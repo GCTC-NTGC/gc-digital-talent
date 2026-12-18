@@ -95,10 +95,7 @@ const SkillsInDetail = ({ skills, onDelete }: SkillsInDetailProps) => {
                       "More descriptive label for the textarea in the skills in detail section",
                   },
                   {
-                    skillName: localizedString(name?.localized, {
-                      intl,
-                      fallback: "",
-                    }),
+                    skillName: localizedString(name, { fallback: "" }),
                   },
                 )}
                 label={intl.formatMessage({

@@ -220,10 +220,9 @@ export const UserEmployeeInformation = ({
                     >
                       <Accordion.Trigger as="h3">
                         <span className="font-normal">
-                          {localizedString(
-                            communityInterest.community?.name?.localized,
-                            { intl },
-                          )}
+                          {localizedString(communityInterest.community?.name, {
+                            intl,
+                          })}
                         </span>
                       </Accordion.Trigger>
                       <Accordion.Content>

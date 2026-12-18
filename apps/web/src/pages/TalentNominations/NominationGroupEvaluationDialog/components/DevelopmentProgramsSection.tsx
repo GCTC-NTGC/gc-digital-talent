@@ -114,9 +114,9 @@ const DevelopmentProgramsSection = ({
         value: developmentProgramIdsInThisNominationGroup.includes(
           cdp.developmentProgram.id,
         ),
-        label: localizedString(cdp.developmentProgram.name?.localized, {
+        label: localizedString(cdp.developmentProgram.name, {
           intl,
-          fallback: intl.formatMessage(commonMessages.notFound),
+          fallback: commonMessages.notFound,
         }),
       }),
     ) ?? [];

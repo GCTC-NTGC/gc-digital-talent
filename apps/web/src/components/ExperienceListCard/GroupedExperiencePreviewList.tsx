@@ -112,9 +112,9 @@ const GroupedExperiencePreviewList = ({
             exp.organization ?? intl.formatMessage(commonMessages.notAvailable)
           );
         case EmploymentCategory.GovernmentOfCanada:
-          return localizedString(exp.department?.name?.localized, { intl });
+          return localizedString(exp.department?.name, { intl });
         case EmploymentCategory.CanadianArmedForces:
-          return localizedString(exp.cafForce?.label?.localized, { intl });
+          return localizedString(exp.cafForce?.label, { intl });
       }
     }
 

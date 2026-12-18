@@ -96,7 +96,7 @@ const ActionCell = (
   const intl = useIntl();
   const [isOpen] = useState<boolean>(false);
   const { id: poolSkillId, requiredLevel, skill } = poolSkill;
-  const localizedName = localizedString(skill?.name?.localized, { intl });
+  const localizedName = localizedString(skill?.name, { intl });
 
   return (
     <div className="flex flex-wrap gap-1.5">
@@ -185,8 +185,7 @@ const SkillTable = ({
 
   let columns = [
     columnHelper.accessor(
-      (poolSkill) =>
-        localizedString(poolSkill.skill?.name?.localized, { intl }),
+      (poolSkill) => localizedString(poolSkill.skill?.name, { intl }),
       {
         id: "name",
         header: intl.formatMessage({

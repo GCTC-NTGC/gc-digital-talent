@@ -62,7 +62,7 @@ const AddIndividualRoleDialog = ({ query, optionsQuery }: RoleTableProps) => {
       );
     })
     .map((role) => ({
-      label: localizedString(role.displayName?.localized, { intl }),
+      label: localizedString(role.displayName, { intl }),
       value: role.id,
     }));
 

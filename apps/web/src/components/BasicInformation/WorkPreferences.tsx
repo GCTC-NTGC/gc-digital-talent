@@ -186,8 +186,8 @@ const WorkPreferences = ({
               const label = localizedString(
                 operationalRequirements.find(
                   (or) => String(or.value) === requirement,
-                )?.label.localized,
-                { intl, fallback: requirement },
+                )?.label,
+                { fallback: requirement },
               );
               return <li key={requirement}>{label}</li>;
             })}

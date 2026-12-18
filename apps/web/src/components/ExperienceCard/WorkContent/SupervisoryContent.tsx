@@ -153,7 +153,7 @@ const SupervisoryContent = ({
                 headingRank={headingRank}
               >
                 {cSuiteRoleTitle
-                  ? localizedString(cSuiteRoleTitle?.label?.localized, { intl })
+                  ? localizedString(cSuiteRoleTitle?.label, { intl })
                   : intl.formatMessage(commonMessages.notApplicable)}
               </ContentSection>
               {cSuiteRoleTitle?.value === CSuiteRoleTitle.Other && (

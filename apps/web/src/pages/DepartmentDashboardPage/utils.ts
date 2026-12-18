@@ -94,18 +94,18 @@ export const departmentAssignmentsToDepartmentRolesObjects = (
           return {
             roleName:
               role.name as DepartmentWithRolesObject["rolesArray"][number]["roleName"],
-            roleDisplayName: localizedString(role.displayName?.localized, {
+            roleDisplayName: localizedString(role.displayName, {
               intl,
-              fallback: intl.formatMessage(commonMessages.notFound),
+              fallback: commonMessages.notFound,
             }),
           };
         },
       );
 
-      const departmentName = localizedString(
-        departmentObject?.teamable?.name?.localized,
-        { intl, fallback: intl.formatMessage(commonMessages.notFound) },
-      );
+      const departmentName = localizedString(departmentObject?.teamable?.name, {
+        intl,
+        fallback: commonMessages.notFound,
+      });
 
       return {
         departmentId: departmentId,

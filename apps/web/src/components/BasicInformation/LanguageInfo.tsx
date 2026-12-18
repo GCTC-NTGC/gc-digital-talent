@@ -146,9 +146,9 @@ const LanguageInfo = ({ languageInfoQuery }: DisplayProps) => {
       {lookingForBilingual && (
         <>
           <FieldDisplay label={labels.firstOfficialLang}>
-            {localizedString(firstOfficialLanguage?.label.localized, {
+            {localizedString(firstOfficialLanguage?.label, {
               intl,
-              fallback: notProvided,
+              fallback: commonMessages.notProvided,
             })}
           </FieldDisplay>
           <FieldDisplay label={labels.estimatedLanguageAbility}>
@@ -197,21 +197,21 @@ const LanguageInfo = ({ languageInfoQuery }: DisplayProps) => {
               </FieldDisplay>
               <div className="grid gap-y-6 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-0">
                 <FieldDisplay label={labels.comprehensionLevel}>
-                  {localizedString(comprehensionLevel?.label.localized, {
+                  {localizedString(comprehensionLevel?.label, {
                     intl,
-                    fallback: notProvided,
+                    fallback: commonMessages.notProvided,
                   })}
                 </FieldDisplay>
                 <FieldDisplay label={labels.writtenLevel}>
-                  {localizedString(writtenLevel?.label.localized, {
+                  {localizedString(writtenLevel?.label, {
                     intl,
-                    fallback: notProvided,
+                    fallback: commonMessages.notProvided,
                   })}
                 </FieldDisplay>
                 <FieldDisplay label={labels.verbalLevel}>
-                  {localizedString(verbalLevel?.label.localized, {
+                  {localizedString(verbalLevel?.label, {
                     intl,
-                    fallback: notProvided,
+                    fallback: commonMessages.notProvided,
                   })}
                 </FieldDisplay>
               </div>
@@ -221,15 +221,15 @@ const LanguageInfo = ({ languageInfoQuery }: DisplayProps) => {
       )}
       <div className="grid gap-y-6 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-0">
         <FieldDisplay label={labels.prefSpokenInterviewLang}>
-          {localizedString(preferredLanguageForInterview?.label.localized, {
+          {localizedString(preferredLanguageForInterview?.label, {
             intl,
-            fallback: notProvided,
+            fallback: commonMessages.notProvided,
           })}
         </FieldDisplay>
         <FieldDisplay label={labels.prefWrittenExamLang}>
-          {localizedString(preferredLanguageForExam?.label.localized, {
+          {localizedString(preferredLanguageForExam?.label, {
             intl,
-            fallback: notProvided,
+            fallback: commonMessages.notProvided,
           })}
         </FieldDisplay>
       </div>

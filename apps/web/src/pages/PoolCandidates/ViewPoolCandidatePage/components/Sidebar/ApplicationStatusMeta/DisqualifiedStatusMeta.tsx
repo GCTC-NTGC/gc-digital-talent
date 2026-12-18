@@ -31,8 +31,7 @@ const DisqualifiedStatusMeta = ({ query }: DisqualifiedStatusMetaProps) => {
     <FieldDisplay label={intl.formatMessage(applicationMessages.reason)}>
       <span className="text-gray-600 dark:text-gray-200">
         {localizedString(
-          application.applicationStatusData?.disqualificationReason?.label
-            .localized,
+          application.applicationStatusData?.disqualificationReason?.label,
           { intl },
         )}
       </span>

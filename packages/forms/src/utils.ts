@@ -107,7 +107,7 @@ export function localizedEnumToOptions(
   }
   return localizedEnums.map(({ value, label }) => ({
     value,
-    label: localizedString(label.localized, { intl }),
+    label: localizedString(label, { intl }),
   }));
 }
 
@@ -222,9 +222,9 @@ export const objectsToSortedOptions = (
     })
     .map(({ id, name }) => ({
       value: id,
-      label: localizedString(name?.localized, {
+      label: localizedString(name, {
         intl,
-        fallback: intl.formatMessage(commonMessages.notFound),
+        fallback: commonMessages.notFound,
       }),
     }));
 };

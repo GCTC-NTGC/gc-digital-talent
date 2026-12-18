@@ -188,7 +188,7 @@ const UpdateTrainingOpportunityPage = () => {
     });
 
   const trainingOpportunityName = localizedString(
-    data?.trainingOpportunity?.title?.localized,
+    data?.trainingOpportunity?.title,
     { intl },
   );
 

@@ -142,7 +142,7 @@ export const DisqualifiedFields = ({ query }: DisqualifiedFieldsProps) => {
         "DisqualificationReason",
       ).map((reason) => ({
         value: reason.value,
-        label: localizedString(reason.label.localized, { intl }),
+        label: localizedString(reason.label, { intl }),
       }))}
     />
   );
@@ -190,7 +190,7 @@ export const RemovedFields = ({ query }: RemovedFieldsProps) => {
           ),
         ).map((reason) => ({
           value: reason.value,
-          label: localizedString(reason.label.localized, { intl }),
+          label: localizedString(reason.label, { intl }),
         }))}
       />
       {removalReason === CandidateRemovalReason.Other && (

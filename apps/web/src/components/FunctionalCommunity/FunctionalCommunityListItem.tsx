@@ -91,7 +91,7 @@ const FunctionalCommunityListItem = ({
   ];
 
   const title = localizedString(
-    functionalCommunityListItemFragment?.community?.name?.localized,
+    functionalCommunityListItemFragment?.community?.name,
     { intl },
   );
   const buttonLabel = intl.formatMessage(

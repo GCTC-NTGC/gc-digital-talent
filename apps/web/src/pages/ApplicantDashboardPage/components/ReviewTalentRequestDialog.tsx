@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
-import { useIntl } from "react-intl";
+import { defineMessage, useIntl } from "react-intl";
 import { useQuery } from "urql";
 
 import type { ReviewTalentRequestDialogQuery } from "@gc-digital-talent/graphql";
@@ -102,15 +102,17 @@ interface ReviewTalentRequestDialogContentProps {
   request: NonNullable<ReviewTalentRequestDialogQuery["talentRequest"]>;
 }
 
+const noneSelected = defineMessage({
+  defaultMessage: "(None selected)",
+  id: "+O6J4u",
+  description: "Text shown when the filter was not selected",
+});
+
 const ReviewTalentRequestDialogContent = ({
   request,
 }: ReviewTalentRequestDialogContentProps) => {
   const intl = useIntl();
-  const nullMessage = intl.formatMessage({
-    defaultMessage: "(None selected)",
-    id: "+O6J4u",
-    description: "Text shown when the filter was not selected",
-  });
+  const nullMessage = intl.formatMessage(noneSelected);
   const statusChipSettings = request.talentRequestStatus
     ? {
         color:
@@ -137,9 +139,9 @@ const ReviewTalentRequestDialogContent = ({
             <FieldDisplay
               label={intl.formatMessage(talentRequestMessages.requestPurpose)}
             >
-              {localizedString(request.reason?.label.localized, {
+              {localizedString(request.reason?.label, {
                 intl,
-                fallback: nullMessage,
+                fallback: noneSelected,
               })}
             </FieldDisplay>
           </div>
@@ -175,10 +177,7 @@ const ReviewTalentRequestDialogContent = ({
           >
             {workStreams.length > 0
               ? deriveSingleString(workStreams, (stream) =>
-                  localizedString(stream.name?.localized, {
-                    intl,
-                    fallback: "",
-                  }),
+                  localizedString(stream.name, { fallback: "" }),
                 )
               : nullMessage}
           </FieldDisplay>
@@ -186,10 +185,10 @@ const ReviewTalentRequestDialogContent = ({
           <FieldDisplay
             label={intl.formatMessage(talentRequestMessages.languageProfile)}
           >
-            {localizedString(
-              request.applicantFilter?.languageAbility?.label.localized,
-              { intl, fallback: nullMessage },
-            )}
+            {localizedString(request.applicantFilter?.languageAbility?.label, {
+              intl,
+              fallback: noneSelected,
+            })}
           </FieldDisplay>
 
           <FieldDisplay
@@ -253,9 +252,9 @@ const ReviewTalentRequestDialogContent = ({
                 <Ul>
                   {request.applicantFilter.skills.map((skill) => (
                     <li key={skill?.id}>
-                      {localizedString(skill?.name.localized, {
+                      {localizedString(skill?.name, {
                         intl,
-                        fallback: nullMessage,
+                        fallback: noneSelected,
                       })}
                     </li>
                   ))}
@@ -305,9 +304,9 @@ const ReviewTalentRequestDialogContent = ({
                   {request.applicantFilter.locationPreferences.map(
                     (locationPreference) => (
                       <li key={locationPreference?.value}>
-                        {localizedString(locationPreference?.label.localized, {
+                        {localizedString(locationPreference?.label, {
                           intl,
-                          fallback: nullMessage,
+                          fallback: noneSelected,
                         })}
                       </li>
                     ),
@@ -337,10 +336,10 @@ const ReviewTalentRequestDialogContent = ({
                   {request.applicantFilter.operationalRequirements.map(
                     (operationalRequirement) => (
                       <li key={operationalRequirement?.value}>
-                        {localizedString(
-                          operationalRequirement?.label.localized,
-                          { intl, fallback: nullMessage },
-                        )}
+                        {localizedString(operationalRequirement?.label, {
+                          intl,
+                          fallback: noneSelected,
+                        })}
                       </li>
                     ),
                   )}

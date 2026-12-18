@@ -77,9 +77,9 @@ const Display = ({ query }: DisplayProps) => {
             commonMessages.preferredCommunicationLanguage,
           )}
         >
-          {localizedString(preferredLang?.label.localized, {
+          {localizedString(preferredLang?.label, {
             intl,
-            fallback: notProvided,
+            fallback: commonMessages.notProvided,
           })}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay

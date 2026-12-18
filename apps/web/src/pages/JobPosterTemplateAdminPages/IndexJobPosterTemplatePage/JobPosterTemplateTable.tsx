@@ -68,22 +68,19 @@ const JobPosterTemplateTable = ({
     jobPosterTemplatesQuery,
   );
   const columns = [
-    columnHelper.accessor(
-      (row) => localizedString(row.name?.localized, { intl }),
-      {
-        id: "jobTitle",
-        sortingFn: normalizedText,
-        header: intl.formatMessage(jobPosterTemplate.jobTitle),
-        cell: ({ row: { original: template } }) => (
-          <Link href={paths.jobPosterTemplateUpdate(template.id)}>
-            {localizedString(template.name?.localized, { intl })}
-          </Link>
-        ),
-        meta: {
-          isRowTitle: true,
-        },
+    columnHelper.accessor((row) => localizedString(row.name, { intl }), {
+      id: "jobTitle",
+      sortingFn: normalizedText,
+      header: intl.formatMessage(jobPosterTemplate.jobTitle),
+      cell: ({ row: { original: template } }) => (
+        <Link href={paths.jobPosterTemplateUpdate(template.id)}>
+          {localizedString(template.name, { intl })}
+        </Link>
+      ),
+      meta: {
+        isRowTitle: true,
       },
-    ),
+    }),
     columnHelper.accessor((row) => row.classification?.group, {
       id: "classificationGroup",
       filterFn: "weakEquals",
@@ -95,7 +92,7 @@ const JobPosterTemplateTable = ({
       header: intl.formatMessage(commonMessages.level),
     }),
     columnHelper.accessor(
-      (row) => localizedString(row.workStream?.name?.localized, { intl }),
+      (row) => localizedString(row.workStream?.name, { intl }),
       {
         id: "workStreamName",
         sortingFn: normalizedText,

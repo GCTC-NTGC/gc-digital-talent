@@ -150,10 +150,10 @@ const SubmissionInformationSection = ({
                 description: "Label for the submitter's department/agency",
               })}
             >
-              {localizedString(
-                nomination.submitter?.department?.name.localized,
-                { intl, fallback: nullMessage },
-              )}
+              {localizedString(nomination.submitter?.department?.name, {
+                intl,
+                fallback: commonMessages.notFound,
+              })}
             </FieldDisplay>
             <FieldDisplay
               label={intl.formatMessage({

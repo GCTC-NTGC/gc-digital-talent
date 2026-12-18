@@ -68,7 +68,7 @@ const AddProcessRoleDialog = ({ query, optionsQuery }: RoleTableProps) => {
     ?.filter((pool) => !!pool.teamIdForRoleAssignment)
     .map((pool) => ({
       value: pool.teamIdForRoleAssignment ?? "", // should never be an empty string, just satisfies type
-      label: localizedString(pool.name?.localized, { intl }),
+      label: localizedString(pool.name, { intl }),
     }));
 
   const handleSubmit = async (formValues: FormValues) => {
@@ -109,7 +109,7 @@ const AddProcessRoleDialog = ({ query, optionsQuery }: RoleTableProps) => {
     (role) => role.isTeamBased && role.name === ROLE_NAME.ProcessOperator,
   );
   const roleOptions = processRoles.map((role) => ({
-    label: localizedString(role.displayName?.localized, { intl }),
+    label: localizedString(role.displayName, { intl }),
     value: role.id,
   }));
 

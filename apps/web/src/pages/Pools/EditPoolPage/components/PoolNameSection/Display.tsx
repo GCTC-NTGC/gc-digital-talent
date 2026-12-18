@@ -60,9 +60,9 @@ const Display = ({
           hasError={!areaOfSelection}
           label={intl.formatMessage(processMessages.areaOfSelection)}
         >
-          {localizedString(areaOfSelection?.label.localized, {
+          {localizedString(areaOfSelection?.label, {
             intl,
-            fallback: notProvided,
+            fallback: commonMessages.notProvided,
           })}
         </ToggleForm.FieldDisplay>
         {areaOfSelection ? (
@@ -120,7 +120,7 @@ const Display = ({
           hasError={!workStream}
           label={intl.formatMessage(processMessages.stream)}
         >
-          {localizedString(workStream?.name?.localized, { intl })}
+          {localizedString(workStream?.name, { intl })}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           hasError={!name?.en}
@@ -151,14 +151,14 @@ const Display = ({
           label={intl.formatMessage(commonMessages.department)}
         >
           {department
-            ? localizedString(department.name?.localized, { intl })
+            ? localizedString(department.name, { intl })
             : notProvided}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           hasError={!opportunityLength}
           label={intl.formatMessage(processMessages.employmentDuration)}
         >
-          {localizedString(opportunityLength?.label?.localized, { intl })}
+          {localizedString(opportunityLength?.label, { intl })}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           label={intl.formatMessage(processMessages.hiddenProcess)}

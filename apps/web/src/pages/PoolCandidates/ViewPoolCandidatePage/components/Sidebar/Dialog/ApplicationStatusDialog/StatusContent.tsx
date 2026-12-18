@@ -83,8 +83,8 @@ export const Content = ({ query, reason, submitProps }: ContentProps) => {
           },
           {
             status: localizedString(
-              application.applicationStatusData?.status.label.localized,
-              { intl, fallback: notAvailable },
+              application.applicationStatusData?.status.label,
+              { intl },
             ),
             date: application.statusUpdatedAt
               ? formatDate({

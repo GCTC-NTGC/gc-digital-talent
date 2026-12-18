@@ -134,7 +134,6 @@ const UserFilterDialog = ({
   initialValues,
 }: UserFilterDialogProps) => {
   const intl = useIntl();
-  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
 
   const [{ data, fetching }] = useQuery({
     query: UserFilterData_Query,
@@ -176,10 +175,7 @@ const UserFilterDialog = ({
             "LanguageAbility",
           ).map((languageAbility) => ({
             value: languageAbility.value,
-            label: localizedString(languageAbility.label?.localized, {
-              intl,
-              fallback: notAvailable,
-            }),
+            label: localizedString(languageAbility.label, { intl }),
           }))}
         />
         <Select
@@ -213,10 +209,7 @@ const UserFilterDialog = ({
             ),
           ).map((flexibleWorkLocation) => ({
             value: flexibleWorkLocation.value,
-            label: localizedString(flexibleWorkLocation.label?.localized, {
-              intl,
-              fallback: notAvailable,
-            }),
+            label: localizedString(flexibleWorkLocation.label, { intl }),
           }))}
         />
         <Checklist
@@ -231,10 +224,7 @@ const UserFilterDialog = ({
             .filter((workRegion) => workRegion.value !== WorkRegion.Telework)
             .map((workRegion) => ({
               value: workRegion.value,
-              label: localizedString(workRegion.label?.localized, {
-                intl,
-                fallback: notAvailable,
-              }),
+              label: localizedString(workRegion.label, { intl }),
             }))}
         />
       </div>
@@ -249,10 +239,7 @@ const UserFilterDialog = ({
             "OperationalRequirement",
           ).map((operationalRequirement) => ({
             value: operationalRequirement.value,
-            label: localizedString(operationalRequirement.label?.localized, {
-              intl,
-              fallback: notAvailable,
-            }),
+            label: localizedString(operationalRequirement.label, { intl }),
           }))}
         />
         <Checklist
@@ -264,10 +251,7 @@ const UserFilterDialog = ({
             "EmployeeVerification",
           ).map((opt) => ({
             value: opt.value,
-            label: localizedString(opt.label?.localized, {
-              intl,
-              fallback: notAvailable,
-            }),
+            label: localizedString(opt.label, { intl }),
           }))}
         />
         <Combobox
@@ -278,10 +262,7 @@ const UserFilterDialog = ({
           label={intl.formatMessage(adminMessages.skills)}
           options={unpackMaybes(data?.skills).map(({ id, name }) => ({
             value: id,
-            label: localizedString(name.localized, {
-              intl,
-              fallback: notAvailable,
-            }),
+            label: localizedString(name, { intl }),
           }))}
         />
       </div>
@@ -303,10 +284,7 @@ const UserFilterDialog = ({
             .filter((role) => !ROLES_TO_HIDE_USERS_TABLE.includes(role.name))
             .map((role) => ({
               value: role.id,
-              label: localizedString(role.displayName?.localized, {
-                intl,
-                fallback: notAvailable,
-              }),
+              label: localizedString(role.displayName, { intl }),
             }))}
         />
         <Checklist

@@ -322,10 +322,7 @@ const NominatorFields = ({
             nullSelection={intl.formatMessage(uiMessages.nullSelectionOption)}
             options={unpackMaybes(options?.departments).map((department) => ({
               value: department.id,
-              label: localizedString(department.name.localized, {
-                intl,
-                fallback: "",
-              }),
+              label: localizedString(department.name, { fallback: "" }),
             }))}
           />
         </>

@@ -193,7 +193,7 @@ export const UpdateSkillForm = ({
     .sort(sortAlphaBy((family) => family.name?.localized))
     .map(({ id, name }) => ({
       value: id,
-      label: localizedString(name?.localized, { intl }),
+      label: localizedString(name, { intl }),
     }));
 
   return (
@@ -426,7 +426,7 @@ export const UpdateSkill = () => {
         url: routes.skillTable(),
       },
       {
-        label: localizedString(data?.skill?.name?.localized, { intl }),
+        label: localizedString(data?.skill?.name, { intl }),
         url: routes.skillView(skillId),
       },
 

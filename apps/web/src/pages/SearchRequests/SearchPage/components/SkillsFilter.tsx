@@ -40,7 +40,7 @@ const SkillsFilter = () => {
 
   const names: SkillNames = { ...savedNames };
   unpackMaybes(data?.skills).forEach((skill) => {
-    names[skill.id] ??= localizedString(skill.name?.localized, { intl });
+    names[skill.id] ??= localizedString(skill.name, { intl });
   });
 
   const setSkills = (ids: string[]) => {

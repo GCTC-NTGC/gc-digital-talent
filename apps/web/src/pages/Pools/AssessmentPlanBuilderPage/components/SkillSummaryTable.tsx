@@ -173,7 +173,7 @@ const assessmentStepCell = (
 
 const requirementTypeCell = ({ poolSkill, intl }: RequirementTypeCellProps) => {
   if (!poolSkill.type) return null;
-  const label = localizedString(poolSkill.type.label?.localized, { intl });
+  const label = localizedString(poolSkill.type.label, { intl });
   return poolSkill.type.value === PoolSkillType.Essential ? (
     <span className="font-bold text-secondary-600 dark:text-secondary-200">
       {label}
@@ -199,18 +199,15 @@ const SkillSummaryTable = ({
   );
 
   const initialColumns = [
-    columnHelper.accessor(
-      (row) => localizedString(row.skill?.name?.localized, { intl }),
-      {
-        id: "skillName",
-        header: intl.formatMessage({
-          defaultMessage: "Skill name",
-          id: "hjxxaQ",
-          description: "Skill name column header for the skill library table",
-        }),
-        enableHiding: false,
-      },
-    ),
+    columnHelper.accessor((row) => localizedString(row.skill?.name, { intl }), {
+      id: "skillName",
+      header: intl.formatMessage({
+        defaultMessage: "Skill name",
+        id: "hjxxaQ",
+        description: "Skill name column header for the skill library table",
+      }),
+      enableHiding: false,
+    }),
     columnHelper.display({
       id: "plannedAssessment",
       header: intl.formatMessage({
@@ -236,8 +233,7 @@ const SkillSummaryTable = ({
         cells.jsx(requirementTypeCell({ poolSkill, intl })),
     }),
     columnHelper.accessor(
-      ({ skill }) =>
-        localizedString(skill?.category.label?.localized, { intl }),
+      ({ skill }) => localizedString(skill?.category.label, { intl }),
       {
         id: "skillCategory",
         header: intl.formatMessage({

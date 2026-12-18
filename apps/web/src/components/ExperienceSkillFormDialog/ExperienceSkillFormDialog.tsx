@@ -118,7 +118,7 @@ const ExperienceSkillFormDialog = ({
                 "Instructional text for connecting an experience with a skill",
             },
             {
-              skillName: localizedString(skill?.name?.localized, { intl }),
+              skillName: localizedString(skill?.name, { intl }),
             },
           )}
         </Dialog.Header>

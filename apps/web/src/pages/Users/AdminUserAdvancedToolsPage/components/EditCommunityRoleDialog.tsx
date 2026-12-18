@@ -87,7 +87,7 @@ const EditCommunityRoleDialog = ({
   );
 
   const roleOptions = communityRoles.map((role) => ({
-    label: localizedString(role.displayName?.localized, { intl }),
+    label: localizedString(role.displayName, { intl }),
     value: role.id,
   }));
 
@@ -123,9 +123,7 @@ const EditCommunityRoleDialog = ({
           <Ul>
             <li className="font-bold">
               <span>
-                {localizedString(assignment.community.name?.localized, {
-                  intl,
-                })}
+                {localizedString(assignment.community.name, { intl })}
               </span>
             </li>
           </Ul>

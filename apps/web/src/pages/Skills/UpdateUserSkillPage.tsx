@@ -200,10 +200,8 @@ export const UpdateUserSkillForm = ({
     experiencesQuery,
   );
   const userSkill = getFragment(UpdateUserSkill_Fragment, userSkillQuery);
-  const skillName = localizedString(skill.name?.localized, { intl });
-  const skillDescription = localizedString(skill.description?.localized, {
-    intl,
-  });
+  const skillName = localizedString(skill.name, { intl });
+  const skillDescription = localizedString(skill.description, { intl });
   const hasUserSkill = notEmpty(userSkill);
   const linkedExperiences = unpackMaybes(userSkill?.experiences);
   const from = searchParams.get("from");

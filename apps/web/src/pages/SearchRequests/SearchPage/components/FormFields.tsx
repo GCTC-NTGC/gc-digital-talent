@@ -106,7 +106,7 @@ const FormFields = ({ classifications, workStreams }: FormFieldsProps) => {
 
   const workStreamOptions = workStreams.map((workStream) => ({
     value: workStream.id,
-    label: localizedString(workStream.name?.localized, { intl }),
+    label: localizedString(workStream.name, { intl }),
   }));
 
   const languageAbilityOptions = localizedEnumToOptions(
@@ -179,7 +179,7 @@ const FormFields = ({ classifications, workStreams }: FormFieldsProps) => {
       }
       return {
         value: source.value,
-        label: localizedString(source.label?.localized, { intl }),
+        label: localizedString(source.label, { intl }),
       };
     });
 

@@ -95,24 +95,18 @@ const TrackedUserListItem = ({
   const statusInfo = getStatusIcon(trackedUser.status);
   const StatusIcon = statusInfo?.Icon;
 
-  const reason = localizedString(
-    trackedUser.notSelectedReason?.label?.localized,
-    {
-      intl,
-      fallback: localizedString(
-        trackedUser.notReferredReason?.label?.localized,
-        { intl, fallback: "" },
-      ),
-    },
-  );
+  const reason = localizedString(trackedUser.notSelectedReason?.label, {
+    fallback: localizedString(trackedUser.notReferredReason?.label, {
+      fallback: "",
+    }),
+  });
 
   const source =
     trackedUser.sources.flatMap((s) => s.label.localized).join(", ") || null;
 
-  const priority = localizedString(
-    trackedUser.user.priority?.label?.localized,
-    { intl, fallback: "" },
-  );
+  const priority = localizedString(trackedUser.user.priority?.label, {
+    fallback: "",
+  });
 
   return (
     <Inbox.Row

@@ -163,7 +163,7 @@ const AccountInformation = ({
     "Language",
   ).map(({ value, label }) => ({
     value,
-    label: localizedString(label.localized, { intl }),
+    label: localizedString(label, { intl }),
   }));
 
   const handleSubmit = async (values: FormValues) => {

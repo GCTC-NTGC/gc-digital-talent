@@ -42,7 +42,6 @@ export function positionDurationToEmploymentDuration(
 }
 
 export const getEvaluatedLanguageLevels = (
-  intl: IntlShape,
   comprehensionLevel:
     | GenericLocalizedEnum<EvaluatedLanguageAbility>
     | null
@@ -57,17 +56,14 @@ export const getEvaluatedLanguageLevels = (
     | undefined,
 ): ReactNode => {
   return [
-    localizedString(comprehensionLevel?.label.localized, {
-      intl,
-      fallback: "",
-    }),
-    localizedString(writtenLevel?.label.localized, { intl, fallback: "" }),
-    localizedString(verbalLevel?.label.localized, { intl, fallback: "" }),
+    localizedString(comprehensionLevel?.label, { fallback: "" }),
+    localizedString(writtenLevel?.label, { fallback: "" }),
+    localizedString(verbalLevel?.label, { fallback: "" }),
   ].join(", ");
 };
 
 interface LocationRegion {
-  label: LocalizedString;
+  label: Pick<LocalizedString, "localized">;
 }
 
 interface FormatLocationArgs {

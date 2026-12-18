@@ -128,7 +128,7 @@ const AddCommunityMemberDialog = ({
               description: "Subtitle for the add member to team form",
             },
             {
-              teamName: localizedString(community.name?.localized, { intl }),
+              teamName: localizedString(community.name, { intl }),
             },
           )}
         >

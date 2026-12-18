@@ -95,8 +95,8 @@ const SkillMatchDialogBody = ({
 
   // sort by supported or not then alphabetically
   filteredSkillsToRender.sort((skillA, skillB) => {
-    const aName = localizedString(skillA.name?.localized, { intl });
-    const bName = localizedString(skillB.name?.localized, { intl });
+    const aName = localizedString(skillA.name, { intl });
+    const bName = localizedString(skillB.name, { intl });
 
     return (
       arrayIncludesForSorting(skillA.id, supportedSkillsIds) -
@@ -145,9 +145,7 @@ const SkillMatchDialogBody = ({
             </p>
             <Ul noIndent>
               {unclaimedSkills.map((skill) => (
-                <li key={skill.id}>
-                  {localizedString(skill.name?.localized, { intl })}
-                </li>
+                <li key={skill.id}>{localizedString(skill.name, { intl })}</li>
               ))}
             </Ul>
           </>

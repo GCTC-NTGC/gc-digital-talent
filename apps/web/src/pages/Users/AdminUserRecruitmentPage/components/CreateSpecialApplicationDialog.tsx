@@ -142,9 +142,9 @@ const CreateSpecialApplicationDialog = ({
     ),
   ).map((item) => ({
     value: item.value,
-    label: localizedString(item.label.localized, {
+    label: localizedString(item.label, {
       intl,
-      fallback: intl.formatMessage(commonMessages.notFound),
+      fallback: commonMessages.notFound,
     }),
   }));
 

@@ -182,11 +182,9 @@ const ReviewApplicationPreviewList = ({
                             description: "Label for continue application link",
                           },
                           {
-                            poolName: localizedString(pool.name?.localized, {
+                            poolName: localizedString(pool.name, {
                               intl,
-                              fallback: intl.formatMessage(
-                                commonMessages.notFound,
-                              ),
+                              fallback: commonMessages.notFound,
                             }),
                           },
                         )}

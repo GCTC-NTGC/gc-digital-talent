@@ -39,27 +39,23 @@ describe("localize helper tests", () => {
       formatMessage: () => "Not available",
     } as unknown as IntlShape;
 
-    test("returns the localized string when it contains text", () => {
-      expect(localizedString("Analyst", { intl })).toBe("Analyst");
-    });
-    test("returns the default fallback for an empty string, null and undefined", () => {
-      expect(localizedString("", { intl })).toBe("Not available");
-      expect(localizedString(null, { intl })).toBe("Not available");
-      expect(localizedString(undefined, { intl })).toBe("Not available");
-    });
-    test("returns the localized property when passed an object", () => {
+    test("returns the localized property when it contains text", () => {
       expect(localizedString({ localized: "Analyst" }, { intl })).toBe(
         "Analyst",
       );
     });
-    test("returns the default fallback when the object has no localized text", () => {
+    test("returns the default fallback for an empty string, null and undefined", () => {
+      expect(localizedString({ localized: "" }, { intl })).toBe(
+        "Not available",
+      );
       expect(localizedString({ localized: null }, { intl })).toBe(
         "Not available",
       );
-      expect(localizedString({}, { intl })).toBe("Not available");
+      expect(localizedString(null, { intl })).toBe("Not available");
+      expect(localizedString(undefined, { intl })).toBe("Not available");
     });
     test("returns the picked fallback instead of the default fallback", () => {
-      expect(localizedString("", { intl, fallback: "" })).toBe("");
+      expect(localizedString({ localized: "" }, { fallback: "" })).toBe("");
     });
     test("formats a fallback message descriptor", () => {
       const formattingIntl = {
@@ -67,10 +63,13 @@ describe("localize helper tests", () => {
       } as unknown as IntlShape;
 
       expect(
-        localizedString("", {
-          intl: formattingIntl,
-          fallback: { id: "test", defaultMessage: "Not found" },
-        }),
+        localizedString(
+          { localized: "" },
+          {
+            intl: formattingIntl,
+            fallback: { id: "test", defaultMessage: "Not found" },
+          },
+        ),
       ).toBe("Not found");
     });
     test("returns a string fallback when no intl is passed", () => {

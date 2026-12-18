@@ -422,9 +422,9 @@ export const UpdateCommunityPage = () => {
       description: "Description for update community",
     },
     {
-      name: localizedString(data?.community?.name?.localized, {
+      name: localizedString(data?.community?.name, {
         intl,
-        fallback: intl.formatMessage(commonMessages.notFound),
+        fallback: commonMessages.notFound,
       }),
     },
   );

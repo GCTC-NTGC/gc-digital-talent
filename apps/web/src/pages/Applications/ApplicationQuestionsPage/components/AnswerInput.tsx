@@ -34,7 +34,7 @@ const AnswerInput = ({ index, question, answerPrefix }: AnswerInputProps) => {
   return (
     <>
       <p className="my-6 font-bold" id={questionId}>
-        {localizedString(question.question?.localized, { intl })}
+        {localizedString(question.question, { intl })}
       </p>
       <TextArea
         id={`${answerPrefix}.${index}.answer`}

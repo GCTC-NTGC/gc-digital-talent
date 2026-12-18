@@ -18,11 +18,7 @@ import {
   graphql,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import {
-  localizedString,
-  commonMessages,
-  narrowEnumType,
-} from "@gc-digital-talent/i18n";
+import { localizedString, narrowEnumType } from "@gc-digital-talent/i18n";
 
 import { NO_DECISION } from "~/utils/assessmentResults";
 
@@ -81,7 +77,6 @@ const useOptions = (
 } => {
   const intl = useIntl();
   const [{ data, fetching }] = useQuery({ query: ScreeningOptions_Query });
-  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
 
   const assessmentDecisionItems: CardOption[] = [
     {
@@ -101,8 +96,8 @@ const useOptions = (
           unpackMaybes(data?.decisions),
           "AssessmentDecision",
         ).find((option) => option.value === AssessmentDecision.Successful)
-          ?.label.localized,
-        { intl, fallback: notAvailable },
+          ?.label,
+        { intl },
       ),
       selectedIcon: SolidCheckCircleIcon,
       selectedIconColor: "success",
@@ -115,8 +110,8 @@ const useOptions = (
           unpackMaybes(data?.decisions),
           "AssessmentDecision",
         ).find((option) => option.value === AssessmentDecision.Unsuccessful)
-          ?.label.localized,
-        { intl, fallback: notAvailable },
+          ?.label,
+        { intl },
       ),
       selectedIcon: SolidXCircleIcon,
       selectedIconColor: "error",
@@ -128,9 +123,8 @@ const useOptions = (
         narrowEnumType(
           unpackMaybes(data?.decisions),
           "AssessmentDecision",
-        ).find((option) => option.value === AssessmentDecision.Hold)?.label
-          .localized,
-        { intl, fallback: notAvailable },
+        ).find((option) => option.value === AssessmentDecision.Hold)?.label,
+        { intl },
       ),
       selectedIcon: SolidPauseCircleIcon,
       selectedIconColor: "warning",
@@ -151,8 +145,8 @@ const useOptions = (
                 (option) =>
                   option.value ===
                   AssessmentResultJustification.EducationAcceptedInformation,
-              )?.label.localized,
-              { intl, fallback: notAvailable },
+              )?.label,
+              { intl },
             ),
             selectedIcon: SolidEducationIcon,
             selectedIconColor: "success",
@@ -168,8 +162,8 @@ const useOptions = (
                 (option) =>
                   option.value ===
                   AssessmentResultJustification.EducationAcceptedCombinationEducationWorkExperience,
-              )?.label.localized,
-              { intl, fallback: notAvailable },
+              )?.label,
+              { intl },
             ),
             selectedIcon: SolidEducationWorkIcon,
             selectedIconColor: "success",
@@ -186,8 +180,8 @@ const useOptions = (
                 (option) =>
                   option.value ===
                   AssessmentResultJustification.EducationAcceptedWorkExperienceEquivalency,
-              )?.label.localized,
-              { intl, fallback: notAvailable },
+              )?.label,
+              { intl },
             ),
             selectedIcon: SolidWorkIcon,
             selectedIconColor: "success",
@@ -204,8 +198,8 @@ const useOptions = (
                 "AssessmentDecisionLevel",
               ).find(
                 (option) => option.value === AssessmentDecisionLevel.AtRequired,
-              )?.label.localized,
-              { intl, fallback: notAvailable },
+              )?.label,
+              { intl },
             ),
             selectedIcon: SolidOneBarIcon,
             selectedIconColor: "success",
@@ -220,8 +214,8 @@ const useOptions = (
               ).find(
                 (option) =>
                   option.value === AssessmentDecisionLevel.AboveRequired,
-              )?.label.localized,
-              { intl, fallback: notAvailable },
+              )?.label,
+              { intl },
             ),
             selectedIcon: SolidTwoBarsIcon,
             selectedIconColor: "success",
@@ -237,8 +231,8 @@ const useOptions = (
                 (option) =>
                   option.value ===
                   AssessmentDecisionLevel.AboveAndBeyondRequired,
-              )?.label.localized,
-              { intl, fallback: notAvailable },
+              )?.label,
+              { intl },
             ),
             selectedIcon: SolidThreeBarsIcon,
             selectedIconColor: "success",

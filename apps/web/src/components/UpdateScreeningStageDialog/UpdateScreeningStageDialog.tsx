@@ -87,13 +87,12 @@ const UpdateScreeningStageDialog = ({
   const [{ fetching: mutating }, executeMutation] = useMutation(
     UpdateScreeningStage_Mutation,
   );
-  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
   const idx = getScreeningStageIndex(
     candidate.applicationStatusData?.screeningStage?.value,
   );
   let label = localizedString(
-    candidate.applicationStatusData?.screeningStage?.label.localized,
-    { intl, fallback: notAvailable },
+    candidate.applicationStatusData?.screeningStage?.label,
+    { intl },
   );
   if (idx) {
     label = `${idx}. ${label}`;
@@ -191,7 +190,7 @@ const UpdateScreeningStageDialog = ({
                   ),
                 ).map((screeningStage, index) => ({
                   value: screeningStage.value,
-                  label: `${index + 1}. ${localizedString(screeningStage.label.localized, { intl, fallback: notAvailable })}`,
+                  label: `${index + 1}. ${localizedString(screeningStage.label, { intl })}`,
                 }))}
               />
               <MoveToPreviousStepNotice

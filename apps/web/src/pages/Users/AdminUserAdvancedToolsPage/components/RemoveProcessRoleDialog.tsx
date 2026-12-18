@@ -103,7 +103,7 @@ const RemoveProcessRoleDialog = ({
           </p>
           <Ul>
             <li className="font-bold">
-              <span>{localizedString(pool.name?.localized, { intl })}</span>
+              <span>{localizedString(pool.name, { intl })}</span>
             </li>
           </Ul>
           <p className="my-6">
@@ -118,7 +118,7 @@ const RemoveProcessRoleDialog = ({
           <Chips>
             {roles.map((r) => (
               <Chip color="secondary" key={r.id}>
-                {localizedString(r.displayName?.localized, { intl })}
+                {localizedString(r.displayName, { intl })}
               </Chip>
             ))}
           </Chips>

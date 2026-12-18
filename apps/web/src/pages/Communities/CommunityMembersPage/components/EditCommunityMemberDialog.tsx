@@ -150,9 +150,7 @@ const EditCommunityMemberDialog = forwardRef<
             },
             {
               userName,
-              communityName: localizedString(community.name?.localized, {
-                intl,
-              }),
+              communityName: localizedString(community.name, { intl }),
             },
           )}
         >

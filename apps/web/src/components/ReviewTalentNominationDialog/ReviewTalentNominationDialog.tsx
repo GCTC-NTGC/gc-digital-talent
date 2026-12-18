@@ -149,17 +149,14 @@ const ReviewTalentNominationDialog = ({
     talentNomination.lateralMovementOptions,
   ).map((option) => ({
     key: option.value,
-    name: localizedString(option.label.localized, { intl, fallback: "" }),
+    name: localizedString(option.label, { fallback: "" }),
   }));
 
   const developmentPrograms: ListItem[] = unpackMaybes(
     talentNomination.communityDevelopmentPrograms,
   ).map((cdp) => ({
     key: cdp.developmentProgram.id,
-    name: localizedString(cdp.developmentProgram.name?.localized, {
-      intl,
-      fallback: "",
-    }),
+    name: localizedString(cdp.developmentProgram.name, { fallback: "" }),
   }));
 
   return (
@@ -249,10 +246,10 @@ const ReviewTalentNominationDialog = ({
               <FieldDisplay
                 label={intl.formatMessage(talentNominationMessages.eventName)}
               >
-                {localizedString(
-                  talentNomination.talentNominationEvent.name.localized,
-                  { intl, fallback: nullMessage },
-                )}
+                {localizedString(talentNomination.talentNominationEvent.name, {
+                  intl,
+                  fallback: commonMessages.notFound,
+                })}
               </FieldDisplay>
               <FieldDisplay
                 label={intl.formatMessage(
@@ -260,9 +257,8 @@ const ReviewTalentNominationDialog = ({
                 )}
               >
                 {localizedString(
-                  talentNomination.talentNominationEvent.community.name
-                    ?.localized,
-                  { intl, fallback: nullMessage },
+                  talentNomination.talentNominationEvent.community.name,
+                  { intl, fallback: commonMessages.notFound },
                 )}
               </FieldDisplay>
               <FieldDisplay

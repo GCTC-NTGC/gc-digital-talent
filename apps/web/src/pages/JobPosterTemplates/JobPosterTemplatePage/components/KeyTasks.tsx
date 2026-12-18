@@ -51,7 +51,7 @@ const KeyTasks = ({ jobPosterTemplateQuery }: KeyTasksProps) => {
         </div>
         <RichTextRenderer
           node={htmlToRichTextJSON(
-            localizedString(jobPosterTemplate.tasks?.localized, { intl }),
+            localizedString(jobPosterTemplate.tasks, { intl }),
           )}
         />
       </div>

@@ -170,10 +170,7 @@ const SkillSnapshot = ({
       {experiencesBySkill.map(({ skill, experiences: exps }) => (
         <Fragment key={skill.id}>
           <Heading rank="h4" size="h6" className="mt-12">
-            {localizedString(skill.name?.localized, {
-              intl,
-              fallback: notAvailable,
-            })}
+            {localizedString(skill.name, { intl })}
           </Heading>
           {skill.description?.localized && (
             <p className="mb-6">{skill.description.localized}</p>

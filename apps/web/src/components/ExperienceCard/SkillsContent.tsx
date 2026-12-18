@@ -66,7 +66,7 @@ const SkillsContent = ({
             const skillLevel = userSkills?.find(
               (userSkill) => userSkill.skillId === skill.id,
             )?.skillLevel;
-            const skillName = localizedString(skill.name?.localized, { intl });
+            const skillName = localizedString(skill.name, { intl });
 
             return (
               <li key={skill.id}>

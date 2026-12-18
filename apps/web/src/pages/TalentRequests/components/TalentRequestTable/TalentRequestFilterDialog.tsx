@@ -68,8 +68,6 @@ const TalentRequestFilterDialog = ({
     context,
   });
 
-  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
-
   return (
     <FilterDialog<FormValues>
       {...{ onSubmit, resetValues }}
@@ -88,7 +86,7 @@ const TalentRequestFilterDialog = ({
             narrowEnumType(unpackMaybes(data?.statuses), "TalentRequestStatus"),
           ).map((status) => ({
             value: status.value,
-            label: localizedString(status.label?.localized, { intl }),
+            label: localizedString(status.label, { intl }),
           }))}
         />
         <Combobox
@@ -99,10 +97,7 @@ const TalentRequestFilterDialog = ({
           label={intl.formatMessage(adminMessages.departments)}
           options={unpackMaybes(data?.departments).map((department) => ({
             value: department.id,
-            label: localizedString(department.name.localized, {
-              intl,
-              fallback: notAvailable,
-            }),
+            label: localizedString(department.name, { intl }),
           }))}
         />
         <Combobox
@@ -125,10 +120,7 @@ const TalentRequestFilterDialog = ({
           label={intl.formatMessage(adminMessages.streams)}
           options={unpackMaybes(data?.workStreams).map((workStream) => ({
             value: workStream.id,
-            label: localizedString(workStream.name?.localized, {
-              intl,
-              fallback: notAvailable,
-            }),
+            label: localizedString(workStream.name, { intl }),
           }))}
         />
       </div>

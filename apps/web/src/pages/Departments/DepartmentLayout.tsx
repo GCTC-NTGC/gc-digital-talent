@@ -126,9 +126,9 @@ const DepartmentLayout = () => {
     });
   }
 
-  const departmentName = localizedString(data?.department?.name?.localized, {
+  const departmentName = localizedString(data?.department?.name, {
     intl,
-    fallback: intl.formatMessage(commonMessages.notFound),
+    fallback: commonMessages.notFound,
   });
 
   const navigationCrumbs = useBreadcrumbs({

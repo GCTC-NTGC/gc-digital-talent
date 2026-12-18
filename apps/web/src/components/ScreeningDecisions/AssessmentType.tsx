@@ -102,7 +102,7 @@ const AssessmentType = ({
     poolSkillQuery,
   );
 
-  const skillName = localizedString(poolSkill?.skill?.name.localized, { intl });
+  const skillName = localizedString(poolSkill?.skill?.name, { intl });
 
   const skillLevel = getSkillLevelMessage(intl, {
     requiredLevel: poolSkill?.requiredLevel,
@@ -138,7 +138,7 @@ const AssessmentType = ({
             <Accordion.Content className="text-left">
               <p className="mb-6 font-bold">{skillName}</p>
               <p>
-                {localizedString(poolSkill?.skill?.description?.localized, {
+                {localizedString(poolSkill?.skill?.description, {
                   intl,
                 })}
               </p>

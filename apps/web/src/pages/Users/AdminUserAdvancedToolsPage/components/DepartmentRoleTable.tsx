@@ -46,10 +46,9 @@ const DepartmentRoleTable = ({ query, optionsQuery }: RoleTableProps) => {
     }),
     columnHelper.accessor(
       (departmentAssignment) =>
-        localizedString(
-          departmentAssignment.department?.departmentName?.localized,
-          { intl, fallback: "" },
-        ),
+        localizedString(departmentAssignment.department?.departmentName, {
+          fallback: "",
+        }),
       {
         id: "name",
         enableHiding: false,
@@ -75,12 +74,7 @@ const DepartmentRoleTable = ({ query, optionsQuery }: RoleTableProps) => {
       (departmentAssignment) =>
         unpackMaybes(departmentAssignment.roles)
           .sort(sortAlphaBy((role) => role.displayName?.localized))
-          .map((role) =>
-            localizedString(role.displayName?.localized, {
-              intl,
-              fallback: "",
-            }),
-          )
+          .map((role) => localizedString(role.displayName, { fallback: "" }))
           .join(", "),
       {
         id: "departmentRoles",

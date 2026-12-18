@@ -533,9 +533,7 @@ const ExperienceCard = ({
                 description: "Heading for a single skill on an experience.",
               },
               {
-                skillName: localizedString(singleSkill.name?.localized, {
-                  intl,
-                }),
+                skillName: localizedString(singleSkill.name, { intl }),
               },
             )}
           </Heading>
@@ -673,7 +671,7 @@ const ExperienceCard = ({
                       {skills.map((skill) => (
                         <li key={skill.id}>
                           <span className="block font-bold">
-                            {localizedString(skill.name?.localized, { intl })}
+                            {localizedString(skill.name, { intl })}
                           </span>
                           <span>
                             {skill.experienceSkillRecord?.details ??

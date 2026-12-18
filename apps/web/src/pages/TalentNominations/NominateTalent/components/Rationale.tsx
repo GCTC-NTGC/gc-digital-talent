@@ -163,9 +163,9 @@ const Rationale = ({ rationaleQuery, skillsQuery }: RationaleProps) => {
               aria-describedby={descriptionId}
               options={unpackMaybes(skills).map((skill) => ({
                 value: skill.id,
-                label: localizedString(skill.name.localized, {
+                label: localizedString(skill.name, {
                   intl,
-                  fallback: intl.formatMessage(commonMessages.notFound),
+                  fallback: commonMessages.notFound,
                 }),
               }))}
             />

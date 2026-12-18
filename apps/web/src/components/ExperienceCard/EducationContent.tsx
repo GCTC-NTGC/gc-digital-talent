@@ -50,7 +50,7 @@ const EducationContent = ({
         headingRank={headingRank}
         className="sm:border-r sm:border-gray-200 dark:border-gray-500"
       >
-        {localizedString(status?.label?.localized, { intl })}
+        {localizedString(status?.label, { intl })}
       </ContentSection>
       <ContentSection
         title={experienceFormLabels.thesisTitle}

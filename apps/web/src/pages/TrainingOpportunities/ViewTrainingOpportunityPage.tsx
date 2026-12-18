@@ -81,17 +81,13 @@ export const ViewTrainingOpportunityForm = ({
           </FieldDisplay>
           <FieldDisplay label={intl.formatMessage(formLabels.courseLanguage)}>
             <Chip color="primary">
-              {localizedString(
-                trainingOpportunity.courseLanguage?.label?.localized,
-                { intl },
-              )}
+              {localizedString(trainingOpportunity.courseLanguage?.label, {
+                intl,
+              })}
             </Chip>
           </FieldDisplay>
           <FieldDisplay label={intl.formatMessage(formLabels.format)}>
-            {localizedString(
-              trainingOpportunity.courseFormat?.label?.localized,
-              { intl },
-            )}
+            {localizedString(trainingOpportunity.courseFormat?.label, { intl })}
           </FieldDisplay>
           <FieldDisplay
             label={intl.formatMessage(formLabels.applicationDeadline)}
@@ -196,10 +192,9 @@ const ViewTrainingOpportunityPage = ({
   const { trainingOpportunityId } = useRequiredParams<RouteParams>(
     "trainingOpportunityId",
   );
-  const trainingOpportunityName = localizedString(
-    trainingOpportunity.title?.localized,
-    { intl },
-  );
+  const trainingOpportunityName = localizedString(trainingOpportunity.title, {
+    intl,
+  });
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [

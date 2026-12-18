@@ -174,17 +174,14 @@ const NominationDetailsReview = ({
     talentNomination?.lateralMovementOptions,
   ).map((option) => ({
     key: option.value,
-    name: localizedString(option.label.localized, { intl, fallback: "" }),
+    name: localizedString(option.label, { fallback: "" }),
   }));
 
   const developmentPrograms: ListItem[] = unpackMaybes(
     talentNomination?.communityDevelopmentPrograms,
   ).map((cdp) => ({
     key: cdp.developmentProgram.id,
-    name: localizedString(cdp.developmentProgram.name?.localized, {
-      intl,
-      fallback: "",
-    }),
+    name: localizedString(cdp.developmentProgram.name, { fallback: "" }),
   }));
 
   const performance = talentNomination?.nineBoxPerformance?.value;
@@ -269,9 +266,9 @@ const NominationDetailsReview = ({
             <FieldDisplay
               label={intl.formatMessage(labels.referencesDepartment)}
             >
-              {localizedString(referenceDepartment?.name?.localized, {
+              {localizedString(referenceDepartment?.name, {
                 intl,
-                fallback: notProvided,
+                fallback: commonMessages.notProvided,
               })}
             </FieldDisplay>
             <FieldDisplay

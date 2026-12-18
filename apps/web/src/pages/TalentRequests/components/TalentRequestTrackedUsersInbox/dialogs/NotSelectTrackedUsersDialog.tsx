@@ -80,10 +80,7 @@ const NotSelectTrackedUsersDialog = ({
     "TalentRequestTrackedUserNotSelectedReason",
   ).map((reason) => ({
     value: reason.value,
-    label: localizedString(reason.label?.localized, {
-      intl,
-      fallback: reason.value,
-    }),
+    label: localizedString(reason.label, { fallback: reason.value }),
   }));
 
   const handleSubmitNotSelected = async (values: NotSelectFormValues) => {

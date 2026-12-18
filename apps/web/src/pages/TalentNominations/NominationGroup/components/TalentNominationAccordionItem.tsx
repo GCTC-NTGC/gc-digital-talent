@@ -262,9 +262,9 @@ const TalentNominationAccordionItem = ({
         value: developmentProgramIdsInThisNomination.includes(
           cdp.developmentProgram.id,
         ),
-        label: localizedString(cdp.developmentProgram.name?.localized, {
+        label: localizedString(cdp.developmentProgram.name, {
           intl,
-          fallback: intl.formatMessage(commonMessages.notFound),
+          fallback: commonMessages.notFound,
         }),
       }),
     ) ?? [];
@@ -279,9 +279,9 @@ const TalentNominationAccordionItem = ({
   const skillListItems =
     unpackMaybes(talentNomination.skills).map((skill) => ({
       key: skill.id,
-      label: localizedString(skill.name.localized, {
+      label: localizedString(skill.name, {
         intl,
-        fallback: intl.formatMessage(commonMessages.notFound),
+        fallback: commonMessages.notFound,
       }),
     })) ?? [];
   skillListItems.sort((a, b) => a.label.localeCompare(b.label));

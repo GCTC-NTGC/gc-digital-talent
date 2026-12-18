@@ -152,7 +152,7 @@ function previewMetaData(
     metaData.push({
       key: workStream.id,
       type: "text",
-      children: localizedString(workStream.name?.localized, { intl }),
+      children: localizedString(workStream.name, { intl }),
     } satisfies PreviewMetaData);
   }
 
@@ -260,14 +260,8 @@ const JobPosterTemplatesPage = () => {
             );
           }
 
-          const aName = localizedString(a.name?.localized, {
-            intl,
-            fallback: "",
-          });
-          const bName = localizedString(b.name?.localized, {
-            intl,
-            fallback: "",
-          });
+          const aName = localizedString(a.name, { fallback: "" });
+          const bName = localizedString(b.name, { fallback: "" });
 
           return aName.localeCompare(bName);
         })
@@ -280,7 +274,6 @@ const JobPosterTemplatesPage = () => {
     formData.classifications,
     formData.supervisoryStatuses,
     formData.workStreams,
-    intl,
     locale,
     sortBy,
   ]);
@@ -402,9 +395,7 @@ const JobPosterTemplatesPage = () => {
                       options={unpackMaybes(data?.workStreams).map(
                         (workStream) => ({
                           value: workStream.id,
-                          label: localizedString(workStream.name?.localized, {
-                            intl,
-                          }),
+                          label: localizedString(workStream.name, { intl }),
                         }),
                       )}
                       label={intl.formatMessage({
@@ -494,20 +485,18 @@ const JobPosterTemplatesPage = () => {
                         {filteredJobPosterTemplates.map((jobPosterTemplate) => (
                           <PreviewList.Item
                             key={jobPosterTemplate.id}
-                            title={localizedString(
-                              jobPosterTemplate.name?.localized,
-                              { intl },
-                            )}
+                            title={localizedString(jobPosterTemplate.name, {
+                              intl,
+                            })}
                             headingAs="h3"
                             action={
                               <PreviewList.Link
                                 href={paths.jobPosterTemplate(
                                   jobPosterTemplate.id,
                                 )}
-                                label={localizedString(
-                                  jobPosterTemplate.name?.localized,
-                                  { intl },
-                                )}
+                                label={localizedString(jobPosterTemplate.name, {
+                                  intl,
+                                })}
                               />
                             }
                             metaData={previewMetaData(
@@ -519,8 +508,8 @@ const JobPosterTemplatesPage = () => {
                             {jobPosterTemplate.description && (
                               <p>
                                 {localizedString(
-                                  jobPosterTemplate.description?.localized,
-                                  { intl, fallback: "" },
+                                  jobPosterTemplate.description,
+                                  { fallback: "" },
                                 )}
                               </p>
                             )}

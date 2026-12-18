@@ -121,9 +121,9 @@ const NominatorReview = ({ nominatorQuery }: NominatorReviewProps) => {
             intl.formatMessage(commonMessages.notProvided)}
         </FieldDisplay>
         <FieldDisplay label={intl.formatMessage(labels.nominatorDepartment)}>
-          {localizedString(nominatorDepartment?.name.localized, {
+          {localizedString(nominatorDepartment?.name, {
             intl,
-            fallback: intl.formatMessage(commonMessages.notProvided),
+            fallback: commonMessages.notProvided,
           })}
         </FieldDisplay>
       </div>

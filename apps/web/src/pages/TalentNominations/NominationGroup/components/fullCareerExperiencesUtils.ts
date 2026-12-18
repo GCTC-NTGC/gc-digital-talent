@@ -112,9 +112,9 @@ export function buildExperienceByWorkStreamData(
     .filter((bundle) => bundle.experiences.length)
     .map((bundle) => ({
       id: bundle.workStream.id,
-      title: localizedString(bundle.workStream.name?.localized, {
+      title: localizedString(bundle.workStream.name, {
         intl,
-        fallback: intl.formatMessage(commonMessages.notProvided),
+        fallback: commonMessages.notProvided,
       }),
       subtitle: formatDurationMonths(
         experiencesDurationMonths(bundle.experiences),

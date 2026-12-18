@@ -7,7 +7,7 @@ import {
   type LocalizedString,
 } from "@gc-digital-talent/graphql";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
-import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
+import { commonMessages, localizedString } from "@gc-digital-talent/i18n";
 
 import experienceMessages from "~/messages/experienceMessages";
 import {
@@ -44,8 +44,6 @@ export const getV1ExperienceName = <T extends ExperienceName>(
   intl: IntlShape,
   html = false,
 ) => {
-  const locale = getLocale(intl);
-
   if (isAwardExperience(experience) || isPersonalExperience(experience)) {
     return html ? (
       <span className="font-bold">{experience.title}</span>
@@ -81,8 +79,7 @@ export const getV1ExperienceName = <T extends ExperienceName>(
               description:
                 "First part of education experience title for other type",
             })
-          : (type?.label?.[locale] ??
-            intl.formatMessage(commonMessages.notAvailable));
+          : localizedString(type?.label, { intl });
       return intl.formatMessage(
         html
           ? experienceMessages.educationAtHtml
@@ -124,9 +121,7 @@ export const getV1ExperienceName = <T extends ExperienceName>(
           html ? experienceMessages.workWithHtml : experienceMessages.workWith,
           {
             role,
-            group:
-              department?.name?.[locale] ??
-              intl.formatMessage(commonMessages.notAvailable),
+            group: localizedString(department?.name, { intl }),
           },
         );
       case EmploymentCategory.CanadianArmedForces:
@@ -134,9 +129,7 @@ export const getV1ExperienceName = <T extends ExperienceName>(
           html ? experienceMessages.workWithHtml : experienceMessages.workWith,
           {
             role,
-            group:
-              cafForce?.label?.[locale] ??
-              intl.formatMessage(commonMessages.notAvailable),
+            group: localizedString(cafForce?.label, { intl }),
           },
         );
       default:

@@ -56,7 +56,6 @@ const SkillPickerForm = ({
 }: SkillPickerFormProps) => {
   const intl = useIntl();
   const skills = getFragment(SkillPickerForm_Fragment, query);
-  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
   const methods = useForm<DialogFormValues>({
     defaultValues: { skills: initialSkills },
   });
@@ -69,10 +68,7 @@ const SkillPickerForm = ({
     const names: SkillNames = {};
     skills.forEach((skill) => {
       if (values.skills.includes(skill.id)) {
-        names[skill.id] = localizedString(skill.name?.localized, {
-          intl,
-          fallback: notAvailable,
-        });
+        names[skill.id] = localizedString(skill.name, { intl });
       }
     });
     onSave(values.skills, names);
@@ -107,16 +103,10 @@ const SkillPickerForm = ({
                 className="border-b border-gray-200 p-6 last:border-b-0 odd:bg-gray-100/30 dark:border-gray-700 dark:odd:bg-gray-600 dark:even:bg-gray-600/80"
               >
                 <dt className="mb-1 font-bold">
-                  {localizedString(skill.name?.localized, {
-                    intl,
-                    fallback: notAvailable,
-                  })}
+                  {localizedString(skill.name, { intl })}
                 </dt>
                 <dd className="text-sm">
-                  {localizedString(skill.description?.localized, {
-                    intl,
-                    fallback: notAvailable,
-                  })}
+                  {localizedString(skill.description, { intl })}
                 </dd>
               </div>
             ))}

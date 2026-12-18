@@ -106,9 +106,9 @@ const Display = ({
           label={intl.formatMessage(employeeProfileMessages.targetRole)}
         >
           {careerObjectiveTargetRoleOther ??
-            localizedString(careerObjectiveTargetRole?.label.localized, {
+            localizedString(careerObjectiveTargetRole?.label, {
               intl,
-              fallback: notProvided,
+              fallback: commonMessages.missingOptionalInformation,
             })}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
@@ -124,9 +124,9 @@ const Display = ({
           <ToggleForm.FieldDisplay
             label={intl.formatMessage(employeeProfileMessages.cSuiteRoleTitle)}
           >
-            {localizedString(careerObjectiveCSuiteRoleTitle?.label?.localized, {
+            {localizedString(careerObjectiveCSuiteRoleTitle?.label, {
               intl,
-              fallback: notProvided,
+              fallback: commonMessages.missingOptionalInformation,
             })}
           </ToggleForm.FieldDisplay>
         )}

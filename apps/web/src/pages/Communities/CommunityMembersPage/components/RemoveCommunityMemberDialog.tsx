@@ -96,7 +96,7 @@ const RemoveCommunityMemberDialog = forwardRef<
   };
 
   const userName = getFullNameLabel(user.firstName, user.lastName, intl);
-  const communityName = localizedString(community.name?.localized, { intl });
+  const communityName = localizedString(community.name, { intl });
 
   const label = intl.formatMessage({
     defaultMessage: "Remove member",
@@ -157,7 +157,7 @@ const RemoveCommunityMemberDialog = forwardRef<
               <Chips>
                 {user.roles.map((role) => (
                   <Chip key={role.id} color="secondary">
-                    {localizedString(role.displayName?.localized, { intl })}
+                    {localizedString(role.displayName, { intl })}
                   </Chip>
                 ))}
               </Chips>

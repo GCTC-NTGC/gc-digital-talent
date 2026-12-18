@@ -79,7 +79,7 @@ const RoleChips = ({ roles, intl }: RoleChipsProps) => {
   const roleChips = uniqueRoles
     ? orderRoles(uniqueRoles, intl).map((role) => (
         <Chip color="warning" key={role.id} className="mr-1.5">
-          {localizedString(role.displayName?.localized, { intl })}
+          {localizedString(role.displayName, { intl })}
         </Chip>
       ))
     : null;

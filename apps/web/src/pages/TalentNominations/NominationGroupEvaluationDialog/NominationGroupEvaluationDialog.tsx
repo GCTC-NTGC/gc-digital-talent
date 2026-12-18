@@ -135,9 +135,9 @@ const NominationGroupEvaluationDialog = ({
           aria-label={intl.formatMessage(dialogMessages.title)}
           block
         >
-          {localizedString(nominationGroup?.status?.label?.localized, {
+          {localizedString(nominationGroup?.status?.label, {
             intl,
-            fallback: intl.formatMessage(commonMessages.notProvided),
+            fallback: commonMessages.notProvided,
           })}
         </StatusButton>
       </Dialog.Trigger>

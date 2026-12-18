@@ -68,7 +68,7 @@ const RemovedStatusForm = ({ id, onSubmit, query }: RemovedStatusFormProps) => {
           <Content
             query={application}
             reason={localizedString(
-              application.applicationStatusData?.removalReason?.label.localized,
+              application.applicationStatusData?.removalReason?.label,
               { intl },
             )}
             submitProps={{

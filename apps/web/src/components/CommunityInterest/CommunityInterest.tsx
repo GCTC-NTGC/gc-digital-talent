@@ -108,7 +108,6 @@ const CommunityInterest = ({
     CommunityInterestOptions_Fragment,
     communityInterestOptionsQuery,
   );
-  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
   const communityWorkStreams = unpackMaybes(
     communityInterest.community.workStreams,
   );
@@ -233,10 +232,7 @@ const CommunityInterest = ({
                       "Label for user expressing they are not interested in a specific work stream",
                   })}
                 >
-                  {localizedString(workStream.name?.localized, {
-                    intl,
-                    fallback: notAvailable,
-                  })}
+                  {localizedString(workStream.name, { intl })}
                 </BoolCheckIcon>
               </li>
             ))}
@@ -273,10 +269,7 @@ const CommunityInterest = ({
                     developmentProgramInterestQuery={
                       interestedProgram ?? undefined
                     }
-                    label={localizedString(
-                      developmentProgram?.name?.localized,
-                      { intl, fallback: notAvailable },
-                    )}
+                    label={localizedString(developmentProgram?.name, { intl })}
                   />
                 );
               })}

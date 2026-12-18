@@ -71,22 +71,19 @@ export const DepartmentTable = ({
     departmentsQuery,
   );
   const columns = [
-    columnHelper.accessor(
-      (row) => localizedString(row.name?.localized, { intl }),
-      {
-        id: "name",
-        sortingFn: normalizedText,
-        header: intl.formatMessage(commonMessages.name),
-        cell: ({ row: { original: department } }) => (
-          <Link href={paths.departmentView(department.id)}>
-            {localizedString(department.name?.localized, { intl })}
-          </Link>
-        ),
-        meta: {
-          isRowTitle: true,
-        },
+    columnHelper.accessor((row) => localizedString(row.name, { intl }), {
+      id: "name",
+      sortingFn: normalizedText,
+      header: intl.formatMessage(commonMessages.name),
+      cell: ({ row: { original: department } }) => (
+        <Link href={paths.departmentView(department.id)}>
+          {localizedString(department.name, { intl })}
+        </Link>
+      ),
+      meta: {
+        isRowTitle: true,
       },
-    ),
+    }),
     columnHelper.accessor("departmentNumber", {
       id: "departmentNumber",
       filterFn: "weakEquals",
@@ -151,10 +148,7 @@ export const DepartmentTable = ({
       id: "size",
       header: intl.formatMessage(labels.departmentSize),
       cell: ({ row: { original: department } }) =>
-        localizedString(department?.size?.label.localized, {
-          intl,
-          fallback: "",
-        }),
+        localizedString(department?.size?.label, { fallback: "" }),
       sortingFn: ({ original: a }, { original: b }) => {
         const aPosition = SIZE_SORT_ORDER.indexOf(a.size?.value ?? null);
         const bPosition = SIZE_SORT_ORDER.indexOf(b.size?.value ?? null);

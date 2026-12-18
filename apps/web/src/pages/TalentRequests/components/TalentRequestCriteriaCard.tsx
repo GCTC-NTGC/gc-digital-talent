@@ -134,9 +134,9 @@ const TalentRequestCriteriaCard = ({
             <Ul>
               {flexibleWorkLocations.map(({ value, label }) => (
                 <li key={value}>
-                  {localizedString(label.localized, {
+                  {localizedString(label, {
                     intl,
-                    fallback: notProvided,
+                    fallback: commonMessages.notProvided,
                   })}
                 </li>
               ))}
@@ -150,9 +150,9 @@ const TalentRequestCriteriaCard = ({
             talentRequestMessages.workingLanguageAbility,
           )}
         >
-          {localizedString(applicantFilter?.languageAbility?.label.localized, {
+          {localizedString(applicantFilter?.languageAbility?.label, {
             intl,
-            fallback: notProvided,
+            fallback: commonMessages.notProvided,
           })}
         </FieldDisplay>
         <FieldDisplay
@@ -198,9 +198,9 @@ const TalentRequestCriteriaCard = ({
             <Ul>
               {operationalRequirements.map(({ value, label }) => (
                 <li key={value}>
-                  {localizedString(label.localized, {
+                  {localizedString(label, {
                     intl,
-                    fallback: notProvided,
+                    fallback: commonMessages.notProvided,
                   })}
                 </li>
               ))}
@@ -216,9 +216,9 @@ const TalentRequestCriteriaCard = ({
             <Ul>
               {locations.map(({ value, label }) => (
                 <li key={value}>
-                  {localizedString(label.localized, {
+                  {localizedString(label, {
                     intl,
-                    fallback: notProvided,
+                    fallback: commonMessages.notProvided,
                   })}
                 </li>
               ))}
@@ -244,9 +244,9 @@ const TalentRequestCriteriaCard = ({
           <Ul>
             {skills.map(({ id, name }) => (
               <li key={id}>
-                {localizedString(name.localized, {
+                {localizedString(name, {
                   intl,
-                  fallback: notProvided,
+                  fallback: commonMessages.notProvided,
                 })}
               </li>
             ))}

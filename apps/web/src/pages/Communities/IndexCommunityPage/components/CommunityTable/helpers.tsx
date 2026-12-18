@@ -31,9 +31,7 @@ export function myRolesAccessor(
       roleCommunity.communityId && roleCommunity.communityId === communityId,
   );
   const accessorString = communityFiltered
-    .map((roleCommunity) =>
-      localizedString(roleCommunity.roleName?.localized, { intl }),
-    )
+    .map((roleCommunity) => localizedString(roleCommunity.roleName, { intl }))
     .join(", ");
 
   return accessorString;
@@ -55,7 +53,7 @@ export function myRolesCell(
       color="secondary"
       key={`${teamId}-${roleCommunity.roleName?.localized}`}
     >
-      {localizedString(roleCommunity.roleName?.localized, { intl })}
+      {localizedString(roleCommunity.roleName, { intl })}
     </Chip>
   ));
 

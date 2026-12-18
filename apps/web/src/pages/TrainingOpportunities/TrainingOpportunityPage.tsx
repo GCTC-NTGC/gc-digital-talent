@@ -138,10 +138,7 @@ const TrainingOpportunityPage = ({ query }: TrainingOpportunityProps) => {
   return (
     <>
       <SEO
-        title={localizedString(trainingOpportunity.title?.localized, {
-          intl,
-          fallback: "",
-        })}
+        title={localizedString(trainingOpportunity.title, { fallback: "" })}
         description={intl.formatMessage({
           defaultMessage:
             "Learn more about this training opportunity and apply.",
@@ -216,10 +213,9 @@ const TrainingOpportunityPage = ({ query }: TrainingOpportunityProps) => {
             label={""}
             value={
               <Link
-                href={localizedString(
-                  trainingOpportunity.applicationUrl?.localized,
-                  { intl, fallback: "" },
-                )}
+                href={localizedString(trainingOpportunity.applicationUrl, {
+                  fallback: "",
+                })}
                 color="primary"
                 mode="solid"
                 external
@@ -254,8 +250,7 @@ const TrainingOpportunityPage = ({ query }: TrainingOpportunityProps) => {
           </>
         ) : null}
         <Link
-          href={localizedString(trainingOpportunity.applicationUrl?.localized, {
-            intl,
+          href={localizedString(trainingOpportunity.applicationUrl, {
             fallback: "",
           })}
           color="secondary"

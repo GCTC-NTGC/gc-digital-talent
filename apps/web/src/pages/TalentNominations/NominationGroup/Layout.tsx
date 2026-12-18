@@ -78,7 +78,7 @@ const Layout = ({ query }: LayoutProps) => {
       },
       {
         label: localizedString(
-          talentNominationGroup.talentNominationEvent.name.localized,
+          talentNominationGroup.talentNominationEvent.name,
           { intl },
         ),
         url: paths.adminTalentManagementEvent(

@@ -89,18 +89,18 @@ const PersonalContactInfo = ({ personalContactQuery }: DisplayProps) => {
           description: "Label for preferred contact language field",
         })}
       >
-        {localizedString(preferredLang?.label.localized, {
+        {localizedString(preferredLang?.label, {
           intl,
-          fallback: notProvided,
+          fallback: commonMessages.notProvided,
         })}
       </FieldDisplay>
       <FieldDisplay
         className="col-span-2"
         label={intl.formatMessage(profileMessages.citizenship)}
       >
-        {localizedString(citizenship?.label.localized, {
+        {localizedString(citizenship?.label, {
           intl,
-          fallback: notProvided,
+          fallback: commonMessages.notProvided,
         })}
       </FieldDisplay>
     </div>

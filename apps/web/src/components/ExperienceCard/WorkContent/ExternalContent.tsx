@@ -42,13 +42,13 @@ const ExternalContent = ({
           headingRank={headingRank}
           className="sm:border-r sm:border-gray-200 dark:border-gray-500"
         >
-          {localizedString(extSizeOfOrganization?.label?.localized, { intl })}
+          {localizedString(extSizeOfOrganization?.label, { intl })}
         </ContentSection>
         <ContentSection
           title={experienceFormLabels.extRoleSeniority}
           headingRank={headingRank}
         >
-          {localizedString(extRoleSeniority?.label?.localized, { intl })}
+          {localizedString(extRoleSeniority?.label, { intl })}
         </ContentSection>
       </div>
     </>

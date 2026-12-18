@@ -156,34 +156,34 @@ const ApplicantContactInformation = ({
           icon={GlobeAltIcon}
           label={intl.formatMessage(profileMessages.citizenship)}
         >
-          {localizedString(application.user.citizenship?.label.localized, {
+          {localizedString(application.user.citizenship?.label, {
             intl,
-            fallback: intl.formatMessage(commonMessages.notProvided),
+            fallback: commonMessages.notProvided,
           })}
         </IconLabel>
         <FieldDisplay
           label={intl.formatMessage(profileMessages.communicationLanguage)}
         >
-          {localizedString(application.user.preferredLang?.label.localized, {
+          {localizedString(application.user.preferredLang?.label, {
             intl,
-            fallback: intl.formatMessage(commonMessages.notProvided),
+            fallback: commonMessages.notProvided,
           })}
         </FieldDisplay>
         <FieldDisplay
           label={intl.formatMessage(profileMessages.spokenLanguage)}
         >
           {localizedString(
-            application.user.preferredLanguageForInterview?.label.localized,
-            { intl, fallback: intl.formatMessage(commonMessages.notProvided) },
+            application.user.preferredLanguageForInterview?.label,
+            { intl, fallback: commonMessages.notProvided },
           )}
         </FieldDisplay>
         <FieldDisplay
           label={intl.formatMessage(profileMessages.writtenLanguage)}
         >
-          {localizedString(
-            application.user.preferredLanguageForExam?.label.localized,
-            { intl, fallback: intl.formatMessage(commonMessages.notProvided) },
-          )}
+          {localizedString(application.user.preferredLanguageForExam?.label, {
+            intl,
+            fallback: commonMessages.notProvided,
+          })}
         </FieldDisplay>
       </Collapsible.Content>
     </Collapsible.Root>

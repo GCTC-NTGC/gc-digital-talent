@@ -159,7 +159,7 @@ export const SearchForm = ({
       workStream.id === applicantFilter?.qualifiedInWorkStreams?.[0]?.id,
   );
   const selectedWorkStreamName = selectedWorkStream
-    ? localizedString(selectedWorkStream.name?.localized, { intl })
+    ? localizedString(selectedWorkStream.name, { intl })
     : undefined;
 
   const handleSubmit = async (values: FormValues) => {

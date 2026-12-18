@@ -89,7 +89,7 @@ const GovContent = ({
           headingRank={headingRank}
           className="sm:border-r sm:border-gray-200 dark:border-gray-500"
         >
-          {localizedString(govEmploymentType.label?.localized, { intl })}
+          {localizedString(govEmploymentType.label, { intl })}
         </ContentSection>
       </>
     );
@@ -110,7 +110,7 @@ const GovContent = ({
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {localizedString(govEmploymentType.label?.localized, { intl })}
+            {localizedString(govEmploymentType.label, { intl })}
           </ContentSection>
           <ClassificationSection
             title={experienceFormLabels.classification}
@@ -137,14 +137,14 @@ const GovContent = ({
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {localizedString(govEmploymentType.label?.localized, { intl })}
+            {localizedString(govEmploymentType.label, { intl })}
           </ContentSection>
           <ContentSection
             title={experienceFormLabels.govPositionType}
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {localizedString(govPositionType?.label?.localized, { intl })}
+            {localizedString(govPositionType?.label, { intl })}
           </ContentSection>
           <ClassificationSection
             title={experienceFormLabels.classification}
@@ -171,7 +171,7 @@ const GovContent = ({
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {localizedString(govEmploymentType.label?.localized, { intl })}
+            {localizedString(govEmploymentType.label, { intl })}
           </ContentSection>
           <ClassificationSection
             title={experienceFormLabels.classification}
@@ -198,23 +198,21 @@ const GovContent = ({
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {localizedString(govEmploymentType.label?.localized, { intl })}
+            {localizedString(govEmploymentType.label, { intl })}
           </ContentSection>
           <ContentSection
             title={experienceFormLabels.govContractorRoleSeniority}
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {localizedString(govContractorRoleSeniority?.label?.localized, {
-              intl,
-            })}
+            {localizedString(govContractorRoleSeniority?.label, { intl })}
           </ContentSection>
           <ContentSection
             title={experienceFormLabels.govContractorType}
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {localizedString(govContractorType?.label?.localized, { intl })}
+            {localizedString(govContractorType?.label, { intl })}
           </ContentSection>
         </div>
         {govContractorType?.value === GovContractorType.FirmOrAgency && (
@@ -249,7 +247,7 @@ const GovContent = ({
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {localizedString(govEmploymentType.label?.localized, { intl })}
+            {localizedString(govEmploymentType.label, { intl })}
           </ContentSection>
           <ContentSection
             title={experienceFormLabels.classification}

@@ -107,7 +107,7 @@ const PoolBookmark = ({
                 description: "Un-bookmarking button label for an object",
               },
               {
-                name: localizedString(poolName?.localized, { intl }),
+                name: localizedString(poolName, { intl }),
               },
             )
           : intl.formatMessage(
@@ -117,7 +117,7 @@ const PoolBookmark = ({
                 description: "Bookmarking button label for an object",
               },
               {
-                name: localizedString(poolName?.localized, { intl }),
+                name: localizedString(poolName, { intl }),
               },
             )
       }

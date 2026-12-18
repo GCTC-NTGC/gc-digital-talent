@@ -44,9 +44,7 @@ const GenericJobTitleAccordion = ({
           },
           {
             classification,
-            genericTitle: localizedString(genericJobTitle.name?.localized, {
-              intl,
-            }),
+            genericTitle: localizedString(genericJobTitle.name, { intl }),
           },
         )}
       </Accordion.Trigger>

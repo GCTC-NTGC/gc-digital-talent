@@ -96,19 +96,13 @@ const AwardDialogContent = ({
             headingRank={headingRank}
             title={experienceFormLabels.awardedTo}
           >
-            {localizedString(awardedTo?.label?.localized, {
-              intl,
-              fallback: notAvailable,
-            })}
+            {localizedString(awardedTo?.label, { intl })}
           </ContentSection>
           <ContentSection
             headingRank={headingRank}
             title={experienceFormLabels.awardedScope}
           >
-            {localizedString(awardedScope?.label?.localized, {
-              intl,
-              fallback: notAvailable,
-            })}
+            {localizedString(awardedScope?.label, { intl })}
           </ContentSection>
         </div>
         {awardedTo?.value === AwardedTo.MyProject && (

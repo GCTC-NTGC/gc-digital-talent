@@ -130,9 +130,9 @@ const AddDepartmentMembershipDialog = ({
               description: "Subtitle for the add member to team form",
             },
             {
-              teamName: localizedString(department.name?.localized, {
+              teamName: localizedString(department.name, {
                 intl,
-                fallback: intl.formatMessage(commonMessages.notFound),
+                fallback: commonMessages.notFound,
               }),
             },
           )}

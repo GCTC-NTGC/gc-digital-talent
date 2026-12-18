@@ -1,4 +1,4 @@
-import { useIntl, type MessageDescriptor } from "react-intl";
+import { defineMessage, useIntl, type MessageDescriptor } from "react-intl";
 
 import {
   TalentRequestSource,
@@ -50,9 +50,9 @@ const ApplicantFilters = ({
     .map((classification) => wrapAbbr(classification.groupAndLevel, intl));
 
   const skills: string[] | undefined = applicantFilter?.skills?.map((skill) => {
-    return localizedString(skill?.name?.localized, {
+    return localizedString(skill?.name, {
       intl,
-      fallback: intl.formatMessage({
+      fallback: defineMessage({
         defaultMessage: "Error: skill name not found",
         id: "0T3NB0",
         description:
@@ -96,8 +96,8 @@ const ApplicantFilters = ({
       intl.formatMessage(getOperationalRequirement(id)),
     );
   const languageAbility: string = localizedString(
-    applicantFilter?.languageAbility?.label.localized,
-    { intl, fallback: intl.formatMessage(commonMessages.anyLanguage) },
+    applicantFilter?.languageAbility?.label,
+    { intl, fallback: commonMessages.anyLanguage },
   );
 
   const workLocations = unpackMaybes(
@@ -108,10 +108,10 @@ const ApplicantFilters = ({
 
   const streams = unpackMaybes(
     applicantFilter?.qualifiedInWorkStreams?.flatMap((stream) => stream?.name),
-  ).map((label) => localizedString(label?.localized, { intl }));
+  ).map((label) => localizedString(label, { intl }));
 
   const communityName: string = applicantFilter?.community
-    ? localizedString(applicantFilter.community.name?.localized, { intl })
+    ? localizedString(applicantFilter.community.name, { intl })
     : intl.formatMessage({
         defaultMessage: "(None selected)",
         id: "+O6J4u",
@@ -151,7 +151,7 @@ const ApplicantFilters = ({
                     const messageDescriptor = talentSourceLabels[source.value];
                     const label = messageDescriptor
                       ? intl.formatMessage(messageDescriptor)
-                      : localizedString(source.label?.localized, { intl });
+                      : localizedString(source.label, { intl });
 
                     return (
                       <li key={source.value}>

@@ -163,10 +163,9 @@ const ApplicationBookmarkFlag = ({ query }: ApplicationBookmarkFlagProps) => {
             application.user.lastName,
             intl,
           )}
-          processTitle={localizedString(
-            application.pool.displayName?.display.localized,
-            { intl },
-          )}
+          processTitle={localizedString(application.pool.displayName?.display, {
+            intl,
+          })}
           isBookmarked={candidate.isBookmarked ?? false}
           isFlagged={candidate.applicationAssessmentData?.isFlagged ?? false}
         />

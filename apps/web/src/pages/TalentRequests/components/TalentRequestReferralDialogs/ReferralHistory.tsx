@@ -94,7 +94,7 @@ const ReferralHistory = ({ query }: ReferralHistoryProps) => {
               <Ul>
                 {reasons.map((r) => (
                   <li key={r.reason.value}>
-                    {localizedString(r.reason.label.localized, { intl })}
+                    {localizedString(r.reason.label, { intl })}
                     {/* oxlint-disable formatjs/no-literal-string-in-jsx -- NOTE: space and parentheses wrap a numeric count; structural punctuation, not translatable text */}{" "}
                     ({r.count})
                     {/* oxlint-enable formatjs/no-literal-string-in-jsx */}

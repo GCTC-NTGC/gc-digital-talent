@@ -265,9 +265,9 @@ const ActiveTalentEventForm = ({
                   description: "Label for the select community input",
                 })}
               >
-                {localizedString(community.name?.localized, {
+                {localizedString(community.name, {
                   intl,
-                  fallback: notFound,
+                  fallback: commonMessages.notFound,
                 })}
               </FieldDisplay>
             </div>

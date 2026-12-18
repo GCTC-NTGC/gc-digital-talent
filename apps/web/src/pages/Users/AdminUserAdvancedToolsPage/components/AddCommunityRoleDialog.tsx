@@ -108,7 +108,7 @@ const AddCommunityRoleDialog = ({ query, optionsQuery }: RoleTableProps) => {
   const roleOptions = communityRoles
     .filter((role) => !currentRoles.includes(role.id))
     .map((role) => ({
-      label: localizedString(role.displayName?.localized, { intl }),
+      label: localizedString(role.displayName, { intl }),
       value: role.id,
     }));
 

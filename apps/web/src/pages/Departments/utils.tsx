@@ -81,9 +81,7 @@ export function myRolesAccessor(
       roleDepartment.departmentId === departmentId,
   );
   const accessorString = departmentFiltered
-    .map((roleDepartment) =>
-      localizedString(roleDepartment.roleName?.localized, { intl }),
-    )
+    .map((roleDepartment) => localizedString(roleDepartment.roleName, { intl }))
     .join(", ");
 
   return accessorString;
@@ -105,7 +103,7 @@ export function myRolesCell(
       color="secondary"
       key={`${departmentId}-${roleDepartment.roleName?.localized}`}
     >
-      {localizedString(roleDepartment.roleName?.localized, { intl })}
+      {localizedString(roleDepartment.roleName, { intl })}
     </Chip>
   ));
 

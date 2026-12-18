@@ -54,9 +54,7 @@ export const getGroupOptions = (
           id: "YA/7nb",
           description: "Error message if classification group is not defined.",
         }),
-      ariaLabel: `${localizedString(classification.name?.localized, {
-        intl,
-      })} ${splitAndJoin(classification.group)}`,
+      ariaLabel: `${localizedString(classification.name, { intl })} ${splitAndJoin(classification.group)}`,
     };
   });
   const noDupes = uniqBy(classGroupsWithDupes, "label");

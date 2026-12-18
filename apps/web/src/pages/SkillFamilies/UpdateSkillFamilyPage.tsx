@@ -156,7 +156,7 @@ export const UpdateSkillFamily = ({
         url: paths.skillFamilyTable(),
       },
       {
-        label: localizedString(skillFamily.name?.localized, { intl }),
+        label: localizedString(skillFamily.name, { intl }),
         url: paths.skillFamilyView(skillFamily.id),
       },
       {
@@ -217,7 +217,7 @@ export const UpdateSkillFamily = ({
     .sort(sortAlphaBy((skill) => skill.name?.localized))
     .map(({ id, name }) => ({
       value: id,
-      label: localizedString(name?.localized, { intl }),
+      label: localizedString(name, { intl }),
     }));
 
   return (

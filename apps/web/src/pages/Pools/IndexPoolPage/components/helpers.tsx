@@ -36,8 +36,8 @@ export function poolNameAccessor(
   workStreamName: LocalizedString | null | undefined,
   intl: IntlShape,
 ) {
-  const localizedName = localizedString(name?.localized, { intl });
-  return `${localizedName.toLowerCase()} ${localizedString(workStreamName?.localized, { intl, fallback: "" })}`;
+  const localizedName = localizedString(name, { intl });
+  return `${localizedName.toLowerCase()} ${localizedString(workStreamName, { fallback: "" })}`;
 }
 
 export function viewCell(
@@ -47,7 +47,7 @@ export function viewCell(
 ) {
   return (
     <Link color="black" href={url}>
-      {localizedString(name?.localized, { intl })}
+      {localizedString(name, { intl })}
     </Link>
   );
 }

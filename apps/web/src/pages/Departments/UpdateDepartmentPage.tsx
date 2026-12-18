@@ -251,9 +251,7 @@ const UpdateDepartmentPage = () => {
       return Promise.reject(new Error(result.error?.toString()));
     });
 
-  const departmentName = localizedString(data?.department?.name?.localized, {
-    intl,
-  });
+  const departmentName = localizedString(data?.department?.name, { intl });
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [

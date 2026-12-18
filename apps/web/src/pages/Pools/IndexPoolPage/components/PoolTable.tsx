@@ -299,8 +299,7 @@ const PoolTable = ({ title, initialFilterInput }: PoolTableProps) => {
       },
     ),
     columnHelper.accessor(
-      ({ workStream }) =>
-        localizedString(workStream?.name?.localized, { intl }),
+      ({ workStream }) => localizedString(workStream?.name, { intl }),
       {
         id: "workStream",
         enableColumnFilter: false,
@@ -308,7 +307,7 @@ const PoolTable = ({ title, initialFilterInput }: PoolTableProps) => {
       },
     ),
     columnHelper.accessor(
-      ({ status }) => localizedString(status?.label?.localized, { intl }),
+      ({ status }) => localizedString(status?.label, { intl }),
       {
         id: "status",
         enableColumnFilter: false,

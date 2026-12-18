@@ -91,9 +91,9 @@ const PersonalInformationV1 = ({ snapshot }: PersonalInformationV1Props) => {
         hasError={!preferredLang}
         label={intl.formatMessage(profileMessages.communicationLanguage)}
       >
-        {localizedString(preferredLang?.label.localized, {
+        {localizedString(preferredLang?.label, {
           intl,
-          fallback: notProvided,
+          fallback: commonMessages.notProvided,
         })}
       </FieldDisplay>
     </div>

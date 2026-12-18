@@ -439,9 +439,7 @@ const PoolNameSection = ({
                   )}
                   options={workStreamsFiltered.map((workStream) => ({
                     value: workStream.id,
-                    label: localizedString(workStream?.name?.localized, {
-                      intl,
-                    }),
+                    label: localizedString(workStream?.name, { intl }),
                   }))}
                   disabled={formDisabled}
                 />

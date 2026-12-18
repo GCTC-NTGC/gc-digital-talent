@@ -71,9 +71,9 @@ const TalentRequestSidebar = ({
           {talentRequest.jobTitle}
         </p>
         <p className="order-3 text-sm">
-          {localizedString(talentRequest.department?.name.localized, {
+          {localizedString(talentRequest.department?.name, {
             intl,
-            fallback: notProvided,
+            fallback: commonMessages.notProvided,
           })}
         </p>
       </div>
@@ -86,9 +86,9 @@ const TalentRequestSidebar = ({
         {talentRequest.talentRequestStatus?.value !==
           TalentRequestStatus.New && (
           <FieldDisplay label={intl.formatMessage(adminMessages.details)}>
-            {localizedString(talentRequest.details?.localized, {
+            {localizedString(talentRequest.details, {
               intl,
-              fallback: intl.formatMessage(commonMessages.notProvided),
+              fallback: commonMessages.notProvided,
             })}
           </FieldDisplay>
         )}

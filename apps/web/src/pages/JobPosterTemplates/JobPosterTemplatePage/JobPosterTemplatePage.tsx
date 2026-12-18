@@ -59,8 +59,7 @@ const JobPosterTemplate = ({
     jobPosterTemplateQuery,
   );
 
-  const templateName = localizedString(jobPosterTemplate?.name?.localized, {
-    intl,
+  const templateName = localizedString(jobPosterTemplate?.name, {
     fallback: "",
   });
 

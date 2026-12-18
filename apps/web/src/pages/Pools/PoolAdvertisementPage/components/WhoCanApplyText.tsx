@@ -159,8 +159,7 @@ const WhoCanApplyText = ({ poolQuery }: WhoCanApplyTextProps) => {
     pool.classification?.groupAndLevel ??
     intl.formatMessage(commonMessages.notProvided);
 
-  const departmentName = localizedString(pool.department?.name?.localized, {
-    intl,
+  const departmentName = localizedString(pool.department?.name, {
     fallback: "",
   });
 

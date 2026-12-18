@@ -90,10 +90,7 @@ const PauseReferralsFormFields = ({
     ),
   ).map((pauseReferralsLength) => ({
     value: pauseReferralsLength.value,
-    label: localizedString(pauseReferralsLength.label.localized, {
-      intl,
-      fallback: notAvailable,
-    }),
+    label: localizedString(pauseReferralsLength.label, { intl }),
   }));
 
   /**

@@ -28,10 +28,10 @@ const SkillDescriptionAccordion = ({
       {skills.map((skill) => (
         <Accordion.Item key={skill.id} value={skill.id}>
           <Accordion.Trigger as="h4">
-            {localizedString(skill.name?.localized, { intl })}
+            {localizedString(skill.name, { intl })}
           </Accordion.Trigger>
           <Accordion.Content>
-            <p>{localizedString(skill.description?.localized, { intl })}</p>
+            <p>{localizedString(skill.description, { intl })}</p>
           </Accordion.Content>
         </Accordion.Item>
       ))}

@@ -122,9 +122,7 @@ const CommunityLayout = () => {
     });
   }
 
-  const communityName = localizedString(data?.community?.name?.localized, {
-    intl,
-  });
+  const communityName = localizedString(data?.community?.name, { intl });
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [

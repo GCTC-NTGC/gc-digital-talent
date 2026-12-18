@@ -163,10 +163,9 @@ export const buildColumn = ({
       const assessmentResult = unpackMaybes(assessmentResults).find(
         (ar) => ar.assessmentStep?.id === dialogProps.stepId,
       );
-      return localizedString(
-        assessmentResult?.assessmentDecision?.label?.localized,
-        { intl },
-      );
+      return localizedString(assessmentResult?.assessmentDecision?.label, {
+        intl,
+      });
     },
     {
       id,

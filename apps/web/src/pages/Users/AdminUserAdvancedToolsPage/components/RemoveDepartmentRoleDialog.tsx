@@ -104,9 +104,7 @@ const RemoveDepartmentRoleDialog = ({
           <Ul>
             <li className="font-bold">
               <span>
-                {localizedString(department.departmentName?.localized, {
-                  intl,
-                })}
+                {localizedString(department.departmentName, { intl })}
               </span>
             </li>
           </Ul>
@@ -122,7 +120,7 @@ const RemoveDepartmentRoleDialog = ({
           <Chips>
             {roles.map((r) => (
               <Chip color="secondary" key={r.id}>
-                {localizedString(r.displayName?.localized, { intl })}
+                {localizedString(r.displayName, { intl })}
               </Chip>
             ))}
           </Chips>

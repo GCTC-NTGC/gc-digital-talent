@@ -90,8 +90,8 @@ const CommentsForm = ({
         },
         {
           eventName: localizedString(
-            nominationGroup.talentNominationEvent.name.localized,
-            { intl, fallback: intl.formatMessage(commonMessages.notFound) },
+            nominationGroup.talentNominationEvent.name,
+            { intl, fallback: commonMessages.notFound },
           ),
         },
       ),
@@ -120,11 +120,8 @@ const CommentsForm = ({
               },
               {
                 eventName: localizedString(
-                  nominationGroup.talentNominationEvent.name.localized,
-                  {
-                    intl,
-                    fallback: intl.formatMessage(commonMessages.notFound),
-                  },
+                  nominationGroup.talentNominationEvent.name,
+                  { intl, fallback: commonMessages.notFound },
                 ),
               },
             ),

@@ -91,10 +91,9 @@ const DeleteCommunityInterestAlert = ({
                 "Title for the deletion confirmation dialog of a community interest",
             },
             {
-              communityName: localizedString(
-                communityInterest.community.name?.localized,
-                { intl },
-              ),
+              communityName: localizedString(communityInterest.community.name, {
+                intl,
+              }),
             },
           )}
         </AlertDialog.Title>

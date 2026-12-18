@@ -39,7 +39,7 @@ const Layout = ({ query }: LayoutProps) => {
   const { eventId } = useRequiredParams<RouteParams>("eventId");
   const talentEvent = getFragment(TalentEventLayout_Fragment, query);
 
-  const pageTitle = localizedString(talentEvent.name.localized, { intl });
+  const pageTitle = localizedString(talentEvent.name, { intl });
 
   const description = intl.formatMessage({
     defaultMessage: "View event details and triage nominations.",

@@ -200,9 +200,9 @@ const TalentEventNominationsTable = ({
     ),
     columnHelper.accessor(
       ({ nominee }) =>
-        localizedString(nominee?.department?.name?.localized, {
+        localizedString(nominee?.department?.name, {
           intl,
-          fallback: intl.formatMessage(commonMessages.notProvided),
+          fallback: commonMessages.notProvided,
         }),
       {
         id: "department",

@@ -55,8 +55,8 @@ const ReviewAndSubmit = ({
   const selectedCommunityName = localizedString(
     optionsData.communities.find(
       (community) => community?.id === selectedCommunityId,
-    )?.name?.localized,
-    { intl, fallback: intl.formatMessage(commonMessages.notFound) },
+    )?.name,
+    { intl, fallback: commonMessages.notFound },
   );
 
   return (

@@ -48,7 +48,7 @@ export const SkillFamilyTable = ({ query, title }: SkillFamilyTableProps) => {
       header: intl.formatMessage(adminMessages.id),
     }),
     columnHelper.accessor(
-      (skillFamily) => localizedString(skillFamily.name?.localized, { intl }),
+      (skillFamily) => localizedString(skillFamily.name, { intl }),
       {
         id: "name",
         sortingFn: normalizedText,
@@ -70,10 +70,7 @@ export const SkillFamilyTable = ({ query, title }: SkillFamilyTableProps) => {
     ),
     columnHelper.accessor(
       (skillFamily) =>
-        localizedString(skillFamily.description?.localized, {
-          intl,
-          fallback: "",
-        }),
+        localizedString(skillFamily.description, { fallback: "" }),
       {
         id: "description",
         sortingFn: normalizedText,

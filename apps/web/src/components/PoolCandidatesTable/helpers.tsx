@@ -66,7 +66,7 @@ export const priorityCell = (
           : undefined
       }
     >
-      {localizedString(label?.localized, { intl })}
+      {localizedString(label, { intl })}
     </span>
   );
 };
@@ -173,7 +173,7 @@ export const currentLocationAccessor = (
   province: GenericLocalizedEnum<ProvinceOrTerritory> | null | undefined,
   intl: IntlShape,
 ) =>
-  `${city ?? intl.formatMessage(commonMessages.notFound)}, ${localizedString(province?.label?.localized, { intl })}`;
+  `${city ?? intl.formatMessage(commonMessages.notFound)}, ${localizedString(province?.label, { intl })}`;
 
 interface DecisionInfo {
   className: string;

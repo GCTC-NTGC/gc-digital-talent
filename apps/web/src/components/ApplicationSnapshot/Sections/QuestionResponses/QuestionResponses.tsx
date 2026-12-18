@@ -44,10 +44,7 @@ const QuestionResponses = ({ responses }: QuestionResponsesProps) => {
         size="h6"
         className={questionHeading({ first: index === 0 })}
       >
-        {localizedString(response.question?.localized, {
-          intl,
-          fallback: notAvailable,
-        })}
+        {localizedString(response.question, { intl })}
       </Heading>
       <p>{response.answer ?? notAvailable}</p>
     </Fragment>

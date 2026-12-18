@@ -300,9 +300,9 @@ const UpdateTalentEventPage = () => {
             description: "Description for update talent management event",
           },
           {
-            name: localizedString(data?.talentNominationEvent?.name.localized, {
+            name: localizedString(data?.talentNominationEvent?.name, {
               intl,
-              fallback: intl.formatMessage(commonMessages.notFound),
+              fallback: commonMessages.notFound,
             }),
           },
         )}

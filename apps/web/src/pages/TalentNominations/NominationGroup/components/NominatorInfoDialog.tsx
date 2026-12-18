@@ -223,9 +223,9 @@ const NominatorInfoDialog = ({ nominationQuery }: NominatorInfoDialogProps) => {
             <FieldDisplay
               label={intl.formatMessage(messages.nominatorDepartmentAgency)}
             >
-              {localizedString(departmentToShow?.name?.localized, {
+              {localizedString(departmentToShow?.name, {
                 intl,
-                fallback: intl.formatMessage(commonMessages.notProvided),
+                fallback: commonMessages.notProvided,
               })}
             </FieldDisplay>
             <FieldDisplay
@@ -278,13 +278,10 @@ const NominatorInfoDialog = ({ nominationQuery }: NominatorInfoDialogProps) => {
                 <FieldDisplay
                   label={intl.formatMessage(messages.submitterDepartmentAgency)}
                 >
-                  {localizedString(
-                    nomination.submitter?.department?.name?.localized,
-                    {
-                      intl,
-                      fallback: intl.formatMessage(commonMessages.notProvided),
-                    },
-                  )}
+                  {localizedString(nomination.submitter?.department?.name, {
+                    intl,
+                    fallback: commonMessages.notProvided,
+                  })}
                 </FieldDisplay>
                 <FieldDisplay
                   label={intl.formatMessage(

@@ -69,9 +69,9 @@ const NextRole = ({ nextRoleQuery }: NextRoleProps) => {
         label={intl.formatMessage(employeeProfileMessages.targetRole)}
       >
         {nextRoleTargetRoleOther ??
-          localizedString(nextRoleTargetRole?.label.localized, {
+          localizedString(nextRoleTargetRole?.label, {
             intl,
-            fallback: notProvided,
+            fallback: commonMessages.missingOptionalInformation,
           })}
       </FieldDisplay>
       <FieldDisplay
@@ -87,9 +87,9 @@ const NextRole = ({ nextRoleQuery }: NextRoleProps) => {
         <FieldDisplay
           label={intl.formatMessage(employeeProfileMessages.cSuiteRoleTitle)}
         >
-          {localizedString(nextRoleCSuiteRoleTitle?.label?.localized, {
+          {localizedString(nextRoleCSuiteRoleTitle?.label, {
             intl,
-            fallback: notProvided,
+            fallback: commonMessages.missingOptionalInformation,
           })}
         </FieldDisplay>
       )}

@@ -82,13 +82,12 @@ const EmployeesNominatedListItem = ({
     submittedAt: talentNominationListItemFragment.submittedAt,
   });
   const nominationEventName = localizedString(
-    talentNominationListItemFragment.talentNominationEvent?.name?.localized,
-    { intl, fallback: intl.formatMessage(commonMessages.notFound) },
+    talentNominationListItemFragment.talentNominationEvent?.name,
+    { intl, fallback: commonMessages.notFound },
   );
   const communityName = localizedString(
-    talentNominationListItemFragment.talentNominationEvent?.community?.name
-      ?.localized,
-    { intl, fallback: intl.formatMessage(commonMessages.notFound) },
+    talentNominationListItemFragment.talentNominationEvent?.community?.name,
+    { intl, fallback: commonMessages.notFound },
   );
 
   type MetaDataProps = React.ComponentProps<

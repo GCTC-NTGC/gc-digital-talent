@@ -42,10 +42,7 @@ const CommunityRoleTable = ({ query, optionsQuery }: RoleTableProps) => {
     }),
     columnHelper.accessor(
       (communityAssignment) =>
-        localizedString(communityAssignment.community.name?.localized, {
-          intl,
-          fallback: "",
-        }),
+        localizedString(communityAssignment.community.name, { fallback: "" }),
       {
         id: "name",
         enableHiding: false,
@@ -71,12 +68,7 @@ const CommunityRoleTable = ({ query, optionsQuery }: RoleTableProps) => {
       (communityAssignment) =>
         unpackMaybes(communityAssignment.roles)
           .sort(sortAlphaBy((role) => role.displayName?.localized))
-          .map((role) =>
-            localizedString(role.displayName?.localized, {
-              intl,
-              fallback: "",
-            }),
-          )
+          .map((role) => localizedString(role.displayName, { fallback: "" }))
           .join(", "),
       {
         id: "communityRoles",

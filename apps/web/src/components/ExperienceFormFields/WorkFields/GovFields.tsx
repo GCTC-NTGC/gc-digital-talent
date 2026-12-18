@@ -214,7 +214,7 @@ const GovFields = ({ labels }: SubExperienceFormProps) => {
   const departmentOptions = unpackMaybes(data?.departments).map(
     ({ id, name }) => ({
       value: id,
-      label: localizedString(name?.localized, { intl, fallback: "" }),
+      label: localizedString(name, { fallback: "" }),
     }),
   );
 

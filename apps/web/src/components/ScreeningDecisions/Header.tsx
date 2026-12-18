@@ -56,11 +56,11 @@ const Header = ({
     ScreeningDialogHeaderPoolSkill_Fragment,
     poolSkillQuery,
   );
-  const title = localizedString(step?.type?.label.localized, {
+  const title = localizedString(step?.type?.label, {
     intl,
-    fallback: intl.formatMessage(commonMessages.notApplicable),
+    fallback: commonMessages.notApplicable,
   });
-  const skillName = localizedString(poolSkill?.skill?.name.localized, { intl });
+  const skillName = localizedString(poolSkill?.skill?.name, { intl });
   const skillLevel = getSkillLevelMessage(intl, {
     requiredLevel: poolSkill?.requiredLevel,
     skill: poolSkill?.skill,

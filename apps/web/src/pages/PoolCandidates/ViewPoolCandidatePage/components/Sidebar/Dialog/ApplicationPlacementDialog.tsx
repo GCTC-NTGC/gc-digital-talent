@@ -106,7 +106,7 @@ const ApplicationPlacementDialog = ({
   });
 
   let label = localizedString(
-    application.applicationStatusData?.placementType?.label.localized,
+    application.applicationStatusData?.placementType?.label,
     { intl },
   );
   if (

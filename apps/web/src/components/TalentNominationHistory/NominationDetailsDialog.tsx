@@ -93,12 +93,11 @@ const NominationDetailsDialog = ({
 
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
-  const nullMessage = intl.formatMessage(commonMessages.notFound);
   const notProvided = intl.formatMessage(commonMessages.notProvided);
 
   const eventName = localizedString(
-    nominationGroup.talentNominationEvent?.name?.localized,
-    { intl, fallback: nullMessage },
+    nominationGroup.talentNominationEvent?.name,
+    { intl, fallback: commonMessages.notFound },
   );
 
   const eventDescription =

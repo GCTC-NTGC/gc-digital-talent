@@ -17,7 +17,7 @@ function orderRoles(
   intl: IntlShape,
 ) {
   return orderBy(roles, (role) => {
-    const value = localizedString(role?.displayName?.localized, { intl });
+    const value = localizedString(role?.displayName, { intl });
 
     return value
       ? value
@@ -76,7 +76,7 @@ export function roleCell(
   const roleChips = nonEmptyRoles
     ? orderRoles(nonEmptyRoles, intl).map((role) => (
         <Chip color="secondary" key={role?.id}>
-          {localizedString(role?.displayName?.localized, { intl })}
+          {localizedString(role?.displayName, { intl })}
         </Chip>
       ))
     : null;
@@ -95,7 +95,7 @@ export function roleAccessor(
 
   return nonEmptyRoles
     ? orderRoles(nonEmptyRoles, intl)
-        .map((role) => localizedString(role?.displayName?.localized, { intl }))
+        .map((role) => localizedString(role?.displayName, { intl }))
         .join(", ")
     : "";
 }

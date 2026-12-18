@@ -127,9 +127,9 @@ export const ViewDepartmentForm = ({ query }: ViewDepartmentProps) => {
             </Ul>
           </FieldDisplay>
           <FieldDisplay label={intl.formatMessage(labels.departmentSize)}>
-            {localizedString(department.size?.label.localized, {
+            {localizedString(department.size?.label, {
               intl,
-              fallback: notProvided,
+              fallback: commonMessages.notProvided,
             })}
           </FieldDisplay>
           <FieldDisplay

@@ -147,9 +147,9 @@ const FullCareerExperiences = ({
           <Ul space="sm">
             {workStreamsWithNoExperiences.map((workStream) => (
               <li key={workStream.id}>
-                {localizedString(workStream.name?.localized, {
+                {localizedString(workStream.name, {
                   intl,
-                  fallback: intl.formatMessage(commonMessages.notProvided),
+                  fallback: commonMessages.notProvided,
                 })}
               </li>
             ))}

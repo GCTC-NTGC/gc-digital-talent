@@ -85,9 +85,7 @@ const EquityOption = ({
                   className="flex items-center gap-x-1.5"
                 >
                   <CommunityIcon community={community.value} />
-                  <span>
-                    {localizedString(community.label?.localized, { intl })}
-                  </span>
+                  <span>{localizedString(community.label, { intl })}</span>
                 </li>
               );
             })

@@ -91,7 +91,7 @@ const TalentRequestAddReferralDialog = ({
 
   const userName = getFullNameLabel(user.firstName, user.lastName, intl);
   const sourceLabels = result.sources.map((s) =>
-    localizedString(s.label.localized, { intl, fallback: "" }),
+    localizedString(s.label, { fallback: "" }),
   );
 
   const methods = useForm<FormValues>({

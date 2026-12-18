@@ -108,7 +108,7 @@ const AddDepartmentRoleDialog = ({ query, optionsQuery }: RoleTableProps) => {
   const roleOptions = departmentRoles
     .filter((role) => !currentRoles.includes(role.id))
     .map((role) => ({
-      label: localizedString(role.displayName?.localized, { intl }),
+      label: localizedString(role.displayName, { intl }),
       value: role.id,
     }));
 

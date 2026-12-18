@@ -134,18 +134,16 @@ const WorkDialogContent = ({
                 headingRank={headingRank}
                 title={labels.extSizeOfOrganization}
               >
-                {localizedString(extSizeOfOrganization?.label?.localized, {
+                {localizedString(extSizeOfOrganization?.label, {
                   intl,
-                  fallback: notAvailable,
                 })}
               </ContentSection>
               <ContentSection
                 headingRank={headingRank}
                 title={labels.extRoleSeniority}
               >
-                {localizedString(extRoleSeniority?.label?.localized, {
+                {localizedString(extRoleSeniority?.label, {
                   intl,
-                  fallback: notAvailable,
                 })}
               </ContentSection>
             </div>
@@ -158,9 +156,8 @@ const WorkDialogContent = ({
                 headingRank={headingRank}
                 title={labels.department}
               >
-                {localizedString(department?.name?.localized, {
+                {localizedString(department?.name, {
                   intl,
-                  fallback: notAvailable,
                 })}
               </ContentSection>
               {teamSection}
@@ -170,9 +167,8 @@ const WorkDialogContent = ({
                 headingRank={headingRank}
                 title={labels.govEmploymentType}
               >
-                {localizedString(govEmploymentType?.label?.localized, {
+                {localizedString(govEmploymentType?.label, {
                   intl,
-                  fallback: notAvailable,
                 })}
               </ContentSection>
               {govType === GovEmployeeType.Indeterminate && (
@@ -180,9 +176,8 @@ const WorkDialogContent = ({
                   headingRank={headingRank}
                   title={labels.govPositionType}
                 >
-                  {localizedString(govPositionType?.label?.localized, {
+                  {localizedString(govPositionType?.label, {
                     intl,
-                    fallback: notAvailable,
                   })}
                 </ContentSection>
               )}
@@ -193,18 +188,16 @@ const WorkDialogContent = ({
                   headingRank={headingRank}
                   title={labels.govContractorRoleSeniority}
                 >
-                  {localizedString(
-                    govContractorRoleSeniority?.label?.localized,
-                    { intl, fallback: notAvailable },
-                  )}
+                  {localizedString(govContractorRoleSeniority?.label, {
+                    intl,
+                  })}
                 </ContentSection>
                 <ContentSection
                   headingRank={headingRank}
                   title={labels.govContractorType}
                 >
-                  {localizedString(govContractorType?.label?.localized, {
+                  {localizedString(govContractorType?.label, {
                     intl,
-                    fallback: notAvailable,
                   })}
                 </ContentSection>
               </div>
@@ -245,18 +238,16 @@ const WorkDialogContent = ({
                 headingRank={headingRank}
                 title={labels.organization}
               >
-                {localizedString(employmentCategory?.label?.localized, {
+                {localizedString(employmentCategory?.label, {
                   intl,
-                  fallback: notAvailable,
                 })}
               </ContentSection>
               <ContentSection
                 headingRank={headingRank}
                 title={labels.cafEmploymentType}
               >
-                {localizedString(cafEmploymentType?.label?.localized, {
+                {localizedString(cafEmploymentType?.label, {
                   intl,
-                  fallback: notAvailable,
                 })}
               </ContentSection>
             </div>
@@ -268,15 +259,13 @@ const WorkDialogContent = ({
                 description: "Label for the military force radio group",
               })}
             >
-              {localizedString(cafForce?.label?.localized, {
+              {localizedString(cafForce?.label, {
                 intl,
-                fallback: notAvailable,
               })}
             </ContentSection>
             <ContentSection headingRank={headingRank} title={labels.cafRank}>
-              {localizedString(cafRank?.label?.localized, {
+              {localizedString(cafRank?.label, {
                 intl,
-                fallback: notAvailable,
               })}
             </ContentSection>
           </>

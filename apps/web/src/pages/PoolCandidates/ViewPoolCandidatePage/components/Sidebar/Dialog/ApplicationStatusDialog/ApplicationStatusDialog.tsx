@@ -110,10 +110,9 @@ const ApplicationStatusDialog = ({ query }: ApplicationStatusDialogProps) => {
           icon={PencilSquareIcon}
           block
         >
-          {localizedString(
-            application.applicationStatusData?.status?.label.localized,
-            { intl },
-          )}
+          {localizedString(application.applicationStatusData?.status?.label, {
+            intl,
+          })}
         </StatusButton>
       </Dialog.Trigger>
       <Dialog.Content>

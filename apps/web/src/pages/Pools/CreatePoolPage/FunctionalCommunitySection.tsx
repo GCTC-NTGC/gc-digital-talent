@@ -26,11 +26,9 @@ const CommunityNotice = ({ selectedCommunity, intl }: CommunityNoticeProps) => {
     <Notice.Root color="primary">
       <Notice.Content>
         <p className="mb-1.5 font-bold">
-          {localizedString(selectedCommunity.name?.localized, { intl })}
+          {localizedString(selectedCommunity.name, { intl })}
         </p>
-        <p>
-          {localizedString(selectedCommunity.description?.localized, { intl })}
-        </p>
+        <p>{localizedString(selectedCommunity.description, { intl })}</p>
         <p className="mt-4 mb-1 font-bold">
           {intl.formatMessage({
             defaultMessage: "Community workstreams",
@@ -85,7 +83,7 @@ const FunctionalCommunitySection = ({
 
   const communityOptions: Option[] = communities.map(({ id, name }) => ({
     value: id,
-    label: localizedString(name?.localized, { intl }),
+    label: localizedString(name, { intl }),
   }));
   const communityOptionsUnique: Option[] = uniqBy(communityOptions, "value");
 

@@ -96,9 +96,9 @@ const RemoveDepartmentMembershipDialog = forwardRef<
   };
 
   const userName = getFullNameLabel(user.firstName, user.lastName, intl);
-  const departmentName = localizedString(department.name?.localized, {
+  const departmentName = localizedString(department.name, {
     intl,
-    fallback: intl.formatMessage(commonMessages.notFound),
+    fallback: commonMessages.notFound,
   });
   const label = intl.formatMessage({
     defaultMessage: "Remove member",
@@ -158,7 +158,7 @@ const RemoveDepartmentMembershipDialog = forwardRef<
               <Chips>
                 {user.roles.map((role) => (
                   <Chip key={role.id} color="secondary">
-                    {localizedString(role.displayName?.localized, { intl })}
+                    {localizedString(role.displayName, { intl })}
                   </Chip>
                 ))}
               </Chips>

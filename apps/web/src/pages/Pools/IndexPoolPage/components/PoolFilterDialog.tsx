@@ -79,7 +79,7 @@ const PoolFilterDialog = ({
           label={intl.formatMessage(adminMessages.streams)}
           options={unpackMaybes(data?.workStreams).map((workStream) => ({
             value: workStream.id,
-            label: localizedString(workStream.name?.localized, { intl }),
+            label: localizedString(workStream.name, { intl }),
           }))}
         />
         <Combobox

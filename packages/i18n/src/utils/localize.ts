@@ -58,13 +58,13 @@ export function localeRedirect(locale: Locales) {
 }
 
 type LocalizedStringOptions =
-  | { intl: IntlShape; fallback?: string | MessageDescriptor }
+  | { intl: IntlShape; fallback?: MessageDescriptor }
   | { intl?: never; fallback: string };
 
-type Localized = { localized?: string | null; en?: never; fr?: never };
+type Localized = { localized?: string | null };
 
 export const localizedString = (
-  localized: string | Localized | null | undefined,
+  localized: Localized | null | undefined,
   { intl, fallback }: LocalizedStringOptions,
 ): string => {
   const value =

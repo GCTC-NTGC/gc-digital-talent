@@ -855,7 +855,7 @@ const PoolCandidatesTable = ({
         ]),
     columnHelper.accessor(
       ({ poolCandidate: { category } }) =>
-        localizedString(category?.label?.localized, { intl }),
+        localizedString(category?.label, { intl }),
       {
         id: "priority",
         header: intl.formatMessage(adminMessages.category),
@@ -898,10 +898,7 @@ const PoolCandidatesTable = ({
     ),
     columnHelper.accessor(
       ({ poolCandidate: { screeningResult } }) =>
-        localizedString(screeningResult?.label?.localized, {
-          intl,
-          fallback: "",
-        }),
+        localizedString(screeningResult?.label, { fallback: "" }),
       {
         id: "screeningResult",
         header: intl.formatMessage({
@@ -925,7 +922,7 @@ const PoolCandidatesTable = ({
     ),
     columnHelper.accessor(
       ({ poolCandidate: { status } }) =>
-        localizedString(status?.label?.localized, { intl }),
+        localizedString(status?.label, { intl }),
       {
         id: "applicationStatus",
         header: intl.formatMessage(applicationMessages.applicationStatus),
@@ -976,8 +973,7 @@ const PoolCandidatesTable = ({
     ),
     columnHelper.accessor(
       (row) =>
-        localizedString(row.poolCandidate.placedDepartment?.name?.localized, {
-          intl,
+        localizedString(row.poolCandidate.placedDepartment?.name, {
           fallback: "",
         }),
       {
@@ -1028,7 +1024,7 @@ const PoolCandidatesTable = ({
     }),
     columnHelper.accessor(
       ({ poolCandidate: { user } }) =>
-        localizedString(user.preferredLang?.label?.localized, { intl }),
+        localizedString(user.preferredLang?.label, { intl }),
       {
         id: "preferredLang",
         header: intl.formatMessage(
@@ -1095,9 +1091,7 @@ const PoolCandidatesTable = ({
       ({ poolCandidate: { user } }) =>
         user.flexibleWorkLocations
           ?.map((location) =>
-            location
-              ? localizedString(location.label?.localized, { intl })
-              : "",
+            location ? localizedString(location.label, { intl }) : "",
           )
           .filter((name) => name !== "")
           .join(", ") ?? null,

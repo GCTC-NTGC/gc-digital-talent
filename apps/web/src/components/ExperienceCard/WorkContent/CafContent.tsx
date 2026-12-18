@@ -29,7 +29,7 @@ const CafContent = ({
         headingRank={headingRank}
         className="sm:border-r sm:border-gray-200 dark:border-gray-500"
       >
-        {localizedString(cafEmploymentType?.label?.localized, { intl })}
+        {localizedString(cafEmploymentType?.label, { intl })}
       </ContentSection>
       <Separator space="sm" decorative />
       <ContentSection
@@ -37,7 +37,7 @@ const CafContent = ({
         headingRank={headingRank}
         className="sm:border-r sm:border-gray-200 dark:border-gray-500"
       >
-        {localizedString(cafRank?.label?.localized, { intl })}
+        {localizedString(cafRank?.label, { intl })}
       </ContentSection>
     </>
   );

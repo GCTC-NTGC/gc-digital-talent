@@ -106,9 +106,9 @@ const RemoveDialog = ({
             },
             {
               professionalizationName,
-              communityName: localizedString(community?.name?.localized, {
+              communityName: localizedString(community?.name, {
                 intl,
-                fallback: intl.formatMessage(commonMessages.notProvided),
+                fallback: commonMessages.notProvided,
               }),
             },
           )}

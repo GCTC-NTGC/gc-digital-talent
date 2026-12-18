@@ -137,7 +137,7 @@ export const CreateSkillForm = ({
     .sort(sortAlphaBy((family) => family.name?.localized))
     .map(({ id, name }) => ({
       value: id,
-      label: localizedString(name?.localized, { intl }),
+      label: localizedString(name, { intl }),
     }));
 
   return (

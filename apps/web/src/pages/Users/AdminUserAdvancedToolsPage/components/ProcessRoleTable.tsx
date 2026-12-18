@@ -42,10 +42,7 @@ const ProcessRoleTable = ({ query, optionsQuery }: RoleTableProps) => {
     }),
     columnHelper.accessor(
       (poolAssignment) =>
-        localizedString(poolAssignment.pool.name?.localized, {
-          intl,
-          fallback: "",
-        }),
+        localizedString(poolAssignment.pool.name, { fallback: "" }),
       {
         id: "name",
         enableHiding: false,
@@ -66,12 +63,7 @@ const ProcessRoleTable = ({ query, optionsQuery }: RoleTableProps) => {
       (poolAssignment) =>
         unpackMaybes(poolAssignment.roles)
           .sort(sortAlphaBy((role) => role.displayName?.localized))
-          .map((role) =>
-            localizedString(role.displayName?.localized, {
-              intl,
-              fallback: "",
-            }),
-          )
+          .map((role) => localizedString(role.displayName, { fallback: "" }))
           .join(", "),
       {
         id: "processRoles",

@@ -85,7 +85,7 @@ const EditProcessRoleDialog = ({
   );
 
   const roleOptions = processRoles.map((role) => ({
-    label: localizedString(role.displayName?.localized, { intl }),
+    label: localizedString(role.displayName, { intl }),
     value: role.id,
   }));
 
@@ -120,9 +120,7 @@ const EditProcessRoleDialog = ({
           </p>
           <Ul>
             <li className="font-bold">
-              <span>
-                {localizedString(assignment.pool.name?.localized, { intl })}
-              </span>
+              <span>{localizedString(assignment.pool.name, { intl })}</span>
             </li>
           </Ul>
           <p className="my-6">

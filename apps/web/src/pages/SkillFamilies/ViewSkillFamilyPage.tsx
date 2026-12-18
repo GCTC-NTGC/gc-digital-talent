@@ -63,14 +63,14 @@ export const ViewSkillFamily = ({ query }: ViewSkillFamilyProps) => {
   const paths = useRoutes();
   const skillFamily = getFragment(ViewSkillFamily_Fragment, query);
 
-  const pageTitle = localizedString(skillFamily.name?.localized, { intl });
+  const pageTitle = localizedString(skillFamily.name, { intl });
   const subTitle = intl.formatMessage(messages.skillFamilyInfo);
 
   const skillObjectsLocalized: { id: string; name: string }[] | undefined =
     skillFamily.skills?.map((skill) => {
       return {
         id: skill.id,
-        name: localizedString(skill.name?.localized, { intl }),
+        name: localizedString(skill.name, { intl }),
       };
     });
   const skillObjectsLocalizedSorted = skillObjectsLocalized

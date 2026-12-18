@@ -14,7 +14,6 @@ import {
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
   localizedString,
-  commonMessages,
   errorMessages,
   narrowEnumType,
   uiMessages,
@@ -96,17 +95,12 @@ const ReferralFormFields = ({
     TalentRequestReferralDialogOptions_Fragment,
     optionsQuery,
   );
-  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
-
   const referralDecisionOptions = narrowEnumType(
     unpackMaybes(options?.referralDecisions),
     "TalentRequestTrackedUserReferralDecision",
   ).map((opt) => ({
     value: opt.value,
-    label: localizedString(opt.label.localized, {
-      intl,
-      fallback: notAvailable,
-    }),
+    label: localizedString(opt.label, { intl }),
   }));
 
   const selectionDecisionOptions = narrowEnumType(
@@ -114,10 +108,7 @@ const ReferralFormFields = ({
     "TalentRequestTrackedUserSelectionDecision",
   ).map((opt) => ({
     value: opt.value,
-    label: localizedString(opt.label.localized, {
-      intl,
-      fallback: notAvailable,
-    }),
+    label: localizedString(opt.label, { intl }),
   }));
 
   const notReferredReasonOptions = narrowEnumType(
@@ -125,10 +116,7 @@ const ReferralFormFields = ({
     "TalentRequestTrackedUserNotReferredReason",
   ).map((opt) => ({
     value: opt.value,
-    label: localizedString(opt.label.localized, {
-      intl,
-      fallback: notAvailable,
-    }),
+    label: localizedString(opt.label, { intl }),
   }));
 
   const notSelectedReasonOptions = narrowEnumType(
@@ -136,10 +124,7 @@ const ReferralFormFields = ({
     "TalentRequestTrackedUserNotSelectedReason",
   ).map((opt) => ({
     value: opt.value,
-    label: localizedString(opt.label.localized, {
-      intl,
-      fallback: notAvailable,
-    }),
+    label: localizedString(opt.label, { intl }),
   }));
 
   return (

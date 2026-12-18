@@ -44,9 +44,9 @@ const OrganizationsFilterDialog = ({ optionsQuery, children }: Props) => {
   const organizationOptions = unpackMaybes(departments)
     .map((o) => ({
       value: o.id,
-      label: localizedString(o.name.localized, {
+      label: localizedString(o.name, {
         intl,
-        fallback: intl.formatMessage(commonMessages.notFound),
+        fallback: commonMessages.notFound,
       }),
     }))
     .toSorted((a, b) => a.label.localeCompare(b.label));

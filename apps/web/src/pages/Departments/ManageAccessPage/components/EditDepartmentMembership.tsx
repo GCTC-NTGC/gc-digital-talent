@@ -152,9 +152,9 @@ const EditDepartmentMembershipDialog = forwardRef<
             },
             {
               userName,
-              departmentName: localizedString(department.name?.localized, {
+              departmentName: localizedString(department.name, {
                 intl,
-                fallback: intl.formatMessage(commonMessages.notFound),
+                fallback: commonMessages.notFound,
               }),
             },
           )}

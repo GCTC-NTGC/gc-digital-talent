@@ -271,9 +271,9 @@ const Display = ({ query, context }: DisplayProps) => {
             description: "Title for preferred spoken interview language",
           })}
         >
-          {localizedString(preferredLanguageForInterview?.label.localized, {
+          {localizedString(preferredLanguageForInterview?.label, {
             intl,
-            fallback: notProvided,
+            fallback: commonMessages.notProvided,
           })}
         </FieldDisplay>
         <FieldDisplay
@@ -284,9 +284,9 @@ const Display = ({ query, context }: DisplayProps) => {
             description: "Title for preferred written exam language",
           })}
         >
-          {localizedString(preferredLanguageForExam?.label.localized, {
+          {localizedString(preferredLanguageForExam?.label, {
             intl,
-            fallback: notProvided,
+            fallback: commonMessages.notProvided,
           })}
         </FieldDisplay>
       </div>

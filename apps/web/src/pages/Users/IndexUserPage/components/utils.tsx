@@ -36,7 +36,7 @@ export function rolesAccessor(
 ): string | null {
   const rolesToDisplay = unpackMaybes(roles)
     .filter((role) => !ROLES_TO_HIDE_USERS_TABLE.includes(role.name))
-    .map((role) => localizedString(role.displayName?.localized, { intl }));
+    .map((role) => localizedString(role.displayName, { intl }));
   const uniqueRolesToDisplay = uniqueItems(rolesToDisplay);
 
   return uniqueRolesToDisplay.join(", ");

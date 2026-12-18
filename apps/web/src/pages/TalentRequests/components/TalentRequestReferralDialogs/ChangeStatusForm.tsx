@@ -98,10 +98,7 @@ const ChangeStatusForm = ({
       ) ?? []);
   const reasonOptions = reasons.map((reason) => ({
     value: reason.value,
-    label: localizedString(reason.label?.localized, {
-      intl,
-      fallback: reason.value,
-    }),
+    label: localizedString(reason.label, { fallback: reason.value }),
   }));
 
   const handleSubmit = (values: FormValues) => {

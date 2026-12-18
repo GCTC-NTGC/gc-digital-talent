@@ -11,7 +11,6 @@ import {
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
   localizedString,
-  commonMessages,
   ENUM_SORT_ORDER,
   errorMessages,
   narrowEnumType,
@@ -66,7 +65,6 @@ const JobPlacementFormFields = ({
   const options = getFragment(JobPlacementFormFields_Fragment, query);
   const selectedType = watch("placementType");
   const placedStartDate = watch("placedStartDate");
-  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
 
   const isPlaced = selectedType && selectedType !== PlacementType.NotPlaced;
   const isPlacedIndeterminate =
@@ -77,10 +75,7 @@ const JobPlacementFormFields = ({
     narrowEnumType(unpackMaybes(options?.placementTypes), "PlacementType"),
   ).map((placementType) => ({
     value: placementType.value,
-    label: localizedString(placementType.label.localized, {
-      intl,
-      fallback: notAvailable,
-    }),
+    label: localizedString(placementType.label, { intl }),
   }));
 
   return (
@@ -121,10 +116,7 @@ const JobPlacementFormFields = ({
           })}
           options={unpackMaybes(options?.departments).map((dept) => ({
             value: dept.id,
-            label: localizedString(dept.name.localized, {
-              intl,
-              fallback: notAvailable,
-            }),
+            label: localizedString(dept.name, { intl }),
           }))}
           rules={{
             required: intl.formatMessage(errorMessages.required),

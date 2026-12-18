@@ -62,7 +62,7 @@ export const CommunityTable = ({
 
   const columns = [
     columnHelper.accessor(
-      (community) => localizedString(community.name?.localized, { intl }),
+      (community) => localizedString(community.name, { intl }),
       {
         id: "communityName",
         sortingFn: normalizedText,

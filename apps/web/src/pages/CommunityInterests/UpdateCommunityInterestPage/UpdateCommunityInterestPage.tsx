@@ -289,8 +289,7 @@ export const UpdateCommunityInterestPage = () => {
     queryData?.me?.employeeProfile?.communityInterests?.[0],
   );
 
-  const communityName = localizedString(pageData?.community?.name?.localized, {
-    intl,
+  const communityName = localizedString(pageData?.community?.name, {
     fallback: "",
   });
 

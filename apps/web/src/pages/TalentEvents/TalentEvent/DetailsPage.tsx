@@ -417,17 +417,16 @@ const TalentEventDetails = ({ query }: TalentEventDetailsProps) => {
                   <DevelopmentProgramCard.Item
                     id={dp.developmentProgram.id}
                     key={dp.developmentProgram.id}
-                    title={localizedString(
-                      dp.developmentProgram.name.localized,
-                      { intl, fallback: notFound },
-                    )}
+                    title={localizedString(dp.developmentProgram.name, {
+                      intl,
+                      fallback: commonMessages.notFound,
+                    })}
                     description={
                       <>
                         <span className="mb-3 block">
                           {localizedString(
-                            dp.developmentProgram.descriptionForProfile
-                              .localized,
-                            { intl, fallback: notFound },
+                            dp.developmentProgram.descriptionForProfile,
+                            { intl, fallback: commonMessages.notFound },
                           )}
                         </span>
                         {dp.descriptionForNomination && (

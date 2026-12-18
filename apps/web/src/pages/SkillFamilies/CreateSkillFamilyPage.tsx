@@ -153,7 +153,7 @@ export const CreateSkillFamily = ({ query }: CreateSkillFamilyProps) => {
     .sort(sortAlphaBy((skill) => skill.name?.localized))
     .map(({ id, name }) => ({
       value: id,
-      label: localizedString(name?.localized, { intl }),
+      label: localizedString(name, { intl }),
     }));
 
   return (

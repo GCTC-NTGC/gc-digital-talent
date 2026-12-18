@@ -319,8 +319,7 @@ const AreaOfSelectionWell = ({ poolQuery }: AreaOfSelectionNoticeProps) => {
     pool.classification?.groupAndLevel ??
     intl.formatMessage(commonMessages.notProvided);
 
-  const departmentString = localizedString(pool.department?.name?.localized, {
-    intl,
+  const departmentString = localizedString(pool.department?.name, {
     fallback: "",
   });
   if (!departmentString) {

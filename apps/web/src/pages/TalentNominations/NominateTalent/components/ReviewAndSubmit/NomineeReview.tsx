@@ -91,10 +91,10 @@ const NomineeReview = ({ nomineeQuery }: NomineeReviewProps) => {
             description: "Label for the nominee's department",
           })}
         >
-          {localizedString(
-            talentNomination?.nominee?.department?.name.localized,
-            { intl, fallback: intl.formatMessage(commonMessages.notProvided) },
-          )}
+          {localizedString(talentNomination?.nominee?.department?.name, {
+            intl,
+            fallback: commonMessages.notProvided,
+          })}
         </FieldDisplay>
       </div>
     </>

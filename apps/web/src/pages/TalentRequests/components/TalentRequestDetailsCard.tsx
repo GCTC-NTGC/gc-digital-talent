@@ -73,9 +73,9 @@ const TalentRequestDetailsCard = ({ query }: TalentRequestDetailsCardProps) => {
             description: "Label for an opportunity's position type.",
           })}
         >
-          {localizedString(talentRequest.positionType?.label.localized, {
+          {localizedString(talentRequest.positionType?.label, {
             intl,
-            fallback: notProvided,
+            fallback: commonMessages.notProvided,
           })}
         </FieldDisplay>
         <FieldDisplay
@@ -85,9 +85,9 @@ const TalentRequestDetailsCard = ({ query }: TalentRequestDetailsCardProps) => {
             description: "Label for the reason for submitting the request.",
           })}
         >
-          {localizedString(talentRequest.reason?.label.localized, {
+          {localizedString(talentRequest.reason?.label, {
             intl,
-            fallback: notProvided,
+            fallback: commonMessages.notProvided,
           })}
         </FieldDisplay>
       </div>

@@ -1,7 +1,7 @@
 import { useIntl } from "react-intl";
 
 import { GovContractorType, GovEmployeeType } from "@gc-digital-talent/graphql";
-import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
+import { commonMessages, localizedString } from "@gc-digital-talent/i18n";
 import { Separator, type HeadingRank } from "@gc-digital-talent/ui";
 
 import { getExperienceFormLabels } from "~/utils/experienceUtils";
@@ -41,7 +41,6 @@ const GovContentV1 = ({
   headingRank,
 }: ContentProps<GovContentExperience>) => {
   const intl = useIntl();
-  const locale = getLocale(intl);
   const experienceFormLabels = getExperienceFormLabels(intl);
 
   const group = classification?.group;
@@ -67,8 +66,7 @@ const GovContentV1 = ({
           headingRank={headingRank}
           className="sm:border-r sm:border-gray-200 dark:border-gray-500"
         >
-          {govEmploymentType.label?.[locale] ??
-            intl.formatMessage(commonMessages.notAvailable)}
+          {localizedString(govEmploymentType.label, { intl })}
         </ContentSection>
       </>
     );
@@ -89,8 +87,7 @@ const GovContentV1 = ({
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {govEmploymentType.label?.[locale] ??
-              intl.formatMessage(commonMessages.notAvailable)}
+            {localizedString(govEmploymentType.label, { intl })}
           </ContentSection>
           <ClassificationSection
             title={experienceFormLabels.classification}
@@ -117,16 +114,14 @@ const GovContentV1 = ({
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {govEmploymentType.label?.[locale] ??
-              intl.formatMessage(commonMessages.notAvailable)}
+            {localizedString(govEmploymentType.label, { intl })}
           </ContentSection>
           <ContentSection
             title={experienceFormLabels.govPositionType}
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {govPositionType?.label?.[locale] ??
-              intl.formatMessage(commonMessages.notAvailable)}
+            {localizedString(govPositionType?.label, { intl })}
           </ContentSection>
           <ClassificationSection
             title={experienceFormLabels.classification}
@@ -153,8 +148,7 @@ const GovContentV1 = ({
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {govEmploymentType.label?.[locale] ??
-              intl.formatMessage(commonMessages.notAvailable)}
+            {localizedString(govEmploymentType.label, { intl })}
           </ContentSection>
           <ClassificationSection
             title={experienceFormLabels.classification}
@@ -181,24 +175,21 @@ const GovContentV1 = ({
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {govEmploymentType.label?.[locale] ??
-              intl.formatMessage(commonMessages.notAvailable)}
+            {localizedString(govEmploymentType.label, { intl })}
           </ContentSection>
           <ContentSection
             title={experienceFormLabels.govContractorRoleSeniority}
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {govContractorRoleSeniority?.label?.[locale] ??
-              intl.formatMessage(commonMessages.notAvailable)}
+            {localizedString(govContractorRoleSeniority?.label, { intl })}
           </ContentSection>
           <ContentSection
             title={experienceFormLabels.govContractorType}
             headingRank={headingRank}
             className="sm:border-r sm:border-gray-200 dark:border-gray-500"
           >
-            {govContractorType?.label?.[locale] ??
-              intl.formatMessage(commonMessages.notAvailable)}
+            {localizedString(govContractorType?.label, { intl })}
           </ContentSection>
         </div>
         {govContractorType?.value === GovContractorType.FirmOrAgency && (

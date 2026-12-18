@@ -119,8 +119,7 @@ const PoolHeader = ({ poolQuery }: PoolHeaderProps) => {
   });
   const currentPage = useCurrentPage<PageNavKeys>(pages);
 
-  const subTitle = localizedString(pool.community?.name?.localized, {
-    intl,
+  const subTitle = localizedString(pool.community?.name, {
     fallback: currentPage?.subtitle ?? "",
   });
 
