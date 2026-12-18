@@ -4427,6 +4427,7 @@ input UpdateProcessAreaOfSelectionInput {
   specificStaffingType: [SpecificStaffingType!]
   employmentLengthYears: Int
   employmentLengthMonths: Int
+  atLevel: Boolean
 }
 
 input UpdateProcessCoreRequirementsInput {

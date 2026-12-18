@@ -3225,6 +3225,7 @@ input UpdateProcessAreaOfSelectionInput @validator {
     @rename(attribute: "specific_staffing_type")
   employmentLengthYears: Int @rename(attribute: "employment_length_years")
   employmentLengthMonths: Int @rename(attribute: "employment_length_months")
+  atLevel: Boolean @rename(attribute: "at_level")
 }
 
 input UpdateProcessCoreRequirementsInput @validator {
