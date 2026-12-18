@@ -64,7 +64,10 @@ const Display = ({
               hasError={!areaOfSelection}
               label={intl.formatMessage(processMessages.areaOfSelection)}
             >
-              {getLocalizedName(areaOfSelection?.label, intl) || notProvided}
+              {localizedString(areaOfSelection?.label, {
+                intl,
+                fallback: commonMessages.notProvided,
+              })}
             </ToggleForm.FieldDisplay>
             {areaOfSelection && possibleEmployeeLimitations.length > 0 ? (
               <ToggleForm.FieldDisplay
