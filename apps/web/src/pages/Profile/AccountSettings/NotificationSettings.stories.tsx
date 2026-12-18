@@ -38,9 +38,6 @@ const openForm: Story["play"] = async ({ canvasElement }) => {
 
 const meta = {
   component: NotificationSettings,
-  args: {
-    id: "notification-settings",
-  },
   decorators: [
     (Story) => (
       <Container className="mt-18">
