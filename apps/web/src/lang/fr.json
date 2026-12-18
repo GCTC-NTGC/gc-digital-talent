@@ -5704,10 +5704,6 @@
     "defaultMessage": "Préciser l’information suivante en vue du nouveau recrutement",
     "description": "Text prompting for input when duplicating a process"
   },
-  "KR4kRt": {
-    "defaultMessage": "Afficher l'expérience par :",
-    "description": "Label for experience sorting options"
-  },
   "KRXSAf": {
     "defaultMessage": "Autorité déléguée ou entité",
     "description": "Label displayed on the community form mandate authority field"
@@ -6917,10 +6913,6 @@
   "PKntBk": {
     "defaultMessage": "Cet utilisateur n'a aucun processus de recrutement actif pour I'instant.",
     "description": "Notice when there are no recruitment processes"
-  },
-  "PNTlS7": {
-    "defaultMessage": "Volets de travail sans expérience",
-    "description": "a description for a list of work streams with no experiences"
   },
   "PNWDpo": {
     "defaultMessage": "Modifier<hidden> {claim}</hidden>",
