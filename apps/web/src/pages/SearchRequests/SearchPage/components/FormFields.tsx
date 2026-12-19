@@ -348,8 +348,8 @@ const FormFields = ({ classifications, workStreams }: FormFieldsProps) => {
         title={intl.formatMessage(commonMessages.employmentEquity)}
         text={intl.formatMessage({
           defaultMessage:
-            "You can request candidates from employment equity groups to address current and future representation gaps in the workforce. Categories reflect employment equity groups defined under and collected following the Public Service Employment Act.",
-          id: "bhLaJ0",
+            "You can request candidates from employment equity groups to address current and future representation gaps in the workforce.",
+          id: "TMMTWm",
           description:
             "Message describing the employment equity filter in the search form.",
         })}
