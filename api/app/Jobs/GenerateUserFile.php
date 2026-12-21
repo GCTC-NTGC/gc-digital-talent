@@ -12,6 +12,9 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Request;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Validation\UnauthorizedException;
 
 class GenerateUserFile implements ShouldQueue
 {
@@ -23,6 +26,11 @@ class GenerateUserFile implements ShouldQueue
 
     public function __construct(private FileGeneratorInterface $generator, private User $user)
     {
+        throw_if(
+            ! is_null(Route::current()) && ! Request::instance()->attributes->get('isProtectedRequest'),
+            UnauthorizedException::class,
+            'A user generated file may only be requested on a protected request'
+        );
 
         // This is still the Web request's context so no logging context is shared with `handle`
         Log::channel('jobs')->info('GenerateUserFile job created',
