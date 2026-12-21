@@ -38,6 +38,8 @@ interface UnsubscribeUserFormProps {
   title: string;
   userId: string;
   signature: string;
+  firstName?: string | null;
+  hasWorkEmail?: boolean;
   onUnsubscribed: (choices: UserUnsubscribeChoices) => void;
 }
 
@@ -46,6 +48,8 @@ const UnsubscribeUserForm = ({
   title,
   userId,
   signature,
+  firstName,
+  hasWorkEmail = false,
   onUnsubscribed,
 }: UnsubscribeUserFormProps) => {
   const intl = useIntl();
@@ -84,6 +88,19 @@ const UnsubscribeUserForm = ({
       mutationError={mutationError}
     >
       <p className="mb-3">
+        {firstName && (
+          <>
+            {intl.formatMessage(
+              {
+                defaultMessage: "Hi {firstName}.",
+                id: "rr6+ji",
+                description:
+                  "Greeting to the user at the start of the form for choosing email notifications to unsubscribe from",
+              },
+              { firstName },
+            )}{" "}
+          </>
+        )}
         {intl.formatMessage({
           defaultMessage:
             "Select the notifications you would like to unsubscribe from for your contact email and your work email.",
@@ -117,18 +134,23 @@ const UnsubscribeUserForm = ({
           items={familyOptions}
           rules={{ validate: somethingChosen, deps: ["workEmailFamilies"] }}
         />
-        <Checklist
-          idPrefix="workEmailFamilies"
-          name="workEmailFamilies"
-          legend={intl.formatMessage({
-            defaultMessage: "Work email",
-            id: "gTeM/D",
-            description:
-              "Legend for the list of work email notifications to unsubscribe from",
-          })}
-          items={familyOptions}
-          rules={{ validate: somethingChosen, deps: ["contactEmailFamilies"] }}
-        />
+        {hasWorkEmail && (
+          <Checklist
+            idPrefix="workEmailFamilies"
+            name="workEmailFamilies"
+            legend={intl.formatMessage({
+              defaultMessage: "Work email",
+              id: "gTeM/D",
+              description:
+                "Legend for the list of work email notifications to unsubscribe from",
+            })}
+            items={familyOptions}
+            rules={{
+              validate: somethingChosen,
+              deps: ["contactEmailFamilies"],
+            }}
+          />
+        )}
       </div>
     </UnsubscribeFormFrame>
   );

@@ -6,7 +6,8 @@ import { MockGraphqlDecorator } from "@gc-digital-talent/storybook-helpers";
 import UnsubscribePage from "./UnsubscribePage";
 
 const path = "/en/notifications/unsubscribe";
-const validLink = `${path}?userId=9b8f5c1e-3a2d-4f6b-8c7e-1d2a3b4c5d6e&signature=mock-signature`;
+const baseLink = `${path}?userId=9b8f5c1e-3a2d-4f6b-8c7e-1d2a3b4c5d6e&signature=mock-signature`;
+const validLink = `${baseLink}&firstname=Jane&hasWorkEmail=1`;
 
 const meta = {
   component: UnsubscribePage,
@@ -32,6 +33,16 @@ type Story = StoryObj<typeof meta>;
 
 /** The link has a user ID and signature: show separate contact and work email choices. */
 export const Form: Story = {};
+
+/** The user has no verified work email: show only the contact email choices, without a greeting. */
+export const NoWorkEmail: Story = {
+  parameters: {
+    defaultPath: {
+      path,
+      initialEntries: [`${baseLink}&hasWorkEmail=0`],
+    },
+  },
+};
 
 /** The link is missing the user ID or the signature: show an error notice. */
 export const InvalidLink: Story = {

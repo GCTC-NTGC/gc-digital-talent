@@ -19,6 +19,11 @@ export const Component = () => {
   const [searchParams] = useSearchParams();
   const userId = searchParams.get("userId");
   const signature = searchParams.get("signature");
+  const firstName = searchParams.get("firstname");
+  // The API serializes booleans as "1" or "0"
+  const hasWorkEmail = ["1", "true"].includes(
+    searchParams.get("hasWorkEmail") ?? "",
+  );
   const [result, setResult] = useState<UserUnsubscribeChoices | null>(null);
 
   const pageTitle = intl.formatMessage({
@@ -48,6 +53,8 @@ export const Component = () => {
         title={formTitle}
         userId={userId}
         signature={signature}
+        firstName={firstName}
+        hasWorkEmail={hasWorkEmail}
         onUnsubscribed={setResult}
       />
     );
