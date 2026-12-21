@@ -69,6 +69,12 @@ class CheckIntl extends Command
         'saskatchewan',
         'yukon',
         'lead',
+        'nominations',
+        'six',
+        'notes',
+        'signature',
+        'classification',
+        'options',
     ];
 
     /**
