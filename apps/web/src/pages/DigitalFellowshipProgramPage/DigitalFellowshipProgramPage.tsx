@@ -6,7 +6,11 @@ import UserCircleIcon from "@heroicons/react/24/outline/UserCircleIcon";
 import { useState } from "react";
 import { useIntl } from "react-intl";
 
-import { navigationMessages, uiMessages } from "@gc-digital-talent/i18n";
+import {
+  getLocale,
+  navigationMessages,
+  uiMessages,
+} from "@gc-digital-talent/i18n";
 import {
   Accordion,
   Button,
@@ -35,6 +39,7 @@ const informationIds = Object.values(INFORMATION_ID);
 
 export const Component = () => {
   const intl = useIntl();
+  const locale = getLocale(intl);
   const paths = useRoutes();
   const [openInformation, setOpenInformation] = useState<string[]>([]);
 
@@ -520,8 +525,12 @@ export const Component = () => {
             })}
             links={[
               {
-                href: "#", // TODO: need URL.
+                href:
+                  locale === "en"
+                    ? "https://forms-formulaires.alpha.canada.ca/en/id/cmwuxp7jy005j01x39wnpoqae"
+                    : "https://forms-formulaires.alpha.canada.ca/fr/id/cmwuxp7jy005j01x39wnpoqae",
                 mode: "solid",
+                external: true,
                 label: intl.formatMessage({
                   defaultMessage: "Express your interest",
                   id: "HpHCZp",
