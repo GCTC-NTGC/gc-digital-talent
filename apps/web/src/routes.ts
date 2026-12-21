@@ -47,6 +47,10 @@ export default [
           route("register-info", "./pages/Auth/SignUpPage/SignUpPage.tsx"),
           route("login-info", "./pages/Auth/SignInPage/SignInPage.tsx"),
           route("logged-out", "./pages/Auth/SignedOutPage/SignedOutPage.tsx"),
+          route(
+            "digital-fellowship-program",
+            "./pages/DigitalFellowshipProgramPage/DigitalFellowshipProgramPage.tsx",
+          ),
 
           // Registration
           ...prefix("registration", [
