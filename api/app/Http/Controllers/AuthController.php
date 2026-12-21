@@ -227,7 +227,7 @@ class AuthController extends Controller
         if ($from != filter_var($from, FILTER_SANITIZE_URL)) {
             $from = null;
         } // Contains unsanitary characters. Throw it away.
-        if (substr($from, 0, 1) != '/') {
+        if (substr($from, 0, 1) != '/' || substr($from, 1, 1) == '/' || substr($from, 1, 1) == '\\') {
             $from = null;
         } // Does not start with / so it's not a relative url. Don't want an open redirect vulnerability. Throw it away.
 
