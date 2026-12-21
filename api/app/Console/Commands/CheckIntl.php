@@ -78,8 +78,13 @@ class CheckIntl extends Command
     {
         $this->localizedEnums = EnumDiscoverer::discoverLocalizedEnums();
 
-        foreach ($this->localizedEnums as $enum) {
-            $this->checkStrings($enum);
+        $fileNames = array_unique(array_merge(
+            Arr::map($this->localizedEnums, fn ($enum) => $enum::getLangFilename()),
+            Arr::map(glob(lang_path('*/*.php')), fn ($path) => basename($path, '.php'))
+        ));
+
+        foreach ($fileNames as $fileName) {
+            $this->checkStrings($fileName);
         }
 
         $hasErrors = ! empty(Arr::flatten($this->errors));
@@ -100,21 +105,21 @@ class CheckIntl extends Command
      * Check that strings exist and no
      * exact matches exist across locales
      */
-    private function checkStrings($enum)
+    private function checkStrings(string $fileName)
     {
 
-        $fileName = $enum::getLangFilename();
+        $enum = Arr::first($this->localizedEnums, fn ($enum) => $enum::getLangFilename() === $fileName);
         $hasEnFile = $this->checkFileExists($fileName, 'en');
         $hasFrFile = $this->checkFileExists($fileName, 'fr');
-
-        $keys = Arr::map(array_column($enum::cases(), 'name'), function ($case) {
-            return strtolower($case);
-        });
 
         $existing = [
             'en' => $hasEnFile ? Arr::dot(Lang::get(key: $fileName, locale: 'en')) : [],
             'fr' => $hasFrFile ? Arr::dot(Lang::get(key: $fileName, locale: 'fr')) : [],
         ];
+
+        $keys = $enum
+            ? Arr::map(array_column($enum::cases(), 'name'), fn ($case) => strtolower($case))
+            : Arr::map(array_keys($existing['en'] + $existing['fr']), fn ($key) => $this->getKey((string) $key));
 
         $existingKeys = [
             'en' => array_keys($existing['en']),
