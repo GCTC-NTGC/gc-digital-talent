@@ -10,10 +10,10 @@ import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 import { Dialog, Button } from "@gc-digital-talent/ui";
 
@@ -24,8 +24,7 @@ export const DuplicatePoolDepartment_Fragment = graphql(/* GraphQL */ `
     id
     departmentNumber
     name {
-      en
-      fr
+      localized
     }
   }
 `);
@@ -90,7 +89,7 @@ const DuplicateProcessDialog = ({
   const departmentOptions: Option[] = departmentsToDisplay.map(
     ({ id, name }) => ({
       value: id,
-      label: getLocalizedName(name, intl),
+      label: localizedString(name, { intl }),
     }),
   );
 

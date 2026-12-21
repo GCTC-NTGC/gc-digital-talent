@@ -13,7 +13,7 @@ import {
 } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Button, ToggleSection } from "@gc-digital-talent/ui";
 
@@ -89,9 +89,10 @@ const CommentsForm = ({
             "Message displayed when an error occurs while an admin updates a nomination group",
         },
         {
-          eventName:
-            nominationGroup.talentNominationEvent.name.localized ??
-            intl.formatMessage(commonMessages.notFound),
+          eventName: localizedString(
+            nominationGroup.talentNominationEvent.name,
+            { intl, fallback: commonMessages.notFound },
+          ),
         },
       ),
     );
@@ -118,9 +119,10 @@ const CommentsForm = ({
                   "Message displayed when a nomination group has been updated by an admin",
               },
               {
-                eventName:
-                  nominationGroup.talentNominationEvent.name.localized ??
-                  intl.formatMessage(commonMessages.notFound),
+                eventName: localizedString(
+                  nominationGroup.talentNominationEvent.name,
+                  { intl, fallback: commonMessages.notFound },
+                ),
               },
             ),
           );

@@ -22,8 +22,8 @@ import {
 } from "@gc-digital-talent/helpers";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
 import {
+  localizedString,
   commonMessages,
-  getLocalizedName,
   navigationMessages,
 } from "@gc-digital-talent/i18n";
 import type { ChipProps, IconType } from "@gc-digital-talent/ui";
@@ -113,7 +113,7 @@ export const formattedPoolPosterTitle = ({
   html: ReactNode;
   label: string;
 } => {
-  const streamString = getLocalizedName(workStream?.name, intl, true);
+  const streamString = localizedString(workStream?.name, { fallback: "" });
   const groupAndLevel = classification?.groupAndLevel ?? "";
 
   const genericTitle = short
@@ -183,7 +183,7 @@ export const poolTitle = (
       label: nodeToString(fallbackTitle),
     };
 
-  const specificTitle = getLocalizedName(pool?.name, intl);
+  const specificTitle = localizedString(pool?.name, { intl });
 
   const formattedTitle = formattedPoolPosterTitle({
     title: specificTitle,
@@ -445,7 +445,7 @@ export const getProcessStatusBadge = (
 ): StatusBadge => {
   const statusBadge: StatusBadge = {
     color: "gray",
-    label: getLocalizedName(status?.label, intl),
+    label: localizedString(status?.label, { intl }),
     icon: LockClosedIcon,
   };
 
@@ -477,3 +477,22 @@ export const contactEmailTag = (email?: string | null) => {
     <>{email}</>
   );
 };
+
+export function getLocationName(
+  city?: string | null,
+  provinceTerritory?: string | null,
+): string | null {
+  if (city && provinceTerritory) {
+    return `${city}, ${provinceTerritory}`;
+  }
+
+  if (city) {
+    return city;
+  }
+
+  if (provinceTerritory) {
+    return provinceTerritory;
+  }
+
+  return null;
+}

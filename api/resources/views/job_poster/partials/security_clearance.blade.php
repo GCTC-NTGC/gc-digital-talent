@@ -1,4 +1,4 @@
-<x-footnote-item :heading="__('job_poster.security_clearance.title')" id="5">
+<x-footnote-item :heading="__('job_poster.security_clearance.title')" :id="$securityClearanceFootnote">
     <p>@lang('job_poster.security_clearance.paragraph_1')</p>
     <p>@lang('job_poster.security_clearance.paragraph_2')</p>
     <h4>@lang('job_poster.security_clearance.screening_heading')</h4>

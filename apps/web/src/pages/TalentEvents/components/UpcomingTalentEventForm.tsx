@@ -14,6 +14,7 @@ import {
 import { getFragment, type FragmentType } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   getLocale,
@@ -67,9 +68,7 @@ const UpcomingTalentEventForm = ({ query }: UpcomingTalentEventFormProps) => {
     );
 
   const communityOptions = communities.map((community) => ({
-    label:
-      community.name?.localized ??
-      intl.formatMessage(commonMessages.notAvailable),
+    label: localizedString(community.name, { intl }),
     value: community.id,
   }));
 

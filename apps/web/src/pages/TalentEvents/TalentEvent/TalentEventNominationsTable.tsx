@@ -9,7 +9,11 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, errorMessages } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  errorMessages,
+} from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 
 import accessors from "~/components/Table/accessors";
@@ -196,8 +200,10 @@ const TalentEventNominationsTable = ({
     ),
     columnHelper.accessor(
       ({ nominee }) =>
-        nominee?.department?.name?.localized ??
-        intl.formatMessage(commonMessages.notProvided),
+        localizedString(nominee?.department?.name, {
+          intl,
+          fallback: commonMessages.notProvided,
+        }),
       {
         id: "department",
         header: intl.formatMessage(commonMessages.department),

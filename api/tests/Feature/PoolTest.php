@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Enums\ErrorCode;
 use App\Enums\PoolSkillType;
 use App\Enums\PoolStatus;
+use App\Enums\ProcessIntent;
 use App\Enums\SkillCategory;
 use App\Enums\SkillLevel;
 use App\Models\Classification;
@@ -566,6 +567,50 @@ class PoolTest extends TestCase
                     'id' => $completePool->id,
                 ]
             )
+            ->assertJsonFragment(['isComplete' => false]);
+    }
+
+    public function testPoolCompleteness(): void
+    {
+        config(['feature.job_poster_policy_compliance' => true]);
+
+        $queryPool = <<<'GRAPHQL'
+            query pool($id: UUID!) {
+                pool(id: $id) {
+                    isComplete
+                }
+            }
+            GRAPHQL;
+
+        Skill::factory()->create();
+
+        $pool = Pool::factory()
+            ->draft()
+            ->withPoolSkills(2, 2)
+            ->create([
+                'closing_date' => config('constants.far_future_date'),
+                'process_intent' => ProcessIntent::POOL_CANDIDATES->name,
+                'is_remote' => false,
+                'advertisement_location' => null,
+                'position_duration' => [],
+                'office_presence' => [],
+            ]);
+
+        $pool->forceFill([
+            'selection_scope' => null,
+            'area_of_selection_scope' => null,
+            'area_of_selection_criteria' => null,
+            'custom_area_of_selection' => null,
+        ])->save();
+
+        $this->actingAs($this->adminUser, 'api')
+            ->graphQL($queryPool, ['id' => $pool->id])
+            ->assertJsonFragment(['isComplete' => true]);
+
+        $pool->forceFill(['process_intent' => ProcessIntent::SPECIFIC_POSITIONS->name])->save();
+
+        $this->actingAs($this->adminUser, 'api')
+            ->graphQL($queryPool, ['id' => $pool->id])
             ->assertJsonFragment(['isComplete' => false]);
     }
 

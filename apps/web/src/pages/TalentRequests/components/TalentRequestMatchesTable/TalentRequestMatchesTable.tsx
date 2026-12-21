@@ -21,7 +21,7 @@ import {
   TalentRequestTrackedUserNotReferredReason,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { IconLabel, Link } from "@gc-digital-talent/ui";
 
 import DownloadDocxButton from "~/components/DownloadButton/DownloadDocxButton";
@@ -306,9 +306,7 @@ const TalentRequestMatchesTable = ({
         row: {
           original: { user },
         },
-      }) =>
-        user.priority?.label.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+      }) => localizedString(user.priority?.label, { intl }),
       enableSorting: false,
       enableColumnFilter: false,
     }),

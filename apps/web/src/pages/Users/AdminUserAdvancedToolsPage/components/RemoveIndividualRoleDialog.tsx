@@ -5,6 +5,7 @@ import { useIntl } from "react-intl";
 
 import type { AuthRole } from "@gc-digital-talent/auth";
 import {
+  localizedString,
   commonMessages,
   formMessages,
   uiMessages,
@@ -37,9 +38,7 @@ const RemoveIndividualRoleDialog = ({
   );
 
   const userName = getFullNameHtml(user.firstName, user.lastName, intl);
-  const roleDisplayName =
-    role.displayName?.localized ??
-    intl.formatMessage(commonMessages.notAvailable);
+  const roleDisplayName = localizedString(role.displayName, { intl });
 
   const handleSubmit = async (values: FormValues) => {
     await updateRoles({

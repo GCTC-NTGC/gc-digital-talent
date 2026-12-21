@@ -175,6 +175,7 @@ jobs:
           SourceFolder: "$(System.DefaultWorkingDirectory)"
           Contents: |
             api/**
+            !api/.env
             !api/storage/**
             !api/bootstrap/cache/**
             apps/web/dist/**

@@ -1,6 +1,12 @@
 @use('App\Enums\PoolOpportunityLength')
 @use('App\Enums\PoolLanguage')
 @use('App\Enums\SecurityStatus')
+@use('App\Enums\PositionDuration')
+@use('App\Enums\IndeterminateType')
+@use('App\Enums\SpecificStaffingType')
+@use('App\Enums\NumberOfPositions')
+@use('App\Enums\OfficePresence')
+@use('App\Enums\ProcessIntent')
 
 <h2>@lang('job_poster.employment_details.title')</h2>
 <ul>
@@ -23,38 +29,98 @@
         <x-text-label>@lang('job_poster.employment_details.label_deadline')</x-text-label>
         {{ $pool->formatted_closing_date }} <x-footnote-ref id="2" />
     </li>
+    @if ($policyCompliance)
+        @php
+            $positionDuration = $pool->position_duration ?? [];
+            $positionDurationLabels = [];
+            if (in_array(PositionDuration::PERMANENT->name, $positionDuration)) {
+                $positionDurationLabels[] = __('job_poster.employment_details.position_duration_permanent');
+            }
+            if (in_array(PositionDuration::TEMPORARY->name, $positionDuration)) {
+                $positionDurationLabels[] = __('job_poster.employment_details.position_duration_specified_period');
+            }
+        @endphp
+        <li>
+            <x-text-label>@lang('job_poster.employment_details.label_position_duration')</x-text-label>
+            {{ implode(', ', $positionDurationLabels) }}
+        </li>
 
-    <li>
-        <x-text-label>@lang('job_poster.employment_details.label_employment_length')</x-text-label>
-        @enum($pool->opportunity_length, PoolOpportunityLength::class)
-
-        <a href="{{ __('job_poster.employment_details.label_employment_length_url') }}" target="_blank"
-            rel="noreferrer noopener">
-            @lang('job_poster.employment_details.label_employment_length_url_label')
-        </a>
-    </li>
-
-
-    <li>
-        <x-text-label>@lang('job_poster.employment_details.label_department_work_location')</x-text-label>
-        @if ($pool->is_remote)
-            @lang('job_poster.work_location.remote_or_hybrid')
-        @else
-            {{ $pool->advertisement_location }}
+        @if (in_array(PositionDuration::PERMANENT->name, $pool->position_duration ?? []))
+            <li>
+                <x-text-label>@lang('job_poster.employment_details.label_indeterminate_staffing')</x-text-label>
+                @enums($pool->indeterminate_staffing_type, IndeterminateType::class)
+            </li>
         @endif
-        <x-footnote-ref id="3" />
-    </li>
+
+        @if (in_array(PositionDuration::TEMPORARY->name, $pool->position_duration ?? []))
+            <li>
+                <x-text-label>@lang('job_poster.employment_details.label_specified_period_staffing')</x-text-label>
+                @enums($pool->specific_staffing_type, SpecificStaffingType::class)
+            </li>
+
+            <li>
+                <x-text-label>@lang('job_poster.employment_details.label_employment_length')</x-text-label>
+                {{ $pool->employment_length_years }} @lang('job_poster.employment_details.employment_length_years')
+            </li>
+        @endif
+
+        <li>
+            <x-text-label>@lang('job_poster.employment_details.label_process_intent')</x-text-label>
+            @enum($pool->process_intent, ProcessIntent::class)
+        </li>
+
+        @unless ($pool->process_intent === ProcessIntent::POOL_CANDIDATES->name)
+            <li>
+                <x-text-label>@lang('job_poster.employment_details.label_number_of_positions')</x-text-label>
+                @if (! is_null($pool->number_of_positions))
+                    {{ $pool->number_of_positions }}
+                @else
+                    @enum($pool->known_number_of_positions, NumberOfPositions::class)
+                @endif
+            </li>
+        @endunless
+
+        <li>
+            <x-text-label>@lang('job_poster.employment_details.label_office_locations')</x-text-label>
+            {{ $pool->formatted_locations }}
+        </li>
+
+        @unless ($pool->process_intent === ProcessIntent::POOL_CANDIDATES->name)
+            <li>
+                <x-text-label>@lang('job_poster.employment_details.label_in_office_presence')</x-text-label>
+                @enums($pool->office_presence, OfficePresence::class)
+            </li>
+        @endunless
+    @else
+        <li>
+            <x-text-label>@lang('job_poster.employment_details.label_employment_length')</x-text-label>
+            @enum($pool->opportunity_length, PoolOpportunityLength::class)
+            <a href="{{ __('job_poster.employment_details.label_employment_length_url') }}" target="_blank"
+                rel="noreferrer noopener">
+                @lang('job_poster.employment_details.label_employment_length_url_label')
+            </a>
+        </li>
+        <li>
+            <x-text-label>@lang('job_poster.employment_details.label_department_work_location')</x-text-label>
+            @if ($pool->is_remote)
+                @lang('job_poster.work_location.remote_or_hybrid')
+            @else
+                {{ $pool->advertisement_location }}
+            @endif
+            <x-footnote-ref id="3" />
+        </li>
+    @endif
 
     <li>
         <x-text-label>@lang('job_poster.employment_details.label_department_language_requirement')</x-text-label>
         @enum($pool->advertisement_language, PoolLanguage::class)
-        <x-footnote-ref id="4" />
+        <x-footnote-ref :id="$languageRequirementFootnote" />
     </li>
 
     <li>
         <x-text-label>@lang('job_poster.employment_details.label_department_security_clearance')</x-text-label>
         @enum($pool->security_clearance, SecurityStatus::class)
-        <x-footnote-ref id="5" />
+        <x-footnote-ref :id="$securityClearanceFootnote" />
     </li>
 
     <li>

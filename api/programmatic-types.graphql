@@ -787,8 +787,10 @@ enum AreaOfSelectionCriteria {
 enum AreaOfSelectionExclusionReason {
   AUTHORITY_APPROVED
   EQUITY_UNDER_REPRESENTATION
+  NON_PSEA_ORGANIZATION
   SIX_MONTHS_OR_LESS
   SEASONAL
+  SECURITY_REQUIREMENT
   STUDENT_APPOINTMENT
 }
 
@@ -1902,6 +1904,15 @@ type PoolCandidateAdminViewWithSkillCountPaginator {
 
   "A list of PoolCandidateAdminViewWithSkillCount items."
   data: [PoolCandidateAdminViewWithSkillCount!]!
+}
+
+"A paginated list of Location items."
+type LocationPaginator {
+  "Pagination information about the list of items."
+  paginatorInfo: PaginatorInfo!
+
+  "A list of Location items."
+  data: [Location!]!
 }
 
 "A paginated list of TalentRequest items."

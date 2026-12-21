@@ -25,6 +25,7 @@ import {
   ThrowNotFound,
 } from "@gc-digital-talent/ui";
 
+import SkillExperiencesCard from "~/components/SkillExperiencesCard/SkillExperiencesCard";
 import useRoutes from "~/hooks/useRoutes";
 import applicationMessages from "~/messages/applicationMessages";
 import poolCandidateMessages from "~/messages/poolCandidateMessages";
@@ -38,7 +39,6 @@ import DeleteApplicationDialog from "../components/DeleteApplicationDialog/Delet
 import useApplication from "../useApplication";
 import useUpdateApplicationMutation from "../useUpdateApplicationMutation";
 import SkillDescriptionAccordion from "./components/SkillDescriptionAccordion";
-import SkillExperiencesCard from "./components/SkillExperiencesCard/SkillExperiencesCard";
 
 const careerTimelineLink = (children: ReactNode, href: string) => (
   <Link href={href}>{children}</Link>

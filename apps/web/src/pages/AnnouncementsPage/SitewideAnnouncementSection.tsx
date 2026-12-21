@@ -22,12 +22,10 @@ export const SitewideAnnouncementSection_Fragment = graphql(/* GraphQL */ `
     publishDate
     expiryDate
     title {
-      en
-      fr
+      localized
     }
     message {
-      en
-      fr
+      localized
     }
 
     ...SitewideAnnouncementDisplay

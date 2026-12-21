@@ -4,7 +4,7 @@ import { useQuery } from "urql";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages, navigationMessages } from "@gc-digital-talent/i18n";
+import { localizedString, navigationMessages } from "@gc-digital-talent/i18n";
 import { Pending, ThrowNotFound } from "@gc-digital-talent/ui";
 
 import AdminContentWrapper from "~/components/AdminContentWrapper/AdminContentWrapper";
@@ -39,9 +39,7 @@ const Layout = ({ query }: LayoutProps) => {
   const { eventId } = useRequiredParams<RouteParams>("eventId");
   const talentEvent = getFragment(TalentEventLayout_Fragment, query);
 
-  const pageTitle =
-    talentEvent.name.localized ??
-    intl.formatMessage(commonMessages.notAvailable);
+  const pageTitle = localizedString(talentEvent.name, { intl });
 
   const description = intl.formatMessage({
     defaultMessage: "View event details and triage nominations.",
