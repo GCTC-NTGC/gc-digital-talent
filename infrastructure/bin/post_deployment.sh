@@ -137,10 +137,6 @@ else
     add_section_block ":X: Laravel optimize *failed*. $MENTION"
 fi
 
-# The artisan steps above run as root and can cache the managed identity token (#18522),
-# leaving root-owned cache folders that www-data can't write other keys into
-chown -R www-data:www-data /var/site/storage/framework/cache
-
 # Load Laravel Scheduler cron
 # Pilot slots share their primary slot's DB, so only the primary runs scheduled jobs (emails, prune, etc.).
 # Instances within a slot are deduplicated by onOneServer() in api/app/Console/Kernel.php.
