@@ -6,14 +6,14 @@ use App\Models\User;
 use App\Support\Signature;
 use Illuminate\Console\Command;
 
-class GenerateUnsubscribeLink extends Command
+class GenerateUnsubscribeEmailLink extends Command
 {
     /**
      * The name and signature of the console command.
      *
      * @var string
      */
-    protected $signature = 'notifications:unsubscribe-link
+    protected $signature = 'notifications:unsubscribe-email-link
                             {email : The contact or work email address to unsubscribe}
     ';
 

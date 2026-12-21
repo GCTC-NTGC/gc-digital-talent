@@ -9,7 +9,7 @@ use Illuminate\Console\Command;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class GenerateUnsubscribeLinkTest extends TestCase
+class GenerateUnsubscribeEmailLinkTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -32,7 +32,7 @@ class GenerateUnsubscribeLinkTest extends TestCase
     {
         User::factory()->create(['email' => 'unsubscribe-me@example.org', 'preferred_lang' => 'en']);
 
-        $this->artisan('notifications:unsubscribe-link', ['email' => 'unsubscribe-me@example.org'])
+        $this->artisan('notifications:unsubscribe-email-link', ['email' => 'unsubscribe-me@example.org'])
             ->expectsOutput($this->expectedLink('unsubscribe-me@example.org', 'en'))
             ->assertExitCode(Command::SUCCESS);
     }
@@ -41,7 +41,7 @@ class GenerateUnsubscribeLinkTest extends TestCase
     {
         User::factory()->create(['work_email' => 'unsubscribe-me@gc.ca', 'preferred_lang' => 'en']);
 
-        $this->artisan('notifications:unsubscribe-link', ['email' => 'unsubscribe-me@gc.ca'])
+        $this->artisan('notifications:unsubscribe-email-link', ['email' => 'unsubscribe-me@gc.ca'])
             ->expectsOutput($this->expectedLink('unsubscribe-me@gc.ca', 'en'))
             ->assertExitCode(Command::SUCCESS);
     }
@@ -50,7 +50,7 @@ class GenerateUnsubscribeLinkTest extends TestCase
     {
         User::factory()->create(['email' => 'Unsubscribe-Me@Example.org', 'preferred_lang' => 'en']);
 
-        $this->artisan('notifications:unsubscribe-link', ['email' => ' UNSUBSCRIBE-ME@example.org '])
+        $this->artisan('notifications:unsubscribe-email-link', ['email' => ' UNSUBSCRIBE-ME@example.org '])
             ->expectsOutput($this->expectedLink('unsubscribe-me@example.org', 'en'))
             ->assertExitCode(Command::SUCCESS);
     }
@@ -59,14 +59,14 @@ class GenerateUnsubscribeLinkTest extends TestCase
     {
         User::factory()->create(['email' => 'unsubscribe-me@example.org', 'preferred_lang' => 'fr']);
 
-        $this->artisan('notifications:unsubscribe-link', ['email' => 'unsubscribe-me@example.org'])
+        $this->artisan('notifications:unsubscribe-email-link', ['email' => 'unsubscribe-me@example.org'])
             ->expectsOutput($this->expectedLink('unsubscribe-me@example.org', 'fr'))
             ->assertExitCode(Command::SUCCESS);
     }
 
     public function testFailsForUnknownEmail(): void
     {
-        $this->artisan('notifications:unsubscribe-link', ['email' => 'nobody@example.org'])
+        $this->artisan('notifications:unsubscribe-email-link', ['email' => 'nobody@example.org'])
             ->assertExitCode(Command::FAILURE);
     }
 }
