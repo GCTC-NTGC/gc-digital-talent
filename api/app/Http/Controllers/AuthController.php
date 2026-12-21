@@ -50,7 +50,7 @@ class AuthController extends Controller
 
         $request->session()->put(
             'devServer',
-            $request->input('devServer')
+            app()->environment('local') ? $request->input('devServer') : null
         );
 
         $requestedLocale = $request->input('locale');
