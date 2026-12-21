@@ -269,6 +269,7 @@ return [
     'process_name' => 'Nom du processus',
     'nominators' => 'Nominateurs ou nominatrices',
     'options' => 'Options',
+    'process' => 'Processus',
     'community_interest' => 'Intérêt pour les collectivités',
     'job_interest' => "Intérêt pour l'emploi",
     'training_interest' => 'Intérêt pour la formation',
