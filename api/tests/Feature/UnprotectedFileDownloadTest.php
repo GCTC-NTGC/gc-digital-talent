@@ -3,10 +3,15 @@
 namespace Tests\Feature;
 
 use App\Jobs\GenerateUserFile;
+use App\Models\Classification;
+use App\Models\JobPosterTemplate;
 use App\Models\User;
+use App\Models\WorkStream;
+use App\Support\FilePath;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Storage;
 use Nuwave\Lighthouse\Testing\MakesGraphQLRequests;
 use Nuwave\Lighthouse\Testing\RefreshesSchemaCache;
 use Tests\TestCase;
@@ -22,6 +27,12 @@ class UnprotectedFileDownloadTest extends TestCase
     protected string $mutation = <<<'GRAPHQL'
         mutation DownloadUsersExcel {
             downloadUsersExcel(where: {})
+        }
+        GRAPHQL;
+
+    protected string $unprotectedMutation = <<<'GRAPHQL'
+        mutation DownloadJobPosterTemplateDoc($id: UUID!) {
+            downloadJobPosterTemplateDoc(id: $id)
         }
         GRAPHQL;
 
@@ -52,5 +63,19 @@ class UnprotectedFileDownloadTest extends TestCase
             ]);
 
         Queue::assertNotPushed(GenerateUserFile::class);
+    }
+
+    public function testStartsJobPosterTemplateDocGeneration(): void
+    {
+        Classification::factory()->create();
+        WorkStream::factory()->create();
+        $template = JobPosterTemplate::factory()->withSkills()->create();
+
+        $fileName = $this->actingAs($this->adminUser, 'api')
+            ->graphQL($this->unprotectedMutation, ['id' => $template->id])
+            ->assertGraphQLErrorFree()
+            ->json('data.downloadJobPosterTemplateDoc');
+
+        Storage::disk(FilePath::PUBLIC_DISK)->assertExists($fileName);
     }
 }
