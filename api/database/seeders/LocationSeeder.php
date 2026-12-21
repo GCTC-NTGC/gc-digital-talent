@@ -23,7 +23,7 @@ class LocationSeeder extends Seeder
         if (! $fileJson) {
             throw new Exception('Failed to decode JSON file');
         }
-        $models = $fileJson->data->locations;
+        $models = $fileJson->locations;
 
         foreach ($models as $model) {
             Location::updateOrCreate(
