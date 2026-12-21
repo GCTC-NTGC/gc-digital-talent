@@ -173,9 +173,9 @@ class UnsubscribeUserFromEmailNotificationsTest extends TestCase
                 'userId' => $this->user->id,
                 'signature' => Signature::signUnsubscribeUser($otherUser->id),
             ],
-            'email signature for the same value' => [
+            'signature without the purpose' => [
                 'userId' => $this->user->id,
-                'signature' => Signature::signUnsubscribeEmail($this->user->id),
+                'signature' => hash_hmac('sha256', $this->user->id, config('app.key')),
             ],
             'id no user has' => [
                 'userId' => $unknownId,

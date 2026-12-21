@@ -6,8 +6,7 @@ import { MockGraphqlDecorator } from "@gc-digital-talent/storybook-helpers";
 import UnsubscribePage from "./UnsubscribePage";
 
 const path = "/en/notifications/unsubscribe";
-const validLink = `${path}?email=${encodeURIComponent("user@example.org")}&signature=mock-signature`;
-const validUserLink = `${path}?userId=9b8f5c1e-3a2d-4f6b-8c7e-1d2a3b4c5d6e&signature=mock-signature`;
+const validLink = `${path}?userId=9b8f5c1e-3a2d-4f6b-8c7e-1d2a3b4c5d6e&signature=mock-signature`;
 
 const meta = {
   component: UnsubscribePage,
@@ -18,11 +17,6 @@ const meta = {
       initialEntries: [validLink],
     },
     apiResponses: {
-      UnsubscribeFromEmailNotifications: {
-        data: {
-          unsubscribeFromEmailNotifications: true,
-        },
-      },
       UnsubscribeUserFromEmailNotifications: {
         data: {
           unsubscribeUserFromEmailNotifications: true,
@@ -36,10 +30,10 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** The link has an email and signature: show the unsubscribe form. */
+/** The link has a user ID and signature: show separate contact and work email choices. */
 export const Form: Story = {};
 
-/** The link is missing the email or user ID, or the signature: show an error notice. */
+/** The link is missing the user ID or the signature: show an error notice. */
 export const InvalidLink: Story = {
   parameters: {
     defaultPath: {
@@ -49,42 +43,8 @@ export const InvalidLink: Story = {
   },
 };
 
-/** The form was submitted and the mutation succeeded: show a success notice. */
-export const Unsubscribed: Story = {
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await userEvent.click(
-      await canvas.findByRole("checkbox", { name: /application updates/i }),
-    );
-    await userEvent.click(
-      await canvas.findByRole("checkbox", { name: /job alerts/i }),
-    );
-    await userEvent.click(
-      canvas.getByRole("button", { name: /save my choices/i }),
-    );
-    await expect(
-      await canvas.findByRole("heading", {
-        name: /successfully unsubscribed/i,
-      }),
-    ).toBeInTheDocument();
-  },
-};
-
-const userLinkParameters = {
-  defaultPath: {
-    path,
-    initialEntries: [validUserLink],
-  },
-};
-
-/** The link has a user ID and signature: show separate contact and work email choices. */
-export const UserForm: Story = {
-  parameters: userLinkParameters,
-};
-
-/** A user link was submitted with nothing chosen in either list: show an error. */
-export const UserFormNothingChosen: Story = {
-  parameters: userLinkParameters,
+/** The form was submitted with nothing chosen in either list: show an error. */
+export const NothingChosen: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
@@ -96,9 +56,8 @@ export const UserFormNothingChosen: Story = {
   },
 };
 
-/** A user link was submitted with choices for both emails: show a success notice for each. */
-export const UserUnsubscribed: Story = {
-  parameters: userLinkParameters,
+/** The form was submitted with choices for both emails: show a success notice for each. */
+export const Unsubscribed: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const contactEmail = within(

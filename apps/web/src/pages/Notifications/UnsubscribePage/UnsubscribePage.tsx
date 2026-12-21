@@ -9,20 +9,17 @@ import useBreadcrumbs from "~/hooks/useBreadcrumbs";
 import useRoutes from "~/hooks/useRoutes";
 
 import InvalidLinkNotice from "./components/InvalidLinkNotice";
-import type { UnsubscribeResult } from "./components/UnsubscribedNotice";
 import UnsubscribedNotice from "./components/UnsubscribedNotice";
-import UnsubscribeEmailForm from "./components/UnsubscribeEmailForm";
+import type { UserUnsubscribeChoices } from "./components/UnsubscribeUserForm";
 import UnsubscribeUserForm from "./components/UnsubscribeUserForm";
 
 export const Component = () => {
   const intl = useIntl();
   const paths = useRoutes();
   const [searchParams] = useSearchParams();
-  // A link names either a user (covering their contact and work emails) or a single email address.
   const userId = searchParams.get("userId");
-  const email = searchParams.get("email");
   const signature = searchParams.get("signature");
-  const [result, setResult] = useState<UnsubscribeResult | null>(null);
+  const [result, setResult] = useState<UserUnsubscribeChoices | null>(null);
 
   const pageTitle = intl.formatMessage({
     defaultMessage: "Unsubscribe",
@@ -41,26 +38,17 @@ export const Component = () => {
   });
 
   let content: ReactNode;
-  if (!signature || !(userId || email)) {
+  if (!userId || !signature) {
     content = <InvalidLinkNotice />;
   } else if (result) {
     content = <UnsubscribedNotice result={result} />;
-  } else if (userId) {
+  } else {
     content = (
       <UnsubscribeUserForm
         title={formTitle}
         userId={userId}
         signature={signature}
         onUnsubscribed={setResult}
-      />
-    );
-  } else if (email) {
-    content = (
-      <UnsubscribeEmailForm
-        title={formTitle}
-        email={email}
-        signature={signature}
-        onUnsubscribed={(families) => setResult({ email, families })}
       />
     );
   }
