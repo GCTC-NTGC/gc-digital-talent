@@ -9,10 +9,6 @@ use Illuminate\Support\Facades\Http;
 /* Interact with an Azure managed identity service. */
 class AzureManagedIdentityService implements ManagedIdentityService
 {
-    /*
-     * Retrieves identity values from Azure using a managed identity.
-     * Not cached: post-deploy artisan steps run as root, and caching there leaves root-owned folders in the file cache.
-     */
     protected function getIdentityValues(string $resource): array
     {
         $response = Http::withHeader('X-IDENTITY-HEADER', config('azure.managed_identity.header'))
