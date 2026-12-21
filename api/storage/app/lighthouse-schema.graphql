@@ -821,6 +821,7 @@ type Mutation {
   markAllNotificationsAsRead: [Notification]
   updateEnabledNotifications(enabledEmailNotifications: [NotificationFamily], enabledInAppNotifications: [NotificationFamily], enabledWorkEmailNotifications: [NotificationFamily]): User
   unsubscribeFromEmailNotifications(email: Email!, signature: String!, families: [NotificationFamily!]!): Boolean
+  unsubscribeUserFromEmailNotifications(userId: UUID!, signature: String!, contactEmailFamilies: [NotificationFamily!], workEmailFamilies: [NotificationFamily!]): Boolean
   createJobAlert(jobAlert: CreateJobAlertInput!): JobAlert
   updateJobAlert(id: UUID!, jobAlert: UpdateJobAlertInput!): JobAlert
   deleteJobAlert(id: UUID!): JobAlert

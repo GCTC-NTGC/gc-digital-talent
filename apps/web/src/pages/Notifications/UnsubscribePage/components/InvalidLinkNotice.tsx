@@ -4,7 +4,7 @@ import { ErrorCode } from "@gc-digital-talent/graphql";
 import { apiMessages } from "@gc-digital-talent/i18n";
 import { Notice } from "@gc-digital-talent/ui";
 
-/** Shown when the link is missing the email or signature. */
+/** Shown when the link is missing the signature, or the email or user ID. */
 const InvalidLinkNotice = () => {
   const intl = useIntl();
 

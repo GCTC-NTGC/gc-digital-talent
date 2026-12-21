@@ -3,26 +3,26 @@ import { useState } from "react";
 import { useIntl } from "react-intl";
 import { useSearchParams } from "react-router";
 
-import type { NotificationFamily } from "@gc-digital-talent/graphql";
-
 import Hero from "~/components/Hero";
 import SEO from "~/components/SEO/SEO";
 import useBreadcrumbs from "~/hooks/useBreadcrumbs";
 import useRoutes from "~/hooks/useRoutes";
 
 import InvalidLinkNotice from "./components/InvalidLinkNotice";
+import type { UnsubscribeResult } from "./components/UnsubscribedNotice";
 import UnsubscribedNotice from "./components/UnsubscribedNotice";
-import UnsubscribeForm from "./components/UnsubscribeForm";
+import UnsubscribeEmailForm from "./components/UnsubscribeEmailForm";
+import UnsubscribeUserForm from "./components/UnsubscribeUserForm";
 
 export const Component = () => {
   const intl = useIntl();
   const paths = useRoutes();
   const [searchParams] = useSearchParams();
+  // A link names either a user (covering their contact and work emails) or a single email address.
+  const userId = searchParams.get("userId");
   const email = searchParams.get("email");
   const signature = searchParams.get("signature");
-  const [unsubscribedFamilies, setUnsubscribedFamilies] = useState<
-    NotificationFamily[] | null
-  >(null);
+  const [result, setResult] = useState<UnsubscribeResult | null>(null);
 
   const pageTitle = intl.formatMessage({
     defaultMessage: "Unsubscribe",
@@ -41,19 +41,26 @@ export const Component = () => {
   });
 
   let content: ReactNode;
-  if (!email || !signature) {
+  if (!signature || !(userId || email)) {
     content = <InvalidLinkNotice />;
-  } else if (unsubscribedFamilies) {
+  } else if (result) {
+    content = <UnsubscribedNotice result={result} />;
+  } else if (userId) {
     content = (
-      <UnsubscribedNotice email={email} families={unsubscribedFamilies} />
+      <UnsubscribeUserForm
+        title={formTitle}
+        userId={userId}
+        signature={signature}
+        onUnsubscribed={setResult}
+      />
     );
-  } else {
+  } else if (email) {
     content = (
-      <UnsubscribeForm
+      <UnsubscribeEmailForm
         title={formTitle}
         email={email}
         signature={signature}
-        onUnsubscribed={setUnsubscribedFamilies}
+        onUnsubscribed={(families) => setResult({ email, families })}
       />
     );
   }
