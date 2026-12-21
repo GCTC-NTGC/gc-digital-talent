@@ -8,7 +8,7 @@ $ARGUMENTS
 
 ## Instructions
 
-Draft the issue body following every guideline below. Present the draft for review. Once approved, create it with `gh issue create --repo GCTC-NTGC/gc-digital-talent` using a HEREDOC for the body.
+Draft the issue body following every guideline below. Present the draft for review. For feature tickets, confirm the QA review status of the test cases before creating the issue (see [Automated Test Cases](#automated-test-cases-features)). Once approved, create it with `gh issue create --repo GCTC-NTGC/gc-digital-talent` using a HEREDOC for the body.
 
 > [!IMPORTANT]
 > `gh issue create --template` is incompatible with `--body`/`--body-file` — the CLI errors if both are passed. Instead, read the relevant template YAML to match its section names and structure, then reproduce that structure in the `--body` content.
@@ -62,6 +62,33 @@ This is the most important section — every ticket must have it and it drives w
 - Write from the user/system perspective, not the implementation: "Migration can be successfully rolled back" not "Change column drop order".
 - For refactors, include a non-regression criterion: "Candidate search and process candidates tables remain the same".
 - For features with multiple surfaces, cover each one: table view, sidebar, sort, filter.
+
+### Automated Test Cases (Features)
+
+Every feature ticket must list the automated test cases that prove its acceptance criteria. This replaces the template's placeholder item "Automated tests cover: (list specific cases, reviewed with QA)". Don't leave that placeholder in.
+
+- Add them as a final acceptance criterion with nested checkboxes, grouped by test layer:
+  ```markdown
+  - [ ] Automated tests cover the following cases (reviewed with QA):
+    - **Playwright (E2E)**
+      - [ ] Community admin can create a nomination and sees it in the table
+      - [ ] Applicant role does **not** see the "Nominate" button
+    - **PHPUnit**
+      - [ ] `TalentNominationPolicy::create` denies users outside the community
+    - **Vitest**
+      - [ ] `NominationForm` shows a validation error when the rationale is empty
+  ```
+- Pick the lowest layer that can prove the behaviour. Use PHPUnit for policies, validation and GraphQL resolvers, Vitest for component logic, and Playwright only for critical user flows that cross several surfaces.
+- Cover every acceptance criterion. Each one maps to at least one test case.
+- Include negative and permission cases: the wrong role, invalid input, empty states.
+- Write each case as a binary, observable outcome, like the acceptance criteria themselves.
+
+**QA review is required, and you can't do it yourself.**
+
+- In the draft, write the parent item as `(draft — pending QA review)` instead of `(reviewed with QA)`.
+- When you present the draft, ask the user if QA has reviewed the test cases. If yes, ask who did (by role or team) and update the label. If no, keep the pending label and tell the user the ticket shouldn't go to "Ready" until QA signs off.
+- Never mark the cases as QA-reviewed unless the user has confirmed it.
+- If QA asks for broader E2E coverage than one ticket can hold, suggest a sibling Testing `🧪` ticket and cross-link it. Keep the unit and integration cases on the feature ticket.
 
 ### Descriptions and Details
 
