@@ -272,8 +272,8 @@ export const Component = () => {
           <p className="mb-6">
             {intl.formatMessage({
               defaultMessage:
-                "Assignments are shaped around the Government of Canada's digital priorities and the expertise needed to advance them. The program is building its pipeline of assignment opportunities, and there may not be an immediate opportunity that aligns with your expertise",
-              id: "59izT8",
+                "Assignments are shaped around the Government of Canada's digital priorities and the expertise needed to advance them. The program is building its pipeline of assignment opportunities, and there may not be an immediate opportunity that aligns with your expertise.",
+              id: "/SsJlk",
               description: "Paragraph 2, how it works",
             })}
           </p>
