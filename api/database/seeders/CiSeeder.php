@@ -21,6 +21,7 @@ class CiSeeder extends Seeder
             SkillSeeder::class,
             CommunitySeeder::class,
             WorkStreamSeeder::class,
+            LocationSeeder::class,
             JobPosterTemplateSeeder::class,
 
             // convenient test data

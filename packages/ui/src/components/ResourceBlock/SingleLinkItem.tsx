@@ -28,6 +28,7 @@ interface SingleLinkItemProps {
   href: LinkProps["href"];
   description: BaseItemProps["content"];
   state?: BaseItemProps["state"];
+  external?: boolean;
 }
 
 const SingleLinkItem = ({
@@ -36,6 +37,7 @@ const SingleLinkItem = ({
   description,
   state,
   as,
+  external,
 }: SingleLinkItemProps) => {
   const intl = useIntl();
   let combinedLabel;
@@ -59,6 +61,7 @@ const SingleLinkItem = ({
             className="font-bold"
             utilityIcon={ArrowLongRightIcon}
             aria-label={combinedLabel}
+            external={external}
           >
             {title}
           </Link>
