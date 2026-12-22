@@ -77,7 +77,7 @@ return [
         'applicationAssessment' => 'applicationAssessment',
         'applicationDecision' => 'applicationDecision',
         'applicationPlacement' => 'applicationPlacement',
-        'applicationStatus' => 'applicationStatus', // TODO: remove - to be replaced by applicationAssessment and applicationDecision, but can't be fully removed until after #8671.
+        'applicationStatus' => 'applicationStatus',
         'applicantCount' => 'applicantCount',
         'jobPosterTemplate' => 'jobPosterTemplate',
         'talentRequest' => 'talentRequest',
