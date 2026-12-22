@@ -86,6 +86,7 @@ const AwardPreviewListItem = ({
   showEdit,
   headingAs,
   renderAction,
+  renderTimelineAction,
   details,
 }: ExperienceItemProps<FragmentType<typeof AwardExperienceItem_Fragment>>) => {
   const intl = useIntl();
@@ -135,6 +136,7 @@ const AwardPreviewListItem = ({
         )
       }
       mode="experience"
+      timelineAction={renderTimelineAction?.(title)}
       headingAs={headingAs}
       details={details}
       index={index}
