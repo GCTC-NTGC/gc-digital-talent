@@ -2,7 +2,7 @@ import { FormProvider, useForm, type SubmitHandler } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useMutation } from "urql";
 
-import { Checklist } from "@gc-digital-talent/forms";
+import { Checklist, Submit } from "@gc-digital-talent/forms";
 import {
   getFragment,
   graphql,
@@ -270,9 +270,11 @@ const NotificationSettingsForm = ({
             />
             <CardSeparator />
             <div className="mt-6 flex flex-row gap-6">
-              <Button type="submit" mode="inline" color="primary">
-                {intl.formatMessage(formMessages.saveChanges)}
-              </Button>
+              <Submit
+                mode="inline"
+                color="primary"
+                text={intl.formatMessage(formMessages.saveChanges)}
+              />
               <Button
                 type="button"
                 mode="inline"
