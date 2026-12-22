@@ -91,6 +91,11 @@ const messages = defineMessages({
     id: "e4ffK/",
     description: "Label for a process about us",
   },
+  additionalInformation: {
+    defaultMessage: "Additional information about this opportunity",
+    id: "jMeCzL",
+    description: "Label for a process additional information",
+  },
   screeningQuestions: {
     defaultMessage: "Screening questions",
     id: "p8+wKq",
@@ -147,6 +152,47 @@ const messages = defineMessages({
     defaultMessage: "Hidden process",
     id: "VBRI29",
     description: "Title for Hidden process",
+  },
+  processIntent: {
+    defaultMessage: "Process intent",
+    id: "7Iz0DP",
+    description: "Label for the intent of a process",
+  },
+  knownNumberOfPositions: {
+    defaultMessage: "Known number of positions",
+    id: "KJvErR",
+    description:
+      "Label to determine if the number of positions is a known value",
+  },
+  numberOfPositions: {
+    defaultMessage: "Number of positions",
+    id: "1qcLBi",
+    description: "Label for the number of positions for a specific process",
+  },
+  exceedsLocationLimit: {
+    defaultMessage: "There are more than 10 office locations",
+    id: "zbzYBL",
+    description: "Label for when a process exceeds the location limit",
+  },
+  officePresence: {
+    defaultMessage: "In-office presence",
+    id: "wfpfGo",
+    description: "Label for the expected office presence for a process",
+  },
+  mainOffice: {
+    defaultMessage: "Main office location",
+    id: "iBPn6Y",
+    description: "Label for the main office location",
+  },
+  additionalLocations: {
+    defaultMessage: "Additional office locations",
+    id: "/HH5dW",
+    description: "Label for the additional office locations",
+  },
+  city: {
+    defaultMessage: "City",
+    id: "35K7H5",
+    description: "Label for the city name of a location",
   },
 });
 

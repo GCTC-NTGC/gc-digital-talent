@@ -7,7 +7,11 @@ import { useQuery } from "urql";
 import { ROLE_NAME, useAuthorization } from "@gc-digital-talent/auth";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages, navigationMessages } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  navigationMessages,
+} from "@gc-digital-talent/i18n";
 import {
   Accordion,
   Heading,
@@ -186,10 +190,9 @@ export const UserEmployeeInformation = ({
           <TableOfContents.Section id={SECTION_ID.COMMUNITY_INTEREST}>
             <Heading
               rank="h2"
-              size="h3"
               icon={FlagIcon}
               color="secondary"
-              className="font-normal sm:justify-start sm:text-left"
+              className="sm:justify-start sm:text-left"
             >
               {intl.formatMessage({
                 defaultMessage: "Community interest",
@@ -217,8 +220,9 @@ export const UserEmployeeInformation = ({
                     >
                       <Accordion.Trigger as="h3">
                         <span className="font-normal">
-                          {communityInterest.community?.name?.localized ??
-                            intl.formatMessage(commonMessages.notAvailable)}
+                          {localizedString(communityInterest.community?.name, {
+                            intl,
+                          })}
                         </span>
                       </Accordion.Trigger>
                       <Accordion.Content>
@@ -250,10 +254,9 @@ export const UserEmployeeInformation = ({
           <TableOfContents.Section id={SECTION_ID.CAREER_PLANNING}>
             <Heading
               rank="h2"
-              size="h3"
               icon={ChartBarSquareIcon}
               color="secondary"
-              className="mt-0 font-normal sm:justify-start sm:text-left"
+              className="mt-0 sm:justify-start sm:text-left"
             >
               {intl.formatMessage(commonMessages.careerPlanning)}
             </Heading>
@@ -377,10 +380,9 @@ export const UserEmployeeInformation = ({
             <TableOfContents.Section id={SECTION_ID.TALENT_NOMINATIONS}>
               <Heading
                 rank="h2"
-                size="h3"
                 icon={TrophyIcon}
                 color="secondary"
-                className="font-normal sm:justify-start sm:text-left"
+                className="sm:justify-start sm:text-left"
               >
                 {intl.formatMessage({
                   defaultMessage: "Nominations the employee has received",

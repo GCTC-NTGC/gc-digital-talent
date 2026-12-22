@@ -18,7 +18,7 @@ import type {
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
-  commonMessages,
+  localizedString,
   errorMessages,
   formMessages,
 } from "@gc-digital-talent/i18n";
@@ -176,9 +176,7 @@ export const CreatePoolForm = ({
   const departmentOptions: Option[] = uniqBy(
     departments.map(({ id, departmentName }) => ({
       value: id,
-      label:
-        departmentName?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+      label: localizedString(departmentName, { intl }),
     })),
     "value",
   );
@@ -187,7 +185,6 @@ export const CreatePoolForm = ({
     <Card space="lg" className="mb-18">
       <Heading
         rank="h2"
-        size="h3"
         color="primary"
         icon={IdentificationIcon}
         className="mt-0 xs:justify-start xs:text-left"
@@ -372,8 +369,7 @@ const CreatePoolPage_Mutation = graphql(/* GraphQL */ `
     createPool(communityId: $communityId, pool: $pool) {
       id
       name {
-        en
-        fr
+        localized
       }
     }
   }

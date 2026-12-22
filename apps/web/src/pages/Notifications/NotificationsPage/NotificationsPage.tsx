@@ -44,8 +44,8 @@ const NotificationsPage = () => {
               <Heading rank="h2" size="h6" className="mt-0">
                 {intl.formatMessage({
                   defaultMessage: "Notification settings",
-                  id: "5H61KV",
-                  description: "Title for managing notification settings",
+                  id: "mZ1C/0",
+                  description: "Title for the notification settings.",
                 })}
               </Heading>
               <p className="my-3">
@@ -78,7 +78,7 @@ const NotificationsPage = () => {
               rank="h2"
               icon={BellAlertIcon}
               color="secondary"
-              className="mt-0 font-normal"
+              className="mt-0"
             >
               {intl.formatMessage({
                 defaultMessage: "Notification history",
@@ -104,7 +104,7 @@ const NotificationsPage = () => {
 
 export const Component = () => {
   return (
-    <RequireAuth roles={[ROLE_NAME.Applicant]}>
+    <RequireAuth roles={[ROLE_NAME.BaseUser]}>
       <NotificationsPage />
     </RequireAuth>
   );

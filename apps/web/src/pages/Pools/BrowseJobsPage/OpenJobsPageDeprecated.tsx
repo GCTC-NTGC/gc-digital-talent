@@ -19,7 +19,6 @@ import useBreadcrumbs from "~/hooks/useBreadcrumbs";
 import useRoutes from "~/hooks/useRoutes";
 
 import ActiveRecruitmentSection from "./components/ActiveRecruitmentSection/ActiveRecruitmentSection";
-import ConversionFeatures from "./components/ConversionFeatures/ConversionFeatures";
 import FooterCard from "./components/FooterCard/FooterCard";
 
 const flourish = tv({
@@ -44,8 +43,7 @@ const OpenJobsPage_Query = graphql(/* GraphQL */ `
         status {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         ...ActiveRecruitmentSectionPool
@@ -115,7 +113,6 @@ export const Component = () => {
           className={flourish({ isTop: false })}
         />
       </div>
-      <ConversionFeatures />
       <Flourish />
     </Pending>
   );

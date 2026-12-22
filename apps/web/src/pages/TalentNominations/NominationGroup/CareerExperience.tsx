@@ -1,31 +1,29 @@
+import NewspaperIcon from "@heroicons/react/24/outline/NewspaperIcon";
 import type { ComponentProps } from "react";
+import { useIntl } from "react-intl";
 import { useQuery } from "urql";
 
-import type { FragmentType } from "@gc-digital-talent/graphql";
-import { getFragment, graphql } from "@gc-digital-talent/graphql";
+import { graphql } from "@gc-digital-talent/graphql";
+import { notEmpty } from "@gc-digital-talent/helpers";
 import { Card, Pending, ThrowNotFound } from "@gc-digital-talent/ui";
 
+import ExperienceAccordionDisplay from "~/components/ExperienceAccordionDisplay/ExperienceAccordionDisplay";
 import RequireAuth from "~/components/RequireAuth/RequireAuth";
 import permissionConstants from "~/constants/permissionConstants";
 import useRequiredParams from "~/hooks/useRequiredParams";
 
 import CurrentPositionExperiences from "./components/CurrentPositionExperiences";
-import type ErrorNotice from "./components/ErrorNotice";
-import FullCareerExperiences from "./components/FullCareerExperiences";
+import ErrorNotice from "./components/ErrorNotice";
 import type { RouteParams } from "./types";
-
-const TalentNominationGroupCareerExperience_Fragment = graphql(/* GraphQL */ `
-  fragment TalentNominationGroupCareerExperience on TalentNominationGroup {
-    ...FullCareerExperiencesTalentNominationGroup
-  }
-`);
 
 // we have to run a separate query for the nominee since the event only has basic details and we want to hold this until we know we have consent to query
 const NomineeExperiences_Query = graphql(/* GraphQL */ `
   query NomineeExperiences($nomineeId: UUID!) {
     user(id: $nomineeId) {
       ...CurrentPositionExperiences
-      ...FullCareerExperiencesUser
+      experiences {
+        ...ExperienceAccordionDisplay
+      }
     }
   }
 `);
@@ -33,27 +31,19 @@ const NomineeExperiences_Query = graphql(/* GraphQL */ `
 interface TalentNominationGroupCareerExperienceProps {
   nomineeId: string;
   contentHiddenReason?: null | ComponentProps<typeof ErrorNotice>["reason"];
-  talentNominationGroupQuery: FragmentType<
-    typeof TalentNominationGroupCareerExperience_Fragment
-  >;
 }
 
 const TalentNominationGroupCareerExperience = ({
   nomineeId,
   contentHiddenReason,
-  talentNominationGroupQuery,
 }: TalentNominationGroupCareerExperienceProps) => {
+  const intl = useIntl();
   const contentIsVisible = !contentHiddenReason;
   const [{ data: nomineeData, fetching, error }] = useQuery({
     query: NomineeExperiences_Query,
     variables: { nomineeId },
     pause: !contentIsVisible,
   });
-
-  const talentNominationGroup = getFragment(
-    TalentNominationGroupCareerExperience_Fragment,
-    talentNominationGroupQuery,
-  );
 
   return (
     <Pending fetching={fetching} error={error}>
@@ -63,13 +53,32 @@ const TalentNominationGroupCareerExperience = ({
           contentHiddenReason={contentHiddenReason}
         />
       </Card>
-      <Card space="lg">
-        <FullCareerExperiences
-          userQuery={nomineeData?.user}
-          talentNominationGroupQuery={talentNominationGroup}
-          contentHiddenReason={contentHiddenReason}
-        />
-      </Card>
+      <ExperienceAccordionDisplay
+        headingProps={{
+          rank: "h2",
+          icon: NewspaperIcon,
+          color: "warning",
+        }}
+        heading={intl.formatMessage({
+          defaultMessage: "Full career",
+          id: "+mG20j",
+          description: "Heading for career experience",
+        })}
+        description={intl.formatMessage({
+          defaultMessage:
+            "This section allows you to browse the nominee’s full career experience. By default, experience is organized by type, however you can choose to see how much experience the nominee has in a particular work stream or type of department using the options provided.",
+          id: "pp9KRf",
+          description: "Description for the career page full career section",
+        })}
+        experiencesQuery={
+          nomineeData?.user?.experiences?.filter(notEmpty) ?? []
+        }
+        errorComponent={
+          contentHiddenReason ? (
+            <ErrorNotice reason={contentHiddenReason} />
+          ) : null
+        }
+      />
     </Pending>
   );
 };
@@ -77,7 +86,6 @@ const TalentNominationGroupCareerExperience = ({
 const TalentNominationGroupCareerExperience_Query = graphql(/* GraphQL */ `
   query TalentNominationGroupCareerExperience($talentNominationGroupId: UUID!) {
     talentNominationGroup(id: $talentNominationGroupId) {
-      ...TalentNominationGroupCareerExperience
       consentToShareProfile
       nominee {
         id
@@ -114,7 +122,6 @@ const TalentNominationGroupCareerExperiencePage = () => {
         <TalentNominationGroupCareerExperience
           nomineeId={nomineeId}
           contentHiddenReason={contentHiddenReason}
-          talentNominationGroupQuery={data.talentNominationGroup}
         />
       ) : (
         <ThrowNotFound />

@@ -15,9 +15,9 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import {
+  localizedString,
   commonMessages,
   formMessages,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import {
@@ -48,6 +48,7 @@ interface FormValues {
   orgIdentifier: number | null;
   size: DepartmentSize | null;
   departmentType: DepartmentType[] | boolean;
+  areaOfSelection?: LocalizedStringInput;
 }
 
 export function formValuesToUpdateInput({
@@ -56,11 +57,16 @@ export function formValuesToUpdateInput({
   name,
   departmentNumber,
   orgIdentifier,
+  areaOfSelection,
 }: FormValues): UpdateDepartmentInput {
   return {
     name: {
       en: name?.en,
       fr: name?.fr,
+    },
+    areaOfSelection: {
+      en: areaOfSelection?.en,
+      fr: areaOfSelection?.fr,
     },
     size: size ?? undefined,
     departmentNumber: departmentNumber ? Number(departmentNumber) : undefined,
@@ -88,6 +94,10 @@ export const DepartmentForm_Fragment = graphql(/* GraphQL */ `
     isCentralAgency
     isScience
     isRegulatory
+    areaOfSelection {
+      en
+      fr
+    }
   }
 `);
 
@@ -115,6 +125,7 @@ export const UpdateDepartmentForm = ({
       name: department.name,
       orgIdentifier: department.orgIdentifier,
       size: department.size?.value,
+      areaOfSelection: department.areaOfSelection,
       departmentType: [
         ...(department.isCorePublicAdministration
           ? (["isCorePublicAdministration"] satisfies DepartmentType[])
@@ -167,7 +178,7 @@ export const UpdateDepartmentForm = ({
             color="secondary"
             icon={IdentificationIcon}
             center
-            className="mt-0 mb-9 font-normal xs:justify-start xs:text-left"
+            className="mt-0 mb-9 xs:justify-start xs:text-left"
           >
             {intl.formatMessage({
               defaultMessage: "Department information",
@@ -201,8 +212,7 @@ const Department_Query = graphql(/* GraphQL */ `
   query Department($id: UUID!) {
     department(id: $id) {
       name {
-        en
-        fr
+        localized
       }
       ...DepartmentForm
     }
@@ -241,7 +251,7 @@ const UpdateDepartmentPage = () => {
       return Promise.reject(new Error(result.error?.toString()));
     });
 
-  const departmentName = getLocalizedName(data?.department?.name, intl);
+  const departmentName = localizedString(data?.department?.name, { intl });
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [

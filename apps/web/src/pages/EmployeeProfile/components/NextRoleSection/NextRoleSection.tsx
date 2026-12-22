@@ -29,11 +29,13 @@ import {
 } from "@gc-digital-talent/helpers";
 import type { Locales } from "@gc-digital-talent/i18n";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
   getLocale,
   uiMessages,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Button, ToggleSection, Notice } from "@gc-digital-talent/ui";
@@ -57,17 +59,20 @@ const EmployeeProfileNextRoleOptions_Fragment = graphql(/* GraphQL */ `
       level
       displayName
     }
-    targetRoles: localizedEnumStrings(enumName: "TargetRole") {
-      value
-      label {
-        en
-        fr
+    targetRoles: localizedEnumOptions(enumName: "TargetRole") {
+      ... on LocalizedTargetRole {
+        value
+        label {
+          localized
+        }
       }
     }
-    cSuiteRoleTitles: localizedEnumStrings(enumName: "CSuiteRoleTitle") {
-      value
-      label {
-        localized
+    cSuiteRoleTitles: localizedEnumOptions(enumName: "CSuiteRoleTitle") {
+      ... on LocalizedCSuiteRoleTitle {
+        value
+        label {
+          localized
+        }
       }
     }
     communities {
@@ -441,9 +446,10 @@ const NextRoleSection = ({
     options.communities,
   ).map((community) => ({
     value: community.id,
-    label:
-      community.name?.localized ??
-      intl.formatMessage(commonMessages.notProvided),
+    label: localizedString(community.name, {
+      intl,
+      fallback: commonMessages.notProvided,
+    }),
   }));
   communityOptions = alphaSortOptions(communityOptions);
   communityOptions = [
@@ -459,9 +465,10 @@ const NextRoleSection = ({
       .find((community) => community?.id === watchCommunityId)
       ?.workStreams?.map((workStream) => ({
         value: workStream.id,
-        label:
-          workStream.name?.localized ??
-          intl.formatMessage(commonMessages.notProvided),
+        label: localizedString(workStream.name, {
+          intl,
+          fallback: commonMessages.notProvided,
+        }),
       })) ?? [];
   workStreamOptions.sort((a, b) =>
     nodeToString(a.label).localeCompare(nodeToString(b.label)),
@@ -469,19 +476,24 @@ const NextRoleSection = ({
   const departmentOptions: ComponentProps<typeof Combobox>["options"] =
     unpackMaybes(options.departments)?.map((department) => ({
       value: department.id,
-      label:
-        department.name?.localized ??
-        intl.formatMessage(commonMessages.notProvided),
+      label: localizedString(department.name, {
+        intl,
+        fallback: commonMessages.notProvided,
+      }),
     })) ?? [];
   departmentOptions.sort(
     sortAlphaBy((department) => nodeToString(department.label)),
   );
   const cSuiteRoleTitleOptions: ComponentProps<typeof Select>["options"] =
-    unpackMaybes(options.cSuiteRoleTitles).map((cSuiteRoleTitle) => ({
+    narrowEnumType(
+      unpackMaybes(options.cSuiteRoleTitles),
+      "CSuiteRoleTitle",
+    ).map((cSuiteRoleTitle) => ({
       value: cSuiteRoleTitle.value,
-      label:
-        cSuiteRoleTitle?.label?.localized ??
-        intl.formatMessage(commonMessages.notProvided),
+      label: localizedString(cSuiteRoleTitle?.label, {
+        intl,
+        fallback: commonMessages.notProvided,
+      }),
     }));
 
   return (
@@ -574,7 +586,10 @@ const NextRoleSection = ({
                         employeeProfileMessages.targetRole,
                       )}
                       items={localizedEnumToOptions(
-                        options?.targetRoles,
+                        narrowEnumType(
+                          unpackMaybes(options?.targetRoles),
+                          "TargetRole",
+                        ),
                         intl,
                         [
                           TargetRole.IndividualContributor,

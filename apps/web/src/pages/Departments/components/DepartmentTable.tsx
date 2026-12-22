@@ -10,7 +10,7 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Link, Pending } from "@gc-digital-talent/ui";
 
 import Table from "~/components/Table/ResponsiveTable/ResponsiveTable";
@@ -42,8 +42,7 @@ export const DepartmentTableRow_Fragment = graphql(/* GraphQL */ `
     isRegulatory
     archivedAt
     name {
-      en
-      fr
+      localized
     }
     size {
       value
@@ -72,13 +71,13 @@ export const DepartmentTable = ({
     departmentsQuery,
   );
   const columns = [
-    columnHelper.accessor((row) => getLocalizedName(row.name, intl), {
+    columnHelper.accessor((row) => localizedString(row.name, { intl }), {
       id: "name",
       sortingFn: normalizedText,
       header: intl.formatMessage(commonMessages.name),
       cell: ({ row: { original: department } }) => (
         <Link href={paths.departmentView(department.id)}>
-          {getLocalizedName(department.name, intl)}
+          {localizedString(department.name, { intl })}
         </Link>
       ),
       meta: {
@@ -149,7 +148,7 @@ export const DepartmentTable = ({
       id: "size",
       header: intl.formatMessage(labels.departmentSize),
       cell: ({ row: { original: department } }) =>
-        department?.size?.label.localized ?? "",
+        localizedString(department?.size?.label, { fallback: "" }),
       sortingFn: ({ original: a }, { original: b }) => {
         const aPosition = SIZE_SORT_ORDER.indexOf(a.size?.value ?? null);
         const bPosition = SIZE_SORT_ORDER.indexOf(b.size?.value ?? null);

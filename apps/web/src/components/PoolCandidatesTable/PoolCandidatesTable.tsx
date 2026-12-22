@@ -25,10 +25,10 @@ import {
   unpackMaybes,
 } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   getLocale,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 
@@ -98,68 +98,67 @@ const columnHelper =
 const CandidatesTable_Query = graphql(/* GraphQL */ `
   query CandidatesTable_Query {
     ...PoolCandidateFilterDialog
-    suspendedStatuses: localizedEnumStrings(
+    suspendedStatuses: localizedEnumOptions(
       enumName: "CandidateSuspendedFilter"
     ) {
-      value
-      label {
-        en
-        fr
+      ... on LocalizedCandidateSuspendedFilter {
+        value
+        label {
+          localized
+        }
       }
     }
-    languages: localizedEnumStrings(enumName: "Language") {
-      value
-      label {
-        en
-        fr
+    languages: localizedEnumOptions(enumName: "Language") {
+      ... on LocalizedLanguage {
+        value
+        label {
+          localized
+        }
       }
     }
-    provinces: localizedEnumStrings(enumName: "ProvinceOrTerritory") {
-      value
-      label {
-        en
-        fr
+    provinces: localizedEnumOptions(enumName: "ProvinceOrTerritory") {
+      ... on LocalizedProvinceOrTerritory {
+        value
+        label {
+          localized
+        }
       }
     }
-    priorities: localizedEnumStrings(enumName: "PriorityWeight") {
-      value
-      label {
-        en
-        fr
+    priorities: localizedEnumOptions(enumName: "PriorityWeight") {
+      ... on LocalizedPriorityWeight {
+        value
+        label {
+          localized
+        }
       }
     }
     skills {
       id
       key
       name {
-        en
-        fr
+        localized
       }
       keywords {
         en
         fr
       }
       description {
-        en
-        fr
+        localized
       }
       category {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       families {
         id
         key
         name {
-          en
-          fr
+          localized
         }
         description {
-          en
-          fr
+          localized
         }
       }
     }
@@ -209,16 +208,14 @@ const CandidatesTableCandidatesPaginated_Query = graphql(/* GraphQL */ `
           placedDepartment {
             id
             name {
-              en
-              fr
+              localized
             }
           }
           category {
             weight
             value
             label {
-              en
-              fr
+              localized
             }
           }
           screeningStage {
@@ -250,8 +247,7 @@ const CandidatesTableCandidatesPaginated_Query = graphql(/* GraphQL */ `
             id
             processNumber
             name {
-              en
-              fr
+              localized
             }
             classification {
               id
@@ -260,8 +256,7 @@ const CandidatesTableCandidatesPaginated_Query = graphql(/* GraphQL */ `
             workStream {
               id
               name {
-                en
-                fr
+                localized
               }
             }
             closingDate
@@ -282,8 +277,7 @@ const CandidatesTableCandidatesPaginated_Query = graphql(/* GraphQL */ `
             preferredLang {
               value
               label {
-                en
-                fr
+                localized
               }
             }
             lookingForEnglish
@@ -292,8 +286,7 @@ const CandidatesTableCandidatesPaginated_Query = graphql(/* GraphQL */ `
             flexibleWorkLocations {
               value
               label {
-                en
-                fr
+                localized
               }
             }
             currentCity
@@ -306,8 +299,7 @@ const CandidatesTableCandidatesPaginated_Query = graphql(/* GraphQL */ `
             currentProvince {
               value
               label {
-                en
-                fr
+                localized
               }
             }
           }
@@ -863,7 +855,7 @@ const PoolCandidatesTable = ({
         ]),
     columnHelper.accessor(
       ({ poolCandidate: { category } }) =>
-        getLocalizedName(category?.label, intl),
+        localizedString(category?.label, { intl }),
       {
         id: "priority",
         header: intl.formatMessage(adminMessages.category),
@@ -906,7 +898,7 @@ const PoolCandidatesTable = ({
     ),
     columnHelper.accessor(
       ({ poolCandidate: { screeningResult } }) =>
-        screeningResult?.label?.localized ?? "",
+        localizedString(screeningResult?.label, { fallback: "" }),
       {
         id: "screeningResult",
         header: intl.formatMessage({
@@ -929,7 +921,8 @@ const PoolCandidatesTable = ({
       },
     ),
     columnHelper.accessor(
-      ({ poolCandidate: { status } }) => getLocalizedName(status?.label, intl),
+      ({ poolCandidate: { status } }) =>
+        localizedString(status?.label, { intl }),
       {
         id: "applicationStatus",
         header: intl.formatMessage(applicationMessages.applicationStatus),
@@ -980,7 +973,9 @@ const PoolCandidatesTable = ({
     ),
     columnHelper.accessor(
       (row) =>
-        getLocalizedName(row.poolCandidate.placedDepartment?.name, intl, true),
+        localizedString(row.poolCandidate.placedDepartment?.name, {
+          fallback: "",
+        }),
       {
         id: "placedDepartment",
         header: intl.formatMessage(tableMessages.placedDepartment),
@@ -1029,7 +1024,7 @@ const PoolCandidatesTable = ({
     }),
     columnHelper.accessor(
       ({ poolCandidate: { user } }) =>
-        getLocalizedName(user.preferredLang?.label, intl),
+        localizedString(user.preferredLang?.label, { intl }),
       {
         id: "preferredLang",
         header: intl.formatMessage(
@@ -1096,7 +1091,7 @@ const PoolCandidatesTable = ({
       ({ poolCandidate: { user } }) =>
         user.flexibleWorkLocations
           ?.map((location) =>
-            location ? getLocalizedName(location.label, intl) : "",
+            location ? localizedString(location.label, { intl }) : "",
           )
           .filter((name) => name !== "")
           .join(", ") ?? null,

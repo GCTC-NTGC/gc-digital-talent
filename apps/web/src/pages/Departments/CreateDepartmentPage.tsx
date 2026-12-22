@@ -39,6 +39,7 @@ interface FormValues {
   orgIdentifier: number;
   size: DepartmentSize;
   departmentType?: DepartmentType[] | boolean;
+  areaOfSelection: LocalizedStringInput;
 }
 
 export function formValuesToCreateInput({
@@ -47,12 +48,14 @@ export function formValuesToCreateInput({
   name,
   departmentNumber,
   orgIdentifier,
+  areaOfSelection,
 }: FormValues): CreateDepartmentInput {
   return {
     name,
     size,
     departmentNumber: Number(departmentNumber),
     orgIdentifier: Number(orgIdentifier),
+    areaOfSelection,
     ...departmentTypeToInput(departmentType),
   };
 }
@@ -113,7 +116,7 @@ export const CreateDepartmentForm = ({
             color="secondary"
             icon={IdentificationIcon}
             center
-            className="mt-0 mb-9 font-normal xs:justify-start xs:text-left"
+            className="mt-0 mb-9 xs:justify-start xs:text-left"
           >
             {intl.formatMessage({
               defaultMessage: "Department information",
@@ -153,8 +156,7 @@ const CreateDepartment_Mutation = graphql(/* GraphQL */ `
       id
       departmentNumber
       name {
-        en
-        fr
+        localized
       }
     }
   }

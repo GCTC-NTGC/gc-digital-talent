@@ -4,9 +4,10 @@ import { useOutletContext } from "react-router";
 import { useQuery } from "urql";
 
 import { ROLE_NAME as ROLE } from "@gc-digital-talent/auth";
+import { htmlToRichTextJSON, RichTextRenderer } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   Pending,
   NotFound,
@@ -35,6 +36,10 @@ export const DepartmentView_Fragment = graphql(/* GraphQL */ `
     id
     departmentNumber
     name {
+      en
+      fr
+    }
+    areaOfSelection {
       en
       fr
     }
@@ -69,7 +74,7 @@ export const ViewDepartmentForm = ({ query }: ViewDepartmentProps) => {
         rank="h2"
         color="secondary"
         icon={IdentificationIcon}
-        className="mt-0 mb-9 font-normal xs:justify-start xs:text-left"
+        className="mt-0 mb-9 xs:justify-start xs:text-left"
       >
         {intl.formatMessage({
           defaultMessage: "Department information",
@@ -122,7 +127,34 @@ export const ViewDepartmentForm = ({ query }: ViewDepartmentProps) => {
             </Ul>
           </FieldDisplay>
           <FieldDisplay label={intl.formatMessage(labels.departmentSize)}>
-            {department.size?.label.localized ?? notProvided}
+            {localizedString(department.size?.label, {
+              intl,
+              fallback: commonMessages.notProvided,
+            })}
+          </FieldDisplay>
+          <FieldDisplay
+            label={intl.formatMessage(labels.areaOfSelection)}
+            appendLanguageToLabel={"en"}
+          >
+            {department.areaOfSelection?.en ? (
+              <RichTextRenderer
+                node={htmlToRichTextJSON(department.areaOfSelection.en)}
+              />
+            ) : (
+              notProvided
+            )}
+          </FieldDisplay>
+          <FieldDisplay
+            label={intl.formatMessage(labels.areaOfSelection)}
+            appendLanguageToLabel={"fr"}
+          >
+            {department.areaOfSelection?.fr ? (
+              <RichTextRenderer
+                node={htmlToRichTextJSON(department.areaOfSelection.fr)}
+              />
+            ) : (
+              notProvided
+            )}
           </FieldDisplay>
         </div>
         {canEditAdmin && (
@@ -155,8 +187,7 @@ const Department_Query = graphql(/* GraphQL */ `
   query ViewDepartmentPage($id: UUID!) {
     department(id: $id) {
       name {
-        en
-        fr
+        localized
       }
       ...DepartmentView
     }

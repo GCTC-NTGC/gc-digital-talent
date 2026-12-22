@@ -50,7 +50,7 @@ class AuthController extends Controller
 
         $request->session()->put(
             'devServer',
-            $request->input('devServer')
+            app()->environment('local') ? $request->input('devServer') : null
         );
 
         $requestedLocale = $request->input('locale');
@@ -163,9 +163,8 @@ class AuthController extends Controller
                 $newUser->preferred_language_for_exam = $idTokenLocaleCode;
             }
             $newUser->save();
-            $newUser->syncRoles([  // every new user is automatically an base_user and an applicant
+            $newUser->syncRoles([  // every new user is automatically a base_user
                 Role::where('name', 'base_user')->sole(),
-                Role::where('name', 'applicant')->sole(),
             ], null);
             $newUserCreated = true;
 
@@ -228,9 +227,9 @@ class AuthController extends Controller
         if ($from != filter_var($from, FILTER_SANITIZE_URL)) {
             $from = null;
         } // Contains unsanitary characters. Throw it away.
-        if (substr($from, 0, 1) != '/') {
+        if (substr($from, 0, 1) != '/' || substr($from, 1, 1) == '/' || substr($from, 1, 1) == '\\') {
             $from = null;
-        } // Does not start with / so it's not a relative url. Don't want an open redirect vulnerability. Throw it away.
+        } // Does not start with / or // so it's not a relative url. Don't want an open redirect vulnerability. Throw it away.
 
         if ($newUserCreated) {
             // new user, go to registration

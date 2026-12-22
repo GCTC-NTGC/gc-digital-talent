@@ -22,7 +22,14 @@ import { EditPoolForm, EditPool_Fragment } from "./EditPoolPage";
 const classifications = fakeClassifications();
 const departments = fakeDepartments();
 const skills = fakeSkills(100, fakeSkillFamilies(10));
-const pool = fakePools(1, skills, classifications, departments)[0];
+const pool = {
+  ...fakePools(1, skills, classifications, departments)[0],
+  numberOfPositions: null,
+  processIntent: null,
+  knownNumberOfPositions: null,
+  officePresence: null,
+  mainOffice: null,
+};
 
 export default {
   component: EditPoolForm,
@@ -82,4 +89,20 @@ ExpiredPool.args = {
     },
     EditPool_Fragment,
   ),
+};
+
+export const JobPosterPolicyCompliance = TemplateEditPoolForm.bind({});
+JobPosterPolicyCompliance.args = {
+  poolQuery: makeFragmentData(
+    {
+      ...pool,
+      closingDate: FAR_FUTURE_DATE,
+      publishedAt: null,
+      status: toLocalizedEnum(PoolStatus.Draft, "LocalizedPoolStatus"),
+    },
+    EditPool_Fragment,
+  ),
+};
+JobPosterPolicyCompliance.parameters = {
+  featureFlags: { jobPosterPolicyCompliance: true },
 };

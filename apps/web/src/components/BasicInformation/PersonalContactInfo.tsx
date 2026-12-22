@@ -2,7 +2,7 @@ import { useIntl } from "react-intl";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 
 import FieldDisplay from "~/components/FieldDisplay/FieldDisplay";
 import profileMessages from "~/messages/profileMessages";
@@ -89,13 +89,19 @@ const PersonalContactInfo = ({ personalContactQuery }: DisplayProps) => {
           description: "Label for preferred contact language field",
         })}
       >
-        {preferredLang?.label.localized ?? notProvided}
+        {localizedString(preferredLang?.label, {
+          intl,
+          fallback: commonMessages.notProvided,
+        })}
       </FieldDisplay>
       <FieldDisplay
         className="col-span-2"
         label={intl.formatMessage(profileMessages.citizenship)}
       >
-        {citizenship?.label.localized ?? notProvided}
+        {localizedString(citizenship?.label, {
+          intl,
+          fallback: commonMessages.notProvided,
+        })}
       </FieldDisplay>
     </div>
   );

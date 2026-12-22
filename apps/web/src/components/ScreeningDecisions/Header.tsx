@@ -3,7 +3,7 @@ import { useIntl } from "react-intl";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Dialog } from "@gc-digital-talent/ui";
 
 import screeningDialogMessages from "./messages";
@@ -56,12 +56,11 @@ const Header = ({
     ScreeningDialogHeaderPoolSkill_Fragment,
     poolSkillQuery,
   );
-  const title =
-    step?.type?.label.localized ??
-    intl.formatMessage(commonMessages.notApplicable);
-  const skillName =
-    poolSkill?.skill?.name.localized ??
-    intl.formatMessage(commonMessages.notAvailable);
+  const title = localizedString(step?.type?.label, {
+    intl,
+    fallback: commonMessages.notApplicable,
+  });
+  const skillName = localizedString(poolSkill?.skill?.name, { intl });
   const skillLevel = getSkillLevelMessage(intl, {
     requiredLevel: poolSkill?.requiredLevel,
     skill: poolSkill?.skill,

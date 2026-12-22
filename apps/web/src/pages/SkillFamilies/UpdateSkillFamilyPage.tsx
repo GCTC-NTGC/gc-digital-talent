@@ -22,9 +22,9 @@ import type {
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
 import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
-  errorMessages,
+  localizedString,
   commonMessages,
-  getLocalizedName,
+  errorMessages,
   formMessages,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
@@ -68,12 +68,10 @@ export const UpdateSkillFamily_Fragment = graphql(/* GraphQL */ `
     id
     key
     name {
-      en
-      fr
+      localized
     }
     description {
-      en
-      fr
+      localized
     }
     skills {
       id
@@ -81,13 +79,11 @@ export const UpdateSkillFamily_Fragment = graphql(/* GraphQL */ `
       category {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       name {
-        en
-        fr
+        localized
       }
     }
   }
@@ -99,8 +95,7 @@ const UpdateSkillFamily_Mutation = graphql(/* GraphQL */ `
       id
       key
       name {
-        en
-        fr
+        localized
       }
     }
   }
@@ -161,7 +156,7 @@ export const UpdateSkillFamily = ({
         url: paths.skillFamilyTable(),
       },
       {
-        label: getLocalizedName(skillFamily.name, intl),
+        label: localizedString(skillFamily.name, { intl }),
         url: paths.skillFamilyView(skillFamily.id),
       },
       {
@@ -222,7 +217,7 @@ export const UpdateSkillFamily = ({
     .sort(sortAlphaBy((skill) => skill.name?.localized))
     .map(({ id, name }) => ({
       value: id,
-      label: name?.localized ?? intl.formatMessage(commonMessages.notAvailable),
+      label: localizedString(name, { intl }),
     }));
 
   return (
@@ -233,8 +228,8 @@ export const UpdateSkillFamily = ({
           <Card>
             <div className="flex justify-center xs:justify-start">
               <Heading
+                rank="h2"
                 color="secondary"
-                size="h2"
                 className="mt-0"
                 icon={IdentificationIcon}
               >

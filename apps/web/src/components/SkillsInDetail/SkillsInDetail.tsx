@@ -5,9 +5,9 @@ import { useIntl } from "react-intl";
 import { TextArea } from "@gc-digital-talent/forms";
 import type { Locales } from "@gc-digital-talent/i18n";
 import {
-  getLocale,
+  localizedString,
   errorMessages,
-  getLocalizedName,
+  getLocale,
 } from "@gc-digital-talent/i18n";
 import { Button, Card } from "@gc-digital-talent/ui";
 
@@ -94,7 +94,9 @@ const SkillsInDetail = ({ skills, onDelete }: SkillsInDetailProps) => {
                     description:
                       "More descriptive label for the textarea in the skills in detail section",
                   },
-                  { skillName: getLocalizedName(name, intl, true) },
+                  {
+                    skillName: localizedString(name, { fallback: "" }),
+                  },
                 )}
                 label={intl.formatMessage({
                   defaultMessage:

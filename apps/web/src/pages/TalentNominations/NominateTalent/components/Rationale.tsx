@@ -12,6 +12,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   getLocale,
@@ -112,7 +113,7 @@ const Rationale = ({ rationaleQuery, skillsQuery }: RationaleProps) => {
       }}
       isPastEvent={isPastEvent}
     >
-      <SubHeading icon={ChatBubbleBottomCenterTextIcon}>
+      <SubHeading rank="h2" icon={ChatBubbleBottomCenterTextIcon}>
         {intl.formatMessage(messages.rationale)}
       </SubHeading>
       <p className="my-6">
@@ -162,9 +163,10 @@ const Rationale = ({ rationaleQuery, skillsQuery }: RationaleProps) => {
               aria-describedby={descriptionId}
               options={unpackMaybes(skills).map((skill) => ({
                 value: skill.id,
-                label:
-                  skill.name.localized ??
-                  intl.formatMessage(commonMessages.notFound),
+                label: localizedString(skill.name, {
+                  intl,
+                  fallback: commonMessages.notFound,
+                }),
               }))}
             />
           </>

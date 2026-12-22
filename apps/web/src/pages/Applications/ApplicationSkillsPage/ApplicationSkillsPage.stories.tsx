@@ -73,6 +73,12 @@ const hasExperiencesProps: ApplicationSkillsProps = {
 
 export default {
   component: ApplicationSkills,
+  parameters: {
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/HGYVfOE7KIrENXUC278ecZ/Application--05---Skill-requirements--Applicants-?node-id=4001-1892&p=f&m=dev",
+    },
+  },
 } as Meta<typeof ApplicationSkills>;
 
 const Template: StoryFn<typeof ApplicationSkills> = (props) => (

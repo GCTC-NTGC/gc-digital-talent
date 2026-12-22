@@ -22,8 +22,8 @@ import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
-  getLocalizedName,
   navigationMessages,
 } from "@gc-digital-talent/i18n";
 import {
@@ -79,7 +79,7 @@ const RoleChips = ({ roles, intl }: RoleChipsProps) => {
   const roleChips = uniqueRoles
     ? orderRoles(uniqueRoles, intl).map((role) => (
         <Chip color="warning" key={role.id} className="mr-1.5">
-          {getLocalizedName(role.displayName, intl)}
+          {localizedString(role.displayName, { intl })}
         </Chip>
       ))
     : null;
@@ -258,7 +258,7 @@ export const DashboardPage = ({ query }: DashboardPageProps) => {
   const ownRoles = unpackMaybes(roleAssignments)
     .map((roleAssign) => roleAssign.role)
     .filter((role) => !!role)
-    .filter((role) => !["base_user", "applicant"].includes(role.name));
+    .filter((role) => role.name !== "base_user");
 
   return (
     <>
@@ -292,7 +292,7 @@ export const DashboardPage = ({ query }: DashboardPageProps) => {
           {recruitmentCollectionSorted.length > 0 && (
             <div>
               <Heading
-                size="h4"
+                rank="h2"
                 className="mt-0 mb-6"
                 icon={RocketLaunchIcon}
                 color="secondary"
@@ -318,7 +318,7 @@ export const DashboardPage = ({ query }: DashboardPageProps) => {
           )}
           <div>
             <Heading
-              size="h4"
+              rank="h2"
               icon={BookOpenIcon}
               color="primary"
               className="mt-0 mb-6"
@@ -344,7 +344,7 @@ export const DashboardPage = ({ query }: DashboardPageProps) => {
           {administrationCollectionSorted.length > 0 && (
             <div>
               <Heading
-                size="h4"
+                rank="h2"
                 icon={ComputerDesktopIcon}
                 color="error"
                 className="mt-0 mb-6"
@@ -371,7 +371,7 @@ export const DashboardPage = ({ query }: DashboardPageProps) => {
         </div>
         <div className="mt-18 mb-12">
           <Heading
-            size="h4"
+            rank="h2"
             icon={CogIcon}
             color="warning"
             className="mt-0 mb-6"

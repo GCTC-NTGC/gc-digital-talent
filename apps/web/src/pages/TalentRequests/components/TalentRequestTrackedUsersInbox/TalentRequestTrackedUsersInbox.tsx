@@ -22,6 +22,7 @@ import {
   uniqueItems,
 } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   ENUM_SORT_ORDER,
   narrowEnumType,
@@ -163,9 +164,7 @@ const TalentRequestTrackedUsersInbox = ({
     ),
   ).map((option) => ({
     value: option.value,
-    label:
-      option.label?.localized ??
-      intl.formatMessage(commonMessages.notAvailable),
+    label: localizedString(option.label, { intl }),
   }));
 
   const selectedUserIds = uniqueItems(
@@ -270,7 +269,7 @@ const TalentRequestTrackedUsersInbox = ({
         </FormProvider>
       </Inbox.Filters>
 
-      <Inbox.Actions>
+      <Inbox.Actions ariaLabel={intl.formatMessage(tableMessages.actions)}>
         <Toolbar.Button
           render={
             <CheckButton

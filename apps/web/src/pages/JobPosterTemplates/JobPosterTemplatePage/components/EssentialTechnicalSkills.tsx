@@ -9,7 +9,7 @@ import {
   PoolSkillType,
   SkillCategory,
 } from "@gc-digital-talent/graphql";
-import { getLocalizedName, uiMessages } from "@gc-digital-talent/i18n";
+import { localizedString, uiMessages } from "@gc-digital-talent/i18n";
 import { Accordion, Button, Card, Heading } from "@gc-digital-talent/ui";
 
 import PoolSkillAccordion from "~/components/PoolSkillAccordion/PoolSkillAccordion";
@@ -24,8 +24,7 @@ const JobPosterTemplateEssentialTechnicalSkills_Fragment = graphql(
   /* GraphQL */ `
     fragment JobPosterTemplateEssentialTechnicalSkills on JobPosterTemplate {
       essentialTechnicalSkillsNotes {
-        en
-        fr
+        localized
       }
       ...JobPosterTemplateSkills
     }
@@ -48,10 +47,9 @@ const EssentialTechnicalSkills = ({
     jobPosterTemplateQuery,
   );
 
-  const note = getLocalizedName(
+  const note = localizedString(
     jobPosterTemplate.essentialTechnicalSkillsNotes,
-    intl,
-    true,
+    { fallback: "" },
   );
   const templateSkills =
     getFragment(
@@ -81,7 +79,7 @@ const EssentialTechnicalSkills = ({
 
   return (
     <>
-      <Heading icon={BoltIcon} size="h2" color="error" className="mt-0 mb-6">
+      <Heading rank="h2" icon={BoltIcon} color="error" className="mt-0 mb-6">
         {intl.formatMessage(sections.essentialTechnicalSkills.longTitle)}
       </Heading>
       <div className="flex flex-col gap-6">

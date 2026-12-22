@@ -25,7 +25,12 @@ import {
   sortAlphaBy,
   unpackMaybes,
 } from "@gc-digital-talent/helpers";
-import { errorMessages, commonMessages } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  errorMessages,
+  commonMessages,
+  narrowEnumType,
+} from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import {
   Card,
@@ -132,7 +137,7 @@ export const CreateSkillForm = ({
     .sort(sortAlphaBy((family) => family.name?.localized))
     .map(({ id, name }) => ({
       value: id,
-      label: name?.localized ?? intl.formatMessage(commonMessages.notAvailable),
+      label: localizedString(name, { intl }),
     }));
 
   return (
@@ -144,7 +149,7 @@ export const CreateSkillForm = ({
             color="secondary"
             icon={IdentificationIcon}
             center
-            className="mt-0 mb-9 font-normal xs:justify-start xs:text-left"
+            className="mt-0 mb-9 xs:justify-start xs:text-left"
           >
             {intl.formatMessage({
               defaultMessage: "Skill information",
@@ -243,7 +248,13 @@ export const CreateSkillForm = ({
                 rules={{
                   required: intl.formatMessage(errorMessages.required),
                 }}
-                options={localizedEnumToOptions(data?.categories, intl)}
+                options={localizedEnumToOptions(
+                  narrowEnumType(
+                    unpackMaybes(data?.categories),
+                    "SkillCategory",
+                  ),
+                  intl,
+                )}
               />
             </div>
             <div className="xs:col-span-2">
@@ -329,12 +340,10 @@ const CreateSkill_Mutation = graphql(/* GraphQL */ `
       id
       key
       name {
-        en
-        fr
+        localized
       }
       description {
-        en
-        fr
+        localized
       }
       keywords {
         en

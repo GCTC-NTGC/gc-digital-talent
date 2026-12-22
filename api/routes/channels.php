@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Broadcast;
 |
 */
 
+// The app authenticates with bearer tokens (api guard), not the default web guard
 Broadcast::channel('App.Models.User.{id}', function ($user, $id) {
-    return (int) $user->id === (int) $id;
-});
+    // ids are UUIDs, so compare as strings
+    return (string) $user->id === (string) $id;
+}, ['guards' => ['api']]);

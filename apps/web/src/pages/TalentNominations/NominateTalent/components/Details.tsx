@@ -26,10 +26,12 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes, workEmailDomainRegex } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   getTalentNominationLateralMovementOption,
   uiMessages,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { Heading, Notice } from "@gc-digital-talent/ui";
 
@@ -51,20 +53,24 @@ import UpdateForm from "./UpdateForm";
 
 const DetailsFieldsOptions_Fragment = graphql(/* GraphQL */ `
   fragment DetailsFieldsOptions on Query {
-    advancementReferenceReviewOptions: localizedEnumStrings(
+    advancementReferenceReviewOptions: localizedEnumOptions(
       enumName: "TalentNominationUserReview"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedTalentNominationUserReview {
+        value
+        label {
+          localized
+        }
       }
     }
-    talentNominationLateralMovementOptions: localizedEnumStrings(
+    talentNominationLateralMovementOptions: localizedEnumOptions(
       enumName: "TalentNominationLateralMovementOption"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedTalentNominationLateralMovementOption {
+        value
+        label {
+          localized
+        }
       }
     }
     classifications {
@@ -411,7 +417,12 @@ const DetailsFields = ({
                       required: intl.formatMessage(errorMessages.required),
                     }}
                     items={localizedEnumToOptions(
-                      options?.advancementReferenceReviewOptions,
+                      narrowEnumType(
+                        unpackMaybes(
+                          options?.advancementReferenceReviewOptions,
+                        ),
+                        "TalentNominationUserReview",
+                      ),
                       intl,
                       userReviewOptionsSortOrder,
                     )}
@@ -480,7 +491,9 @@ const DetailsFields = ({
                     options={unpackMaybes(options?.departments).map(
                       (department) => ({
                         value: department.id,
-                        label: department.name.localized ?? "",
+                        label: localizedString(department.name, {
+                          fallback: "",
+                        }),
                       }),
                     )}
                   />
@@ -542,7 +555,12 @@ const DetailsFields = ({
                   required: intl.formatMessage(errorMessages.required),
                 }}
                 items={localizedEnumToOptions(
-                  options?.talentNominationLateralMovementOptions,
+                  narrowEnumType(
+                    unpackMaybes(
+                      options?.talentNominationLateralMovementOptions,
+                    ),
+                    "TalentNominationLateralMovementOption",
+                  ),
                   intl,
                   [
                     TalentNominationLateralMovementOption.SmallDepartment,
@@ -612,7 +630,9 @@ const DetailsFields = ({
                   ...unpackMaybes(communityDevelopmentProgramData).map(
                     (cdp) => ({
                       value: cdp.id,
-                      label: cdp.developmentProgram.name?.localized ?? "",
+                      label: localizedString(cdp.developmentProgram.name, {
+                        fallback: "",
+                      }),
                       contentBelow: (
                         <>
                           {cdp.classifications &&
@@ -712,8 +732,7 @@ const NominateTalentDetails_Fragment = graphql(/* GraphQL */ `
       developmentProgram {
         id
         name {
-          en
-          fr
+          localized
         }
       }
     }
@@ -899,7 +918,7 @@ const Details = ({ detailsQuery, optionsQuery }: DetailsProps) => {
       }}
       isPastEvent={isPastEvent}
     >
-      <SubHeading icon={RectangleGroupIcon}>
+      <SubHeading rank="h2" icon={RectangleGroupIcon}>
         {intl.formatMessage(messages.nominationDetails)}
       </SubHeading>
       <p className="my-6">

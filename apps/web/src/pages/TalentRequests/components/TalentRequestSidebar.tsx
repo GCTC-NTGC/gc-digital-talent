@@ -7,7 +7,7 @@ import {
   TalentRequestStatus,
   type FragmentType,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Card, Heading, Link } from "@gc-digital-talent/ui";
 
 import FieldDisplay from "~/components/FieldDisplay/FieldDisplay";
@@ -64,14 +64,17 @@ const TalentRequestSidebar = ({
   return (
     <Card>
       <div className="flex flex-col gap-y-1">
-        <Heading size="h6" className="order-2 my-0">
+        <Heading rank="h2" size="h6" className="order-2 my-0">
           {talentRequest.fullName}
         </Heading>
         <p className="order-1 text-sm text-gray-500 dark:text-gray-200">
           {talentRequest.jobTitle}
         </p>
         <p className="order-3 text-sm">
-          {talentRequest.department?.name.localized ?? notProvided}
+          {localizedString(talentRequest.department?.name, {
+            intl,
+            fallback: commonMessages.notProvided,
+          })}
         </p>
       </div>
       <Card.Separator space="sm" />
@@ -83,8 +86,10 @@ const TalentRequestSidebar = ({
         {talentRequest.talentRequestStatus?.value !==
           TalentRequestStatus.New && (
           <FieldDisplay label={intl.formatMessage(adminMessages.details)}>
-            {talentRequest.details?.localized ??
-              intl.formatMessage(commonMessages.notProvided)}
+            {localizedString(talentRequest.details, {
+              intl,
+              fallback: commonMessages.notProvided,
+            })}
           </FieldDisplay>
         )}
         {talentRequest.talentRequestStatus?.value ===

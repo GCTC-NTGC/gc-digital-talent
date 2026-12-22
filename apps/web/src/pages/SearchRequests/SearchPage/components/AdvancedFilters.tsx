@@ -15,6 +15,7 @@ import {
   getEmploymentDuration,
   EmploymentDuration,
   getOperationalRequirement,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { Accordion, Button, Heading } from "@gc-digital-talent/ui";
 
@@ -65,13 +66,14 @@ const accordionIds = {
 
 const AdvancedFilterOptions_Query = graphql(/* GraphQL */ `
   query AdvancedFilterOptions {
-    operationalRequirements: localizedEnumStrings(
+    operationalRequirements: localizedEnumOptions(
       enumName: "OperationalRequirement"
     ) {
-      value
-      label {
-        en
-        fr
+      ... on LocalizedOperationalRequirement {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -135,7 +137,10 @@ const AdvancedFilters = () => {
     },
   ];
 
-  const requirements = unpackMaybes(data?.operationalRequirements);
+  const requirements = narrowEnumType(
+    unpackMaybes(data?.operationalRequirements),
+    "OperationalRequirement",
+  );
   const operationalRequirementOptions = requirements.map(({ value }) => ({
     value,
     label: intl.formatMessage(getOperationalRequirement(value)),

@@ -5,7 +5,7 @@ import { useQuery } from "urql";
 import { ROLE_NAME } from "@gc-digital-talent/auth";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   Pending,
   NotFound,
@@ -61,8 +61,10 @@ export const ViewWorkStream = ({ query }: ViewWorkStreamProps) => {
   const paths = useRoutes();
   const workStream = getFragment(WorkStreamView_Fragment, query);
 
-  const pageTitle =
-    workStream.name?.localized ?? intl.formatMessage(commonMessages.notFound);
+  const pageTitle = localizedString(workStream.name, {
+    intl,
+    fallback: commonMessages.notFound,
+  });
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [
@@ -98,7 +100,7 @@ export const ViewWorkStream = ({ query }: ViewWorkStreamProps) => {
           color="primary"
           icon={IdentificationIcon}
           center
-          className="mt-0 mb-9 font-normal xs:justify-start xs:text-left"
+          className="mt-0 mb-9 xs:justify-start xs:text-left"
         >
           {intl.formatMessage({
             defaultMessage: "Work stream information",

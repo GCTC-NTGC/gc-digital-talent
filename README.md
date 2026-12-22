@@ -8,7 +8,6 @@ The GC Digital Talent app is divided into multiple services, each treated as its
 - `/apps`, frontend applications
 - `/packages`, npm packages used within `/apps`
 - `/apps/playwright`, e2e testing with Playwright
-- [`/tc-report`](/tc-report/README.md), static content, mostly the Talent Cloud report, generated with Jekyll
 - [`/infrastructure`](/infrastructure/README.md), support files for the docker infrastructure to run the project
   - includes a mock OAuth server (only used for local development environments)
 - [`/maintenance`](/maintenance/README.md), scripts which run inside the docker containers for setup and updates

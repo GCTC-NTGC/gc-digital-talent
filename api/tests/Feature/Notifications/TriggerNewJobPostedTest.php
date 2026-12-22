@@ -11,6 +11,7 @@ use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Notification;
 use Nuwave\Lighthouse\Testing\RefreshesSchemaCache;
 use Tests\TestCase;
@@ -28,11 +29,13 @@ class TriggerNewJobPostedTest extends TestCase
 
         Notification::fake();
 
+        // SendNotificationsPoolPublished skips when the job alerts 2 flag is on, and .env.example turns it on
+        Config::set('feature.job_alerts_2', false);
+
         $this->seed(RolePermissionSeeder::class);
         Community::factory()->create();
 
         $this->regularUser = User::factory()
-            ->asApplicant()
             ->create([
                 'sub' => 'regularUser',
                 'enabled_email_notifications' => [NotificationFamily::JOB_ALERT->name],
@@ -76,6 +79,25 @@ class TriggerNewJobPostedTest extends TestCase
         Notification::assertSentTimes(NewJobPosted::class, 1);
     }
 
+    // no notification when the job alerts 2 flag is on (SendNotificationsJobFilterAlerts takes over)
+    public function testNothingSentWhenJobAlerts2FlagOn(): void
+    {
+        Config::set('feature.job_alerts_2', true);
+
+        $pool = Pool::factory()
+            ->draft()
+            ->create([
+                'published_at' => null,
+            ]);
+
+        $pool->published_at = Carbon::now();
+        $pool->save();
+
+        $this->travel(1)->minutes();
+        Artisan::call('send-notifications:pool-published');
+        Notification::assertNothingSent();
+    }
+
     // no notification when the pool is hidden
     public function testNothingSentForOtherGroup(): void
     {
@@ -116,7 +138,6 @@ class TriggerNewJobPostedTest extends TestCase
     public function testNotifiesWorkEmailOnlyUser(): void
     {
         $workEmailUser = User::factory()
-            ->asApplicant()
             ->create([
                 'sub' => 'workEmailUser',
                 'work_email' => 'work-email-user@gc.ca',
@@ -144,7 +165,6 @@ class TriggerNewJobPostedTest extends TestCase
     public function testSpecificCommandNotifiesWorkEmailOnlyUser(): void
     {
         $workEmailUser = User::factory()
-            ->asApplicant()
             ->create([
                 'sub' => 'workEmailUser',
                 'work_email' => 'work-email-user@gc.ca',

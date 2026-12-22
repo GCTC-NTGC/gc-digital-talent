@@ -122,18 +122,18 @@ export const CareerExperience = ({
       <TableOfContents.Content>
         <TableOfContents.Section id={PAGE_SECTION_ID.CAREER_EXPERIENCE}>
           <Heading
+            rank="h2"
             icon={NewspaperIcon}
             color="primary"
-            size="h3"
-            className="mt-0 mb-6 font-normal"
+            className="mt-0 mb-6"
           >
             {intl.formatMessage(pageTitle)}
           </Heading>
           <p className="mb-6">
             {intl.formatMessage({
               defaultMessage:
-                "This section of your profile acts as your resume, where you can describe your experience across work, school, and life. You'll be able to reuse this information on each application you submit, speeding up the process and ensuring that your information is always up-to-date.",
-              id: "V4oTbX",
+                "This section of your profile acts as your resume, where you can describe your experience across work, school, and life. You'll be able to reuse this information on each application you submit, speeding up the process and ensuring that your information is always up to date.",
+              id: "A64qmR",
               description:
                 "Descriptive paragraph for the career experience page.",
             })}
@@ -206,10 +206,10 @@ export const CareerTimeline = ({
   return (
     <>
       <Heading
+        rank="h2"
         icon={BookmarkSquareIcon}
         color="error"
-        size="h3"
-        className="mt-0 mb-6 font-normal"
+        className="mt-0 mb-6"
       >
         {intl.formatMessage({
           defaultMessage: "Manage your career timeline",
@@ -221,8 +221,8 @@ export const CareerTimeline = ({
       <p className="mb-6">
         {intl.formatMessage({
           defaultMessage:
-            "This section is similar to your traditional resume. This is where you can describe your experiences across work, school, and life. You'll be able to reuse this information on each application you submit on the platform, speeding up the process and ensuring that your information is always up-to-date.",
-          id: "0m3FMH",
+            "This section is similar to your traditional resume. This is where you can describe your experiences across work, school, and life. You'll be able to reuse this information on each application you submit on the platform, speeding up the process and ensuring that your information is always up to date.",
+          id: "pce/F/",
           description: "Descriptive paragraph for the career timeline page.",
         })}
       </p>
@@ -267,7 +267,7 @@ const CareerExperiencePage = () => {
 };
 
 export const Component = () => (
-  <RequireAuth roles={[ROLE_NAME.Applicant]}>
+  <RequireAuth roles={[ROLE_NAME.BaseUser]}>
     <CareerExperiencePage />
   </RequireAuth>
 );

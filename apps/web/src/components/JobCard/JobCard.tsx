@@ -15,8 +15,15 @@ import {
   formatDate,
   parseDateTimeUtc,
 } from "@gc-digital-talent/date-helpers";
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import type { FragmentType } from "@gc-digital-talent/graphql";
-import { getFragment, graphql, PoolLanguage } from "@gc-digital-talent/graphql";
+import {
+  getFragment,
+  graphql,
+  PoolLanguage,
+  PoolAreaOfSelection,
+  SelectionScope,
+} from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
@@ -53,14 +60,12 @@ export const JobCard_Fragment = graphql(/* GraphQL */ `
     workStream {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     closingDate
     name {
-      en
-      fr
+      localized
     }
     classification {
       id
@@ -73,8 +78,7 @@ export const JobCard_Fragment = graphql(/* GraphQL */ `
       type {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       skill {
@@ -82,14 +86,12 @@ export const JobCard_Fragment = graphql(/* GraphQL */ `
         category {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         key
         name {
-          en
-          fr
+          localized
         }
       }
     }
@@ -99,6 +101,10 @@ export const JobCard_Fragment = graphql(/* GraphQL */ `
     selectionLimitations {
       value
     }
+    selectionScope {
+      value
+    }
+    atLevel
     isRemote
     location {
       localized
@@ -127,7 +133,7 @@ const PostedOnDate = ({
   const notAvailable = intl.formatMessage(commonMessages.notAvailable);
   return (
     <div className={postedOnDate({ class: className })}>
-      <p>
+      <p className="whitespace-nowrap">
         {intl.formatMessage(
           {
             defaultMessage: "Posted on {publishedDate}",
@@ -146,12 +152,12 @@ const PostedOnDate = ({
         )}
       </p>
       <span
-        className="hidden text-gray-500 xxs:inline-block dark:text-gray-200"
+        className="hidden text-gray-500 @sm:inline-block dark:text-gray-200"
         aria-hidden
       >
         {UNICODE_CHAR.BULLET}
       </span>
-      <p>
+      <p className="whitespace-nowrap">
         {intl.formatMessage(
           {
             defaultMessage: "{applicantsCount} applications",
@@ -174,6 +180,22 @@ const closeDate = tv({
   },
 });
 
+// When the jobPosterPolicyCompliance flag is on, a pool's eligibility comes
+// from `selectionScope`; otherwise it uses the legacy `areaOfSelection` field.
+// This maps the new field onto the old enum so the ribbon logic stays the same.
+const selectionScopeToAreaOfSelection = (
+  selectionScope?: SelectionScope | null,
+): PoolAreaOfSelection | null => {
+  switch (selectionScope) {
+    case SelectionScope.External:
+      return PoolAreaOfSelection.Public;
+    case SelectionScope.Internal:
+      return PoolAreaOfSelection.Employees;
+    default:
+      return null;
+  }
+};
+
 interface JobCardProps {
   poolQuery: FragmentType<typeof JobCard_Fragment>;
   headingRank?: HeadingRank;
@@ -183,8 +205,13 @@ const JobCard = ({ poolQuery, headingRank = "h3" }: JobCardProps) => {
   const intl = useIntl();
   const locale = getLocale(intl);
   const paths = useRoutes();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const pool = getFragment(JobCard_Fragment, poolQuery);
   const now = useStableDate();
+
+  const areaOfSelection = jobPosterPolicyCompliance
+    ? selectionScopeToAreaOfSelection(pool.selectionScope?.value)
+    : pool.areaOfSelection?.value;
 
   const department = pool.department?.name.localized;
   const location = pool.isRemote
@@ -251,131 +278,135 @@ const JobCard = ({ poolQuery, headingRank = "h3" }: JobCardProps) => {
     : notAvailable;
 
   return (
-    <Card className="relative mt-1.5 pb-10">
-      <div className="mr-6 mb-6 flex items-start justify-between">
-        {pool.areaOfSelection && (
-          <div className="-ml-8 flex flex-col gap-1.5 sm:flex-row sm:gap-0">
+    <Card className="@container relative mt-1.5 pb-10">
+      <div className="mr-6 mb-6 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+        {areaOfSelection && (
+          <div className="-ml-8 flex flex-1 flex-wrap gap-y-1.5 pl-6">
             <AreaOfSelectionFlag
-              areaOfSelection={pool.areaOfSelection?.value}
+              areaOfSelection={areaOfSelection}
               selectionLimitations={unpackMaybes(pool.selectionLimitations).map(
                 (l) => l.value,
               )}
+              atLevel={pool.atLevel ?? false}
             />
           </div>
         )}
-        <div className="hidden xs:block">
+        <div className="ml-auto hidden shrink-0 @min-[40rem]:block">
           <PostedOnDate
             publishedAt={pool.publishedAt}
             applicantsCount={pool.applicantsCount}
           />
         </div>
       </div>
-      <div className="relative mx-4 flex flex-col items-start justify-between gap-4 xs:flex-row xs:items-center">
-        <div className="flex flex-col gap-3">
-          <Heading
-            rank={headingRank}
-            size="h5"
-            className="mt-0 mb-2 pl-0 font-bold dark:text-gray-100"
+      <div className="relative mx-4">
+        <Heading
+          rank={headingRank}
+          size="h5"
+          className="mt-0 mb-5 pl-0 font-bold dark:text-gray-100"
+        >
+          {getShortPoolTitleHtml(intl, {
+            workStream: pool.workStream,
+            name: pool.name,
+            classification: pool.classification,
+          })}
+        </Heading>
+        <div className="flex flex-col items-start justify-between gap-4 @min-[40rem]:flex-row @min-[40rem]:items-center">
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 font-normal text-gray-700 dark:text-gray-100">
+              <IconLabel label={department} icon={BuildingOfficeIcon} />
+              <IconLabel label={location} icon={MapPinIcon} />
+              <IconLabel
+                label={
+                  salaryRange ?? intl.formatMessage(commonMessages.notAvailable)
+                }
+                icon={CurrencyDollarIcon}
+              />
+              <IconLabel
+                label={languageLabel.get(languageRequirement)}
+                icon={ChatBubbleLeftRightIcon}
+              />
+            </div>
+            <p className={closeDate({ deadlineNear })}>
+              {poolIsClosed
+                ? intl.formatMessage(
+                    {
+                      defaultMessage: "Applications closed on {closingDate}",
+                      id: "D8mu6E",
+                      description:
+                        "Message informing user applications won't be accepted after closing date",
+                    },
+                    {
+                      closingDate: deadline,
+                    },
+                  )
+                : intl.formatMessage(
+                    {
+                      defaultMessage: "Apply on or before {closingDate}",
+                      id: "LjYzkS",
+                      description:
+                        "Message to apply to the pool before deadline",
+                    },
+                    {
+                      closingDate: deadline,
+                    },
+                  )}
+            </p>
+          </div>
+          <Link
+            className="shrink-0 justify-self-end after:absolute after:inset-0 after:content-[''] @min-[40rem]:self-end"
+            color="primary"
+            mode="solid"
+            href={paths.jobPoster(pool.id)}
           >
-            {getShortPoolTitleHtml(intl, {
-              workStream: pool.workStream,
-              name: pool.name,
-              classification: pool.classification,
-            })}
-          </Heading>
-          <div className="flex flex-col gap-3 font-normal text-gray-700 dark:text-gray-100">
-            <IconLabel label={department} icon={BuildingOfficeIcon} />
-            <IconLabel label={location} icon={MapPinIcon} />
-            <IconLabel
-              label={
-                salaryRange ?? intl.formatMessage(commonMessages.notAvailable)
-              }
-              icon={CurrencyDollarIcon}
-            />
-            <IconLabel
-              label={languageLabel.get(languageRequirement)}
-              icon={ChatBubbleLeftRightIcon}
+            {poolIsClosed ? (
+              <>
+                <span aria-hidden="true">
+                  {intl.formatMessage({
+                    id: "rZ9ljW",
+                    defaultMessage: "View job ad",
+                    description: "Label on link to closed job ad",
+                  })}
+                </span>
+                <span className="sr-only">
+                  {intl.formatMessage(
+                    {
+                      id: "D0Yslc",
+                      defaultMessage: "View job ad {name}",
+                      description: "Message on link that say to apply to a job",
+                    },
+                    { name: getShortPoolTitleLabel(intl, pool) },
+                  )}
+                </span>
+              </>
+            ) : (
+              <>
+                <span aria-hidden="true">
+                  {intl.formatMessage({
+                    id: "OjI368",
+                    defaultMessage: "Apply now",
+                    description: "Label on link to apply to a job",
+                  })}
+                </span>
+                <span className="sr-only">
+                  {intl.formatMessage(
+                    {
+                      id: "5s1vaA",
+                      defaultMessage: "Apply to ({name})",
+                      description: "Message on link that say to apply to a job",
+                    },
+                    { name: getShortPoolTitleLabel(intl, pool) },
+                  )}
+                </span>
+              </>
+            )}
+          </Link>
+          <div className="@min-[40rem]:hidden">
+            <PostedOnDate
+              publishedAt={pool.publishedAt}
+              applicantsCount={pool.applicantsCount}
+              className="flex-col items-start @sm:flex-row @sm:items-center"
             />
           </div>
-          <p className={closeDate({ deadlineNear })}>
-            {poolIsClosed
-              ? intl.formatMessage(
-                  {
-                    defaultMessage: "Applications closed on {closingDate}",
-                    id: "D8mu6E",
-                    description:
-                      "Message informing user applications won't be accepted after closing date",
-                  },
-                  {
-                    closingDate: deadline,
-                  },
-                )
-              : intl.formatMessage(
-                  {
-                    defaultMessage: "Apply on or before {closingDate}",
-                    id: "LjYzkS",
-                    description: "Message to apply to the pool before deadline",
-                  },
-                  {
-                    closingDate: deadline,
-                  },
-                )}
-          </p>
-        </div>
-        <Link
-          className="shrink-0 justify-self-end after:absolute after:inset-0 after:content-[''] xs:self-end"
-          color="primary"
-          mode="solid"
-          href={paths.jobPoster(pool.id)}
-        >
-          {poolIsClosed ? (
-            <>
-              <span aria-hidden="true">
-                {intl.formatMessage({
-                  id: "rZ9ljW",
-                  defaultMessage: "View job ad",
-                  description: "Label on link to closed job ad",
-                })}
-              </span>
-              <span className="sr-only">
-                {intl.formatMessage(
-                  {
-                    id: "D0Yslc",
-                    defaultMessage: "View job ad {name}",
-                    description: "Message on link that say to apply to a job",
-                  },
-                  { name: getShortPoolTitleLabel(intl, pool) },
-                )}
-              </span>
-            </>
-          ) : (
-            <>
-              <span aria-hidden="true">
-                {intl.formatMessage({
-                  id: "OjI368",
-                  defaultMessage: "Apply now",
-                  description: "Label on link to apply to a job",
-                })}
-              </span>
-              <span className="sr-only">
-                {intl.formatMessage(
-                  {
-                    id: "5s1vaA",
-                    defaultMessage: "Apply to ({name})",
-                    description: "Message on link that say to apply to a job",
-                  },
-                  { name: getShortPoolTitleLabel(intl, pool) },
-                )}
-              </span>
-            </>
-          )}
-        </Link>
-        <div className="xs:hidden">
-          <PostedOnDate
-            publishedAt={pool.publishedAt}
-            applicantsCount={pool.applicantsCount}
-            className="flex-col items-start xxs:flex-row xxs:items-center"
-          />
         </div>
       </div>
     </Card>

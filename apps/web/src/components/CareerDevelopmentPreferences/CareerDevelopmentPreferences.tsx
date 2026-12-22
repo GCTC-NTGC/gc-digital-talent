@@ -8,10 +8,12 @@ import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment } from "@gc-digital-talent/graphql";
 import { empty, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   getExecCoachingInterest,
   getMentorshipInterest,
   getLearningOpportunitiesInterest,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { Ul, Separator } from "@gc-digital-talent/ui";
 
@@ -123,8 +125,11 @@ const CareerDevelopmentPreferences = ({
             >
               {lateralMoveOrganizationType ? (
                 <Ul unStyled space="md">
-                  {unpackMaybes(
-                    careerDevelopmentOptions?.organizationTypeInterest,
+                  {narrowEnumType(
+                    unpackMaybes(
+                      careerDevelopmentOptions?.organizationTypeInterest,
+                    ),
+                    "OrganizationTypeInterest",
                   ).map((x) => {
                     const iconValue = lateralMoveOrganizationTypes.includes(
                       x.value,
@@ -146,8 +151,10 @@ const CareerDevelopmentPreferences = ({
                               "Label for user expressing they are not interested in a specific work stream",
                           })}
                         >
-                          {x.label.localized ??
-                            intl.formatMessage(commonMessages.notFound)}
+                          {localizedString(x.label, {
+                            intl,
+                            fallback: commonMessages.notFound,
+                          })}
                         </BoolCheckIcon>
                       </li>
                     );
@@ -197,8 +204,11 @@ const CareerDevelopmentPreferences = ({
             >
               {promotionMoveOrganizationType ? (
                 <Ul unStyled space="md">
-                  {unpackMaybes(
-                    careerDevelopmentOptions?.organizationTypeInterest,
+                  {narrowEnumType(
+                    unpackMaybes(
+                      careerDevelopmentOptions?.organizationTypeInterest,
+                    ),
+                    "OrganizationTypeInterest",
                   ).map((x) => {
                     const iconValue = promotionMoveOrganizationTypes.includes(
                       x.value,
@@ -220,8 +230,10 @@ const CareerDevelopmentPreferences = ({
                               "Label for user expressing they are not interested in a specific work stream",
                           })}
                         >
-                          {x.label.localized ??
-                            intl.formatMessage(commonMessages.notFound)}
+                          {localizedString(x.label, {
+                            intl,
+                            fallback: commonMessages.notFound,
+                          })}
                         </BoolCheckIcon>
                       </li>
                     );
@@ -240,8 +252,11 @@ const CareerDevelopmentPreferences = ({
           label={careerDevelopmentMessages.learningOpportunitiesInterest}
         >
           <Ul unStyled space="md">
-            {unpackMaybes(
-              careerDevelopmentOptions?.learningOpportunitiesInterest,
+            {narrowEnumType(
+              unpackMaybes(
+                careerDevelopmentOptions?.learningOpportunitiesInterest,
+              ),
+              "LearningOpportunitiesInterest",
             ).map((x) => {
               const iconValue = Array.isArray(learningOpportunitiesInterest)
                 ? learningOpportunitiesInterestOptions.includes(x.value)
@@ -322,7 +337,10 @@ const CareerDevelopmentPreferences = ({
         <FieldDisplay label={careerDevelopmentMessages.mentorshipInterest}>
           {mentorshipInterest ? (
             <Ul unStyled space="md">
-              {unpackMaybes(careerDevelopmentOptions?.mentorship).map((x) => {
+              {narrowEnumType(
+                unpackMaybes(careerDevelopmentOptions?.mentorship),
+                "Mentorship",
+              ).map((x) => {
                 const iconValue = mentorshipInterests.includes(x.value);
                 return (
                   <li key={x.value}>
@@ -369,7 +387,10 @@ const CareerDevelopmentPreferences = ({
         <FieldDisplay label={careerDevelopmentMessages.execCoachingInterest}>
           {execCoachingInterest ? (
             <Ul unStyled space="md">
-              {unpackMaybes(careerDevelopmentOptions?.execCoaching).map((x) => {
+              {narrowEnumType(
+                unpackMaybes(careerDevelopmentOptions?.execCoaching),
+                "ExecCoaching",
+              ).map((x) => {
                 const iconValue = execCoachingInterests.includes(x.value);
                 return (
                   <li key={x.value}>

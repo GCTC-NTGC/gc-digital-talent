@@ -2,11 +2,12 @@ import { graphql } from "@gc-digital-talent/graphql";
 
 export const SkillFormOptions_Fragment = graphql(/* GraphQL */ `
   fragment SkillFormOptions on Query {
-    categories: localizedEnumStrings(enumName: "SkillCategory") {
-      value
-      label {
-        en
-        fr
+    categories: localizedEnumOptions(enumName: "SkillCategory") {
+      ... on LocalizedSkillCategory {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -27,12 +28,10 @@ export const CreateUserSkill_Mutation = graphql(/* GraphQL */ `
           value
         }
         name {
-          en
-          fr
+          localized
         }
         description {
-          en
-          fr
+          localized
         }
       }
     }
@@ -50,12 +49,10 @@ export const UpdateUserSkill_Mutation = graphql(/* GraphQL */ `
           value
         }
         name {
-          en
-          fr
+          localized
         }
         description {
-          en
-          fr
+          localized
         }
       }
     }

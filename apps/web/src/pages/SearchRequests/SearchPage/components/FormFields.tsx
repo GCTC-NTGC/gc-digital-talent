@@ -5,12 +5,10 @@ import { useQuery } from "urql";
 import type { CheckboxOption } from "@gc-digital-talent/forms";
 import {
   Checklist,
-  Field,
   RadioGroup,
   Select,
   localizedEnumToOptions,
 } from "@gc-digital-talent/forms";
-import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
   FlexibleWorkLocation,
   TalentRequestSource,
@@ -19,17 +17,16 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   getEmploymentEquityGroup,
   narrowEnumType,
-  sortFlexibleWorkLocations,
-  sortWorkRegion,
+  ENUM_SORT_ORDER,
+  sortLocalizedEnumOptions,
 } from "@gc-digital-talent/i18n";
 import { Link, Ul } from "@gc-digital-talent/ui";
 
-import SkillBrowser from "~/components/SkillBrowser/SkillBrowser";
-import type { SkillBrowser_Fragment } from "~/components/SkillBrowser/SkillBrowser";
 import useRoutes from "~/hooks/useRoutes";
 import adminMessages from "~/messages/adminMessages";
 import processMessages from "~/messages/processMessages";
@@ -44,29 +41,34 @@ import { NullSelection } from "~/types/talentRequestForm";
 import { getClassificationAriaLabel } from "../utils";
 import AdvancedFilters from "./AdvancedFilters";
 import FilterBlock from "./FilterBlock";
+import SkillsFilter from "./SkillsFilter";
 
 const SearchRequestOptions_Query = graphql(/* GraphQL */ `
   query SearchRequestOptions {
-    languageAbilities: localizedEnumStrings(enumName: "LanguageAbility") {
-      value
-      label {
-        en
-        fr
+    languageAbilities: localizedEnumOptions(enumName: "LanguageAbility") {
+      ... on LocalizedLanguageAbility {
+        value
+        label {
+          localized
+        }
       }
     }
-    workRegions: localizedEnumStrings(enumName: "WorkRegion") {
-      value
-      label {
-        en
-        fr
+    workRegions: localizedEnumOptions(enumName: "WorkRegion") {
+      ... on LocalizedWorkRegion {
+        value
+        label {
+          localized
+        }
       }
     }
-    flexibleWorkLocations: localizedEnumStrings(
+    flexibleWorkLocations: localizedEnumOptions(
       enumName: "FlexibleWorkLocation"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedFlexibleWorkLocation {
+        value
+        label {
+          localized
+        }
       }
     }
     talentSources: localizedEnumOptions(enumName: "TalentRequestSource") {
@@ -82,7 +84,6 @@ const SearchRequestOptions_Query = graphql(/* GraphQL */ `
 
 interface FormFieldsProps {
   classifications: TalentRequestClassification[];
-  skills: FragmentType<typeof SkillBrowser_Fragment>[];
   workStreams: TalentRequestWorkStream[];
 }
 
@@ -90,11 +91,7 @@ const internalLink = (href: string, chunks: ReactNode) => (
   <Link href={href}>{chunks}</Link>
 );
 
-const FormFields = ({
-  classifications,
-  skills,
-  workStreams,
-}: FormFieldsProps) => {
+const FormFields = ({ classifications, workStreams }: FormFieldsProps) => {
   const intl = useIntl();
   const paths = useRoutes();
   const [{ data }] = useQuery({
@@ -109,26 +106,29 @@ const FormFields = ({
 
   const workStreamOptions = workStreams.map((workStream) => ({
     value: workStream.id,
-    label:
-      workStream.name?.localized ??
-      intl.formatMessage(commonMessages.notAvailable),
+    label: localizedString(workStream.name, { intl }),
   }));
 
   const languageAbilityOptions = localizedEnumToOptions(
-    data?.languageAbilities,
+    narrowEnumType(unpackMaybes(data?.languageAbilities), "LanguageAbility"),
     intl,
   );
 
   // do not render Telework as a region option
-  const sortedWorkRegions = sortWorkRegion(
-    unpackMaybes(data?.workRegions),
-  ).filter((region) => region.value !== (WorkRegion.Telework as string));
+  const sortedWorkRegions = sortLocalizedEnumOptions(
+    ENUM_SORT_ORDER.WORK_REGION,
+    narrowEnumType(unpackMaybes(data?.workRegions), "WorkRegion"),
+  ).filter((region) => region.value !== WorkRegion.Telework);
   const workRegionOptions = localizedEnumToOptions(sortedWorkRegions, intl);
 
   // ONSITE option not rendered as an option on the search page, it is automatically appended in applicantFilterToQueryArgs()
-  const flexibleWorkLocationsSortedFiltered = sortFlexibleWorkLocations(
-    unpackMaybes(data?.flexibleWorkLocations),
-  ).filter((loc) => loc.value !== (FlexibleWorkLocation.Onsite as string));
+  const flexibleWorkLocationsSortedFiltered = sortLocalizedEnumOptions(
+    ENUM_SORT_ORDER.FLEXIBLE_WORK_LOCATION,
+    narrowEnumType(
+      unpackMaybes(data?.flexibleWorkLocations),
+      "FlexibleWorkLocation",
+    ),
+  ).filter((loc) => loc.value !== FlexibleWorkLocation.Onsite);
   const flexibleWorkLocationOptions: CheckboxOption[] = localizedEnumToOptions(
     flexibleWorkLocationsSortedFiltered,
     intl,
@@ -179,9 +179,7 @@ const FormFields = ({
       }
       return {
         value: source.value,
-        label:
-          source.label?.localized ??
-          intl.formatMessage(commonMessages.notAvailable),
+        label: localizedString(source.label, { intl }),
       };
     });
 
@@ -309,15 +307,7 @@ const FormFields = ({
           },
         )}
       >
-        <SkillBrowser query={skills} name="skills" />
-        <Field.Context className="mt-1.5">
-          {intl.formatMessage({
-            defaultMessage:
-              "<strong>Note:</strong> Results will include any candidate that matches <strong>1 or more</strong> of the selected skills",
-            id: "kLGIuJ",
-            description: "Context for skills selection filter in search form.",
-          })}
-        </Field.Context>
+        <SkillsFilter />
       </FilterBlock>
       <FilterBlock
         id="workingLanguageFilter"
@@ -358,8 +348,8 @@ const FormFields = ({
         title={intl.formatMessage(commonMessages.employmentEquity)}
         text={intl.formatMessage({
           defaultMessage:
-            "You can request candidates from employment equity groups to address current and future representation gaps in the workforce. Categories reflect employment equity groups defined under and collected following the Public Service Employment Act.",
-          id: "bhLaJ0",
+            "You can request candidates from employment equity groups to address current and future representation gaps in the workforce.",
+          id: "TMMTWm",
           description:
             "Message describing the employment equity filter in the search form.",
         })}

@@ -43,13 +43,11 @@ export const ChangeDateDialog_PoolCandidateFragment = graphql(/* GraphQL */ `
       workStream {
         id
         name {
-          en
-          fr
+          localized
         }
       }
       name {
-        en
-        fr
+        localized
       }
       classification {
         id

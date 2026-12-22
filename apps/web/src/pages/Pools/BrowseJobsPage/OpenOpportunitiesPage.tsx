@@ -21,8 +21,8 @@ const resultMessageWithNoFilters = defineMessage({
 
 const emptyMessage = defineMessage({
   defaultMessage:
-    "There aren’t any active opportunities that match your search criteria. You can try a different set of filters, or you can save the current ones as an alert, which will notify you through email when a matching job is posted.",
-  id: "yBV0YH",
+    "There aren’t any open opportunities that match your search criteria. Try adjusting your filters or save the current ones as an alert and we'll notify you when a matching job is posted.",
+  id: "cmGYIE",
   description: "Null state for opportunity search",
 });
 
@@ -36,10 +36,9 @@ export const OpenOpportunitiesPage = () => {
     <>
       <Heading
         rank="h2"
-        size="h3"
         icon={RocketLaunchIcon}
         color="primary"
-        className="mt-0 mb-6 font-normal"
+        className="mt-0 mb-6"
       >
         {intl.formatMessage(browseJobsMessages.openOpportunities)}
       </Heading>

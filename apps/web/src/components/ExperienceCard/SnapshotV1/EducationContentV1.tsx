@@ -1,6 +1,6 @@
 import { useIntl } from "react-intl";
 
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages, localizedString } from "@gc-digital-talent/i18n";
 
 import { getExperienceFormLabels } from "~/utils/experienceUtils";
 
@@ -29,9 +29,7 @@ const EducationContentV1 = ({
         headingRank={headingRank}
         className="sm:border-r sm:border-gray-200 dark:border-gray-500"
       >
-        {status?.label
-          ? getLocalizedName(status.label, intl)
-          : intl.formatMessage(commonMessages.notAvailable)}
+        {localizedString(status?.label, { intl })}
       </ContentSection>
       <ContentSection
         title={experienceFormLabels.thesisTitle}

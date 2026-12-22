@@ -25,6 +25,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   errorMessages,
   uiMessages,
   narrowEnumType,
@@ -80,18 +81,22 @@ const GovFieldOptions_Query = graphql(/* GraphQL */ `
         }
       }
     }
-    govContractorRoleSeniorities: localizedEnumStrings(
+    govContractorRoleSeniorities: localizedEnumOptions(
       enumName: "GovContractorRoleSeniority"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedGovContractorRoleSeniority {
+        value
+        label {
+          localized
+        }
       }
     }
-    govContractorTypes: localizedEnumStrings(enumName: "GovContractorType") {
-      value
-      label {
-        localized
+    govContractorTypes: localizedEnumOptions(enumName: "GovContractorType") {
+      ... on LocalizedGovContractorType {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -209,7 +214,7 @@ const GovFields = ({ labels }: SubExperienceFormProps) => {
   const departmentOptions = unpackMaybes(data?.departments).map(
     ({ id, name }) => ({
       value: id,
-      label: name?.localized ?? "",
+      label: localizedString(name, { fallback: "" }),
     }),
   );
 
@@ -398,7 +403,10 @@ const GovFields = ({ labels }: SubExperienceFormProps) => {
                 name="govContractorRoleSeniority"
                 legend={labels.govContractorRoleSeniority}
                 items={localizedEnumToOptions(
-                  data?.govContractorRoleSeniorities,
+                  narrowEnumType(
+                    unpackMaybes(data?.govContractorRoleSeniorities),
+                    "GovContractorRoleSeniority",
+                  ),
                   intl,
                 )}
                 rules={{
@@ -409,7 +417,13 @@ const GovFields = ({ labels }: SubExperienceFormProps) => {
                 idPrefix="govContractorType"
                 name="govContractorType"
                 legend={labels.govContractorType}
-                items={localizedEnumToOptions(data?.govContractorTypes, intl)}
+                items={localizedEnumToOptions(
+                  narrowEnumType(
+                    unpackMaybes(data?.govContractorTypes),
+                    "GovContractorType",
+                  ),
+                  intl,
+                )}
                 rules={{
                   required: intl.formatMessage(errorMessages.required),
                 }}

@@ -24,9 +24,10 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
-  getLocalizedName,
+  narrowEnumType,
   uiMessages,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
@@ -94,8 +95,7 @@ const AssessmentDetailsDialogPoolSkill_Fragment = graphql(/* GraphQL */ `
     type {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     skill {
@@ -103,8 +103,7 @@ const AssessmentDetailsDialogPoolSkill_Fragment = graphql(/* GraphQL */ `
       category {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       key
@@ -120,11 +119,12 @@ const AssessmentDetailsDialogPoolSkill_Fragment = graphql(/* GraphQL */ `
 
 const AssessmentDetailsDialogOptions_Query = graphql(/* GraphQL */ `
   query AssessmentDetailsDialogOptions {
-    assessmentStepTypes: localizedEnumStrings(enumName: "AssessmentStepType") {
-      value
-      label {
-        en
-        fr
+    assessmentStepTypes: localizedEnumOptions(enumName: "AssessmentStepType") {
+      ... on LocalizedAssessmentStepType {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -450,8 +450,11 @@ const AssessmentDetailsDialog = ({
   );
 
   const assessmentStepTypeOptions = localizedEnumToOptions(
-    stringsData?.assessmentStepTypes?.filter((stepType) => {
-      const value = (stepType.value ?? "") as AssessmentStepType;
+    narrowEnumType(
+      unpackMaybes(stringsData?.assessmentStepTypes),
+      "AssessmentStepType",
+    ).filter((stepType) => {
+      const value = stepType.value;
       return (
         allowedStepTypes.includes(value) && !disallowStepTypes?.includes(value)
       );
@@ -739,7 +742,7 @@ const AssessmentDetailsDialog = ({
                         <Chips>
                           {missingEssentialSkills.map(({ skill }) => (
                             <Chip key={skill?.id} color="warning">
-                              {getLocalizedName(skill?.name, intl)}
+                              {localizedString(skill?.name, { intl })}
                             </Chip>
                           ))}
                         </Chips>

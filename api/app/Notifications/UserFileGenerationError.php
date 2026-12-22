@@ -37,9 +37,4 @@ class UserFileGenerationError extends Notification implements SubscriptionNotifi
             'fileName' => $this->fileName,
         ];
     }
-
-    public function toSubscriptionArray(User $user): array
-    {
-        return $this->toArray($user);
-    }
 }

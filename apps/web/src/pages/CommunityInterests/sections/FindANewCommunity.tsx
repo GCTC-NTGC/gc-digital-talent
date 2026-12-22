@@ -13,6 +13,7 @@ import {
   unpackMaybes,
 } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   uiMessages,
@@ -90,18 +91,20 @@ const FindANewCommunity = ({
       )
       .map((community) => ({
         value: community.id,
-        label:
-          community.name?.localized ??
-          intl.formatMessage(commonMessages.notProvided),
+        label: localizedString(community.name, {
+          intl,
+          fallback: commonMessages.notProvided,
+        }),
       }));
   const workStreamOptions: ComponentProps<typeof Checklist>["items"] =
     optionsData.communities
       .find((community) => community?.id === selectedCommunityId)
       ?.workStreams?.map((workStream) => ({
         value: workStream.id,
-        label:
-          workStream.name?.localized ??
-          intl.formatMessage(commonMessages.notProvided),
+        label: localizedString(workStream.name, {
+          intl,
+          fallback: commonMessages.notProvided,
+        }),
       })) ?? [];
   workStreamOptions.sort((a, b) =>
     (nodeToString(a.label) ?? "").localeCompare(nodeToString(b.label) ?? ""),
@@ -154,7 +157,7 @@ const FindANewCommunity = ({
           rank="h2"
           icon={UserGroupIcon}
           color="primary"
-          className="mt-0 font-normal"
+          className="mt-0"
         >
           {intl.formatMessage(heading)}
         </Heading>

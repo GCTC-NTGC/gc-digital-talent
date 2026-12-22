@@ -10,7 +10,11 @@ import {
   TalentNominationLateralMovementOption,
 } from "@gc-digital-talent/graphql";
 import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  narrowEnumType,
+} from "@gc-digital-talent/i18n";
 import { Accordion, Ul } from "@gc-digital-talent/ui";
 
 import BoolCheckIcon from "~/components/BoolCheckIcon/BoolCheckIcon";
@@ -35,12 +39,14 @@ const leadershipPotentialLabels: Record<NineBoxRating, MessageDescriptor> = {
 
 const TalentNominationAccordionItemOptions_Fragment = graphql(/* GraphQL */ `
   fragment TalentNominationAccordionItemOptions on Query {
-    talentNominationLateralMovementOptions: localizedEnumStrings(
+    talentNominationLateralMovementOptions: localizedEnumOptions(
       enumName: "TalentNominationLateralMovementOption"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedTalentNominationLateralMovementOption {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -222,7 +228,10 @@ const TalentNominationAccordionItem = ({
 
   // I don't actually need a set of options but the sort is handy
   const lateralMovementListItems = localizedEnumToOptions(
-    options?.talentNominationLateralMovementOptions,
+    narrowEnumType(
+      unpackMaybes(options?.talentNominationLateralMovementOptions),
+      "TalentNominationLateralMovementOption",
+    ),
     intl,
     [
       TalentNominationLateralMovementOption.SmallDepartment,
@@ -253,9 +262,10 @@ const TalentNominationAccordionItem = ({
         value: developmentProgramIdsInThisNomination.includes(
           cdp.developmentProgram.id,
         ),
-        label:
-          cdp.developmentProgram.name?.localized ??
-          intl.formatMessage(commonMessages.notFound),
+        label: localizedString(cdp.developmentProgram.name, {
+          intl,
+          fallback: commonMessages.notFound,
+        }),
       }),
     ) ?? [];
 
@@ -269,8 +279,10 @@ const TalentNominationAccordionItem = ({
   const skillListItems =
     unpackMaybes(talentNomination.skills).map((skill) => ({
       key: skill.id,
-      label:
-        skill.name.localized ?? intl.formatMessage(commonMessages.notFound),
+      label: localizedString(skill.name, {
+        intl,
+        fallback: commonMessages.notFound,
+      }),
     })) ?? [];
   skillListItems.sort((a, b) => a.label.localeCompare(b.label));
 

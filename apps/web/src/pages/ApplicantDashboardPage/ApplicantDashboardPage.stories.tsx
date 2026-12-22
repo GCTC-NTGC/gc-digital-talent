@@ -34,6 +34,9 @@ const meta: Meta<typeof ApplicantDashboardPage> = {
         dark: allModes.dark,
       },
     },
+    loader: () => ({
+      pscQuestionnaireUrl: "#",
+    }),
   },
 };
 
@@ -61,11 +64,9 @@ export const VerifiedGovernmentEmployee: Story = {
           __typename: "Query",
           organizationTypeInterest: [
             {
-              __typename: "LocalizedEnumString",
+              __typename: "LocalizedOrganizationTypeInterest",
               label: {
                 __typename: "LocalizedString",
-                en: "Current organization",
-                fr: "Current organization fr",
                 localized: "Current organization",
               },
               value: OrganizationTypeInterest.Current,
@@ -73,11 +74,9 @@ export const VerifiedGovernmentEmployee: Story = {
           ],
           timeFrame: [
             {
-              __typename: "LocalizedEnumString",
+              __typename: "LocalizedTimeFrame",
               label: {
                 __typename: "LocalizedString",
-                en: "This year",
-                fr: "This year fr",
                 localized: "This year",
               },
               value: TimeFrame.ThisYear,
@@ -110,11 +109,9 @@ export const NonEmployee: Story = {
           __typename: "Query",
           organizationTypeInterest: [
             {
-              __typename: "LocalizedEnumString",
+              __typename: "LocalizedOrganizationTypeInterest",
               label: {
                 __typename: "LocalizedString",
-                en: "Current organization",
-                fr: "Current organization fr",
                 localized: "Current organization",
               },
               value: OrganizationTypeInterest.Current,
@@ -122,11 +119,9 @@ export const NonEmployee: Story = {
           ],
           timeFrame: [
             {
-              __typename: "LocalizedEnumString",
+              __typename: "LocalizedTimeFrame",
               label: {
                 __typename: "LocalizedString",
-                en: "This year",
-                fr: "This year fr",
                 localized: "This year",
               },
               value: TimeFrame.ThisYear,

@@ -4,19 +4,16 @@ import {
   formatDate,
   formDateStringToDate,
 } from "@gc-digital-talent/date-helpers";
-import type {
-  ExecCoaching,
-  FragmentType,
-  Mentorship,
-  OrganizationTypeInterest,
-} from "@gc-digital-talent/graphql";
+import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { empty, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   getExecCoachingInterest,
   getMentorshipInterest,
   getLearningOpportunitiesInterest,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { Separator, Ul } from "@gc-digital-talent/ui";
 
@@ -93,32 +90,40 @@ const CareerDevelopment_Fragment = graphql(/* GraphQL */ `
 
 export const CareerDevelopmentOptions_Fragment = graphql(/* GraphQL */ `
   fragment CareerDevelopmentOptions on Query {
-    organizationTypeInterest: localizedEnumStrings(
+    organizationTypeInterest: localizedEnumOptions(
       enumName: "OrganizationTypeInterest"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedOrganizationTypeInterest {
+        value
+        label {
+          localized
+        }
       }
     }
-    mentorship: localizedEnumStrings(enumName: "Mentorship") {
-      value
-      label {
-        localized
+    mentorship: localizedEnumOptions(enumName: "Mentorship") {
+      ... on LocalizedMentorship {
+        value
+        label {
+          localized
+        }
       }
     }
-    execCoaching: localizedEnumStrings(enumName: "ExecCoaching") {
-      value
-      label {
-        localized
+    execCoaching: localizedEnumOptions(enumName: "ExecCoaching") {
+      ... on LocalizedExecCoaching {
+        value
+        label {
+          localized
+        }
       }
     }
-    learningOpportunitiesInterest: localizedEnumStrings(
+    learningOpportunitiesInterest: localizedEnumOptions(
       enumName: "LearningOpportunitiesInterest"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedLearningOpportunitiesInterest {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -239,11 +244,12 @@ const CareerDevelopmentSection = ({
         {employeeProfile.lateralMoveOrganizationType ? (
           <Ul unStyled space="md">
             {unpackMaybes(
-              careerDevelopmentOptions.organizationTypeInterest,
+              narrowEnumType(
+                unpackMaybes(careerDevelopmentOptions.organizationTypeInterest),
+                "OrganizationTypeInterest",
+              ),
             ).map((x) => {
-              const iconValue = lateralMoveOrganizationTypes.includes(
-                x.value as OrganizationTypeInterest,
-              );
+              const iconValue = lateralMoveOrganizationTypes.includes(x.value);
               return (
                 <li key={x.value}>
                   <BoolCheckIcon
@@ -261,8 +267,10 @@ const CareerDevelopmentSection = ({
                         "Label for user expressing they are not interested in a specific work stream",
                     })}
                   >
-                    {x.label.localized ??
-                      intl.formatMessage(commonMessages.notFound)}
+                    {localizedString(x.label, {
+                      intl,
+                      fallback: commonMessages.notFound,
+                    })}
                   </BoolCheckIcon>
                 </li>
               );
@@ -289,10 +297,15 @@ const CareerDevelopmentSection = ({
         {employeeProfile.promotionMoveOrganizationType ? (
           <Ul unStyled space="md">
             {unpackMaybes(
-              careerDevelopmentOptions?.organizationTypeInterest,
+              narrowEnumType(
+                unpackMaybes(
+                  careerDevelopmentOptions?.organizationTypeInterest,
+                ),
+                "OrganizationTypeInterest",
+              ),
             ).map((x) => {
               const iconValue = promotionMoveOrganizationTypes.includes(
-                x.value as OrganizationTypeInterest,
+                x.value,
               );
               return (
                 <li key={x.value}>
@@ -311,8 +324,10 @@ const CareerDevelopmentSection = ({
                         "Label for user expressing they are not interested in a specific work stream",
                     })}
                   >
-                    {x.label.localized ??
-                      intl.formatMessage(commonMessages.notFound)}
+                    {localizedString(x.label, {
+                      intl,
+                      fallback: commonMessages.notFound,
+                    })}
                   </BoolCheckIcon>
                 </li>
               );
@@ -329,7 +344,12 @@ const CareerDevelopmentSection = ({
         {employeeProfile.learningOpportunitiesInterest ? (
           <Ul unStyled space="md">
             {unpackMaybes(
-              careerDevelopmentOptions?.learningOpportunitiesInterest,
+              narrowEnumType(
+                unpackMaybes(
+                  careerDevelopmentOptions?.learningOpportunitiesInterest,
+                ),
+                "LearningOpportunitiesInterest",
+              ),
             ).map((x) => {
               const iconValue = Array.isArray(
                 learningOpportunitiesInterestOptions,
@@ -395,10 +415,11 @@ const CareerDevelopmentSection = ({
       <FieldDisplay label={careerDevelopmentMessages.mentorshipInterest}>
         {employeeProfile.mentorshipInterest ? (
           <Ul unStyled space="md">
-            {unpackMaybes(careerDevelopmentOptions?.mentorship).map((x) => {
-              const iconValue = mentorshipInterests.includes(
-                x.value as Mentorship,
-              );
+            {narrowEnumType(
+              unpackMaybes(careerDevelopmentOptions?.mentorship),
+              "Mentorship",
+            ).map((x) => {
+              const iconValue = mentorshipInterests.includes(x.value);
               return (
                 <li key={x.value}>
                   <BoolCheckIcon value={iconValue}>
@@ -428,10 +449,11 @@ const CareerDevelopmentSection = ({
       <FieldDisplay label={careerDevelopmentMessages.execCoachingInterest}>
         {employeeProfile.execCoachingInterest ? (
           <Ul unStyled space="md">
-            {unpackMaybes(careerDevelopmentOptions?.execCoaching).map((x) => {
-              const iconValue = execCoachingInterests.includes(
-                x.value as ExecCoaching,
-              );
+            {narrowEnumType(
+              unpackMaybes(careerDevelopmentOptions?.execCoaching),
+              "ExecCoaching",
+            ).map((x) => {
+              const iconValue = execCoachingInterests.includes(x.value);
               return (
                 <li key={x.value}>
                   <BoolCheckIcon value={iconValue}>

@@ -3,6 +3,7 @@ import InformationCircleIcon from "@heroicons/react/20/solid/InformationCircleIc
 import AcademicCapIcon from "@heroicons/react/24/outline/AcademicCapIcon";
 import BoltIcon from "@heroicons/react/24/outline/BoltIcon";
 import ClipboardDocumentIcon from "@heroicons/react/24/outline/ClipboardDocumentIcon";
+import InformationCircleIconOutline from "@heroicons/react/24/outline/InformationCircleIcon";
 import MapIcon from "@heroicons/react/24/outline/MapIcon";
 import QuestionMarkCircleIcon from "@heroicons/react/24/outline/QuestionMarkCircleIcon";
 import RocketLaunchIcon from "@heroicons/react/24/outline/RocketLaunchIcon";
@@ -14,21 +15,24 @@ import { useQuery } from "urql";
 
 import { useAuthorization } from "@gc-digital-talent/auth";
 import { parseDateTimeUtc } from "@gc-digital-talent/date-helpers";
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import { RichTextRenderer, htmlToRichTextJSON } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
   graphql,
   PoolStatus,
   PoolSkillType,
+  PositionDuration,
   getFragment,
+  ProcessIntent,
 } from "@gc-digital-talent/graphql";
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
 import type { Locales } from "@gc-digital-talent/i18n";
 import {
+  localizedString,
+  commonMessages,
   getLocale,
   localizeSalaryRange,
-  commonMessages,
-  getLocalizedName,
   navigationMessages,
   uiMessages,
 } from "@gc-digital-talent/i18n";
@@ -59,11 +63,13 @@ import useBreadcrumbs from "~/hooks/useBreadcrumbs";
 import useRequiredParams from "~/hooks/useRequiredParams";
 import useRoutes from "~/hooks/useRoutes";
 import processMessages from "~/messages/processMessages";
+import { positionDurationLabels } from "~/pages/Pools/EditPoolPage/components/AreaOfSelectionSection/utils";
 import type { ClassificationGroup } from "~/types/classificationGroup";
 import { isClassificationGroup } from "~/types/classificationGroup";
 import {
   contactEmailTag,
   getFullPoolTitleLabel,
+  getLocationName,
   getShortPoolTitleLabel,
   isAdvertisementVisible,
 } from "~/utils/poolUtils";
@@ -73,12 +79,17 @@ import AreaOfSelectionWell from "./components/AreaOfSelectionWell";
 import ClosedEarlyDeadlineDialog from "./components/ClosedEarlyDeadlineDialog";
 import DeadlineDialog from "./components/DeadlineDialog";
 import DeadlineValue from "./components/DeadlineValue";
-import GenericJobTitleAccordion from "./components/GenericJobTitleAccordion";
 import LanguageRequirementDialog from "./components/LanguageRequirementDialog";
+import OfficeLocationDialog from "./components/OfficeLocationDialog";
+import OfficePresenceDialog from "./components/OfficePresenceDialog";
+import PositionDurationDialog from "./components/PositionDurationDialog";
+import ProcessIntentDialog from "./components/ProcessIntentDialog";
 import SalaryRangeDialog from "./components/SalaryRangeDialog";
 import SecurityClearanceDialog from "./components/SecurityClearanceDialog";
 import SkillLevelDialog from "./components/SkillLevelDialog";
+import StaffingMechanismDialog from "./components/StaffingMechanismDialog";
 import Text from "./components/Text";
+import WhoCanApplySection from "./components/WhoCanApplySection";
 import WhoCanApplyText from "./components/WhoCanApplyText";
 import WorkLocationDialog from "./components/WorkLocationDialog";
 
@@ -127,14 +138,12 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
   fragment PoolAdvertisement on Pool {
     id
     name {
-      en
-      fr
+      localized
     }
     workStream {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     closingDate
@@ -142,79 +151,86 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     language {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     securityClearance {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     department {
       name {
-        en
-        fr
+        localized
       }
     }
     opportunityLength {
       value
       label {
-        en
-        fr
+        localized
       }
     }
+    positionDuration {
+      value
+      label {
+        localized
+      }
+    }
+    indeterminateType {
+      value
+      label {
+        localized
+      }
+    }
+    specificStaffingType {
+      value
+      label {
+        localized
+      }
+    }
+    employmentLengthYears
+    employmentLengthMonths
     classification {
       id
       group
       groupAndLevel
       minSalary
       maxSalary
-      genericJobTitles {
-        id
-        ...GenericJobTitleAccordion
-      }
     }
     yourImpact {
-      en
-      fr
+      localized
     }
     keyTasks {
-      en
-      fr
+      localized
     }
     whatToExpect {
-      en
-      fr
+      localized
     }
     specialNote {
-      en
-      fr
+      localized
     }
     whatToExpectAdmission {
-      en
-      fr
+      localized
     }
     aboutUs {
-      en
-      fr
+      localized
+    }
+    additionalInformation {
+      localized
     }
     poolSkills {
       id
       type {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       skill {
@@ -223,27 +239,23 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
         category {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         name {
-          en
-          fr
+          localized
         }
       }
       ...PoolSkillAccordion
     }
     isRemote
     location {
-      en
-      fr
+      localized
     }
     workStream {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     processNumber
@@ -252,8 +264,39 @@ export const PoolAdvertisement_Fragment = graphql(/* GraphQL */ `
     }
     contactEmail
 
+    processIntent {
+      value
+      label {
+        localized
+      }
+    }
+    knownNumberOfPositions {
+      label {
+        localized
+      }
+    }
+    numberOfPositions
+    officePresence {
+      label {
+        localized
+      }
+    }
+    exceedsLocationLimit
+    locations {
+      isMainOffice
+      name {
+        localized
+      }
+      provinceTerritory {
+        label {
+          localized
+        }
+      }
+    }
+
     ...AreaOfSelectionNote
     ...WhoCanApplyText
+    ...WhoCanApplySection
   }
 `);
 
@@ -289,20 +332,18 @@ export const PoolPoster = ({
   const locale = getLocale(intl);
   const paths = useRoutes();
   const logger = getLogger();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const notAvailable = intl.formatMessage(commonMessages.notAvailable);
   const [moreInfoValue, setMoreInfoValue] = useState<string[]>([]);
   const [skillsValue, setSkillsValue] = useState<string[]>([]);
   const [linkCopied, setLinkCopied] = useState<boolean>(false);
   const pool = getFragment(PoolAdvertisement_Fragment, poolQuery);
 
-  const departmentName = getLocalizedName(pool.department?.name, intl, true);
+  const departmentName = localizedString(pool.department?.name, {
+    fallback: "",
+  });
 
   const { classification } = pool;
-  const genericJobTitles = unpackMaybes(classification?.genericJobTitles);
-  let classificationString = ""; // type wrangling the complex type into a string
-  if (classification) {
-    classificationString = classification.groupAndLevel;
-  }
   const poolTitle = getShortPoolTitleLabel(intl, {
     workStream: pool.workStream,
     name: pool.name,
@@ -316,29 +357,71 @@ export const PoolPoster = ({
   const formattedSubTitle = intl.formatMessage(subTitle);
   const workLocation = pool.isRemote
     ? intl.formatMessage(commonMessages.remote)
-    : getLocalizedName(pool.location, intl);
+    : localizedString(pool.location, { intl });
 
-  const showAboutUs = !!pool.aboutUs?.[locale];
-  const showSpecialNote = !!pool.specialNote?.[locale];
-  const showWhatToExpect = !!pool.whatToExpect?.[locale];
-  const showWhatToExpectAdmission = !!pool.whatToExpectAdmission?.[locale];
+  const showAboutUs = !!pool.aboutUs?.localized;
+  const showSpecialNote = !!pool.specialNote?.localized;
+  const showWhatToExpect = !!pool.whatToExpect?.localized;
+  const showWhatToExpectAdmission = !!pool.whatToExpectAdmission?.localized;
 
-  const opportunityLength = getLocalizedName(
-    pool.opportunityLength?.label,
-    intl,
-    true,
+  const opportunityLength = localizedString(pool.opportunityLength?.label, {
+    fallback: "",
+  });
+
+  const languageRequirement = localizedString(pool.language?.label, {
+    fallback: "",
+  });
+
+  const securityClearance = localizedString(pool.securityClearance?.label, {
+    fallback: "",
+  });
+
+  const indeterminateStaffing = pool.indeterminateType?.length
+    ? unpackMaybes(pool.indeterminateType)
+        .map((mechanism) => mechanism.label?.localized)
+        .filter(notEmpty)
+        .join(", ")
+    : notAvailable;
+
+  const specifiedPeriodStaffing = pool.specificStaffingType?.length
+    ? unpackMaybes(pool.specificStaffingType)
+        .map((mechanism) => mechanism.label?.localized)
+        .filter(notEmpty)
+        .join(", ")
+    : notAvailable;
+
+  const specifiedPeriodLength = pool.employmentLengthYears
+    ? `${intl.formatNumber(pool.employmentLengthYears)} ${intl.formatMessage({
+        defaultMessage: "Years",
+        id: "+3c9wk",
+        description: "Label for the employment length years field",
+      })}`
+    : "";
+
+  const positionDuration = pool.positionDuration?.length
+    ? unpackMaybes(pool.positionDuration)
+        .map((duration) => {
+          if (!duration.value) return null;
+          const label = intl.formatMessage(
+            positionDurationLabels[duration.value],
+          );
+          return duration.value === PositionDuration.Temporary &&
+            specifiedPeriodLength
+            ? `${label} (${specifiedPeriodLength})`
+            : label;
+        })
+        .filter(notEmpty)
+        .join(", ")
+    : notAvailable;
+
+  const durationValues = unpackMaybes(pool.positionDuration).map(
+    (d) => d.value,
   );
-
-  const languageRequirement = getLocalizedName(
-    pool.language?.label,
-    intl,
-    true,
+  const hasIndeterminateDuration = durationValues.includes(
+    PositionDuration.Permanent,
   );
-
-  const securityClearance = getLocalizedName(
-    pool.securityClearance?.label,
-    intl,
-    true,
+  const hasSpecifiedPeriodDuration = durationValues.includes(
+    PositionDuration.Temporary,
   );
 
   // Separate essential and asset skills, sort them by category, and confirm they include skill data
@@ -357,6 +440,26 @@ export const PoolPoster = ({
   const contactEmail =
     pool.contactEmail ?? intl.formatMessage(commonMessages.notFound);
 
+  const isForPoolCandidates =
+    pool.processIntent?.value === ProcessIntent.PoolCandidates;
+
+  const variousLocations = intl.formatMessage({
+    defaultMessage: "Various locations.",
+    id: "pEo8FD",
+    description:
+      "Message for a hiring process with an unspecified or unknown number of office locations",
+  });
+  let locations = unpackMaybes(pool.locations)
+    .sort((a, b) => Number(b.isMainOffice) - Number(a.isMainOffice))
+    .map(({ name, provinceTerritory }) =>
+      getLocationName(name?.localized, provinceTerritory?.label.localized),
+    );
+  if (pool.exceedsLocationLimit) {
+    locations = [...locations, variousLocations];
+  } else if (isForPoolCandidates) {
+    locations = [variousLocations];
+  }
+
   const canApply = !!(pool?.status?.value === PoolStatus.Published);
 
   const toggleMoreInfoValue = () => {
@@ -369,11 +472,8 @@ export const PoolPoster = ({
           return true;
         },
       );
-      const jobTitleValues = genericJobTitles.map(
-        (genericJobTitle) => genericJobTitle.id,
-      );
 
-      setMoreInfoValue([...newMoreInfoValue, ...jobTitleValues]);
+      setMoreInfoValue([...newMoreInfoValue]);
     }
   };
 
@@ -413,6 +513,14 @@ export const PoolPoster = ({
   });
 
   const sections: Record<string, SectionContent> = {
+    whoCanApply: {
+      id: "who-can-apply",
+      title: intl.formatMessage({
+        defaultMessage: "Who can apply",
+        id: "/lByjT",
+        description: "Label for pool advertisement area of selection",
+      }),
+    },
     employmentDetails: {
       id: "employment-details",
       title: intl.formatMessage({
@@ -476,6 +584,13 @@ export const PoolPoster = ({
         <TableOfContents.Wrapper>
           <TableOfContents.Navigation>
             <TableOfContents.List>
+              {jobPosterPolicyCompliance && (
+                <TableOfContents.ListItem>
+                  <TableOfContents.AnchorLink id={sections.whoCanApply.id}>
+                    {sections.whoCanApply.title}
+                  </TableOfContents.AnchorLink>
+                </TableOfContents.ListItem>
+              )}
               <TableOfContents.ListItem>
                 <TableOfContents.AnchorLink id={sections.employmentDetails.id}>
                   {sections.employmentDetails.title}
@@ -565,14 +680,26 @@ export const PoolPoster = ({
             </Text>
           </TableOfContents.Navigation>
           <TableOfContents.Content>
+            {jobPosterPolicyCompliance && (
+              <TableOfContents.Section id={sections.whoCanApply.id}>
+                <TableOfContents.Heading
+                  icon={InformationCircleIconOutline}
+                  color="primary"
+                  className="mt-0"
+                >
+                  {sections.whoCanApply.title}
+                </TableOfContents.Heading>
+                <WhoCanApplySection query={pool} />
+              </TableOfContents.Section>
+            )}
+
             <TableOfContents.Section id={sections.employmentDetails.id}>
               <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
                 <div className="grow">
                   <TableOfContents.Heading
-                    size="h3"
                     icon={MapIcon}
                     color="primary"
-                    className="mt-0"
+                    className={jobPosterPolicyCompliance ? "mt-18" : "mt-0"}
                   >
                     {sections.employmentDetails.title}
                   </TableOfContents.Heading>
@@ -584,6 +711,7 @@ export const PoolPoster = ({
                   />
                 </div>
               </div>
+
               {showSpecialNote && (
                 <Notice.Root className="my-6">
                   <Notice.Title as="h3">
@@ -597,13 +725,16 @@ export const PoolPoster = ({
                   <Notice.Content>
                     <RichTextRenderer
                       node={htmlToRichTextJSON(
-                        getLocalizedName(pool.specialNote, intl),
+                        localizedString(pool.specialNote, { intl }),
                       )}
                     />
                   </Notice.Content>
                 </Notice.Root>
               )}
-              <AreaOfSelectionWell poolQuery={pool} />
+
+              {!jobPosterPolicyCompliance && (
+                <AreaOfSelectionWell poolQuery={pool} />
+              )}
 
               <Card>
                 <DataRow
@@ -615,7 +746,7 @@ export const PoolPoster = ({
                       description: "Label for pool advertisement stream",
                     }) + intl.formatMessage(commonMessages.dividingColon)
                   }
-                  value={getLocalizedName(pool?.workStream?.name, intl)}
+                  value={localizedString(pool?.workStream?.name, { intl })}
                   suffix={
                     classification?.group === "IT" ? (
                       <IconLink
@@ -677,45 +808,164 @@ export const PoolPoster = ({
                     />
                   }
                 />
-                <DataRow
-                  label={
-                    intl.formatMessage(commonMessages.employmentLength) +
-                    intl.formatMessage(commonMessages.dividingColon)
-                  }
-                  value={opportunityLength}
-                  suffix={
-                    <IconLink
-                      newTab
-                      external
-                      color="primary"
-                      icon={InformationCircleIcon}
-                      href={
-                        locale === "fr"
-                          ? "https://www.canada.ca/fr/services-publics-approvisionnement/services/paye-pension/communaute-remuneration/procedures-soutien-employeur/emploi-fonction-publique-federale.html#a4"
-                          : "https://www.canada.ca/en/public-services-procurement/services/pay-pension/compensation-community/employer-support-procedures/employment-federal-public-service.html#a4"
+                {/* remove this employment length when the job poster policy
+                compliance feature flag is enabled */}
+                {!jobPosterPolicyCompliance && (
+                  <DataRow
+                    label={
+                      intl.formatMessage(commonMessages.employmentLength) +
+                      intl.formatMessage(commonMessages.dividingColon)
+                    }
+                    value={opportunityLength}
+                    suffix={
+                      <IconLink
+                        newTab
+                        external
+                        color="primary"
+                        icon={InformationCircleIcon}
+                        href={
+                          locale === "fr"
+                            ? "https://www.canada.ca/fr/services-publics-approvisionnement/services/paye-pension/communaute-remuneration/procedures-soutien-employeur/emploi-fonction-publique-federale.html#a4"
+                            : "https://www.canada.ca/en/public-services-procurement/services/pay-pension/compensation-community/employer-support-procedures/employment-federal-public-service.html#a4"
+                        }
+                        label={intl.formatMessage({
+                          defaultMessage:
+                            "Learn more about employment durations (opens in new tab)",
+                          id: "RuLbg4",
+                          description:
+                            "Link text for employment durations information",
+                        })}
+                      />
+                    }
+                  />
+                )}
+                {jobPosterPolicyCompliance && (
+                  <>
+                    <DataRow
+                      alignToTop
+                      label={
+                        intl.formatMessage({
+                          defaultMessage: "Position duration",
+                          id: "p9dFgO",
+                          description:
+                            "Label for pool advertisement position duration",
+                        }) + intl.formatMessage(commonMessages.dividingColon)
                       }
-                      label={intl.formatMessage({
-                        defaultMessage:
-                          "Learn more about employment durations (opens in new tab)",
-                        id: "RuLbg4",
-                        description:
-                          "Link text for employment durations information",
-                      })}
+                      value={positionDuration}
+                      suffix={<PositionDurationDialog />}
                     />
-                  }
-                />
-                <DataRow
-                  label={
-                    intl.formatMessage({
-                      defaultMessage: "Work location",
-                      id: "2aE/gp",
-                      description:
-                        "Label for pool advertisement location requirement",
-                    }) + intl.formatMessage(commonMessages.dividingColon)
-                  }
-                  value={workLocation}
-                  suffix={<WorkLocationDialog workLocation={workLocation} />}
-                />
+                    {hasIndeterminateDuration && (
+                      <DataRow
+                        alignToTop
+                        label={
+                          intl.formatMessage({
+                            defaultMessage: "Indeterminate staffing mechanism",
+                            id: "eweqEs",
+                            description:
+                              "Label for pool advertisement indeterminate staffing mechanism",
+                          }) + intl.formatMessage(commonMessages.dividingColon)
+                        }
+                        value={indeterminateStaffing}
+                        suffix={<StaffingMechanismDialog />}
+                      />
+                    )}
+                    {hasSpecifiedPeriodDuration && (
+                      <DataRow
+                        alignToTop
+                        label={
+                          intl.formatMessage({
+                            defaultMessage:
+                              "Specified period staffing mechanism",
+                            id: "42RymE",
+                            description:
+                              "Legend for the specified period staffing mechanism field",
+                          }) + intl.formatMessage(commonMessages.dividingColon)
+                        }
+                        value={specifiedPeriodStaffing}
+                      />
+                    )}
+                  </>
+                )}
+                {jobPosterPolicyCompliance ? (
+                  <>
+                    <DataRow
+                      label={
+                        intl.formatMessage({
+                          defaultMessage: "Intent of this process",
+                          id: "g7UUvf",
+                          description:
+                            "Label for the intent of a hiring process",
+                        }) + intl.formatMessage(commonMessages.dividingColon)
+                      }
+                      value={
+                        pool.processIntent?.label.localized ?? notAvailable
+                      }
+                      suffix={<ProcessIntentDialog />}
+                    />
+
+                    {!isForPoolCandidates && (
+                      <DataRow
+                        label={
+                          intl.formatMessage(
+                            processMessages.numberOfPositions,
+                          ) + intl.formatMessage(commonMessages.dividingColon)
+                        }
+                        value={
+                          pool.numberOfPositions ??
+                          pool.knownNumberOfPositions?.label.localized ??
+                          notAvailable
+                        }
+                      />
+                    )}
+
+                    <DataRow
+                      label={
+                        intl.formatMessage({
+                          defaultMessage: "Office locations",
+                          id: "7Blclj",
+                          description:
+                            "Label for the locations of a hiring process",
+                        }) + intl.formatMessage(commonMessages.dividingColon)
+                      }
+                      alignToTop
+                      value={
+                        locations.length > 0
+                          ? locations.join(". ")
+                          : notAvailable
+                      }
+                      suffix={<OfficeLocationDialog />}
+                    />
+
+                    {!isForPoolCandidates && (
+                      <DataRow
+                        label={
+                          intl.formatMessage(processMessages.officePresence) +
+                          intl.formatMessage(commonMessages.dividingColon)
+                        }
+                        value={unpackMaybes(pool.officePresence)
+                          .flatMap(
+                            (presence) =>
+                              presence.label.localized ?? notAvailable,
+                          )
+                          .join(", ")}
+                        suffix={<OfficePresenceDialog />}
+                      />
+                    )}
+                  </>
+                ) : (
+                  <DataRow
+                    label={
+                      intl.formatMessage({
+                        defaultMessage: "Work location",
+                        id: "2aE/gp",
+                        description:
+                          "Label for pool advertisement location requirement",
+                      }) + intl.formatMessage(commonMessages.dividingColon)
+                    }
+                    value={workLocation}
+                    suffix={<WorkLocationDialog workLocation={workLocation} />}
+                  />
+                )}
 
                 <DataRow
                   label={
@@ -758,7 +1008,6 @@ export const PoolPoster = ({
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.minEducation.id}>
               <TableOfContents.Heading
-                size="h3"
                 icon={AcademicCapIcon}
                 color="secondary"
                 className="mt-18 mb-6"
@@ -787,7 +1036,6 @@ export const PoolPoster = ({
               <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
                 <div className="grow">
                   <TableOfContents.Heading
-                    size="h3"
                     icon={BoltIcon}
                     color="warning"
                     className="mt-18 mb-0"
@@ -869,7 +1117,6 @@ export const PoolPoster = ({
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.aboutRole.id}>
               <TableOfContents.Heading
-                size="h3"
                 icon={ClipboardDocumentIcon}
                 color="error"
                 className="mt-18 mb-6"
@@ -883,7 +1130,7 @@ export const PoolPoster = ({
                   </Heading>
                   <RichTextRenderer
                     node={htmlToRichTextJSON(
-                      getLocalizedName(pool.yourImpact, intl),
+                      localizedString(pool.yourImpact, { intl }),
                     )}
                   />
                 </>
@@ -895,7 +1142,7 @@ export const PoolPoster = ({
                   </Heading>
                   <RichTextRenderer
                     node={htmlToRichTextJSON(
-                      getLocalizedName(pool.keyTasks, intl),
+                      localizedString(pool.keyTasks, { intl }),
                     )}
                   />
                 </>
@@ -912,7 +1159,7 @@ export const PoolPoster = ({
                   </Heading>
                   <RichTextRenderer
                     node={htmlToRichTextJSON(
-                      getLocalizedName(pool.aboutUs, intl),
+                      localizedString(pool.aboutUs, { intl }),
                     )}
                   />
                 </>
@@ -922,7 +1169,6 @@ export const PoolPoster = ({
               <div className="mb-6 flex flex-wrap items-baseline gap-x-6 gap-y-3">
                 <div className="grow">
                   <TableOfContents.Heading
-                    size="h3"
                     icon={QuestionMarkCircleIcon}
                     color="success"
                     className="mb-0"
@@ -968,31 +1214,22 @@ export const PoolPoster = ({
                 value={moreInfoValue}
                 onValueChange={setMoreInfoValue}
               >
-                <Accordion.Item value={moreInfoAccordions.whoCanApply}>
-                  <Accordion.Trigger as="h3">
-                    {intl.formatMessage({
-                      defaultMessage:
-                        "Who can apply to this recruitment process?",
-                      id: "Y63cqS",
-                      description:
-                        "Button text to toggle the accordion for who can apply",
-                    })}
-                  </Accordion.Trigger>
-                  <Accordion.Content>
-                    <WhoCanApplyText poolQuery={pool} />
-                  </Accordion.Content>
-                </Accordion.Item>
-                {genericJobTitles.length ? (
-                  <>
-                    {genericJobTitles.map((genericJobTitle) => (
-                      <GenericJobTitleAccordion
-                        key={genericJobTitle.id}
-                        classification={classificationString}
-                        genericJobTitleQuery={genericJobTitle}
-                      />
-                    ))}
-                  </>
-                ) : null}
+                {!jobPosterPolicyCompliance && (
+                  <Accordion.Item value={moreInfoAccordions.whoCanApply}>
+                    <Accordion.Trigger as="h3">
+                      {intl.formatMessage({
+                        defaultMessage:
+                          "Who can apply to this recruitment process?",
+                        id: "Y63cqS",
+                        description:
+                          "Button text to toggle the accordion for who can apply",
+                      })}
+                    </Accordion.Trigger>
+                    <Accordion.Content>
+                      <WhoCanApplyText poolQuery={pool} />
+                    </Accordion.Content>
+                  </Accordion.Item>
+                )}
                 <Accordion.Item value={moreInfoAccordions.dei}>
                   <Accordion.Trigger as="h3">
                     {intl.formatMessage({
@@ -1082,7 +1319,7 @@ export const PoolPoster = ({
                     <Accordion.Content>
                       <RichTextRenderer
                         node={htmlToRichTextJSON(
-                          getLocalizedName(pool.whatToExpect, intl),
+                          localizedString(pool.whatToExpect, { intl }),
                         )}
                       />
                     </Accordion.Content>
@@ -1105,7 +1342,7 @@ export const PoolPoster = ({
                     <Accordion.Content>
                       <RichTextRenderer
                         node={htmlToRichTextJSON(
-                          getLocalizedName(pool.whatToExpectAdmission, intl),
+                          localizedString(pool.whatToExpectAdmission, { intl }),
                         )}
                       />
                     </Accordion.Content>
@@ -1231,7 +1468,6 @@ export const PoolPoster = ({
             </TableOfContents.Section>
             <TableOfContents.Section id={sections.startAnApplication.id}>
               <TableOfContents.Heading
-                size="h3"
                 icon={RocketLaunchIcon}
                 color="primary"
                 className="mt-18 mb-6"

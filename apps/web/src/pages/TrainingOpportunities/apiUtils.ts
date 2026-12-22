@@ -12,19 +12,18 @@ export const TrainingOpportunityForm_Fragment = graphql(/* GraphQL */ `
     title {
       en
       fr
+      localized
     }
     courseLanguage {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     courseFormat {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     registrationDeadline

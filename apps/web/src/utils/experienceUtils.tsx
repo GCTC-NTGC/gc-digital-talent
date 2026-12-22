@@ -41,7 +41,7 @@ import {
   unpackMaybes,
   empty,
 } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import type {
   GenericLocalizedEnum,
   LocalizedEnumValue,
@@ -907,6 +907,27 @@ interface EducationExperienceFields {
   prospectiveEndDate?: string | null;
 }
 
+const getEducationStatusDefaultValue = (
+  status: EducationExperienceFields["status"],
+  educationType: EducationExperienceFields["educationType"],
+) => {
+  if (status?.value === EducationStatus.Audited) return null;
+
+  const licenseOrCertification =
+    educationType?.value === EducationType.LicenseAccreditation ||
+    educationType?.value === EducationType.ProfessionalCertification;
+
+  if (
+    licenseOrCertification &&
+    (status?.value === EducationStatus.SuccessCredential ||
+      status?.value === EducationStatus.SuccessNoCredential)
+  ) {
+    return EducationStatus.Success;
+  }
+
+  return status?.value;
+};
+
 const getEducationExperienceDefaultValues = (
   experience: EducationExperienceFields,
 ) => {
@@ -930,8 +951,7 @@ const getEducationExperienceDefaultValues = (
   } = experience;
   return {
     educationType: educationType?.value,
-    educationStatus:
-      status?.value === EducationStatus.Audited ? null : status?.value,
+    educationStatus: getEducationStatusDefaultValue(status, educationType),
     areaOfStudy:
       degreeType?.value === DegreeType.HighSchool ||
       educationType?.value === EducationType.LicenseAccreditation ||
@@ -1258,10 +1278,10 @@ export const getExperienceName = <T extends ExperienceName>(
         institution,
       });
     } else {
-      let educationType = getLocalizedName(type?.label, intl);
+      let educationType = localizedString(type?.label, { intl });
       if (type?.value === EducationType.DegreeDiplomaCertificate) {
         educationType = degreeType
-          ? getLocalizedName(degreeType?.label, intl)
+          ? localizedString(degreeType?.label, { intl })
           : educationType;
       } else if (type?.value === EducationType.Fellowship) {
         educationType =
@@ -1274,7 +1294,7 @@ export const getExperienceName = <T extends ExperienceName>(
                   "First part of education experience title for other type",
               }))
             : fellowshipType
-              ? getLocalizedName(fellowshipType?.label, intl)
+              ? localizedString(fellowshipType?.label, { intl })
               : educationType;
       } else if (type?.value === EducationType.Other) {
         educationType =
@@ -1323,12 +1343,12 @@ export const getExperienceName = <T extends ExperienceName>(
       case EmploymentCategory.GovernmentOfCanada:
         return intl.formatMessage(experienceMessages.workWith, {
           role,
-          group: getLocalizedName(department?.name, intl),
+          group: localizedString(department?.name, { intl }),
         });
       case EmploymentCategory.CanadianArmedForces:
         return intl.formatMessage(experienceMessages.workWith, {
           role,
-          group: getLocalizedName(cafForce?.label, intl),
+          group: localizedString(cafForce?.label, { intl }),
         });
       default:
         return intl.formatMessage(experienceMessages.workAt, {
@@ -1384,10 +1404,10 @@ export const getExperienceNameHtml = <T extends ExperienceName>(
         institution,
       });
     } else {
-      let educationType = getLocalizedName(type?.label, intl);
+      let educationType = localizedString(type?.label, { intl });
       if (type?.value === EducationType.DegreeDiplomaCertificate) {
         educationType = degreeType
-          ? getLocalizedName(degreeType?.label, intl)
+          ? localizedString(degreeType?.label, { intl })
           : educationType;
       } else if (type?.value === EducationType.Fellowship) {
         educationType =
@@ -1400,7 +1420,7 @@ export const getExperienceNameHtml = <T extends ExperienceName>(
                   "First part of education experience title for other type",
               }))
             : fellowshipType
-              ? getLocalizedName(fellowshipType?.label, intl)
+              ? localizedString(fellowshipType?.label, { intl })
               : educationType;
       } else if (type?.value === EducationType.Other) {
         educationType =
@@ -1449,12 +1469,12 @@ export const getExperienceNameHtml = <T extends ExperienceName>(
       case EmploymentCategory.GovernmentOfCanada:
         return intl.formatMessage(experienceMessages.workWithHtml, {
           role,
-          group: getLocalizedName(department?.name, intl),
+          group: localizedString(department?.name, { intl }),
         });
       case EmploymentCategory.CanadianArmedForces:
         return intl.formatMessage(experienceMessages.workWithHtml, {
           role,
-          group: getLocalizedName(cafForce?.label, intl),
+          group: localizedString(cafForce?.label, { intl }),
         });
       default:
         return intl.formatMessage(experienceMessages.workAtHtml, {
@@ -1474,6 +1494,7 @@ export interface ExperienceDate extends SimpleAnyExperience {
   endDate?: string | null;
   prospectiveEndDate?: string | null;
   status?: LocalizedEnumValue<EducationStatus> | null;
+  educationType?: Partial<GenericLocalizedEnum<EducationType>> | string | null;
   govEmploymentType?: LocalizedEnumValue<GovEmployeeType> | null;
   govPositionType?: LocalizedEnumValue<GovPositionType> | null;
 }
@@ -1539,19 +1560,36 @@ export const getExperienceDate = (
       });
     }
 
-    if (experience.status?.value === EducationStatus.InProgress) {
-      return experience.prospectiveEndDate
-        ? `${getDateRange({ startDate, endDate: experience.prospectiveEndDate, intl })} (${getExperienceFormLabels(intl, "education").expectedEndDate})`
-        : intl.formatMessage(experienceMessages.dateRangeMissingEndDate, {
-            startDate,
-          });
-    } else {
-      return endDate
-        ? getDateRange({ startDate, endDate, intl })
+    const educationType =
+      typeof experience.educationType === "string"
+        ? experience.educationType
+        : experience.educationType?.value;
+    const endDateOptional =
+      educationType === EducationType.LicenseAccreditation ||
+      educationType === EducationType.ProfessionalCertification;
+
+    const inProgress = experience.status?.value === EducationStatus.InProgress;
+    const educationEndDate = inProgress
+      ? experience.prospectiveEndDate
+      : endDate;
+
+    if (!educationEndDate) {
+      return endDateOptional
+        ? formattedDate(startDate, intl)
         : intl.formatMessage(experienceMessages.dateRangeMissingEndDate, {
             startDate,
           });
     }
+
+    const dateRange = getDateRange({
+      startDate,
+      endDate: educationEndDate,
+      intl,
+    });
+
+    return inProgress
+      ? `${dateRange} (${getExperienceFormLabels(intl, "education").expectedEndDate})`
+      : dateRange;
   }
 
   return getDateRange({ startDate, endDate, intl });

@@ -20,8 +20,7 @@ export const EducationExperienceItem_Fragment = graphql(/* GraphQL */ `
     educationType {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     areaOfStudy
@@ -29,15 +28,13 @@ export const EducationExperienceItem_Fragment = graphql(/* GraphQL */ `
     otherEducationType
     degreeType {
       label {
-        en
-        fr
+        localized
       }
     }
     fellowshipType {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     otherFellowshipType
@@ -58,6 +55,9 @@ const EducationPreviewListItem = ({
   listLength,
   editPath,
   showEdit,
+  headingAs,
+  renderAction,
+  details,
 }: ExperienceItemProps<
   FragmentType<typeof EducationExperienceItem_Fragment>
 >) => {
@@ -93,20 +93,26 @@ const EducationPreviewListItem = ({
         },
       ]}
       action={
-        <EducationExperienceDialog
-          experienceQuery={experience}
-          trigger={
-            <PreviewList.Button
-              label={intl.formatMessage(experienceMessages.showDetails, {
-                experienceName: title,
-              })}
-            />
-          }
-          editPath={editPath}
-          showEdit={showEdit}
-        />
+        renderAction ? (
+          renderAction(title)
+        ) : (
+          <EducationExperienceDialog
+            experienceQuery={experience}
+            trigger={
+              <PreviewList.Button
+                label={intl.formatMessage(experienceMessages.showDetails, {
+                  experienceName: title,
+                })}
+              />
+            }
+            editPath={editPath}
+            showEdit={showEdit}
+          />
+        )
       }
       mode="experience"
+      headingAs={headingAs}
+      details={details}
       index={index}
       groupLength={listLength}
     />

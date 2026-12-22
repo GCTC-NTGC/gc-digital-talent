@@ -35,10 +35,14 @@ class BladeHelpers
     /**
      * Render a localized rich text field as sanitized HTML
      *
-     * @param  iterable<string, mixed>  $field  A localized field
+     * @param  iterable<string, mixed>|null  $field  A localized field
      */
-    public static function renderRichText(iterable $field): string
+    public static function renderRichText(?iterable $field): string
     {
+        if (is_null($field)) {
+            return '';
+        }
+
         return Sanitizer::html(self::renderLocalized($field));
     }
 
@@ -53,5 +57,18 @@ class BladeHelpers
         return self::renderLocalized([
             'localized' => LanguageHelpers::localizeEnum($value, $enum, app()->getLocale()),
         ]);
+    }
+
+    /**
+     * Render the localized labels of a list of enum values in the current locale
+     *
+     * @param  ?array<string>  $values  The values of the enum
+     * @param  class-string  $enum  The enum class
+     */
+    public static function renderEnums(?array $values, string $enum): string
+    {
+        return collect($values ?? [])
+            ->map(fn (string $value) => LanguageHelpers::localizeEnum($value, $enum, app()->getLocale()))
+            ->join(', ');
     }
 }

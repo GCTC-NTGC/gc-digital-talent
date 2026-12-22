@@ -66,8 +66,7 @@ export const WorkStreamUpdate_Fragment = graphql(/* GraphQL */ `
       id
       key
       name {
-        en
-        fr
+        localized
       }
     }
     talentSearchable
@@ -195,7 +194,7 @@ export const UpdateWorkStreamForm = ({
             color="secondary"
             icon={IdentificationIcon}
             center
-            className="mt-0 mb-9 font-normal xs:justify-start xs:text-left"
+            className="mt-0 mb-9 xs:justify-start xs:text-left"
           >
             {intl.formatMessage({
               defaultMessage: "Work stream information",

@@ -3,11 +3,7 @@ import { useIntl } from "react-intl";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
-import {
-  commonMessages,
-  getLocale,
-  getLocalizedName,
-} from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Card, Heading, Link } from "@gc-digital-talent/ui";
 
 import FieldDisplay from "~/components/FieldDisplay/FieldDisplay";
@@ -18,31 +14,26 @@ import sections from "../sections";
 const JobPosterTemplateBasicDetails_Fragment = graphql(/* GraphQL */ `
   fragment JobPosterTemplateBasicDetails on JobPosterTemplate {
     name {
-      en
-      fr
+      localized
     }
     description {
-      en
-      fr
+      localized
     }
     classification {
       displayName
     }
     workStream {
       name {
-        en
-        fr
+        localized
       }
     }
     supervisoryStatus {
       label {
-        en
-        fr
+        localized
       }
     }
     workDescription {
-      en
-      fr
+      localized
     }
     referenceId
   }
@@ -61,14 +52,13 @@ const BasicDetails = ({ jobPosterTemplateQuery }: BasicDetailsProps) => {
     jobPosterTemplateQuery,
   );
 
-  const workDescriptionUrl =
-    jobPosterTemplate.workDescription?.[getLocale(intl)];
+  const workDescriptionUrl = jobPosterTemplate.workDescription?.localized;
 
   return (
     <>
       <Heading
+        rank="h2"
         icon={QueueListIcon}
-        size="h2"
         color="secondary"
         className="mt-0 mb-6"
       >
@@ -81,13 +71,13 @@ const BasicDetails = ({ jobPosterTemplateQuery }: BasicDetailsProps) => {
             label={intl.formatMessage(jobPosterTemplateMessages.jobTitle)}
             className="xs:col-span-2 sm:col-span-3"
           >
-            {getLocalizedName(jobPosterTemplate.name, intl)}
+            {localizedString(jobPosterTemplate.name, { intl })}
           </FieldDisplay>
           <FieldDisplay
             label={intl.formatMessage(jobPosterTemplateMessages.description)}
             className="xs:col-span-2 sm:col-span-3"
           >
-            {getLocalizedName(jobPosterTemplate.description, intl)}
+            {localizedString(jobPosterTemplate.description, { intl })}
           </FieldDisplay>
           <FieldDisplay
             label={intl.formatMessage(jobPosterTemplateMessages.classification)}
@@ -98,12 +88,14 @@ const BasicDetails = ({ jobPosterTemplateQuery }: BasicDetailsProps) => {
           <FieldDisplay
             label={intl.formatMessage(jobPosterTemplateMessages.workStream)}
           >
-            {getLocalizedName(jobPosterTemplate.workStream?.name, intl)}
+            {localizedString(jobPosterTemplate.workStream?.name, { intl })}
           </FieldDisplay>
           <FieldDisplay
             label={intl.formatMessage(jobPosterTemplateMessages.typeOfRole)}
           >
-            {getLocalizedName(jobPosterTemplate.supervisoryStatus?.label, intl)}
+            {localizedString(jobPosterTemplate.supervisoryStatus?.label, {
+              intl,
+            })}
           </FieldDisplay>
           <FieldDisplay
             label={intl.formatMessage(

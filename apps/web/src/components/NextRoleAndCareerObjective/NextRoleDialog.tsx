@@ -56,16 +56,13 @@ const NextRoleDialog = ({
       description: "Subtitle for dialog viewing next role info",
     });
 
-  return (
+  return nextRole.employeeProfile ? (
     <Dialog.Root open={isOpen} onOpenChange={setOpen}>
       <Dialog.Trigger>{trigger || <Button>{title}</Button>}</Dialog.Trigger>
       <Dialog.Content hasSubtitle>
         <Dialog.Header subtitle={subtitle}>{title}</Dialog.Header>
         <Dialog.Body>
-          {/* TODO: Add well with null message if fragment is undefined? */}
-          {nextRole.employeeProfile && (
-            <NextRole nextRoleQuery={nextRole.employeeProfile} />
-          )}
+          <NextRole nextRoleQuery={nextRole.employeeProfile} />
           <Dialog.Footer>
             <Dialog.Close>
               <Button mode="inline" color="warning">
@@ -76,7 +73,7 @@ const NextRoleDialog = ({
         </Dialog.Body>
       </Dialog.Content>
     </Dialog.Root>
-  );
+  ) : null;
 };
 
 export default NextRoleDialog;

@@ -2,14 +2,14 @@ import { graphql } from "@gc-digital-talent/graphql";
 
 export const FlexibleWorkLocationOptions_Fragment = graphql(/* GraphQL */ `
   fragment FlexibleWorkLocationOptionsFragment on Query {
-    flexibleWorkLocation: localizedEnumStrings(
+    flexibleWorkLocation: localizedEnumOptions(
       enumName: "FlexibleWorkLocation"
     ) {
-      value
-      label {
-        en
-        fr
-        localized
+      ... on LocalizedFlexibleWorkLocation {
+        value
+        label {
+          localized
+        }
       }
     }
   }

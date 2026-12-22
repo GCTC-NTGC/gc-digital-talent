@@ -2,6 +2,7 @@ import type { IntlShape } from "react-intl";
 import { useIntl } from "react-intl";
 import { tv } from "tailwind-variants";
 
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import {
   PoolAreaOfSelection,
   PoolSelectionLimitation,
@@ -11,34 +12,34 @@ const ribbon = tv({
   slots: {
     base: "drop-shadow-(--ribbon-shadow)",
     label:
-      "relative inline-block rounded-l-md py-1 pr-9 pl-11.5 text-sm/normal font-bold [clip-path:polygon(0%_0%,100%_0%,calc(100%-1rem)_50%,100%_100%,0%_100%)]",
+      "relative inline-block rounded-l-md py-1 pr-9 pl-11.5 text-sm/normal font-bold [clip-path:polygon(0%_0%,100%_0%,calc(100%-1rem)_50%,100%_100%,0%_100%)] @min-[40rem]:whitespace-nowrap",
   },
   variants: {
     publicColor: {
       first: {
-        base: "z-2",
+        base: "z-2 -ml-6",
         label: "bg-primary-100 text-primary-700",
       },
       second: {
-        base: "z-1 sm:-ml-6",
+        base: "z-1 -ml-6",
         label: "bg-primary-200 text-primary-700",
       },
       third: {
-        base: "z-0 sm:-ml-6",
+        base: "z-0 -ml-6",
         label: "bg-primary-300 text-primary-700",
       },
     },
     employeeColor: {
       first: {
-        base: "z-2",
+        base: "z-2 -ml-6",
         label: "bg-secondary-100 text-secondary-700",
       },
       second: {
-        base: "z-1 sm:-ml-6",
+        base: "z-1 -ml-6",
         label: "bg-secondary-200 text-secondary-700",
       },
       third: {
-        base: "z-0 sm:-ml-6",
+        base: "z-0 -ml-6",
         label: "bg-secondary-300 text-secondary-700",
       },
     },
@@ -56,7 +57,9 @@ const level = new Map<number, RibbonLevel>([
 const whoCanApplyMessages = (
   areaOfSelection: PoolAreaOfSelection,
   selectionLimitations: PoolSelectionLimitation[],
+  atLevel: boolean,
   intl: IntlShape,
+  jobPosterPolicyCompliance: boolean,
 ): string[] | null => {
   const whoCanApply = [];
 
@@ -70,6 +73,7 @@ const whoCanApplyMessages = (
     );
 
     if (
+      !jobPosterPolicyCompliance &&
       selectionLimitations?.includes(PoolSelectionLimitation.CanadianCitizens)
     ) {
       whoCanApply.push(
@@ -86,14 +90,18 @@ const whoCanApplyMessages = (
   if (areaOfSelection == PoolAreaOfSelection.Employees) {
     whoCanApply.push(
       intl.formatMessage({
-        defaultMessage: "Open to employees",
-        id: "A+7N3f",
+        defaultMessage: "Internal opportunity",
+        id: "tx6VTh",
         description:
           "Combined eligibility string for 'employees only' with no other limitations",
       }),
     );
 
-    if (selectionLimitations?.includes(PoolSelectionLimitation.AtLevelOnly)) {
+    const showAtLevel = jobPosterPolicyCompliance
+      ? atLevel
+      : selectionLimitations?.includes(PoolSelectionLimitation.AtLevelOnly);
+
+    if (showAtLevel) {
       whoCanApply.push(
         intl.formatMessage({
           defaultMessage: "At-level",
@@ -104,6 +112,7 @@ const whoCanApplyMessages = (
       );
     }
     if (
+      !jobPosterPolicyCompliance &&
       selectionLimitations?.includes(
         PoolSelectionLimitation.DepartmentalPreference,
       )
@@ -126,15 +135,20 @@ const whoCanApplyMessages = (
 const AreaOfSelectionRibbon = ({
   areaOfSelection,
   selectionLimitations,
+  atLevel,
 }: {
   areaOfSelection: PoolAreaOfSelection;
   selectionLimitations: PoolSelectionLimitation[];
+  atLevel: boolean;
 }) => {
   const intl = useIntl();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const whoCanApply = whoCanApplyMessages(
     areaOfSelection,
     selectionLimitations,
+    atLevel,
     intl,
+    jobPosterPolicyCompliance,
   );
 
   const { base, label } = ribbon();

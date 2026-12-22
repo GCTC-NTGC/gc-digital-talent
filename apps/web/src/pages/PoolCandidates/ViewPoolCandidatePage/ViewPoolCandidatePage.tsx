@@ -70,8 +70,7 @@ const PoolCandidate_SnapshotQuery = graphql(/* GraphQL */ `
         armedForcesStatus {
           value
           label {
-            en
-            fr
+            localized
           }
         }
       }
@@ -79,8 +78,7 @@ const PoolCandidate_SnapshotQuery = graphql(/* GraphQL */ `
         id
         processNumber
         name {
-          en
-          fr
+          localized
         }
         classification {
           groupAndLevel
@@ -88,8 +86,7 @@ const PoolCandidate_SnapshotQuery = graphql(/* GraphQL */ `
         workStream {
           id
           name {
-            en
-            fr
+            localized
           }
         }
       }
@@ -98,8 +95,7 @@ const PoolCandidate_SnapshotQuery = graphql(/* GraphQL */ `
       id
       departmentNumber
       name {
-        en
-        fr
+        localized
       }
     }
   }
@@ -160,7 +156,6 @@ export const ViewPoolCandidate = ({
               color="warning"
               className="mt-0 mb-6 items-center"
               rank="h2"
-              size="h3"
             >
               {intl.formatMessage(screeningAndAssessmentTitle)}
             </Heading>

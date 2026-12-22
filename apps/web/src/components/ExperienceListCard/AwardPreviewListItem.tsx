@@ -33,8 +33,7 @@ export const AwardExperienceItem_Fragment = graphql(/* GraphQL */ `
         educationType {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         areaOfStudy
@@ -42,15 +41,13 @@ export const AwardExperienceItem_Fragment = graphql(/* GraphQL */ `
         otherEducationType
         degreeType {
           label {
-            en
-            fr
+            localized
           }
         }
         fellowshipType {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         otherFellowshipType
@@ -65,14 +62,12 @@ export const AwardExperienceItem_Fragment = graphql(/* GraphQL */ `
         }
         department {
           name {
-            en
-            fr
+            localized
           }
         }
         cafForce {
           label {
-            en
-            fr
+            localized
           }
         }
       }
@@ -89,6 +84,9 @@ const AwardPreviewListItem = ({
   listLength,
   editPath,
   showEdit,
+  headingAs,
+  renderAction,
+  details,
 }: ExperienceItemProps<FragmentType<typeof AwardExperienceItem_Fragment>>) => {
   const intl = useIntl();
   const experience = getFragment(AwardExperienceItem_Fragment, experienceQuery);
@@ -119,20 +117,26 @@ const AwardPreviewListItem = ({
         },
       ]}
       action={
-        <AwardExperienceDialog
-          experienceQuery={experience}
-          trigger={
-            <PreviewList.Button
-              label={intl.formatMessage(experienceMessages.showDetails, {
-                experienceName: title,
-              })}
-            />
-          }
-          editPath={editPath}
-          showEdit={showEdit}
-        />
+        renderAction ? (
+          renderAction(title)
+        ) : (
+          <AwardExperienceDialog
+            experienceQuery={experience}
+            trigger={
+              <PreviewList.Button
+                label={intl.formatMessage(experienceMessages.showDetails, {
+                  experienceName: title,
+                })}
+              />
+            }
+            editPath={editPath}
+            showEdit={showEdit}
+          />
+        )
       }
       mode="experience"
+      headingAs={headingAs}
+      details={details}
       index={index}
       groupLength={listLength}
     >

@@ -6,11 +6,15 @@ use App\Builders\PoolBuilder;
 use App\Casts\LocalizedString;
 use App\Enums\ActivityEvent;
 use App\Enums\ActivityLog;
+use App\Enums\AreaOfSelectionScope;
 use App\Enums\AssessmentStepType;
 use App\Enums\JobPosterArchiveType;
 use App\Enums\PoolLanguage;
 use App\Enums\PoolSkillType;
 use App\Enums\PoolStatus;
+use App\Enums\PositionDuration;
+use App\Enums\ProcessIntent;
+use App\Enums\ProvinceOrTerritory;
 use App\Enums\SkillCategory;
 use App\GraphQL\Validators\AssessmentPlanIsCompleteValidator;
 use App\Observers\PoolObserver;
@@ -58,7 +62,20 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property string $work_stream_id
  * @property ?string $area_of_selection
  * @property array $selection_limitations
+ * @property bool $at_level
  * @property bool $is_remote
+ * @property ?string $area_of_selection_scope
+ * @property ?array $area_of_selection_criteria
+ * @property ?string $area_of_selection_exclusion_reason
+ * @property ?array $office_presence
+ * @property ?array $indeterminate_staffing_type
+ * @property ?array $specific_staffing_type
+ * @property ?int $employment_length_years
+ * @property ?int $employment_length_months
+ * @property ?int $number_of_positions
+ * @property bool $exceeds_location_limit
+ * @property ?array $land_claim_agreements
+ * @property ?string $process_intent
  * @property \Illuminate\Support\Carbon $created_at
  * @property ?\Illuminate\Support\Carbon $updated_at
  * @property ?\Illuminate\Support\Carbon $closing_date
@@ -68,8 +85,10 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property ?Community $community
  * @property ?string $contact_email
  * @property ?AssessmentStep $screening_step
+ * @property ?Location $main_office
  * @property array $display_name
  * @property ?string $formattedClosingDate
+ * @property string $formattedLocations
  * @property bool $is_hidden
  */
 class Pool extends Model
@@ -101,7 +120,16 @@ class Pool extends Model
         'is_remote' => 'boolean',
         'archived_at' => 'datetime',
         'selection_limitations' => 'array',
+        'at_level' => 'boolean',
         'is_hidden' => 'boolean',
+        'custom_area_of_selection' => LocalizedString::class,
+        'area_of_selection_criteria' => 'array',
+        'office_presence' => 'array',
+        'land_claim_agreements' => 'array',
+        'position_duration' => 'array',
+        'indeterminate_staffing_type' => 'array',
+        'specific_staffing_type' => 'array',
+        'additional_information' => LocalizedString::class,
     ];
 
     /**
@@ -131,11 +159,9 @@ class Pool extends Model
     protected $completenessRequirements = [
         'fields' => [
             'name',
-            'opportunity_length',
             'closing_date',
             'advertisement_language',
             'security_clearance',
-            'area_of_selection',
             'contact_email',
             'key_tasks',
             'your_impact',
@@ -144,18 +170,44 @@ class Pool extends Model
             'work_stream_id',
         ],
 
-        'booleans' => [
-            'is_remote',
-        ],
+        'booleans' => [],
 
         'bilingual' => [
             'name',
             'your_impact',
             'key_tasks',
-            'advertisement_location',
             'special_note',
             'about_us',
             'what_to_expect_admission',
+        ],
+    ];
+
+    /** Only required while the job poster policy compliance feature is off */
+    protected $deprecatedRequirements = [
+        'fields' => [
+            'opportunity_length',
+            'area_of_selection',
+        ],
+
+        'booleans' => [
+            'is_remote',
+        ],
+
+        'bilingual' => [
+            'advertisement_location',
+        ],
+    ];
+
+    /** Only required while the job poster policy compliance feature is on */
+    protected $policyComplianceRequirements = [
+        'fields' => [
+            'process_intent',
+        ],
+
+        'booleans' => [],
+
+        'bilingual' => [
+            'additional_information',
         ],
     ];
 
@@ -305,10 +357,11 @@ class Pool extends Model
             ->withTimestamps();
     }
 
-    /** @return BelongsToMany<Location, $this, LocationPool> */
-    public function mainOffice(): BelongsToMany
+    public function mainOffice(): Attribute
     {
-        return $this->locations()->wherePivot('is_main_office', true);
+        return Attribute::get(function () {
+            return $this->locations->firstWhere('pivot.is_main_office', true);
+        });
     }
 
     public function aggregateActivities($root, array $args = [])
@@ -405,7 +458,7 @@ class Pool extends Model
     /** @returns HasMany<JobPosterArchive, $this> */
     public function jobPosterArchives(): HasMany
     {
-        return $this->hasMany(JobPosterArchive::class);
+        return $this->hasMany(JobPosterArchive::class)->latest();
     }
 
     /* accessor to obtain Status, depends on two variables regarding published and expiry */
@@ -458,7 +511,8 @@ class Pool extends Model
     */
     public function getWasClosedEarlyAttribute()
     {
-        return ! is_null($this->closing_reason);
+        return ! is_null($this->closing_reason)
+            && in_array($this->status, [PoolStatus::CLOSED->name, PoolStatus::ARCHIVED->name]);
     }
 
     public function screeningStep(): Attribute
@@ -560,6 +614,31 @@ class Pool extends Model
         });
     }
 
+    protected function formattedLocations(): Attribute
+    {
+        $locale = app()->getLocale();
+
+        return Attribute::get(function () use ($locale) {
+            $variousLocations = Lang::get('job_poster.employment_details.various_locations', [], $locale);
+
+            if ($this->process_intent === ProcessIntent::POOL_CANDIDATES->name && ! $this->exceeds_location_limit) {
+                return $variousLocations;
+            }
+
+            $locations = $this->locations
+                ->sortByDesc('pivot.is_main_office')
+                ->map(fn ($location) => $location->formatted_name)
+                ->filter()
+                ->values();
+
+            if ($this->exceeds_location_limit) {
+                $locations->push($variousLocations);
+            }
+
+            return $locations->join('. ');
+        });
+    }
+
     public function requiresBilingual(): Attribute
     {
         return Attribute::get(function ($_, $attributes) {
@@ -595,12 +674,54 @@ class Pool extends Model
             && $this->hasCompleteBilingualFields()
             && $this->hasEssentialSkills()
             && $this->hasPoolSkillLevels()
-            && $this->hasRequiredLocation();
+            && $this->hasRequiredLocation()
+            && $this->passesPolicyComplianceChecks();
+    }
+
+    /**
+     * Check completeness of the fields added for job poster policy compliance
+     *
+     * Delete this method and move its calls into passesAllCompletenessChecks()
+     * once the feature is on everywhere.
+     */
+    protected function passesPolicyComplianceChecks(): bool
+    {
+        if (! config('feature.job_poster_policy_compliance')) {
+            return true;
+        }
+
+        return $this->hasAreaOfSelectionDetails()
+            && $this->hasStaffingTypeDetails()
+            && $this->hasNumberOfPositions()
+            && $this->hasLandClaimAgreements()
+            && $this->hasRequiredOfficePresence()
+            && $this->hasRequiredMainOffice();
+    }
+
+    /**
+     * Get the fields of one completeness group
+     *
+     * Delete this method and merge $policyComplianceRequirements into
+     * $completenessRequirements once the feature is on everywhere.
+     */
+    protected function completenessGroup(string $group): array
+    {
+        if (! config('feature.job_poster_policy_compliance')) {
+            return array_merge(
+                $this->completenessRequirements[$group],
+                $this->deprecatedRequirements[$group]
+            );
+        }
+
+        return array_merge(
+            $this->completenessRequirements[$group],
+            $this->policyComplianceRequirements[$group]
+        );
     }
 
     protected function hasAllRequiredFields(): bool
     {
-        foreach ($this->completenessRequirements['fields'] as $field) {
+        foreach ($this->completenessGroup('fields') as $field) {
             if (blank($this->{$field})) {
                 return false;
             }
@@ -611,7 +732,7 @@ class Pool extends Model
 
     protected function hasAllRequiredBooleans(): bool
     {
-        foreach ($this->completenessRequirements['booleans'] as $field) {
+        foreach ($this->completenessGroup('booleans') as $field) {
             if (! array_key_exists($field, $this->attributes)) {
                 return false;
             }
@@ -622,7 +743,7 @@ class Pool extends Model
 
     protected function hasCompleteBilingualFields(): bool
     {
-        foreach ($this->completenessRequirements['bilingual'] as $field) {
+        foreach ($this->completenessGroup('bilingual') as $field) {
             $value = $this->{$field};
 
             if (! is_array($value)) {
@@ -652,9 +773,86 @@ class Pool extends Model
         );
     }
 
+    /**
+     * Check the deprecated location fields
+     *
+     * Delete this method and its call in passesAllCompletenessChecks()
+     * once the job poster policy compliance feature is on everywhere.
+     */
     protected function hasRequiredLocation(): bool
     {
+        if (config('feature.job_poster_policy_compliance')) {
+            return true;
+        }
+
         return $this->is_remote || filled($this->advertisement_location);
+    }
+
+    protected function hasAreaOfSelectionDetails(): bool
+    {
+        $scope = $this->area_of_selection_scope;
+
+        if (! in_array($scope, [AreaOfSelectionScope::EXCEPTION->name, AreaOfSelectionScope::CUSTOM->name])) {
+            return true;
+        }
+
+        if ($scope === AreaOfSelectionScope::EXCEPTION->name && blank($this->area_of_selection_exclusion_reason)) {
+            return false;
+        }
+
+        return filled($this->area_of_selection_criteria)
+            && filled($this->custom_area_of_selection['en'] ?? null)
+            && filled($this->custom_area_of_selection['fr'] ?? null);
+    }
+
+    protected function hasStaffingTypeDetails(): bool
+    {
+        $positionDuration = $this->position_duration ?? [];
+
+        if (
+            in_array(PositionDuration::PERMANENT->name, $positionDuration)
+            && blank($this->indeterminate_staffing_type)
+        ) {
+            return false;
+        }
+
+        if (! in_array(PositionDuration::TEMPORARY->name, $positionDuration)) {
+            return true;
+        }
+
+        return filled($this->specific_staffing_type)
+            && filled($this->employment_length_years)
+            && filled($this->employment_length_months);
+    }
+
+    protected function hasNumberOfPositions(): bool
+    {
+        return $this->process_intent !== ProcessIntent::SPECIFIC_POSITIONS->name
+            || filled($this->number_of_positions);
+    }
+
+    protected function hasLandClaimAgreements(): bool
+    {
+        $hasLandClaimAgreementLocation = $this->locations->contains(
+            fn ($location) => in_array($location->province_territory, ProvinceOrTerritory::landClaimAgreements())
+        );
+
+        return ! $hasLandClaimAgreementLocation || filled($this->land_claim_agreements);
+    }
+
+    protected function hasRequiredOfficePresence(): bool
+    {
+        return $this->isForPoolCandidates() || filled($this->office_presence);
+    }
+
+    protected function hasRequiredMainOffice(): bool
+    {
+        return $this->isForPoolCandidates() || filled($this->main_office);
+    }
+
+    protected function isForPoolCandidates(): bool
+    {
+        return $this->process_intent === ProcessIntent::POOL_CANDIDATES->name;
     }
 
     protected function hasArchive(JobPosterArchiveType $type): bool

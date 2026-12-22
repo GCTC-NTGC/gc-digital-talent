@@ -2,14 +2,5 @@
 
 namespace App\Contracts;
 
-use App\Models\User;
-
-interface SubscriptionNotification
-{
-    /**
-     * Get the consistent array structure for the GraphQL Subscription 'data' field.
-     *
-     * @return array<string, mixed>
-     */
-    public function toSubscriptionArray(User $user): array;
-}
+/* Notifications the user's open tabs hear about right away (e.g. as a toast). Also lists the NotificationType enum values. */
+interface SubscriptionNotification {}

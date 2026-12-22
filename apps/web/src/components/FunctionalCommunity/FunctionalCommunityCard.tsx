@@ -6,7 +6,7 @@ import { useLocation } from "react-router";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import {
   DropdownMenu,
@@ -50,7 +50,7 @@ interface FunctionalCommunityListItemProps {
 }
 
 const FunctionalCommunityCard = ({
-  headingAs,
+  headingAs = "h2",
   functionalCommunityListItemQuery,
   edit,
   remove,
@@ -99,8 +99,7 @@ const FunctionalCommunityCard = ({
               size="h6"
               className="m-0 text-base font-bold"
             >
-              {community?.name?.localized ??
-                intl.formatMessage(commonMessages.notAvailable)}
+              {localizedString(community?.name, { intl })}
             </Heading>
           </Link>
           {community?.description?.localized ? (

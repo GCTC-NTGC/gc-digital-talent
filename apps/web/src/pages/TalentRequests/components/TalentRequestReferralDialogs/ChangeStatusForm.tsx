@@ -7,10 +7,13 @@ import type {
   TalentRequestTrackedUserNotReferredReason,
   TalentRequestTrackedUserNotSelectedReason,
 } from "@gc-digital-talent/graphql";
+import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   errorMessages,
   formMessages,
   uiMessages,
+  narrowEnumType,
 } from "@gc-digital-talent/i18n";
 import { Button, Dialog } from "@gc-digital-talent/ui";
 
@@ -31,20 +34,24 @@ const labels = (intl: IntlShape) => ({
 
 export const ChangeTrackedUserStatus_Query = gql`
   query ChangeTrackedUserStatus {
-    notReferredReasons: localizedEnumStrings(
+    notReferredReasons: localizedEnumOptions(
       enumName: "TalentRequestTrackedUserNotReferredReason"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedTalentRequestTrackedUserNotReferredReason {
+        value
+        label {
+          localized
+        }
       }
     }
-    notSelectedReasons: localizedEnumStrings(
+    notSelectedReasons: localizedEnumOptions(
       enumName: "TalentRequestTrackedUserNotSelectedReason"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedTalentRequestTrackedUserNotSelectedReason {
+        value
+        label {
+          localized
+        }
       }
     }
   }
@@ -81,11 +88,17 @@ const ChangeStatusForm = ({
     ? formLabels.notSelectedReason
     : formLabels.notReferredReason;
   const reasons = isNotSelected
-    ? (data?.notSelectedReasons ?? [])
-    : (data?.notReferredReasons ?? []);
+    ? (narrowEnumType(
+        unpackMaybes(data?.notSelectedReasons),
+        "TalentRequestTrackedUserNotSelectedReason",
+      ) ?? [])
+    : (narrowEnumType(
+        unpackMaybes(data?.notReferredReasons),
+        "TalentRequestTrackedUserNotReferredReason",
+      ) ?? []);
   const reasonOptions = reasons.map((reason) => ({
     value: reason.value,
-    label: reason.label?.localized ?? reason.value,
+    label: localizedString(reason.label, { fallback: reason.value }),
   }));
 
   const handleSubmit = (values: FormValues) => {

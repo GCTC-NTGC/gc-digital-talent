@@ -7,7 +7,7 @@ import { Combobox, Select } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { normalizeString } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 
 import skillBrowserMessages from "./messages";
 import type { FormValues } from "./types";
@@ -61,8 +61,12 @@ const SkillBrowser = ({
 
   const filteredFamilies = getFilteredFamilies({ skills: [...skills] }).sort(
     (familyA, familyB) => {
-      const a = normalizeString(familyA.name?.localized ?? "");
-      const b = normalizeString(familyB.name?.localized ?? "");
+      const a = normalizeString(
+        localizedString(familyA.name, { fallback: "" }),
+      );
+      const b = normalizeString(
+        localizedString(familyB.name, { fallback: "" }),
+      );
 
       if (a === b) return 0;
 
@@ -74,8 +78,8 @@ const SkillBrowser = ({
     skills: [...skills],
     family,
   }).sort((skillA, skillB) => {
-    const a = normalizeString(skillA.name?.localized ?? "");
-    const b = normalizeString(skillB.name?.localized ?? "");
+    const a = normalizeString(localizedString(skillA.name, { fallback: "" }));
+    const b = normalizeString(localizedString(skillB.name, { fallback: "" }));
 
     if (a === b) return 0;
 
@@ -100,10 +104,9 @@ const SkillBrowser = ({
     skills.map((currentSkill) => currentSkill.id),
     intl,
   );
-  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
 
   return (
-    <div className="mb-6 grid gap-6 sm:grid-cols-3">
+    <div className="mb-6 flex flex-col gap-y-6">
       <Select
         id={inputNames.family}
         name={inputNames.family}
@@ -117,25 +120,23 @@ const SkillBrowser = ({
           ...familyOptions,
           ...filteredFamilies.map((skillFamily) => ({
             value: skillFamily.id,
-            label: skillFamily.name?.localized ?? notAvailable,
+            label: localizedString(skillFamily.name, { intl }),
           })),
         ]}
       />
-      <div className="sm:col-span-2">
-        <Combobox
-          id="skill"
-          name={name}
-          isMulti={isMulti}
-          trackUnsaved={false}
-          total={filteredSkills.length}
-          rules={rules}
-          label={intl.formatMessage(skillBrowserMessages.skill)}
-          options={filteredSkills.map((currentSkill) => ({
-            value: currentSkill.id,
-            label: currentSkill.name?.localized ?? notAvailable,
-          }))}
-        />
-      </div>
+      <Combobox
+        id="skill"
+        name={name}
+        isMulti={isMulti}
+        trackUnsaved={false}
+        total={filteredSkills.length}
+        rules={rules}
+        label={intl.formatMessage(skillBrowserMessages.skillSelection)}
+        options={filteredSkills.map((currentSkill) => ({
+          value: currentSkill.id,
+          label: localizedString(currentSkill.name, { intl }),
+        }))}
+      />
     </div>
   );
 };

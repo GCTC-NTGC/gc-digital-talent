@@ -13,7 +13,8 @@ enum SalaryRange
     case BETWEEN_60000_79999;
     case BETWEEN_80000_99999;
     case BETWEEN_100000_119999;
-    case OVER_120000;
+    case BETWEEN_120000_149999;
+    case OVER_150000;
 
     public static function getLangFilename(): string
     {

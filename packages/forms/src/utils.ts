@@ -11,9 +11,9 @@ import type { LocalizedString } from "@gc-digital-talent/graphql";
 import { getId, nodeToString, unpackMaybes } from "@gc-digital-talent/helpers";
 import type { GenericLocalizedEnum, Locales } from "@gc-digital-talent/i18n";
 import {
+  localizedString,
   commonMessages,
   getLocale,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 import { defaultLogger } from "@gc-digital-talent/logger";
 
@@ -107,7 +107,7 @@ export function localizedEnumToOptions(
   }
   return localizedEnums.map(({ value, label }) => ({
     value,
-    label: label.localized ?? getLocalizedName(label, intl),
+    label: localizedString(label, { intl }),
   }));
 }
 
@@ -212,8 +212,8 @@ export const objectsToSortedOptions = (
   const locale = getLocale(intl);
   return objects
     .sort((a, b) => {
-      const aName = a.name?.[locale];
-      const bName = b.name?.[locale];
+      const aName = a.name?.localized;
+      const bName = b.name?.localized;
       if (aName && bName) {
         return aName.localeCompare(bName, locale);
       }
@@ -222,7 +222,10 @@ export const objectsToSortedOptions = (
     })
     .map(({ id, name }) => ({
       value: id,
-      label: name?.[locale] ?? intl.formatMessage(commonMessages.notFound),
+      label: localizedString(name, {
+        intl,
+        fallback: commonMessages.notFound,
+      }),
     }));
 };
 

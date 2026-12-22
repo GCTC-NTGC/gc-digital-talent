@@ -23,7 +23,12 @@ import {
   TalentNominationSubmitterRelationshipToNominator,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes, workEmailDomainRegex } from "@gc-digital-talent/helpers";
-import { errorMessages, uiMessages } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  errorMessages,
+  uiMessages,
+  narrowEnumType,
+} from "@gc-digital-talent/i18n";
 import { Notice } from "@gc-digital-talent/ui";
 
 import ClassificationInput from "~/components/ClassificationInput/ClassificationInput";
@@ -65,20 +70,24 @@ const NominatorEmployee_Fragment = graphql(/* GraphQL */ `
 
 const NominatorFieldOptions_Fragment = graphql(/* GraphQL */ `
   fragment NominatorFieldOptions on Query {
-    nomineeReviewOptions: localizedEnumStrings(
+    nomineeReviewOptions: localizedEnumOptions(
       enumName: "TalentNominationUserReview"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedTalentNominationUserReview {
+        value
+        label {
+          localized
+        }
       }
     }
-    relationshipToSubmitterOptions: localizedEnumStrings(
+    relationshipToSubmitterOptions: localizedEnumOptions(
       enumName: "TalentNominationSubmitterRelationshipToNominator"
     ) {
-      value
-      label {
-        localized
+      ... on LocalizedTalentNominationSubmitterRelationshipToNominator {
+        value
+        label {
+          localized
+        }
       }
     }
     departments {
@@ -207,7 +216,10 @@ const NominatorFields = ({
             "Label for a nomination submitter's relationship to the nominator",
         })}
         items={localizedEnumToOptions(
-          options?.relationshipToSubmitterOptions,
+          narrowEnumType(
+            unpackMaybes(options?.relationshipToSubmitterOptions),
+            "TalentNominationSubmitterRelationshipToNominator",
+          ),
           intl,
           [
             TalentNominationSubmitterRelationshipToNominator.SupportStaff,
@@ -258,7 +270,10 @@ const NominatorFields = ({
             })}
             rules={{ required: intl.formatMessage(errorMessages.required) }}
             items={localizedEnumToOptions(
-              options?.nomineeReviewOptions,
+              narrowEnumType(
+                unpackMaybes(options?.nomineeReviewOptions),
+                "TalentNominationUserReview",
+              ),
               intl,
               userReviewOptionsSortOrder,
             )}
@@ -307,7 +322,7 @@ const NominatorFields = ({
             nullSelection={intl.formatMessage(uiMessages.nullSelectionOption)}
             options={unpackMaybes(options?.departments).map((department) => ({
               value: department.id,
-              label: department.name.localized ?? "",
+              label: localizedString(department.name, { fallback: "" }),
             }))}
           />
         </>
@@ -462,7 +477,7 @@ const Nominator = ({ nominatorQuery, optionsQuery }: NominatorProps) => {
       }}
       isPastEvent={isPastEvent}
     >
-      <SubHeading icon={DocumentCheckIcon}>
+      <SubHeading rank="h2" icon={DocumentCheckIcon}>
         {intl.formatMessage(messages.nominatorInfo)}
       </SubHeading>
       <p className="my-6">
