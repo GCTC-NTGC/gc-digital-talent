@@ -60,7 +60,12 @@ export const PersonalInfoDetails = ({
       ) : null}
       {personalInfo.telephone ? (
         <p>
-          <Link href={`tel:${personalInfo.telephone}`} color="black">
+          <Link
+            href={`tel:${personalInfo.telephone}`}
+            color="black"
+            external
+            aria-label={personalInfo.telephone.replace(/.{1}/g, "$& ")}
+          >
             {personalInfo.telephone}
           </Link>
         </p>
