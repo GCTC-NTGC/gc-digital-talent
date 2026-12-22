@@ -1870,10 +1870,6 @@
     "defaultMessage": "Numéro de priorité accordé par la Commission de la fonction publique du Canada",
     "description": "Label for priority number input"
   },
-  "5H61KV": {
-    "defaultMessage": "Paramètres des notifications",
-    "description": "Title for managing notification settings"
-  },
   "5HSzQ4": {
     "defaultMessage": "Nouvelle candidature",
     "description": "Event description when application is submitted"
@@ -2117,6 +2113,10 @@
   "6B6xPa": {
     "defaultMessage": "Bulletin d'information",
     "description": "Card title, newsletter"
+  },
+  "6EqvlL": {
+    "defaultMessage": "Notifications et alertes",
+    "description": "Title for the notifications and alerts."
   },
   "6Fbigo": {
     "defaultMessage": "Erreur : impossible de mettre à jour les notes",
@@ -3405,6 +3405,10 @@
   "BGC19+": {
     "defaultMessage": "Je suis à la recherche de cadres préqualifiés",
     "description": "Subject line for contact email to find pre-qualified executive talent"
+  },
+  "BGg6Cb": {
+    "defaultMessage": "Gérer les renseignements du compte, les paramètres de notification et les alertes d'emploi",
+    "description": "Subtitle for the account settings page."
   },
   "BH5pJe": {
     "defaultMessage": "Réduire tout<hidden> les nominations</hidden>",
@@ -9423,6 +9427,10 @@
   "Z2BMGx": {
     "defaultMessage": "Retirer l'adresse courriel professionnelle",
     "description": "Action text"
+  },
+  "Z2N5/S": {
+    "defaultMessage": "Vous choisissez quand et comment vous recevez des notifications. Celles intégrées à l'application apparaissent dans le volet de notification situé dans le menu principal.",
+    "description": "Subtitle for notification settings section"
   },
   "Z3h103": {
     "defaultMessage": "<hidden>Change language to </hidden>English",

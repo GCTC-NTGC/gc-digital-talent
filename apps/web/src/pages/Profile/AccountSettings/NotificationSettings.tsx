@@ -10,7 +10,7 @@ import type { NotificationFamily } from "@gc-digital-talent/graphql";
 import { graphql } from "@gc-digital-talent/graphql";
 import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
-import { Card } from "@gc-digital-talent/ui";
+import { Card, Heading, TableOfContents } from "@gc-digital-talent/ui";
 
 import type { FormValues } from "./types";
 import { dataValuesToFormValues, formValuesToData } from "./utils";
@@ -122,6 +122,7 @@ const NotificationChecklist = ({
 };
 
 interface NotificationSettingsProps {
+  id: string;
   enabledEmailNotifications: NotificationFamily[];
   enabledInAppNotifications: NotificationFamily[];
 }
@@ -143,6 +144,7 @@ const UpdateEnabledNotifications_Mutation = graphql(/* GraphQL */ `
 `);
 
 const NotificationSettings = ({
+  id,
   enabledEmailNotifications,
   enabledInAppNotifications,
 }: NotificationSettingsProps) => {
@@ -245,28 +247,45 @@ const NotificationSettings = ({
   return (
     <FormProvider {...methods}>
       <form onSubmit={handleSubmit(handleFormSubmit)}>
-        <Card>
-          <div className="mb-6 flex flex-col">
-            <div className="hidden gap-3 xs:grid xs:grid-cols-2">
-              <div className="col-start-2 grid grid-cols-2 text-center">
-                <p aria-hidden>{intl.formatMessage(commonMessages.email)}</p>
-                <p aria-hidden>
-                  {intl.formatMessage({
-                    defaultMessage: "In-app",
-                    id: "l0aGCz",
-                    description: "Title for in app notifications",
-                  })}
-                </p>
+        <TableOfContents.Section id={id}>
+          <Card>
+            <Heading rank="h3" size="h6" className="mt-0 mb-3">
+              {intl.formatMessage({
+                defaultMessage: "Notification settings",
+                id: "mZ1C/0",
+                description: "Title for the notification settings.",
+              })}
+            </Heading>
+            <p className="mb-9">
+              {intl.formatMessage({
+                defaultMessage:
+                  "You choose when and how you receive notifications. In-app notifications appear in the notification pane located in the main menu.",
+                id: "Z2N5/S",
+                description: "Subtitle for notification settings section",
+              })}
+            </p>
+            <div className="mb-6 flex flex-col">
+              <div className="hidden gap-3 xs:grid xs:grid-cols-2">
+                <div className="col-start-2 grid grid-cols-2 text-center">
+                  <p aria-hidden>{intl.formatMessage(commonMessages.email)}</p>
+                  <p aria-hidden>
+                    {intl.formatMessage({
+                      defaultMessage: "In-app",
+                      id: "l0aGCz",
+                      description: "Title for in app notifications",
+                    })}
+                  </p>
+                </div>
               </div>
+              {formFields.map((props) => (
+                <NotificationChecklist key={props.id} {...props} />
+              ))}
             </div>
-            {formFields.map((props) => (
-              <NotificationChecklist key={props.id} {...props} />
-            ))}
-          </div>
-          <div className="self-start">
-            <Submit text={intl.formatMessage(formMessages.saveChanges)} />
-          </div>
-        </Card>
+            <div className="self-start">
+              <Submit text={intl.formatMessage(formMessages.saveChanges)} />
+            </div>
+          </Card>
+        </TableOfContents.Section>
       </form>
     </FormProvider>
   );
