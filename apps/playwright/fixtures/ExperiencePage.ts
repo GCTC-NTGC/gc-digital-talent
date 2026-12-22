@@ -867,7 +867,7 @@ class ExperiencePage extends AppPage {
   }
 
   linkedEducationExperience(areaOfStudy: string): Locator {
-    return this.page.getByRole("heading", { name: new RegExp(areaOfStudy) });
+    return this.page.getByRole("heading", { name: areaOfStudy, exact: true });
   }
 
   async removeLinkedEducationExperience() {

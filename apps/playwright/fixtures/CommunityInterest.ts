@@ -1,5 +1,3 @@
-import type { Locator, Page } from "@playwright/test";
-
 import AppPage from "./AppPage";
 
 /**
@@ -8,15 +6,6 @@ import AppPage from "./AppPage";
  * Page containing utilities to interact with community interests
  */
 class CommunityInterest extends AppPage {
-  readonly saveChangesButton: Locator;
-
-  constructor(page: Page) {
-    super(page);
-    this.saveChangesButton = page.getByRole("button", {
-      name: /save changes/i,
-    });
-  }
-
   async createCommunityInterest(communityName: string, workStreamName: string) {
     await this.page
       .getByRole("combobox", { name: /functional community/i })

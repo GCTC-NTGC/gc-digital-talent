@@ -42,7 +42,6 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
   let communityInterestPage: CommunityInterestPage;
   let experiencePage: ExperiencePage;
   const uniqueTestId = generateUniqueTestId();
-  const isUat = !!process.env.TESTING_ENDPOINT_SECRET;
   const applicantSub = `playwright.sub.${uniqueTestId}.applicantEmployee`;
   const crossCommunityApplicantSub = `playwright.sub.${uniqueTestId}.crossCommunityApplicant`;
   const communityAdminSub = `playwright.sub.${uniqueTestId}.communityAdmin`;
@@ -64,8 +63,7 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
               workEmail: `${sub}@gc.ca`,
               workEmailVerifiedAt: nowUTCDateTime(),
             },
-            // UAT still needs "applicant" until #18765 is released there
-            roles: isUat ? ["base_user", "applicant"] : ["base_user"],
+            roles: ["base_user"],
           }),
         ),
         createUserWithRoles(platformAdminCtx, {
@@ -345,9 +343,9 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
     );
     await appPage.waitForGraphqlResponse("UpdateCommunityInterest_Query");
 
-    await appPage.page
-      .getByRole("radio", { name: /successfully completed/i })
-      .click();
+    await communityInterestPage.markDevelopmentProgramCompleted(
+      devProgram?.name?.en ?? "",
+    );
 
     await expect(experiencePage.locators.linkExistingExperience).toBeVisible();
 
@@ -363,9 +361,9 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
     );
     await appPage.waitForGraphqlResponse("UpdateCommunityInterest_Query");
 
-    await appPage.page
-      .getByRole("radio", { name: /successfully completed/i })
-      .click();
+    await communityInterestPage.markDevelopmentProgramCompleted(
+      devProgram?.name?.en ?? "",
+    );
 
     await experiencePage.openLinkExperienceDialog("link");
     const dialog = experiencePage.locators.linkExperienceDialog;
