@@ -1,4 +1,4 @@
-{
+{/
   "locations": [
     {
       "name": {
@@ -7772,8 +7772,8 @@
     },
     {
       "name": {
-        "en": "Fort Qu'appelle",
-        "fr": "Fort Qu'appelle"
+        "en": "Fort Qu'Appelle",
+        "fr": "Fort Qu'Appelle"
       },
       "provinceTerritory": "SASKATCHEWAN"
     },
