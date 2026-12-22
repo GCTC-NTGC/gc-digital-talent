@@ -96,7 +96,7 @@ export default defineConfig(({ command, mode }) => {
       gitVersionPlugin(),
       tailwindcss(),
       ...(mode === "production"
-        ? [compression({ exclude: [/\.(html)$/] })]
+        ? [compression({ exclude: [/\.(html)$/], algorithms: ["gzip"] })]
         : []),
     ],
 
