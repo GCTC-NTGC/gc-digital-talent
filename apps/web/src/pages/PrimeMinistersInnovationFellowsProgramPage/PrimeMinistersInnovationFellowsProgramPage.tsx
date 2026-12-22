@@ -131,8 +131,8 @@ export const Component = () => {
         <p className="mb-6">
           {intl.formatMessage({
             defaultMessage:
-              "The Prime Minister's Innovation Fellows Program is an opportunity to put exceptional expertise to work in service of Canada.",
-            id: "h9K/ff",
+              "The Prime Minister's Innovation Fellows Program is an opportunity to put specialized expertise to work in service of Canada.",
+            id: "+Pfuv4",
             description: "Paragraph 1, information on how it works",
           })}
         </p>
@@ -269,13 +269,21 @@ export const Component = () => {
               description: "Paragraph 1, how it works",
             })}
           </p>
+          <p className="mb-6">
+            {intl.formatMessage({
+              defaultMessage:
+                "Assignments are shaped around the Government of Canada's digital priorities and the expertise needed to advance them. The program is building its pipeline of assignment opportunities, and there may not be an immediate opportunity that aligns with your expertise",
+              id: "59izT8",
+              description: "Paragraph 2, how it works",
+            })}
+          </p>
           <p>
             {intl.formatMessage(
               {
                 defaultMessage:
-                  "For initial Fellowship opportunities, assignments are expected to be arranged through <link>Build Canada Exchange</link>, a Government of Canada framework that supports temporary assignments between organizations.",
-                id: "eehEeX",
-                description: "Paragraph 2, how it works",
+                  "For initial opportunities, assignments are expected to be arranged through <link>Build Canada Exchange</link>, a Government of Canada framework that supports temporary assignments between organizations.",
+                id: "dmrBFJ",
+                description: "Paragraph 3, how it works",
               },
               { link: (chunks) => buildCanadaExchangeLink(locale, chunks) },
             )}
@@ -459,8 +467,8 @@ export const Component = () => {
         </p>
         <p className="mb-3 font-bold">
           {intl.formatMessage({
-            defaultMessage: "The Fellowship may be a good fit if you:",
-            id: "36rtxZ",
+            defaultMessage: "The program may be a good fit if you:",
+            id: "cbeQtI",
             description: "Paragraph 2, mindset to make a difference",
           })}
         </p>
@@ -509,8 +517,8 @@ export const Component = () => {
         <p className="mb-6">
           {intl.formatMessage({
             defaultMessage:
-              "If you have the experience, expertise, and an eligible sponsoring organization willing to support your participation, we’d like to hear from you.",
-            id: "gGiSxT",
+              "If you have the experience, expertise, and an eligible sponsoring organization willing to support your participation, we invite you to express your interest in future fellow opportunities.",
+            id: "HAhEOJ",
             description: "Paragraph 3, mindset to make a difference",
           })}
         </p>
@@ -546,8 +554,8 @@ export const Component = () => {
             <p className="mb-6">
               {intl.formatMessage({
                 defaultMessage:
-                  "The Fellowship isn't the only way to bring your skills and experience to the Government of Canada.",
-                id: "lVhQpF",
+                  "The Prime Minister's Innovation Fellows Program isn't the only way to bring your skills and experience to the Government of Canada.",
+                id: "TFHxWt",
                 description:
                   "Paragraph 1, job opportunities in digital government",
               })}
@@ -565,8 +573,8 @@ export const Component = () => {
           <CardFlat
             color="primary"
             title={intl.formatMessage({
-              defaultMessage: "Express your interest in a fellowship",
-              id: "tK3Wx0",
+              defaultMessage: "Express your interest in becoming a fellow",
+              id: "GCD8th",
               description:
                 "Paragraph 2, job opportunities in digital government",
             })}
@@ -599,8 +607,8 @@ export const Component = () => {
             <p>
               {intl.formatMessage({
                 defaultMessage:
-                  "Expressions of interest will be reviewed to identify potential alignment with departmental needs. You may be contacted to discuss an opportunity and next steps.",
-                id: "o3QWc4",
+                  "Your submission will be reviewed and help build a pipeline of expertise that the Government of Canada can draw on as future opportunities emerge. If your expertise aligns with an opportunity, we may contact you to discuss next steps.",
+                id: "3kvhI3",
                 description:
                   "Paragraph 2, express your interest in a fellowship",
               })}
@@ -611,10 +619,9 @@ export const Component = () => {
           <Notice.Content>
             {intl.formatMessage({
               defaultMessage:
-                "An expression of interest is not an application for a specific Government of Canada job and does not guarantee an interview, assignment or employment offer.",
-              id: "aVxTTQ",
-              description:
-                "Link to Statistics Canada's employment equity definitions",
+                "An expression of interest is not an application for a specific Government of Canada job and does not guarantee an interview, assignment, or employment offer.",
+              id: "Pz7FpE",
+              description: "Note for express your interest in a fellowship",
             })}
           </Notice.Content>
         </Notice.Root>
