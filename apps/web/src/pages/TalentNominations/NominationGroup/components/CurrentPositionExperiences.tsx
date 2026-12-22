@@ -15,9 +15,9 @@ import type { FragmentType, GovPositionType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { empty, groupBy, unpackMaybes } from "@gc-digital-talent/helpers";
 import { commonMessages } from "@gc-digital-talent/i18n";
-import { Heading, Ul, Notice, Card } from "@gc-digital-talent/ui";
+import { Heading, Ul, Notice, Card, PreviewList } from "@gc-digital-talent/ui";
 
-import ExperienceCard from "~/components/ExperienceCard/ExperienceCard";
+import WorkPreviewListItem from "~/components/ExperienceListCard/WorkPreviewListItem";
 import {
   getGovernmentPositionTypeLabel,
   isGovWorkExperience,
@@ -28,19 +28,17 @@ import ErrorNotice from "./ErrorNotice";
 const CurrentPositionExperiences_Fragment = graphql(/* GraphQL */ `
   fragment CurrentPositionExperiences on User {
     updatedDate
-    experiences {
+    workExperiences {
       id
-      ... on WorkExperience {
-        startDate
-        endDate
-        govPositionType {
-          value
-          label {
-            localized
-          }
+      startDate
+      endDate
+      govPositionType {
+        value
+        label {
+          localized
         }
       }
-      ...ExperienceCard
+      ...WorkExperienceItem
     }
   }
 `);
@@ -82,7 +80,7 @@ const CurrentPositionExperiences = ({
       })
     : intl.formatMessage(commonMessages.notProvided);
 
-  const currentWorkExperiences = unpackMaybes(data?.experiences).filter(
+  const currentWorkExperiences = unpackMaybes(data?.workExperiences).filter(
     (exp) => isGovWorkExperience(exp) && isCurrentExperience(exp?.endDate),
   );
   const currentWorkExperiencesSorted = currentWorkExperiences.sort(
@@ -101,7 +99,12 @@ const CurrentPositionExperiences = ({
 
   return (
     <>
-      <Heading icon={FlagIcon} rank="h2" color="secondary" className="mt-0">
+      <Heading
+        icon={FlagIcon}
+        rank="h2"
+        color="secondary"
+        className="mt-0 mb-6"
+      >
         {intl.formatMessage({
           defaultMessage: "Current position",
           id: "elMgS2",
@@ -116,7 +119,6 @@ const CurrentPositionExperiences = ({
           description: "Description for the career page current role section",
         })}
       </p>
-      <Card.Separator className="my-9" />
 
       {contentIsVisible && !empty(data) && (
         <div>
@@ -174,32 +176,33 @@ const CurrentPositionExperiences = ({
                 </Notice.Content>
               </Notice.Root>
             )}
-            <div>
+            <div className="-mt-6">
               {Object.keys(currentWorkExperiencesByGovPositionType).map(
-                (key, i) => (
+                (key) => (
                   <Fragment key={key}>
-                    <Heading
-                      rank="h3"
-                      size="h5"
-                      className="mt-0 mb-3 font-normal"
-                    >
+                    <Card.Separator space="sm" />
+                    <p className="mb-6 font-bold">
                       {getGovernmentPositionTypeLabel(
                         key as GovPositionType,
                         intl,
                       )}
-                    </Heading>
-                    {currentWorkExperiencesByGovPositionType[key].map((exp) => (
-                      <ExperienceCard
-                        key={exp.id}
-                        experienceQuery={exp}
-                        showEdit={false}
-                        headingRank="h4"
-                      />
-                    ))}
-                    {i !==
-                      Object.keys(currentWorkExperiencesByGovPositionType)
-                        .length -
-                        1 && <Card.Separator className="my-6" />}
+                    </p>
+                    <PreviewList.Root>
+                      {currentWorkExperiencesByGovPositionType[key].map(
+                        (exp, i) => (
+                          <WorkPreviewListItem
+                            key={exp.id}
+                            experienceQuery={exp}
+                            index={i}
+                            listLength={
+                              currentWorkExperiencesByGovPositionType[key]
+                                .length
+                            }
+                            showEdit={false}
+                          />
+                        ),
+                      )}
+                    </PreviewList.Root>
                   </Fragment>
                 ),
               )}

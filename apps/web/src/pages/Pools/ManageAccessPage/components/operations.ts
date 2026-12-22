@@ -11,8 +11,7 @@ export const UpdateUserProcessRoles_Mutation = graphql(/* GraphQL */ `
           name
           isTeamBased
           displayName {
-            en
-            fr
+            localized
           }
         }
       }
@@ -24,8 +23,7 @@ export const ManageAccessPage_PoolFragment = graphql(/* GraphQL */ `
   fragment ManageAccessPagePool on Pool {
     id
     name {
-      en
-      fr
+      localized
     }
     teamIdForRoleAssignment
     roleAssignments {
@@ -35,8 +33,7 @@ export const ManageAccessPage_PoolFragment = graphql(/* GraphQL */ `
         name
         isTeamBased
         displayName {
-          en
-          fr
+          localized
         }
       }
       user {

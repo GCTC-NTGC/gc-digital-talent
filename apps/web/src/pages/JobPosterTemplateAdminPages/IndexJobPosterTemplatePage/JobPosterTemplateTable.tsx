@@ -10,7 +10,7 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Link, Pending } from "@gc-digital-talent/ui";
 
 import Table from "~/components/Table/ResponsiveTable/ResponsiveTable";
@@ -27,8 +27,7 @@ const JobPosterTemplateTableRow_Fragment = graphql(/* GraphQL */ `
     workStream {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     supervisoryStatus {
@@ -37,8 +36,7 @@ const JobPosterTemplateTableRow_Fragment = graphql(/* GraphQL */ `
       }
     }
     name {
-      en
-      fr
+      localized
     }
     classification {
       group
@@ -70,13 +68,13 @@ const JobPosterTemplateTable = ({
     jobPosterTemplatesQuery,
   );
   const columns = [
-    columnHelper.accessor((row) => getLocalizedName(row.name, intl), {
+    columnHelper.accessor((row) => localizedString(row.name, { intl }), {
       id: "jobTitle",
       sortingFn: normalizedText,
       header: intl.formatMessage(jobPosterTemplate.jobTitle),
       cell: ({ row: { original: template } }) => (
         <Link href={paths.jobPosterTemplateUpdate(template.id)}>
-          {getLocalizedName(template.name, intl)}
+          {localizedString(template.name, { intl })}
         </Link>
       ),
       meta: {
@@ -94,7 +92,7 @@ const JobPosterTemplateTable = ({
       header: intl.formatMessage(commonMessages.level),
     }),
     columnHelper.accessor(
-      (row) => getLocalizedName(row.workStream?.name, intl),
+      (row) => localizedString(row.workStream?.name, { intl }),
       {
         id: "workStreamName",
         sortingFn: normalizedText,

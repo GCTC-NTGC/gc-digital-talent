@@ -7,7 +7,7 @@ import { ROLE_NAME as ROLE } from "@gc-digital-talent/auth";
 import { htmlToRichTextJSON, RichTextRenderer } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   Pending,
   NotFound,
@@ -127,7 +127,10 @@ export const ViewDepartmentForm = ({ query }: ViewDepartmentProps) => {
             </Ul>
           </FieldDisplay>
           <FieldDisplay label={intl.formatMessage(labels.departmentSize)}>
-            {department.size?.label.localized ?? notProvided}
+            {localizedString(department.size?.label, {
+              intl,
+              fallback: commonMessages.notProvided,
+            })}
           </FieldDisplay>
           <FieldDisplay
             label={intl.formatMessage(labels.areaOfSelection)}
@@ -184,8 +187,7 @@ const Department_Query = graphql(/* GraphQL */ `
   query ViewDepartmentPage($id: UUID!) {
     department(id: $id) {
       name {
-        en
-        fr
+        localized
       }
       ...DepartmentView
     }

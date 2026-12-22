@@ -6,6 +6,7 @@ import type { MessageDescriptor } from "react-intl";
 import { defineMessage, useIntl } from "react-intl";
 import { useQuery } from "urql";
 
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import type { CheckboxOption } from "@gc-digital-talent/forms";
 import {
   Checklist,
@@ -26,13 +27,13 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
-  formMessages,
-  uiMessages,
   ENUM_SORT_ORDER,
-  sortLocalizedEnumOptions,
-  getLocalizedName,
+  formMessages,
   narrowEnumType,
+  sortLocalizedEnumOptions,
+  uiMessages,
 } from "@gc-digital-talent/i18n";
 import { Button, Notice, ToggleSection, Ul } from "@gc-digital-talent/ui";
 
@@ -42,6 +43,7 @@ import processMessages from "~/messages/processMessages";
 import {
   isInNullState,
   hasEmptyRequiredFields,
+  hasEmptyRequiredFieldsDeprecated,
 } from "~/validators/process/classification";
 
 import type { SectionProps } from "../../types";
@@ -61,22 +63,19 @@ const EditPoolName_Fragment = graphql(/* GraphQL */ `
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     opportunityLength {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     workStream {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     classification {
@@ -90,8 +89,7 @@ const EditPoolName_Fragment = graphql(/* GraphQL */ `
       id
       departmentNumber
       name {
-        en
-        fr
+        localized
       }
     }
     name {
@@ -101,15 +99,13 @@ const EditPoolName_Fragment = graphql(/* GraphQL */ `
     areaOfSelection {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     selectionLimitations {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     isHidden
@@ -128,8 +124,7 @@ const PoolNameOptions_Query = graphql(/* GraphQL */ `
     workStreams {
       id
       name {
-        en
-        fr
+        localized
       }
       community {
         id
@@ -226,12 +221,15 @@ const PoolNameSection = ({
   onSave,
 }: PoolNameSectionProps): JSX.Element => {
   const intl = useIntl();
+  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const pool = getFragment(EditPoolName_Fragment, poolQuery);
   const [{ data }] = useQuery({
     query: PoolNameOptions_Query,
   });
   const isNull = isInNullState(pool);
-  const emptyRequired = hasEmptyRequiredFields(pool);
+  const emptyRequired = jobPosterPolicyCompliance
+    ? hasEmptyRequiredFields(pool)
+    : hasEmptyRequiredFieldsDeprecated(pool);
   const { isSubmitting } = useEditPoolContext();
   const { isEditing, setIsEditing, icon } = useToggleSectionInfo({
     isNull,
@@ -314,9 +312,9 @@ const PoolNameSection = ({
         processMessages.selectionLimitationsEmployee;
       break;
     case PoolAreaOfSelection.Public:
-      possibleEmployeeLimitations = [
-        allSelectionLimitations.CANADIAN_CITIZENS,
-      ] as const;
+      possibleEmployeeLimitations = jobPosterPolicyCompliance
+        ? []
+        : [allSelectionLimitations.CANADIAN_CITIZENS];
       selectionLimitationLabelMessage =
         processMessages.selectionLimitationsPublic;
       break;
@@ -369,50 +367,57 @@ const PoolNameSection = ({
           <FormProvider {...methods}>
             <form onSubmit={handleSubmit(handleSave)}>
               <div className="mb-6 grid gap-6 sm:grid-cols-2">
-                <div className="sm:col-span-2">
-                  <RadioGroup
-                    id="areaOfSelection"
-                    idPrefix="areaOfSelection"
-                    legend={intl.formatMessage(processMessages.areaOfSelection)}
-                    name="areaOfSelection"
-                    disabled={formDisabled}
-                    items={localizedEnumToOptions(
-                      narrowEnumType(
-                        unpackMaybes(data?.allPoolAreaOfSelections),
-                        "PoolAreaOfSelection",
-                      ),
-                      intl,
-                      [
-                        PoolAreaOfSelection.Public,
-                        PoolAreaOfSelection.Employees,
-                      ],
-                    )}
-                  />
-                </div>
+                {!jobPosterPolicyCompliance && (
+                  <>
+                    <div className="sm:col-span-2">
+                      <RadioGroup
+                        id="areaOfSelection"
+                        idPrefix="areaOfSelection"
+                        legend={intl.formatMessage(
+                          processMessages.areaOfSelection,
+                        )}
+                        name="areaOfSelection"
+                        disabled={formDisabled}
+                        items={localizedEnumToOptions(
+                          narrowEnumType(
+                            unpackMaybes(data?.allPoolAreaOfSelections),
+                            "PoolAreaOfSelection",
+                          ),
+                          intl,
+                          [
+                            PoolAreaOfSelection.Public,
+                            PoolAreaOfSelection.Employees,
+                          ],
+                        )}
+                      />
+                    </div>
 
-                {selectedAreaOfSelection ? (
-                  <div className="sm:col-span-2">
-                    <Checklist
-                      id="selectionLimitations"
-                      idPrefix="selectionLimitations"
-                      name="selectionLimitations"
-                      legend={intl.formatMessage(
-                        selectionLimitationLabelMessage,
-                      )}
-                      items={possibleEmployeeLimitations.map<CheckboxOption>(
-                        (l) => ({
-                          label: intl.formatMessage(l.label),
-                          value: l.value,
-                          contentBelow: l.description
-                            ? intl.formatMessage(l.description)
-                            : undefined,
-                        }),
-                      )}
-                    />
-                  </div>
-                ) : null}
+                    {selectedAreaOfSelection &&
+                    possibleEmployeeLimitations.length > 0 ? (
+                      <div className="sm:col-span-2">
+                        <Checklist
+                          id="selectionLimitations"
+                          idPrefix="selectionLimitations"
+                          name="selectionLimitations"
+                          legend={intl.formatMessage(
+                            selectionLimitationLabelMessage,
+                          )}
+                          items={possibleEmployeeLimitations.map<CheckboxOption>(
+                            (l) => ({
+                              label: intl.formatMessage(l.label),
+                              value: l.value,
+                              contentBelow: l.description
+                                ? intl.formatMessage(l.description)
+                                : undefined,
+                            }),
+                          )}
+                        />
+                      </div>
+                    ) : null}
+                  </>
+                )}
 
-                {selectionLimitations &&
+                {!jobPosterPolicyCompliance &&
                   selectionLimitations?.includes(
                     PoolSelectionLimitation.CanadianCitizens,
                   ) && <CitizensNote />}
@@ -446,7 +451,7 @@ const PoolNameSection = ({
                   )}
                   options={workStreamsFiltered.map((workStream) => ({
                     value: workStream.id,
-                    label: getLocalizedName(workStream?.name, intl),
+                    label: localizedString(workStream?.name, { intl }),
                   }))}
                   disabled={formDisabled}
                 />
@@ -475,28 +480,32 @@ const PoolNameSection = ({
                   disabled={formDisabled}
                 />
               </div>
-              <div className="mb-6 grid gap-6">
-                <Select
-                  id="opportunityLength"
-                  name="opportunityLength"
-                  label={intl.formatMessage(processMessages.employmentDuration)}
-                  nullSelection={intl.formatMessage(
-                    uiMessages.nullSelectionOption,
-                  )}
-                  options={localizedEnumToOptions(
-                    sortLocalizedEnumOptions(
-                      ENUM_SORT_ORDER.POOL_OPPORTUNITY_LENGTH,
-                      narrowEnumType(
-                        unpackMaybes(data?.opportunityLengths),
-                        "PoolOpportunityLength",
+              {!jobPosterPolicyCompliance && (
+                <div className="mb-6 grid gap-6">
+                  <Select
+                    id="opportunityLength"
+                    name="opportunityLength"
+                    label={intl.formatMessage(
+                      processMessages.employmentDuration,
+                    )}
+                    nullSelection={intl.formatMessage(
+                      uiMessages.nullSelectionOption,
+                    )}
+                    options={localizedEnumToOptions(
+                      sortLocalizedEnumOptions(
+                        ENUM_SORT_ORDER.POOL_OPPORTUNITY_LENGTH,
+                        narrowEnumType(
+                          unpackMaybes(data?.opportunityLengths),
+                          "PoolOpportunityLength",
+                        ),
                       ),
-                    ),
-                    intl,
-                  )}
-                  disabled={formDisabled}
-                  doNotSort
-                />
-              </div>
+                      intl,
+                    )}
+                    disabled={formDisabled}
+                    doNotSort
+                  />
+                </div>
+              )}
               <div className="mb-6 grid gap-6">
                 <SwitchInput
                   id="isHidden"

@@ -13,7 +13,11 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
-import { errorMessages, commonMessages } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  errorMessages,
+  commonMessages,
+} from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import {
   Pending,
@@ -38,8 +42,7 @@ const CreateSkillFamily_Mutation = graphql(/* GraphQL */ `
       id
       key
       name {
-        en
-        fr
+        localized
       }
     }
   }
@@ -150,7 +153,7 @@ export const CreateSkillFamily = ({ query }: CreateSkillFamilyProps) => {
     .sort(sortAlphaBy((skill) => skill.name?.localized))
     .map(({ id, name }) => ({
       value: id,
-      label: name?.localized ?? intl.formatMessage(commonMessages.notAvailable),
+      label: localizedString(name, { intl }),
     }));
 
   return (

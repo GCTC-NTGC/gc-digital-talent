@@ -25,6 +25,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   errorMessages,
   uiMessages,
   narrowEnumType,
@@ -213,7 +214,7 @@ const GovFields = ({ labels }: SubExperienceFormProps) => {
   const departmentOptions = unpackMaybes(data?.departments).map(
     ({ id, name }) => ({
       value: id,
-      label: name?.localized ?? "",
+      label: localizedString(name, { fallback: "" }),
     }),
   );
 

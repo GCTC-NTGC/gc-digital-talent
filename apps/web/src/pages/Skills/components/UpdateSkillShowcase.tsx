@@ -47,14 +47,12 @@ export const UpdateSkillShowcaseUserSkill_Fragment = graphql(/* GraphQL */ `
       id
       key
       name {
-        en
-        fr
+        localized
       }
       category {
         value
         label {
-          en
-          fr
+          localized
         }
       }
     }
@@ -70,17 +68,14 @@ export const UpdateSkillShowcaseSkill_Fragment = graphql(/* GraphQL */ `
     category {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     name {
-      en
-      fr
+      localized
     }
     description {
-      en
-      fr
+      localized
     }
     keywords {
       en
@@ -90,12 +85,10 @@ export const UpdateSkillShowcaseSkill_Fragment = graphql(/* GraphQL */ `
       id
       key
       name {
-        en
-        fr
+        localized
       }
       description {
-        en
-        fr
+        localized
       }
     }
   }

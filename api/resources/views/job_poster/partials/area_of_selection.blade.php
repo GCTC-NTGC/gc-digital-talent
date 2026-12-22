@@ -4,7 +4,7 @@
 @php
     $limitations = $pool->selection_limitations ?? [];
     $atLevel = in_array(PoolSelectionLimitation::AT_LEVEL_ONLY->name, $limitations);
-    $departmental = in_array(PoolSelectionLimitation::DEPARTMENTAL_PREFERENCE->name, $limitations);
+    $departmental = ! $policyCompliance && in_array(PoolSelectionLimitation::DEPARTMENTAL_PREFERENCE->name, $limitations);
     $classification = $pool->classification?->formatted_group_and_level ?? __('common.not_provided');
     $department = $pool->department->name['localized'] ?? __('common.not_provided');
 @endphp
@@ -40,7 +40,8 @@
         </p>
     @endif
 @elseif(
-    $pool->area_of_selection === PoolAreaOfSelection::PUBLIC->name &&
+    ! $policyCompliance &&
+        $pool->area_of_selection === PoolAreaOfSelection::PUBLIC->name &&
         in_array(PoolSelectionLimitation::CANADIAN_CITIZENS->name, $limitations))
     <h2>@lang('job_poster.area_of_selection.canadian_citizens.title')</h2>
     <p>@lang('job_poster.area_of_selection.canadian_citizens.content')</p>

@@ -25,7 +25,10 @@ interface ClassificationFields extends NullStateFields {
   opportunityLength?: LocalizedEnumValue<PoolOpportunityLength> | null;
 }
 
-export function hasEmptyRequiredFields({
+/**
+ * @deprecated Remove with FEATURE_JOB_POSTER_POLICY_COMPLIANCE
+ **/
+export function hasEmptyRequiredFieldsDeprecated({
   areaOfSelection,
   classification,
   department,
@@ -41,5 +44,20 @@ export function hasEmptyRequiredFields({
     !name?.en ||
     !name?.fr ||
     !opportunityLength
+  );
+}
+
+export function hasEmptyRequiredFields({
+  classification,
+  department,
+  workStream,
+  name,
+}: ClassificationFields): boolean {
+  return !!(
+    !classification ||
+    !department ||
+    !workStream ||
+    !name?.en ||
+    !name?.fr
   );
 }

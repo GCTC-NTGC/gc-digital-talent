@@ -1,10 +1,11 @@
 import PlusCircleIcon from "@heroicons/react/24/solid/PlusCircleIcon";
 import type { ReactNode } from "react";
 import { useIntl } from "react-intl";
+import { tv } from "tailwind-variants";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { getLocalizedName } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import {
   Button,
@@ -50,6 +51,15 @@ export const SkillExperiencesCardExperience_Fragment = graphql(/** GraphQL */ `
   }
 `);
 
+const experienceRows = tv({
+  base: "-mx-6 border-t border-gray-100 dark:border-gray-700",
+  variants: {
+    flushBottom: {
+      true: "-mb-6 overflow-hidden rounded-b-md",
+    },
+  },
+});
+
 interface SkillExperiencesCardProps {
   skill: SkillExperiencesCardSkill;
   experiencesQuery: FragmentType<
@@ -75,7 +85,7 @@ const SkillExperiencesCard = ({
     experiencesQuery,
   );
 
-  const title = getLocalizedName(skill.name, intl);
+  const title = localizedString(skill.name, { intl });
   const skillExperiences = getExperienceSkills(experiences, skill);
   const availableExperiences = experiences.filter(
     (experience) =>
@@ -83,6 +93,7 @@ const SkillExperiencesCard = ({
         (experienceSkill) => experienceSkill.id === skill.id,
       ),
   );
+  const showFooter = !readOnly && availableExperiences.length > 0;
 
   return (
     <Card space="md" className="mt-6">
@@ -91,7 +102,7 @@ const SkillExperiencesCard = ({
           {title}
         </Heading>
         {skill.description && (
-          <p className="mt-3">{getLocalizedName(skill.description, intl)}</p>
+          <p className="mt-3">{localizedString(skill.description, { intl })}</p>
         )}
         {skillExperiences.length === 0 && showDisclaimer && (
           <Notice.Root color="warning" className="mt-6">
@@ -111,7 +122,7 @@ const SkillExperiencesCard = ({
         )}
       </div>
       {skillExperiences.length > 0 && (
-        <div className="-mx-6 border-t border-gray-100 dark:border-gray-700">
+        <div className={experienceRows({ flushBottom: !showFooter })}>
           {skillExperiences.map((experience) => (
             <SkillExperienceRow
               key={experience.id}
@@ -123,7 +134,7 @@ const SkillExperiencesCard = ({
           ))}
         </div>
       )}
-      {!readOnly && availableExperiences.length > 0 && (
+      {showFooter && (
         <>
           <CardSeparator space="none" />
           <div className="pt-6">

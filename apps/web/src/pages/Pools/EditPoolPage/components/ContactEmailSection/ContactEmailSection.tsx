@@ -27,8 +27,7 @@ const EditPoolContactEmail_Fragment = graphql(/* GraphQL */ `
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     contactEmail

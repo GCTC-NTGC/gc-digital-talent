@@ -3,10 +3,6 @@
     "defaultMessage": "Supprimer",
     "description": "Button text for a dismissible chip"
   },
-  "+6TuVe": {
-    "defaultMessage": "Désélectionner {label}",
-    "description": "Text to uncheck checkbox button"
-  },
   "+9VBmQ": {
     "defaultMessage": "Je m'identifie en tant que femme.",
     "description": "Statement for when someone indicates they are a woman"
@@ -39,10 +35,6 @@
     "defaultMessage": "Maîtrise approfondie",
     "description": "The behavioural skill level for lead"
   },
-  "/SBJ7g": {
-    "defaultMessage": "Sélectionnez {label}",
-    "description": "Text to check checkbox button"
-  },
   "/pptJd": {
     "defaultMessage": "Commis aux écritures et aux règlements",
     "description": "Full name of abbreviation for CR"
@@ -54,10 +46,6 @@
   "/qdFyj": {
     "defaultMessage": "Cette compétence ne peut pas être supprimée. Elle est utilisée par un processus qui accepte actuellement les demandes.",
     "description": "Error message for when skill is used by an active process"
-  },
-  "/sSeis": {
-    "defaultMessage": "Minorité visible",
-    "description": "Group for when someone indicates they are a visible minority"
   },
   "0AhbED": {
     "defaultMessage": "Exigences en matière de compétences",
@@ -767,10 +755,6 @@
     "defaultMessage": "Le rôle de mentor ne m'intéresse pas.",
     "description": "The mentorship interest described as mentor."
   },
-  "QZpZQh": {
-    "defaultMessage": "Personne handicapée",
-    "description": "Group for when someone indicates they have a disability"
-  },
   "Qn/95I": {
     "defaultMessage": "Équité en matière d'emploi",
     "description": "Title for Employment equity"
@@ -850,6 +834,10 @@
   "TO/Q6I": {
     "defaultMessage": "Femme",
     "description": "Group for when someone indicates they are a woman"
+  },
+  "TRds8K": {
+    "defaultMessage": "Membres d’une minorité visible",
+    "description": "Group for when someone indicates they are a visible minority"
   },
   "TUfJUD": {
     "defaultMessage": "Parcours professionnel",
@@ -1219,10 +1207,6 @@
     "defaultMessage": "Non",
     "description": "Negative answer"
   },
-  "ghhKNZ": {
-    "defaultMessage": "Identité autochtone",
-    "description": "Group for when someone indicates they are indigenous"
-  },
   "gt0xAi": {
     "defaultMessage": "Processus",
     "description": "Name of Processes page"
@@ -1567,6 +1551,10 @@
     "defaultMessage": "Vous avez sélectionné la même personne comme nominé ou nominée et comme nominateur ou nominatrice. Vous ne pouvez donc pas soumettre cette nomination. Sélectionnez une autre personne pour l’un de ces rôles.",
     "description": "Error message that a nominator cannot nominate themselves as the nominee in a nomination submission."
   },
+  "sKU3qc": {
+    "defaultMessage": "Autochtones",
+    "description": "Group for when someone indicates they are indigenous"
+  },
   "sMi0QI": {
     "defaultMessage": "Gouvernement du Canada",
     "description": "Full name of abbreviation for GC"
@@ -1630,6 +1618,10 @@
   "u/+Nrd": {
     "defaultMessage": "Placement professionnel",
     "description": "Label for job placement"
+  },
+  "uE8aM+": {
+    "defaultMessage": "Personnes en situation de handicap",
+    "description": "Group for when someone indicates they have a disability"
   },
   "uNArwM": {
     "defaultMessage": "+123243234",

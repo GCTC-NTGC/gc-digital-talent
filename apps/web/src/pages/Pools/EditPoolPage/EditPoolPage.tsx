@@ -40,7 +40,10 @@ import processMessages from "~/messages/processMessages";
 import type { EditPoolSectionMetadata } from "~/types/pool";
 import { getAdvertisementStatus } from "~/utils/poolUtils";
 import { hasOneEmptyField as aboutUsError } from "~/validators/process/aboutUs";
-import { hasEmptyRequiredFields as poolNameError } from "~/validators/process/classification";
+import {
+  hasEmptyRequiredFields as poolNameError,
+  hasEmptyRequiredFieldsDeprecated as poolNameErrorDeprecated,
+} from "~/validators/process/classification";
 import { hasInvalidRequiredFields as closingDateError } from "~/validators/process/closingDate";
 import {
   hasEmptyRequiredFields as coreRequirementsError,
@@ -59,6 +62,8 @@ import AboutUsSection from "./components/AboutUsSection/AboutUsSection";
 import AdditionalInformation, {
   type AdditionalInformationData,
 } from "./components/AdditionalInformation/AdditionalInformation";
+import AreaOfSelectionSection from "./components/AreaOfSelectionSection/AreaOfSelectionSection";
+import type { AreaOfSelectionSubmitData } from "./components/AreaOfSelectionSection/utils";
 import AssetSkillsSection from "./components/AssetSkillsSection";
 import ClosingDateSection, {
   type ClosingDateSubmitData,
@@ -101,6 +106,7 @@ import type { PoolSkillMutationsType, SectionKey } from "./types";
 export const EditPool_Fragment = graphql(/* GraphQL */ `
   fragment EditPool on Pool {
     ...EditPoolAboutUs
+    ...EditPoolAreaOfSelection
     ...EditPoolAdditionalInformation
     ...EditPoolClosingDate
     ...EditPoolCoreRequirements
@@ -121,31 +127,27 @@ export const EditPool_Fragment = graphql(/* GraphQL */ `
     workStream {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     processNumber
     opportunityLength {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     closingDate
     language {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     securityClearance {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     processIntent {
@@ -165,17 +167,14 @@ export const EditPool_Fragment = graphql(/* GraphQL */ `
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     location {
-      en
-      fr
+      localized
     }
     name {
-      en
-      fr
+      localized
     }
     classification {
       id
@@ -189,8 +188,7 @@ export const EditPool_Fragment = graphql(/* GraphQL */ `
       type {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       requiredLevel
@@ -199,52 +197,46 @@ export const EditPool_Fragment = graphql(/* GraphQL */ `
         category {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         key
         name {
-          en
-          fr
+          localized
         }
       }
     }
     aboutUs {
-      en
-      fr
+      localized
     }
     yourImpact {
-      en
-      fr
+      localized
     }
     keyTasks {
-      en
-      fr
+      localized
     }
     specialNote {
-      en
-      fr
+      localized
     }
     whatToExpectAdmission {
-      en
-      fr
+      localized
     }
     department {
       id
       departmentNumber
       name {
-        en
-        fr
+        localized
       }
     }
     isRemote
     areaOfSelection {
       value
       label {
-        en
-        fr
+        localized
       }
+    }
+    selectionScope {
+      value
     }
     contactEmail
   }
@@ -270,6 +262,9 @@ export interface EditPoolFormProps {
   classifications: FragmentType<typeof PoolClassification_Fragment>[];
   skills: FragmentType<typeof SkillTableSkill_Fragment>[];
   onSave: (submitData: PoolSubmitData) => Promise<void>;
+  onSaveAreaOfSelection: (
+    submitData: AreaOfSelectionSubmitData,
+  ) => Promise<void>;
   onUpdatePublished: (submitData: UpdatePublishedPoolInput) => Promise<void>;
   poolSkillMutations: PoolSkillMutationsType;
 }
@@ -279,6 +274,7 @@ export const EditPoolForm = ({
   classifications,
   skills,
   onSave,
+  onSaveAreaOfSelection,
   onUpdatePublished,
   poolSkillMutations,
 }: EditPoolFormProps): JSX.Element => {
@@ -304,15 +300,19 @@ export const EditPoolForm = ({
     isComplete: pool.isComplete,
   });
 
+  const poolNameFields = {
+    areaOfSelection: pool.areaOfSelection,
+    classification: pool.classification,
+    department: pool.department,
+    workStream: pool.workStream,
+    name: pool.name,
+    opportunityLength: pool.opportunityLength,
+  };
+  const poolNameHasError = jobPosterPolicyCompliance
+    ? poolNameError(poolNameFields)
+    : poolNameErrorDeprecated(poolNameFields);
   const basicInfoHasError =
-    poolNameError({
-      areaOfSelection: pool.areaOfSelection,
-      classification: pool.classification,
-      department: pool.department,
-      workStream: pool.workStream,
-      name: pool.name,
-      opportunityLength: pool.opportunityLength,
-    }) ||
+    poolNameHasError ||
     closingDateError({ closingDate: pool.closingDate, status: pool.status });
   const skillRequirementsHasError =
     essentialSkillsError({ poolSkills: pool.poolSkills }) ||
@@ -340,16 +340,15 @@ export const EditPoolForm = ({
       icon: basicInfoHasError ? ExclamationCircleIcon : CheckCircleIcon,
       color: basicInfoHasError ? "error" : "success",
     },
+    areaOfSelection: {
+      id: "area-of-selection",
+      hasError: !pool.selectionScope,
+      title: intl.formatMessage(processMessages.areaOfSelection),
+      inList: false,
+    },
     poolName: {
       id: "pool-name",
-      hasError: poolNameError({
-        areaOfSelection: pool.areaOfSelection,
-        classification: pool.classification,
-        department: pool.department,
-        workStream: pool.workStream,
-        name: pool.name,
-        opportunityLength: pool.opportunityLength,
-      }),
+      hasError: poolNameHasError,
       title: intl.formatMessage({
         defaultMessage: "Advertisement details",
         id: "KEm64j",
@@ -600,6 +599,13 @@ export const EditPoolForm = ({
                     </Heading>
                     <p>{sectionMetadata.basicInfo.subtitle}</p>
                   </div>
+                  {jobPosterPolicyCompliance && (
+                    <AreaOfSelectionSection
+                      poolQuery={pool}
+                      sectionMetadata={sectionMetadata.areaOfSelection}
+                      onSave={onSaveAreaOfSelection}
+                    />
+                  )}
                   <PoolNameSection
                     poolQuery={pool}
                     classificationsQuery={classifications}
@@ -776,8 +782,7 @@ const EditPoolPage_Query = graphql(/* GraphQL */ `
       status {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       ...EditPool
@@ -848,6 +853,9 @@ export const EditPoolPage = () => {
             classifications={unpackMaybes(data.classifications)}
             skills={data.skills.filter(notEmpty)}
             onSave={(saveData) => mutations.update(poolId, saveData)}
+            onSaveAreaOfSelection={(saveData) =>
+              mutations.updateAreaOfSelection(poolId, saveData)
+            }
             onUpdatePublished={(updateData) =>
               mutations.updatePublished(poolId, updateData)
             }

@@ -10,7 +10,7 @@ import {
 import { htmlToRichTextJSON, RichTextRenderer } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   Card,
   Container,
@@ -138,7 +138,7 @@ const TrainingOpportunityPage = ({ query }: TrainingOpportunityProps) => {
   return (
     <>
       <SEO
-        title={trainingOpportunity.title?.localized ?? ""}
+        title={localizedString(trainingOpportunity.title, { fallback: "" })}
         description={intl.formatMessage({
           defaultMessage:
             "Learn more about this training opportunity and apply.",
@@ -213,7 +213,9 @@ const TrainingOpportunityPage = ({ query }: TrainingOpportunityProps) => {
             label={""}
             value={
               <Link
-                href={trainingOpportunity.applicationUrl?.localized ?? ""}
+                href={localizedString(trainingOpportunity.applicationUrl, {
+                  fallback: "",
+                })}
                 color="primary"
                 mode="solid"
                 external
@@ -248,7 +250,9 @@ const TrainingOpportunityPage = ({ query }: TrainingOpportunityProps) => {
           </>
         ) : null}
         <Link
-          href={trainingOpportunity.applicationUrl?.localized ?? ""}
+          href={localizedString(trainingOpportunity.applicationUrl, {
+            fallback: "",
+          })}
           color="secondary"
           mode="solid"
           external

@@ -10,6 +10,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -79,7 +80,7 @@ const NotSelectTrackedUsersDialog = ({
     "TalentRequestTrackedUserNotSelectedReason",
   ).map((reason) => ({
     value: reason.value,
-    label: reason.label?.localized ?? reason.value,
+    label: localizedString(reason.label, { fallback: reason.value }),
   }));
 
   const handleSubmitNotSelected = async (values: NotSelectFormValues) => {

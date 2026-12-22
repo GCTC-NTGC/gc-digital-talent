@@ -44,8 +44,8 @@ const NotificationsPage = () => {
               <Heading rank="h2" size="h6" className="mt-0">
                 {intl.formatMessage({
                   defaultMessage: "Notification settings",
-                  id: "5H61KV",
-                  description: "Title for managing notification settings",
+                  id: "mZ1C/0",
+                  description: "Title for the notification settings.",
                 })}
               </Heading>
               <p className="my-3">

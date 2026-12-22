@@ -6,7 +6,7 @@ import {
   graphql,
   type FragmentType,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 
 import FieldDisplay from "~/components/FieldDisplay/FieldDisplay";
 import talentRequestMessages from "~/messages/talentRequestMessages";
@@ -73,7 +73,10 @@ const TalentRequestDetailsCard = ({ query }: TalentRequestDetailsCardProps) => {
             description: "Label for an opportunity's position type.",
           })}
         >
-          {talentRequest.positionType?.label.localized ?? notProvided}
+          {localizedString(talentRequest.positionType?.label, {
+            intl,
+            fallback: commonMessages.notProvided,
+          })}
         </FieldDisplay>
         <FieldDisplay
           label={intl.formatMessage({
@@ -82,7 +85,10 @@ const TalentRequestDetailsCard = ({ query }: TalentRequestDetailsCardProps) => {
             description: "Label for the reason for submitting the request.",
           })}
         >
-          {talentRequest.reason?.label.localized ?? notProvided}
+          {localizedString(talentRequest.reason?.label, {
+            intl,
+            fallback: commonMessages.notProvided,
+          })}
         </FieldDisplay>
       </div>
       <TalentRequestSectionCard.Separator />

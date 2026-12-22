@@ -61,7 +61,7 @@ class AccountSettings extends AppPage {
       }),
       [FIELD.NOTIFICATION_SETTINGS_HEADING]: this.page.getByRole("heading", {
         name: /Notification settings/i,
-        level: 2,
+        level: 3,
       }),
     };
   }

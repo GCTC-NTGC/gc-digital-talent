@@ -6,7 +6,7 @@ import { ROLE_NAME } from "@gc-digital-talent/auth";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { sortAlphaBy } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   Pending,
   NotFound,
@@ -47,15 +47,13 @@ export const SkillView_Fragment = graphql(/* GraphQL */ `
     }
     category {
       label {
-        en
-        fr
+        localized
       }
     }
     families {
       id
       name {
-        en
-        fr
+        localized
       }
     }
   }
@@ -75,7 +73,7 @@ export const ViewSkillForm = ({ query }: ViewSkillProps) => {
     skillFamilies.map((skillFamily) => {
       return {
         id: skillFamily.id,
-        name: getLocalizedName(skillFamily.name, intl),
+        name: localizedString(skillFamily.name, { intl }),
       };
     });
   const skillFamilyObjectsLocalizedSorted = skillFamilyObjectsLocalized.sort(
@@ -148,7 +146,7 @@ export const ViewSkillForm = ({ query }: ViewSkillProps) => {
           <div className="xs:col-span-2">
             <FieldDisplay label={intl.formatMessage(adminMessages.category)}>
               <Chip color="secondary">
-                {getLocalizedName(skill.category.label, intl)}
+                {localizedString(skill.category.label, { intl })}
               </Chip>
             </FieldDisplay>
           </div>
@@ -198,8 +196,7 @@ const Skill_Query = graphql(/* GraphQL */ `
   query ViewSkillPage($id: UUID!) {
     skill(id: $id) {
       name {
-        en
-        fr
+        localized
       }
       ...SkillForm
     }
@@ -215,7 +212,7 @@ const ViewSkillPage = () => {
     variables: { id: skillId },
   });
 
-  const skillName = getLocalizedName(skillData?.skill?.name, intl);
+  const skillName = localizedString(skillData?.skill?.name, { intl });
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [

@@ -5,34 +5,29 @@ export const TalentRequestUserSkillMatch_Fragment = graphql(/* GraphQL */ `
     id
     key
     name {
-      en
-      fr
+      localized
     }
     keywords {
       en
       fr
     }
     description {
-      en
-      fr
+      localized
     }
     category {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     families {
       id
       key
       name {
-        en
-        fr
+        localized
       }
       description {
-        en
-        fr
+        localized
       }
     }
   }
