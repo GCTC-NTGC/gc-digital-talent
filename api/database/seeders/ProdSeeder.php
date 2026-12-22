@@ -21,6 +21,7 @@ class ProdSeeder extends Seeder
             CommunitySeeder::class,
             WorkStreamSeeder::class,
             DevelopmentProgramSeeder::class,
+            LocationSeeder::class,
             JobPosterTemplateSeeder::class,
         ]);
     }
