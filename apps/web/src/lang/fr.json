@@ -1214,10 +1214,6 @@
     "defaultMessage": "Aidez les gestionnaires à comprendre vos occasions potentielles d’apprentissage de compétences techniques.",
     "description": "Page description for the improve technical skills page"
   },
-  "2f1wkR": {
-    "defaultMessage": "Programme de collaboration numérique",
-    "description": "Title for Digital Fellowship Program page"
-  },
   "2hc9V9": {
     "defaultMessage": "Expression orale (ou compétence orale)",
     "description": "Proficiency level related skill on language requirements dialog"
@@ -4073,10 +4069,6 @@
   "DspBFX": {
     "defaultMessage": "Changer la date",
     "description": "Command to change a date"
-  },
-  "Dvgmf6": {
-    "defaultMessage": "Le Programme de collaboration numérique offre la possibilité de mettre une expertise exceptionnelle au service du Canada.",
-    "description": "Paragraph 1, information on how it works"
   },
   "DvmNR7": {
     "defaultMessage": "Inscrivez-vous dès maintenant",
@@ -8189,10 +8181,6 @@
     "defaultMessage": "Vous êtes sur le point d'ajouter des rôles à cet utilisateur ou cette utilisatrice : <strong>{userName}</strong>",
     "description": "Lead in text for the add role to user form."
   },
-  "TwJSUP": {
-    "defaultMessage": "Mettez votre expertise numérique au service du pays. Contribuez à bâtir le Canada de demain.",
-    "description": "Description of Digital Fellowship Program page"
-  },
   "TwR8/e": {
     "defaultMessage": "Créer<hidden> un volet de travail</hidden>",
     "description": "Breadcrumb title for the create work stream page link."
@@ -10630,10 +10618,6 @@
   "dl0HbD": {
     "defaultMessage": "(Expiré)",
     "description": "Label for draft applications after deadline"
-  },
-  "dmyhRi": {
-    "defaultMessage": "Qu’est-ce que le Programme de collaboration numérique?",
-    "description": "Heading for What is the Digital Fellowship Program?"
   },
   "dnKWUf": {
     "defaultMessage": "Ajouter des compétences à cette liste.",

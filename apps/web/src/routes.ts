@@ -48,8 +48,8 @@ export default [
           route("login-info", "./pages/Auth/SignInPage/SignInPage.tsx"),
           route("logged-out", "./pages/Auth/SignedOutPage/SignedOutPage.tsx"),
           route(
-            "digital-fellowship-program",
-            "./pages/DigitalFellowshipProgramPage/DigitalFellowshipProgramPage.tsx",
+            "prime-ministers-innovation-fellows-program",
+            "./pages/PrimeMinistersInnovationFellowsProgramPage/PrimeMinistersInnovationFellowsProgramPage.tsx",
           ),
 
           // Registration

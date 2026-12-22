@@ -72,8 +72,8 @@ const getRoutes = (lang: Locales) => {
     skills: () => [baseUrl, "skills"].join("/"),
     inclusivityEquity: () => [baseUrl, "inclusivity-equity"].join("/"),
     professionalHRResources: () => `${baseUrl}/hr/resources`,
-    digitalFellowshipProgram: () =>
-      [baseUrl, "digital-fellowship-program"].join("/"),
+    primeMinistersInnovationFellowsProgram: () =>
+      [baseUrl, "prime-ministers-innovation-fellows-program"].join("/"),
 
     // Applicant
     applicantDashboard: (section?: ApplicantDashboardSectionId) => {

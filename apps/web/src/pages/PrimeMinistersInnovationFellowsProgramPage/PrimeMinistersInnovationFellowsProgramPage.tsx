@@ -59,19 +59,22 @@ export const Component = () => {
   const paths = useRoutes();
   const [openInformation, setOpenInformation] = useState<string[]>([]);
 
-  const pageTitle = intl.formatMessage(pageTitles.digitalFellowshipProgram);
+  const pageTitle = intl.formatMessage(
+    pageTitles.primeMinistersInnovationFellowsProgram,
+  );
 
   const desc = intl.formatMessage({
     defaultMessage:
       "Bring your digital expertise. Help build what Canada needs next.",
-    id: "TwJSUP",
-    description: "Description of Digital Fellowship Program page",
+    id: "ZlGtw1",
+    description:
+      "Description of Prime Minister's Innovation Fellows Program page",
   });
 
   const crumbs = useBreadcrumbs({
     crumbs: [
       {
-        url: paths.digitalFellowshipProgram(),
+        url: paths.primeMinistersInnovationFellowsProgram(),
         label: pageTitle,
       },
     ],
@@ -118,16 +121,18 @@ export const Component = () => {
         </p>
         <Heading rank="h2" color="primary" icon={InformationCircleIcon}>
           {intl.formatMessage({
-            defaultMessage: "What is the Digital Fellowship Program?",
-            id: "dmyhRi",
-            description: "Heading for What is the Digital Fellowship Program?",
+            defaultMessage:
+              "What is the Prime Minister's Innovation Fellows Program?",
+            id: "ZoCPb9",
+            description:
+              "Heading for What is the Prime Minister's Innovation Fellows Program?",
           })}
         </Heading>
         <p className="mb-6">
           {intl.formatMessage({
             defaultMessage:
-              "The Digital Fellowship Program is an opportunity to put exceptional expertise to work in service of Canada.",
-            id: "Dvgmf6",
+              "The Prime Minister's Innovation Fellows Program is an opportunity to put exceptional expertise to work in service of Canada.",
+            id: "h9K/ff",
             description: "Paragraph 1, information on how it works",
           })}
         </p>
@@ -618,6 +623,6 @@ export const Component = () => {
   );
 };
 
-Component.displayName = "DigitalFellowshipProgramPage";
+Component.displayName = "PrimeMinistersInnovationFellowsProgramPage";
 
 export default Component;

@@ -132,9 +132,9 @@ export default defineMessages({
     id: "yIoVwH",
     description: "Title for professional HR resources page",
   },
-  digitalFellowshipProgram: {
-    defaultMessage: "Digital Fellowship Program",
-    id: "2f1wkR",
-    description: "Title for Digital Fellowship Program page",
+  primeMinistersInnovationFellowsProgram: {
+    defaultMessage: "Prime Minister's Innovation Fellows Program",
+    id: "kR/Kop",
+    description: "Title for Prime Minister's Innovation Fellows Program page",
   },
 });
