@@ -71,21 +71,18 @@ const AwardOptions_Query = graphql(/* GraphQL */ `
           educationType {
             value
             label {
-              en
-              fr
+              localized
             }
           }
           degreeType {
             label {
-              en
-              fr
+              localized
             }
           }
           fellowshipType {
             value
             label {
-              en
-              fr
+              localized
             }
           }
           otherFellowshipType
@@ -111,14 +108,12 @@ const AwardOptions_Query = graphql(/* GraphQL */ `
           department {
             id
             name {
-              en
-              fr
+              localized
             }
           }
           cafForce {
             label {
-              en
-              fr
+              localized
             }
           }
         }

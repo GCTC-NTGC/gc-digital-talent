@@ -6,7 +6,7 @@ import { useIntl } from "react-intl";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   Button,
   Card,
@@ -28,16 +28,14 @@ export const SearchResultCard_PoolFragment = graphql(/* GraphQL */ `
     workStream {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     classification {
       groupAndLevel
     }
     name {
-      en
-      fr
+      localized
     }
     community {
       id
@@ -106,7 +104,7 @@ const SearchResultCard = ({
                     description: "Default team for pool",
                   }),
               workStream: pool?.workStream
-                ? getLocalizedName(pool.workStream.name, intl)
+                ? localizedString(pool.workStream.name, { intl })
                 : intl.formatMessage(commonMessages.notAvailable),
             },
           )}
@@ -154,8 +152,7 @@ const SearchResultCard = ({
                   key={skill.id}
                   className="text-gray-600 dark:text-gray-200"
                 >
-                  {skill.name?.localized ??
-                    intl.formatMessage(commonMessages.notAvailable)}
+                  {localizedString(skill.name, { intl })}
                 </span>
               </Fragment>
             ))
@@ -182,7 +179,9 @@ const SearchResultCard = ({
               description:
                 "Button link message on search page that takes user to the request form.",
             },
-            { poolName: getLocalizedName(pool.name, intl) },
+            {
+              poolName: localizedString(pool.name, { intl }),
+            },
           )}
         </Button>
         <Link
@@ -200,7 +199,7 @@ const SearchResultCard = ({
                 "Link message that shows the job poster for the recruitment process.",
             },
             {
-              processTitle: getLocalizedName(pool.name, intl),
+              processTitle: localizedString(pool.name, { intl }),
             },
           )}
         </Link>

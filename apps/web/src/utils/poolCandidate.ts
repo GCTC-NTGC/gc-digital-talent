@@ -21,7 +21,7 @@ import {
   ApplicationStatus,
 } from "@gc-digital-talent/graphql";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
-import { commonMessages, ENUM_SORT_ORDER } from "@gc-digital-talent/i18n";
+import { localizedString, ENUM_SORT_ORDER } from "@gc-digital-talent/i18n";
 import type { ChipProps } from "@gc-digital-talent/ui";
 
 import { LEGACY_ASSESSMENT_STEP_TYPES } from "~/constants/poolCandidate";
@@ -70,9 +70,7 @@ export const getApplicationStatusChip = (
   intl: IntlShape,
 ): StatusChip => {
   return {
-    label:
-      status?.label.localized ??
-      intl.formatMessage(commonMessages.notAvailable),
+    label: localizedString(status?.label, { intl }),
     color: getApplicationStatusChipColor(status?.value),
   };
 };

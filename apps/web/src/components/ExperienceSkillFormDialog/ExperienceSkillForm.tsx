@@ -76,8 +76,7 @@ export const ExperienceSkillFormExperience_Fragment = graphql(/** GraphQL */ `
       organization
       cafForce {
         label {
-          en
-          fr
+          localized
         }
       }
       employmentCategory {
@@ -85,8 +84,7 @@ export const ExperienceSkillFormExperience_Fragment = graphql(/** GraphQL */ `
       }
       department {
         name {
-          en
-          fr
+          localized
         }
       }
     }

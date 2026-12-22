@@ -25,22 +25,19 @@ export const Options_Fragment = graphql(/* GraphQL */ `
         localized
       }
       description {
-        en
-        fr
+        localized
       }
       category {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       families {
         id
         key
         name {
-          en
-          fr
+          localized
         }
       }
     }

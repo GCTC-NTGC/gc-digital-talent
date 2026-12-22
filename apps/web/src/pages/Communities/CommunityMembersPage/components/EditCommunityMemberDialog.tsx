@@ -11,9 +11,9 @@ import type {
   CommunityMembersPage_CommunityFragment as CommunityMembersPageCommunityFragmentType,
 } from "@gc-digital-talent/graphql";
 import {
+  localizedString,
   commonMessages,
   formMessages,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Dialog, Button, DropdownMenu } from "@gc-digital-talent/ui";
@@ -150,7 +150,7 @@ const EditCommunityMemberDialog = forwardRef<
             },
             {
               userName,
-              communityName: getLocalizedName(community.name, intl),
+              communityName: localizedString(community.name, { intl }),
             },
           )}
         >

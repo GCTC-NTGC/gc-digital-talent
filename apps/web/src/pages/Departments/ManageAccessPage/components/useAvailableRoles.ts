@@ -18,8 +18,7 @@ const DepartmentMembers_AvailableRolesQuery = graphql(/* GraphQL */ `
       name
       isTeamBased
       displayName {
-        en
-        fr
+        localized
       }
     }
   }

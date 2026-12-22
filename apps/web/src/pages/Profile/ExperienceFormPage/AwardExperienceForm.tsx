@@ -56,15 +56,13 @@ export const AwardExperienceForm_Fragment = graphql(/* GraphQL */ `
     awardedTo {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     awardedScope {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     projectName

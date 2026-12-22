@@ -5,7 +5,7 @@ import { tv } from "tailwind-variants";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import {
   Button,
@@ -112,8 +112,7 @@ const SkillExperiencesCard = ({
     experiencesQuery,
   );
 
-  const title =
-    skill.name?.localized ?? intl.formatMessage(commonMessages.notAvailable);
+  const title = localizedString(skill.name, { intl });
   const skillExperiences = getExperienceSkills(experiences, skill);
   const availableExperiences = experiences.filter(
     (experience) =>
@@ -129,8 +128,8 @@ const SkillExperiencesCard = ({
         <Heading rank={headingAs} size="h6" className="mt-0">
           {title}
         </Heading>
-        {skill.description?.localized && (
-          <p className="mt-3">{skill.description.localized}</p>
+        {skill.description && (
+          <p className="mt-3">{localizedString(skill.description, { intl })}</p>
         )}
         {skillExperiences.length === 0 && showDisclaimer && (
           <Notice.Root color="warning" className="mt-6">

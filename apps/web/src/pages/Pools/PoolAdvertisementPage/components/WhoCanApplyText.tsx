@@ -12,9 +12,9 @@ import {
 } from "@gc-digital-talent/graphql";
 import type { Locales } from "@gc-digital-talent/i18n";
 import {
+  localizedString,
   commonMessages,
   getLocale,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 import { Link } from "@gc-digital-talent/ui";
 
@@ -27,8 +27,7 @@ const PoolWhoCanApplyText_Fragment = graphql(/* GraphQL */ `
     }
     department {
       name {
-        en
-        fr
+        localized
       }
     }
     areaOfSelection {
@@ -164,7 +163,9 @@ const WhoCanApplyText = ({ poolQuery }: WhoCanApplyTextProps) => {
     pool.classification?.groupAndLevel ??
     intl.formatMessage(commonMessages.notProvided);
 
-  const departmentName = getLocalizedName(pool.department?.name, intl, true);
+  const departmentName = localizedString(pool.department?.name, {
+    fallback: "",
+  });
 
   const { body, finePrint } = deriveWhoCanApplyMessages(
     areaOfSelection,

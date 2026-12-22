@@ -10,7 +10,11 @@ import {
   TalentNominationGroupDecision,
 } from "@gc-digital-talent/graphql";
 import { notEmpty } from "@gc-digital-talent/helpers";
-import { commonMessages, errorMessages } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  errorMessages,
+} from "@gc-digital-talent/i18n";
 import { Heading, Ul, Notice } from "@gc-digital-talent/ui";
 
 import BoolCheckIcon from "~/components/BoolCheckIcon/BoolCheckIcon";
@@ -110,9 +114,10 @@ const DevelopmentProgramsSection = ({
         value: developmentProgramIdsInThisNominationGroup.includes(
           cdp.developmentProgram.id,
         ),
-        label:
-          cdp.developmentProgram.name?.localized ??
-          intl.formatMessage(commonMessages.notFound),
+        label: localizedString(cdp.developmentProgram.name, {
+          intl,
+          fallback: commonMessages.notFound,
+        }),
       }),
     ) ?? [];
 

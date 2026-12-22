@@ -60,14 +60,12 @@ export const JobCard_Fragment = graphql(/* GraphQL */ `
     workStream {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     closingDate
     name {
-      en
-      fr
+      localized
     }
     classification {
       id
@@ -80,8 +78,7 @@ export const JobCard_Fragment = graphql(/* GraphQL */ `
       type {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       skill {
@@ -89,14 +86,12 @@ export const JobCard_Fragment = graphql(/* GraphQL */ `
         category {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         key
         name {
-          en
-          fr
+          localized
         }
       }
     }

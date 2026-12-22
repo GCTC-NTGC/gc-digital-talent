@@ -45,8 +45,7 @@ export const OffPlatformProcessDialog_Fragment = graphql(/* GraphQL */ `
     departments {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     classifications {

@@ -12,6 +12,7 @@ import type {
   DepartmentManageAccessPage_DepartmentFragment as DepartmentManageAccessPageDepartmentFragmentType,
 } from "@gc-digital-talent/graphql";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -129,9 +130,10 @@ const AddDepartmentMembershipDialog = ({
               description: "Subtitle for the add member to team form",
             },
             {
-              teamName:
-                department.name?.localized ??
-                intl.formatMessage(commonMessages.notFound),
+              teamName: localizedString(department.name, {
+                intl,
+                fallback: commonMessages.notFound,
+              }),
             },
           )}
         >

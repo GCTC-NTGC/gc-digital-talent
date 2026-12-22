@@ -62,72 +62,62 @@ export const WorkExperienceForm_Fragment = graphql(/* GraphQL */ `
     employmentCategory {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     extSizeOfOrganization {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     extRoleSeniority {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     govEmploymentType {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     govPositionType {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     govContractorRoleSeniority {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     govContractorType {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     contractorFirmAgencyName
     cafEmploymentType {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     cafForce {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     cafRank {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     classification {

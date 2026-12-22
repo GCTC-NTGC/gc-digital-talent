@@ -6,7 +6,7 @@ import {
   type FragmentType,
 } from "@gc-digital-talent/graphql";
 import { notEmpty } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Heading, Ul } from "@gc-digital-talent/ui";
 
 import FieldDisplay from "~/components/FieldDisplay/FieldDisplay";
@@ -77,7 +77,12 @@ const RationaleAndAdditionalCommentsSection = ({
           >
             <Ul space="lg" className="mt-1.5">
               {nomination.skills?.filter(notEmpty).map((skill) => (
-                <li key={skill.id}>{skill.name.localized ?? nullMessage}</li>
+                <li key={skill.id}>
+                  {localizedString(skill.name, {
+                    intl,
+                    fallback: commonMessages.notFound,
+                  })}
+                </li>
               ))}
             </Ul>
           </FieldDisplay>

@@ -20,6 +20,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { groupBy, notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   formMessages,
   navigationMessages,
@@ -133,18 +134,13 @@ export const UpdateUserSkillSkill_Fragment = graphql(/* GraphQL */ `
     category {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     name {
-      en
-      fr
       localized
     }
     description {
-      en
-      fr
       localized
     }
   }
@@ -173,13 +169,11 @@ export const UpdateUserSkill_Fragment = graphql(/* GraphQL */ `
       category {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       name {
-        en
-        fr
+        localized
       }
     }
     experiences {
@@ -212,9 +206,8 @@ export const UpdateUserSkillForm = ({
     experiencesQuery,
   );
   const userSkill = getFragment(UpdateUserSkill_Fragment, userSkillQuery);
-  const skillName =
-    skill.name.localized ?? intl.formatMessage(commonMessages.notAvailable);
-  const skillDescription = skill.description?.localized;
+  const skillName = localizedString(skill.name, { intl });
+  const skillDescription = localizedString(skill.description, { intl });
   const hasUserSkill = notEmpty(userSkill);
   const linkedExperiences = unpackMaybes(userSkill?.experiences);
   const groupedLinkedExperiences = groupBy(

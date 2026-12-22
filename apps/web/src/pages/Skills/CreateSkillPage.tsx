@@ -26,6 +26,7 @@ import {
   unpackMaybes,
 } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   errorMessages,
   commonMessages,
   narrowEnumType,
@@ -136,7 +137,7 @@ export const CreateSkillForm = ({
     .sort(sortAlphaBy((family) => family.name?.localized))
     .map(({ id, name }) => ({
       value: id,
-      label: name?.localized ?? intl.formatMessage(commonMessages.notAvailable),
+      label: localizedString(name, { intl }),
     }));
 
   return (
@@ -339,12 +340,10 @@ const CreateSkill_Mutation = graphql(/* GraphQL */ `
       id
       key
       name {
-        en
-        fr
+        localized
       }
       description {
-        en
-        fr
+        localized
       }
       keywords {
         en

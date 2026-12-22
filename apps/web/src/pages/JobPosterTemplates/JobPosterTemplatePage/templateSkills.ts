@@ -18,12 +18,10 @@ export const JobPosterTemplateSkills_Fragment = graphql(/* GraphQL */ `
         id
         key
         name {
-          en
-          fr
+          localized
         }
         description {
-          en
-          fr
+          localized
         }
         category {
           value
