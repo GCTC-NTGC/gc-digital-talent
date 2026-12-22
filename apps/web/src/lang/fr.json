@@ -3398,6 +3398,10 @@
     "defaultMessage": "Je suis à la recherche de cadres préqualifiés",
     "description": "Subject line for contact email to find pre-qualified executive talent"
   },
+  "BGg6Cb": {
+    "defaultMessage": "Gérer les renseignements du compte, les paramètres de notification et les alertes d'emploi",
+    "description": "Subtitle for the account settings page."
+  },
   "BH5pJe": {
     "defaultMessage": "Réduire tout<hidden> les nominations</hidden>",
     "description": "Button label to collapse all nominations"
