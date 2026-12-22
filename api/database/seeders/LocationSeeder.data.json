@@ -149,7 +149,7 @@
     },
     {
       "name": {
-        "en": "Calgary  Region - Other locations",
+        "en": "Calgary Region - Other locations",
         "fr": "Région de Calgary - Autres lieux"
       },
       "provinceTerritory": "ALBERTA"
@@ -241,7 +241,7 @@
     {
       "name": {
         "en": "Crowsnest Pass",
-        "fr": "Crownsnest Pass"
+        "fr": "Crowsnest Pass"
       },
       "provinceTerritory": "ALBERTA"
     },
@@ -842,8 +842,8 @@
     },
     {
       "name": {
-        "en": "St Albert",
-        "fr": "St Albert"
+        "en": "St. Albert",
+        "fr": "St. Albert"
       },
       "provinceTerritory": "ALBERTA"
     },
@@ -2243,7 +2243,7 @@
     {
       "name": {
         "en": "Vancouver Island - Other locations",
-        "fr": "Île de  Vancouver - Autres lieux"
+        "fr": "Île de Vancouver - Autres lieux"
       },
       "provinceTerritory": "BRITISH_COLUMBIA"
     },
@@ -3096,7 +3096,7 @@
     },
     {
       "name": {
-        "en": "L'Anse-au-loup",
+        "en": "L'Anse-au-Loup",
         "fr": "L'Anse-au-Loup"
       },
       "provinceTerritory": "NEWFOUNDLAND_AND_LABRADOR"
