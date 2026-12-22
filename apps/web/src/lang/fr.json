@@ -131,6 +131,10 @@
     "defaultMessage": "Correspondance des compétences",
     "description": "Heading displayed on the candidate skill match dialog."
   },
+  "+Pfuv4": {
+    "defaultMessage": "Le Programme de résidence en innovation du Premier ministre offre la possibilité de mettre une expertise spécialisée au service du Canada.",
+    "description": "Paragraph 1, information on how it works"
+  },
   "+SbEuu": {
     "defaultMessage": "Ajouter {name} à vos signets.",
     "description": "Bookmarking button label for an object"
@@ -346,6 +350,10 @@
   "/SOIpV": {
     "defaultMessage": "En indiquant que la formation ou le perfectionnement vous intéresse, vous acceptez de partager les informations de votre profil avec l'équipe de recrutement et les gestionnaires d'embauche de cette collectivité fonctionnelle.",
     "description": "Context for the 'I'm interested in training opportunities within this community' radio option"
+  },
+  "/SsJlk": {
+    "defaultMessage": "Les affectations sont établies en fonction des priorités numériques du gouvernement du Canada et de l’expertise nécessaire pour les réaliser. Le programme continue de développer son éventail d’affectations possibles. Il se peut donc qu’aucune possibilité ne corresponde à votre expertise pour le moment.",
+    "description": "Paragraph 2, how it works"
   },
   "/UKT+/": {
     "defaultMessage": "Compétences",
@@ -1326,10 +1334,6 @@
     "defaultMessage": "Supprimez la collectivité",
     "description": "Button text to delete a community from a users profile"
   },
-  "36rtxZ": {
-    "defaultMessage": "Le Programme s'adresse aux personnes qui :",
-    "description": "Paragraph 2, mindset to make a difference"
-  },
   "37mBAU": {
     "defaultMessage": "Faites croître votre carrière et trouvez des talents pour votre équipe.",
     "description": "Subtitle for the manager homepage"
@@ -1497,6 +1501,10 @@
   "3jpTNK": {
     "defaultMessage": "Cette revendication a été vérifiée",
     "description": "Label for the verified claim option"
+  },
+  "3kvhI3": {
+    "defaultMessage": "Votre déclaration d’intérêt sera examinée et contribuera à mieux faire connaître les expertises auxquelles le gouvernement du Canada pourra faire appel lorsque de nouvelles possibilités se présenteront. Si une possibilité correspond à votre expertise, nous pourrions communiquer avec vous pour discuter des prochaines étapes.",
+    "description": "Paragraph 2, express your interest in a fellowship"
   },
   "3lu+JJ": {
     "defaultMessage": "Si vous êtes à l'emploi du gouvernement, il s’agit de la dernière étape pour déverrouiller les outils destinés aux employés.",
@@ -3049,6 +3057,10 @@
   "9xH8D8": {
     "defaultMessage": "Outils d'assistance",
     "description": "Title of admin user support tools section"
+  },
+  "9xd/+L": {
+    "defaultMessage": "Les personnes qui prennent part au Programme de résidence en innovation du Premier ministre effectuent des affectations ciblées et de durée déterminée au sein d'organisations fédérales. Elles travaillent aux côtés des fonctionnaires pour faire progresser des initiatives numériques prioritaires.",
+    "description": "Paragraph 1, how it works"
   },
   "9yKptF": {
     "defaultMessage": "Enregistrer les filtres",
@@ -4658,6 +4670,10 @@
     "defaultMessage": "Fournir quelques détails",
     "description": "Heading for the experience type section fo the experience form"
   },
+  "GCD8th": {
+    "defaultMessage": "Exprimez votre intérêt pour la résidence",
+    "description": "Paragraph 2, job opportunities in digital government"
+  },
   "GDCKBX": {
     "defaultMessage": "Objectifs et style de travail",
     "description": "Title for goals and work style section"
@@ -4880,6 +4896,10 @@
   "H91k3/": {
     "defaultMessage": "Les personnes retenues doivent travailler sur place conformément à l’Orientation concernant la présence prescrite au lieu de travail. Celles qui résident à 125 km ou plus du bureau désigné pourraient devoir déménager.",
     "description": "Description of hybrid office presence"
+  },
+  "HAhEOJ": {
+    "defaultMessage": "Si vous avez l'expérience et l'expertise recherchées, ainsi qu'une organisation d'attache admissible qui accepte de soutenir votre participation, nous vous invitons à nous faire part de votre intérêt pour de futures opportunités de résidence.",
+    "description": "Paragraph 3, mindset to make a difference"
   },
   "HBmwNb": {
     "defaultMessage": "Messages du système",
@@ -7166,6 +7186,10 @@
     "defaultMessage": "Apprenez-en davantage sur les divers rôles et les différentes autorisations des collectivités sur notre plateforme.",
     "description": "Description of the page outlining different roles and permissions of the application"
   },
+  "Pz7FpE": {
+    "defaultMessage": "La déclaration d'intérêt ne constitue pas une candidature à un poste précis au sein du gouvernement du Canada et ne garantit ni une entrevue, ni une affectation, ni une offre d'emploi.",
+    "description": "Note for express your interest in a fellowship"
+  },
   "PzQ0E1": {
     "defaultMessage": "Le volet de travail {workStreamId} n'a pas été trouvé.",
     "description": "Message displayed for work stream not found."
@@ -8044,6 +8068,10 @@
   "TFDGG/": {
     "defaultMessage": "Si vous faites actuellement partie du personnel du gouvernement du Canada, vérifiez votre courriel au travail et assurez-vous que votre expérience de travail est à jour pour pouvoir utiliser les outils destinés au personnel. Les nominations liées à des postes précédents au gouvernement du Canada continueront de s’afficher ici.",
     "description": "Notice description on sections for employee profile page when not a verified employee."
+  },
+  "TFHxWt": {
+    "defaultMessage": "Le Programme de résidence en innovation du Premier ministre n’est pas le seul moyen de mettre vos compétences et votre expérience au service du gouvernement du Canada.",
+    "description": "Paragraph 1, job opportunities in digital government"
   },
   "THsT/q": {
     "defaultMessage": "Période de nomination",
@@ -9104,6 +9132,10 @@
     "defaultMessage": "L'expérience d'éducation vous permet de présenter vos diplômes, certificats, cours en ligne, apprentissages, permis ou autres titres de compétences obtenus auprès d'établissements d'enseignement.",
     "description": "Description for education experience card header"
   },
+  "Xd/2qk": {
+    "defaultMessage": "Ce que signifie participer",
+    "description": "Heading for the what participation looks like"
+  },
   "XdynkW": {
     "defaultMessage": "Voulez-vous vraiment supprimer cette notification?",
     "description": "Heading for confirmation alert to delete a notification"
@@ -9660,6 +9692,14 @@
     "defaultMessage": "Félicitations pour votre nomination aux fins de {eventName}.",
     "description": "Title for important update notice"
   },
+  "ZlGtw1": {
+    "defaultMessage": "Mettez votre expertise numérique au service du pays. Contribuez à bâtir le Canada de demain.",
+    "description": "Description of Prime Minister's Innovation Fellows Program page"
+  },
+  "ZoCPb9": {
+    "defaultMessage": "En quoi consiste le Programme de résidence en innovation du Premier ministre?",
+    "description": "Heading for What is the Prime Minister's Innovation Fellows Program?"
+  },
   "ZoYqEo": {
     "defaultMessage": "Date limite",
     "description": "Title for deadline to apply"
@@ -9799,10 +9839,6 @@
   "aTcy3P": {
     "defaultMessage": "Ajouter un mot‑clé",
     "description": "Button to submit a keyword"
-  },
-  "aVxTTQ": {
-    "defaultMessage": "La déclaration d'intérêt ne constitue pas une candidature à un poste précis au sein du gouvernement du Canada et ne garantit ni une entrevue, ni une affectation, ni une offre d'emploi.",
-    "description": "Link to Statistics Canada's employment equity definitions"
   },
   "aXKkrb": {
     "defaultMessage": "Vue candidat(e)",
@@ -10308,6 +10344,10 @@
     "defaultMessage": "Selon la <italic>Loi sur l’équité en matière d’emploi</italic>, un Autochtone est une personne faisant partie du groupe des Indiens de l’Amérique du Nord ou d’une Première Nation ou qui est Métis ou Inuit. Les termes « Indien de l’Amérique du Nord » et « Première Nation » désignent les Indiens inscrits, les Indiens non-inscrits et les Indiens visés par un traité.",
     "description": "Definition of Indigenous person"
   },
+  "cbeQtI": {
+    "defaultMessage": "Le Programme s'adresse aux personnes qui :",
+    "description": "Paragraph 2, mindset to make a difference"
+  },
   "cbwWa0": {
     "defaultMessage": "Note spéciale pour ce processus",
     "description": "Heading for a special note in pool advertisement."
@@ -10618,6 +10658,10 @@
   "dl0HbD": {
     "defaultMessage": "(Expiré)",
     "description": "Label for draft applications after deadline"
+  },
+  "dmrBFJ": {
+    "defaultMessage": "Pour les premières possibilités offertes dans le cadre du Programme, les affectations seront organisées par l'intermédiaire d’<link>Échanges pour bâtir le Canada</link>, un mécanisme du gouvernement du Canada qui facilite les affectations temporaires entre organisations.",
+    "description": "Paragraph 3, how it works"
   },
   "dnKWUf": {
     "defaultMessage": "Ajouter des compétences à cette liste.",
@@ -11377,10 +11421,6 @@
   "gDoGSs": {
     "defaultMessage": "Intérêt pour des postes au niveau de la direction",
     "description": "Label for an employee profile career development preference field"
-  },
-  "gGiSxT": {
-    "defaultMessage": "Si vous avez l'expérience et l'expertise recherchées, ainsi qu'une organisation d'attache admissible qui accepte de soutenir votre participation, nous vous invitons à soumettre une déclaration d'intérêt.",
-    "description": "Paragraph 3, mindset to make a difference"
   },
   "gGwbvj": {
     "defaultMessage": "Présélection des candidatures - {skillName}",
@@ -12473,6 +12513,10 @@
     "defaultMessage": "Gérer la durée pendant laquelle le candidat sera dans ce bassin",
     "description": "Subtitle for dialog to update an application expiry date"
   },
+  "kR/Kop": {
+    "defaultMessage": "Programme de résidence en innovation du Premier ministre",
+    "description": "Title for Prime Minister's Innovation Fellows Program page"
+  },
   "kTCdxh": {
     "defaultMessage": "Plage de dates",
     "description": "Heading for a start and end date"
@@ -12704,10 +12748,6 @@
   "lVb1hs": {
     "defaultMessage": "Au moins une question est requise dans le cadre de cette évaluation. Veuillez l’ajouter ici.",
     "description": "description of 'screening questions' section of the 'assessment details' dialog"
-  },
-  "lVhQpF": {
-    "defaultMessage": "Le Programme de collaboration numérique n'est pas le seul moyen de mettre vos compétences et votre expérience au service du gouvernement du Canada.",
-    "description": "Paragraph 1, job opportunities in digital government"
   },
   "lW30Pe": {
     "defaultMessage": "Détails de la demande",
@@ -13368,10 +13408,6 @@
   "o2LvR+": {
     "defaultMessage": "Passez en revue les renseignements fournis pour vous assurer qu’ils sont exacts et à jour.",
     "description": "Lead-in text for verifying a candidates claims"
-  },
-  "o3QWc4": {
-    "defaultMessage": "Les déclarations reçues seront examinées afin d'évaluer leur correspondance avec les besoins des organisations fédérales. Si votre profil correspond à une possibilité, vous pourriez être contacté pour en discuter et connaître les prochaines étapes.",
-    "description": "Paragraph 2, express your interest in a fellowship"
   },
   "o3wN8Q": {
     "defaultMessage": "Principales limites",
@@ -14684,10 +14720,6 @@
   "tJnBx1": {
     "defaultMessage": "Que vous envisagiez de travailler pour le gouvernement ou que vous soyez déjà en poste, que vous souhaitiez embaucher ou que vous envisagiez un nouveau rôle, vous êtes au bon endroit pour faire partie de la collectivité numérique du GC.",
     "description": "SEO description of the application on the homepage"
-  },
-  "tK3Wx0": {
-    "defaultMessage": "Indiquez que vous souhaitez participer au Programme de collaboration numérique",
-    "description": "Paragraph 2, job opportunities in digital government"
   },
   "tKtdVT": {
     "defaultMessage": "Apprenez-en davantage<hidden> sur les emplois de cadre supérieur</hidden>",
