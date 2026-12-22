@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Exceptions\ExternalServiceException;
 use App\Support\PscQuestionnaire;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class PscQuestionnaireController extends Controller
@@ -28,7 +27,7 @@ class PscQuestionnaireController extends Controller
                 'errorDetail' => $error->getMessage(),
             ], 400);
         } catch (Throwable $error) {
-            Log::error('PSC Questionnaire error: '.$error->getMessage());
+            report($error);
 
             return response()->json([
                 'message' => 'Unknown error',
