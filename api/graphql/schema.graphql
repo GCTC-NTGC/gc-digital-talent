@@ -3851,11 +3851,10 @@ type Mutation {
     talentRequestId: UUID!
   ): Boolean
     @guard
-    @canFind(
-      ability: "update"
-      find: "talentRequestId"
+    @canModel(
+      ability: "createTrackedUsers"
       model: "TalentRequest"
-      scopes: ["withPolicyEagerLoads"]
+      injectArgs: true
     )
     @field(resolver: "TalentRequestTrackedUserMutator@bulkCreateReferred")
     @validator
@@ -3865,11 +3864,10 @@ type Mutation {
     notReferredReason: TalentRequestTrackedUserNotReferredReason!
   ): Boolean
     @guard
-    @canFind(
-      ability: "update"
-      find: "talentRequestId"
+    @canModel(
+      ability: "createTrackedUsers"
       model: "TalentRequest"
-      scopes: ["withPolicyEagerLoads"]
+      injectArgs: true
     )
     @field(resolver: "TalentRequestTrackedUserMutator@bulkCreateNotReferred")
     @validator
@@ -3919,11 +3917,10 @@ type Mutation {
     input: CreateTalentRequestTrackedUserInput! @spread
   ): TalentRequestTrackedUser!
     @guard
-    @canFind(
-      ability: "update" # If the user can update the talent request, they can create tracked user
-      find: "talent_request_id"
+    @canModel(
+      ability: "createTrackedUsers"
       model: "TalentRequest"
-      scopes: ["withPolicyEagerLoads"]
+      injectArgs: true
     )
     @create
     @validator
