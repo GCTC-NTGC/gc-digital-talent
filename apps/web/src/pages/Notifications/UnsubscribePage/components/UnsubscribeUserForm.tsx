@@ -8,7 +8,8 @@ import { useMutation } from "urql";
 
 import { extractValidationMessageKeys } from "@gc-digital-talent/client";
 import { Checklist, Submit } from "@gc-digital-talent/forms";
-import { NotificationFamily, graphql } from "@gc-digital-talent/graphql";
+import type { NotificationFamily } from "@gc-digital-talent/graphql";
+import { graphql } from "@gc-digital-talent/graphql";
 import {
   commonMessages,
   errorMessages,
@@ -18,7 +19,6 @@ import { Card, Heading, Link, Notice } from "@gc-digital-talent/ui";
 
 import useRoutes from "~/hooks/useRoutes";
 
-import messages from "./messages";
 import useFamilyOptions from "./useFamilyOptions";
 
 const UnsubscribeUserFromEmailNotifications_Mutation = graphql(/* GraphQL */ `
@@ -75,11 +75,8 @@ const UnsubscribeUserForm = ({
       {chunks}
     </Link>
   );
-  const familyOptions = useFamilyOptions();
-  // System messages always go to the contact email, so it can't be unsubscribed
-  const contactEmailFamilyOptions = familyOptions.filter(
-    (option) => option.value !== NotificationFamily.SystemMessage,
-  );
+  const contactEmailFamilyOptions = useFamilyOptions("contact");
+  const workEmailFamilyOptions = useFamilyOptions("work");
   const [{ error: mutationError }, executeMutation] = useMutation(
     UnsubscribeUserFromEmailNotifications_Mutation,
   );
@@ -92,7 +89,12 @@ const UnsubscribeUserForm = ({
     const { contactEmailFamilies, workEmailFamilies } = methods.getValues();
     return (
       contactEmailFamilies.length + workEmailFamilies.length > 0 ||
-      intl.formatMessage(messages.nothingChosen)
+      intl.formatMessage({
+        defaultMessage: "Choose at least one notification to unsubscribe from.",
+        id: "fu7JK0",
+        description:
+          "Error when the unsubscribe form is submitted with nothing chosen",
+      })
     );
   };
 
@@ -175,7 +177,7 @@ const UnsubscribeUserForm = ({
                   description:
                     "Legend for the list of work email notifications to unsubscribe from",
                 })}
-                items={familyOptions}
+                items={workEmailFamilyOptions}
                 rules={{
                   validate: somethingChosen,
                   deps: ["contactEmailFamilies"],

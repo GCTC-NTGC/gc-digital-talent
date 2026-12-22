@@ -21,10 +21,9 @@ const appInsights = new AppInsights.ApplicationInsights({
     autoTrackPageVisitTime: true,
     disableFetchTracking: false,
     connectionString: aiConnectionString,
-    // 3 = eUrlRedactionOptions.appendToDefault (not exported by applicationinsights-web):
-    // redact these as well as the SDK's default set of query params.
+    // 3 = eUrlRedactionOptions.appendToDefault
     redactUrls: 3,
-    redactQueryParams: ["email", "signature"],
+    redactQueryParams: ["firstName", "signature"],
   },
 });
 

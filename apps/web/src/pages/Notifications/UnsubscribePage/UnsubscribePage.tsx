@@ -19,11 +19,10 @@ export const Component = () => {
   const [searchParams] = useSearchParams();
   const userId = searchParams.get("userId");
   const signature = searchParams.get("signature");
-  const firstName = searchParams.get("firstname");
-  // The API serializes booleans as "1" or "0"
-  const hasWorkEmail = ["1", "true"].includes(
-    searchParams.get("hasWorkEmail") ?? "",
-  );
+  const firstName = searchParams.get("firstName");
+  const hasWorkEmail =
+    searchParams.get("hasWorkEmail") === "1" ||
+    searchParams.get("hasWorkEmail") === "true";
   const [result, setResult] = useState<UserUnsubscribeChoices | null>(null);
 
   const pageTitle = intl.formatMessage({

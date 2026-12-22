@@ -3,8 +3,8 @@ import { useIntl } from "react-intl";
 import type { NotificationFamily } from "@gc-digital-talent/graphql";
 import { Notice } from "@gc-digital-talent/ui";
 
-import useFamilyOptions from "./useFamilyOptions";
 import type { UserUnsubscribeChoices } from "./UnsubscribeUserForm";
+import useFamilyOptions from "./useFamilyOptions";
 
 // This mounts without a page load, so snap the focus manually
 const focusOnMount = (element: HTMLElement | null) => element?.focus();
@@ -16,7 +16,7 @@ interface UnsubscribedNoticeProps {
 /** Shown after the unsubscribe mutation succeeds. */
 const UnsubscribedNotice = ({ result }: UnsubscribedNoticeProps) => {
   const intl = useIntl();
-  const familyOptions = useFamilyOptions();
+  const familyOptions = useFamilyOptions("all");
 
   const familyList = (families: NotificationFamily[]) =>
     intl.formatList(
