@@ -26,4 +26,12 @@ export const sections = {
       description: "Title for the notification settings.",
     }),
   },
+  manageJobAlerts: {
+    id: "manage-job-alerts",
+    title: defineMessage({
+      defaultMessage: "Manage job alerts",
+      id: "Wzf+SZ",
+      description: "Title for the job alerts.",
+    }),
+  },
 };
