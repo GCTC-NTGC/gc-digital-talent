@@ -15,7 +15,7 @@ import {
   Button,
   CardSeparator,
   ScrollToLink,
-  useToggleSectionContext,
+  ToggleSection,
 } from "@gc-digital-talent/ui";
 
 import accountSettingsMessages from "./accountSettingsMessages";
@@ -51,7 +51,7 @@ const NotificationSettingsForm = ({
   userQuery,
 }: NotificationSettingsFormProps) => {
   const intl = useIntl();
-  const toggleSectionContext = useToggleSectionContext();
+  const toggleSectionContext = ToggleSection.useContext();
   const closeToggleSection = () => toggleSectionContext?.onOpenChange?.(false);
 
   const user = getFragment(NotificationSettings_Fragment, userQuery);
