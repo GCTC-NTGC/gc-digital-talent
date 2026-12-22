@@ -2438,6 +2438,10 @@
     "defaultMessage": "Gérez votre profil de travail, vos préférences en matière d’emploi, votre expérience professionnelle et vos compétences.",
     "description": "Description for the applicant profile section"
   },
+  "7k74PH": {
+    "defaultMessage": "Ces notifications sont envoyées en fonction des alertes d’emploi que vous avez créées. Vous pouvez mettre sur pause ou supprimer les alertes d’emploi dans <link>la section des alertes d’emploi</link>.",
+    "description": "Subtitle for job alerts checklist"
+  },
   "7lCUIL": {
     "defaultMessage": "Quel est le titre du poste?",
     "description": "Label for job title input in the request form"
@@ -5260,6 +5264,10 @@
     "defaultMessage": "Modifier un événement de nomination pour la gestion des talents",
     "description": "Page title for the talent nomination event create page"
   },
+  "IgRUOu": {
+    "defaultMessage": "Mettre à jour les paramètres de notification",
+    "description": "Button to update your notification settings"
+  },
   "IgniT6": {
     "defaultMessage": "Justification",
     "description": "Link text for rationale step of a talent nomination"
@@ -6579,6 +6587,10 @@
     "defaultMessage": "Voulez-vous vraiment supprimer {title} de cet événement? Vous pourrez le rajouter ultérieurement si vous changez d’avis, mais tout contexte spécifique ajouté aux nominations sera perdu.",
     "description": "Final warning message before deleting development program"
   },
+  "O/cRBi": {
+    "defaultMessage": "Ces notifications sont toujours activées; elles incluent la vérification des courriels et d’autres communications importantes. Vous pouvez également choisir de les faire envoyer à une adresse courriel professionnelle confirmée.",
+    "description": "Subtitle for system messages checklist with work email"
+  },
   "O0z6Ym": {
     "defaultMessage": "À qui ce programme est-il destiné?",
     "description": "Heading for section about who the program is for"
@@ -6821,6 +6833,10 @@
   "P/DHOG": {
     "defaultMessage": "Modèles d'emplois",
     "description": "Text for the breadcrumb navigation link"
+  },
+  "P3AvmN": {
+    "defaultMessage": "Options de notification des mises à jour des candidatures",
+    "description": "Legend for application updates checklist"
   },
   "P3U7AV": {
     "defaultMessage": "Admissibilité de la candidature",
@@ -8888,6 +8904,10 @@
     "defaultMessage": "Soumettre la modification du sujet",
     "description": "Button text to update a users subject"
   },
+  "Wzf+SZ": {
+    "defaultMessage": "Gérer les alertes d’emploi",
+    "description": "Title for the job alerts."
+  },
   "X0BQfY": {
     "defaultMessage": "<strong>Créer un bassin de personnes candidates :</strong> l’objectif est de trouver et d’évaluer des personnes qui pourraient être prises en considération pour de futures possibilités de dotation. Différents ministères peuvent utiliser ces bassins pour pourvoir des postes semblables.",
     "description": "Explaining a process for the intent of a pool of candidates"
@@ -9371,6 +9391,10 @@
   "YqQuy8": {
     "defaultMessage": "Vous n’avez pas encore d’expérience de parcours professionnel.",
     "description": "Null state messages for career timeline list"
+  },
+  "YqWWOZ": {
+    "defaultMessage": "Options d’envoi de messages du système",
+    "description": "Legend for system messages checklist"
   },
   "YqutpD": {
     "defaultMessage": "Combien de temps à l'avance devrais-je commencer ma demande?",
@@ -10909,6 +10933,10 @@
   "ezbo2U": {
     "defaultMessage": "Adresse courriel de l'équipe responsable de l'événement",
     "description": "Label displayed on the talent nomination event contact email field"
+  },
+  "f/Dl7M": {
+    "defaultMessage": "Ces notifications sont toujours activées; elles incluent la vérification des courriels et d’autres communications importantes.",
+    "description": "Subtitle for system messages checklist without work email"
   },
   "f/XJsH": {
     "defaultMessage": "La formation ou le perfectionnement m'intéresse",
@@ -14145,6 +14173,10 @@
     "defaultMessage": "Afficher l'offre d'emploi",
     "description": "Label on link to closed job ad"
   },
+  "rahjfN": {
+    "defaultMessage": "Ces notifications incluent les mises à jour des candidatures que vous avez commencées ou soumises.",
+    "description": "Subtitle for application updates checklist"
+  },
   "rdUAvx": {
     "defaultMessage": "Détails",
     "description": "Link text for details step of a talent nomination"
@@ -14960,6 +14992,10 @@
   "v9mTgX": {
     "defaultMessage": "Un processus de demande en ligne sera bientôt disponible afin de permettre aux gens d’exprimer leur intérêt. Entre-temps, nous vous encourageons à envoyer votre curriculum vitae et votre lettre de présentation par courriel, à edsc.pda-iap.esdc@hrsdc-rhdcc.gc.ca.",
     "description": "Learn more dialog question eleven paragraph one"
+  },
+  "vBukDO": {
+    "defaultMessage": "Options de notification des alertes d’emploi",
+    "description": "Legend for job alerts checklist"
   },
   "vC8yrC": {
     "defaultMessage": "Vous allez quitter notre site pour vous connecter avec ConnexionCanada. En cas de problème, des instructions supplémentaires sont disponibles pour vous guider.",
