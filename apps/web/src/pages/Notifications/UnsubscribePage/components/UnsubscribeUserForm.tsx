@@ -1,14 +1,23 @@
+import BellSlashIcon from "@heroicons/react/24/outline/BellSlashIcon";
+import type { ReactNode } from "react";
 import type { SubmitHandler } from "react-hook-form";
-import { useForm } from "react-hook-form";
+import { FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
+import type { CombinedError } from "urql";
 import { useMutation } from "urql";
 
-import { Checklist } from "@gc-digital-talent/forms";
+import { extractValidationMessageKeys } from "@gc-digital-talent/client";
+import { Checklist, Submit } from "@gc-digital-talent/forms";
 import { NotificationFamily, graphql } from "@gc-digital-talent/graphql";
+import {
+  commonMessages,
+  errorMessages,
+  tryFindMessageDescriptor,
+} from "@gc-digital-talent/i18n";
+import { Card, Heading, Link, Notice } from "@gc-digital-talent/ui";
 
-import UnsubscribeFormFrame, {
-  useNotificationsLink,
-} from "./UnsubscribeFormFrame";
+import useRoutes from "~/hooks/useRoutes";
+
 import messages from "./messages";
 import useFamilyOptions from "./useFamilyOptions";
 
@@ -27,6 +36,14 @@ const UnsubscribeUserFromEmailNotifications_Mutation = graphql(/* GraphQL */ `
     )
   }
 `);
+
+const errorDescriptorFor = (error: CombinedError) => {
+  const [firstKey] = extractValidationMessageKeys(error);
+  return (
+    (firstKey ? tryFindMessageDescriptor(firstKey) : null) ??
+    errorMessages.unknownErrorRequestErrorTitle
+  );
+};
 
 export interface UserUnsubscribeChoices {
   contactEmailFamilies: NotificationFamily[];
@@ -52,7 +69,12 @@ const UnsubscribeUserForm = ({
   onUnsubscribed,
 }: UnsubscribeUserFormProps) => {
   const intl = useIntl();
-  const notificationsLink = useNotificationsLink();
+  const paths = useRoutes();
+  const notificationsLink = (chunks: ReactNode) => (
+    <Link href={`${paths.accountSettings()}#notification-settings`}>
+      {chunks}
+    </Link>
+  );
   const familyOptions = useFamilyOptions();
   // System messages always go to the contact email, so it can't be unsubscribed
   const contactEmailFamilyOptions = familyOptions.filter(
@@ -84,78 +106,120 @@ const UnsubscribeUserForm = ({
   };
 
   return (
-    <UnsubscribeFormFrame
-      title={title}
-      methods={methods}
-      onSubmit={handleSubmit}
-      mutationError={mutationError}
-    >
-      <p className="mb-3">
-        {firstName && (
-          <>
+    <Card space="lg">
+      <Heading
+        rank="h2"
+        color="primary"
+        icon={BellSlashIcon}
+        center
+        className="mt-0 mb-6 font-normal xs:justify-start xs:text-left"
+      >
+        {title}
+      </Heading>
+      <FormProvider {...methods}>
+        <form onSubmit={methods.handleSubmit(handleSubmit)}>
+          <p className="mb-3">
+            {firstName && (
+              <>
+                {intl.formatMessage(
+                  {
+                    defaultMessage: "Hi {firstName}.",
+                    id: "rr6+ji",
+                    description:
+                      "Greeting to the user at the start of the form for choosing email notifications to unsubscribe from",
+                  },
+                  { firstName },
+                )}{" "}
+              </>
+            )}
+            {intl.formatMessage({
+              defaultMessage:
+                "Select the notifications you would like to unsubscribe from.",
+              id: "wStYEm",
+              description:
+                "Introduction to the form for choosing email notifications to unsubscribe from",
+            })}
+          </p>
+          <p className="mb-6">
             {intl.formatMessage(
               {
-                defaultMessage: "Hi {firstName}.",
-                id: "rr6+ji",
+                defaultMessage:
+                  "<link>Sign in</link> to your account to resubscribe or manage your preferences in more detail.",
+                id: "ux8mjz",
                 description:
-                  "Greeting to the user at the start of the form for choosing email notifications to unsubscribe from",
+                  "Explains how to resubscribe to email notifications on the form for both contact and work email",
               },
-              { firstName },
-            )}{" "}
-          </>
-        )}
-        {intl.formatMessage({
-          defaultMessage:
-            "Select the notifications you would like to unsubscribe from.",
-          id: "wStYEm",
-          description:
-            "Introduction to the form for choosing email notifications to unsubscribe from",
-        })}
-      </p>
-      <p className="mb-6">
-        {intl.formatMessage(
-          {
-            defaultMessage:
-              "<link>Sign in</link> to your account to resubscribe or manage your preferences in more detail.",
-            id: "ux8mjz",
-            description:
-              "Explains how to resubscribe to email notifications on the form for both contact and work email",
-          },
-          { link: notificationsLink },
-        )}
-      </p>
-      <div className="flex flex-col gap-6">
-        <Checklist
-          idPrefix="contactEmailFamilies"
-          name="contactEmailFamilies"
-          legend={intl.formatMessage({
-            defaultMessage: "Contact email options",
-            id: "cGxQRp",
-            description:
-              "Legend for the list of contact email notifications to unsubscribe from",
-          })}
-          items={contactEmailFamilyOptions}
-          rules={{ validate: somethingChosen, deps: ["workEmailFamilies"] }}
-        />
-        {hasWorkEmail && (
-          <Checklist
-            idPrefix="workEmailFamilies"
-            name="workEmailFamilies"
-            legend={intl.formatMessage({
-              defaultMessage: "Work email options",
-              id: "xLpPay",
-              description:
-                "Legend for the list of work email notifications to unsubscribe from",
-            })}
-            items={familyOptions}
-            rules={{
-              validate: somethingChosen,
-              deps: ["contactEmailFamilies"],
-            }}
-          />
-        )}
-      </div>
-    </UnsubscribeFormFrame>
+              { link: notificationsLink },
+            )}
+          </p>
+          <div className="flex flex-col gap-6">
+            <Checklist
+              idPrefix="contactEmailFamilies"
+              name="contactEmailFamilies"
+              legend={intl.formatMessage({
+                defaultMessage: "Contact email options",
+                id: "cGxQRp",
+                description:
+                  "Legend for the list of contact email notifications to unsubscribe from",
+              })}
+              items={contactEmailFamilyOptions}
+              rules={{ validate: somethingChosen, deps: ["workEmailFamilies"] }}
+            />
+            {hasWorkEmail && (
+              <Checklist
+                idPrefix="workEmailFamilies"
+                name="workEmailFamilies"
+                legend={intl.formatMessage({
+                  defaultMessage: "Work email options",
+                  id: "xLpPay",
+                  description:
+                    "Legend for the list of work email notifications to unsubscribe from",
+                })}
+                items={familyOptions}
+                rules={{
+                  validate: somethingChosen,
+                  deps: ["contactEmailFamilies"],
+                }}
+              />
+            )}
+          </div>
+          {mutationError && (
+            <Notice.Root color="error" className="mt-6">
+              <Notice.Title defaultIcon as="h3">
+                {intl.formatMessage(errorDescriptorFor(mutationError))}
+              </Notice.Title>
+              <Notice.Content>
+                <p>
+                  {intl.formatMessage(
+                    {
+                      defaultMessage:
+                        "Your choices weren’t saved. Please try again, or <link>sign in</link> to your account to update your notification preferences.",
+                      id: "nYnvKL",
+                      description:
+                        "Message displayed when unsubscribing from email notifications fails",
+                    },
+                    { link: notificationsLink },
+                  )}
+                </p>
+              </Notice.Content>
+            </Notice.Root>
+          )}
+          <Card.Separator className="mt-6 mb-6 sm:mt-9" />
+          <div className="flex flex-col items-center gap-6 text-center xs:flex-row xs:text-left">
+            <Submit
+              text={intl.formatMessage({
+                defaultMessage: "Unsubscribe",
+                id: "nMjcQS",
+                description: "Button to unsubscribe a user from emails",
+              })}
+            />
+            <Link color="warning" mode="inline" href={paths.home()}>
+              {intl.formatMessage(commonMessages.cancel)}
+            </Link>
+          </div>
+        </form>
+      </FormProvider>
+    </Card>
   );
 };
 
