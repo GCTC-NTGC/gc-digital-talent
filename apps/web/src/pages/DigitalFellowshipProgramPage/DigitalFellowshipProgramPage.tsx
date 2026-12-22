@@ -3,13 +3,14 @@ import CodeBracketSquareIcon from "@heroicons/react/24/outline/CodeBracketSquare
 import InformationCircleIcon from "@heroicons/react/24/outline/InformationCircleIcon";
 import ShieldCheckIcon from "@heroicons/react/24/outline/ShieldCheckIcon";
 import UserCircleIcon from "@heroicons/react/24/outline/UserCircleIcon";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useIntl } from "react-intl";
 
 import {
   getLocale,
   navigationMessages,
   uiMessages,
+  type Locales,
 } from "@gc-digital-talent/i18n";
 import {
   Accordion,
@@ -17,6 +18,7 @@ import {
   CardFlat,
   Container,
   Heading,
+  Link,
   Notice,
   Ul,
 } from "@gc-digital-talent/ui";
@@ -36,6 +38,20 @@ const INFORMATION_ID = {
 } as const;
 
 const informationIds = Object.values(INFORMATION_ID);
+
+const buildCanadaExchangeLink = (locale: Locales, chunks: ReactNode) => (
+  <Link
+    external
+    newTab
+    href={
+      locale === "en"
+        ? "https://www.canada.ca/en/treasury-board-secretariat/services/professional-development/build-canada-exchange.html"
+        : "https://www.canada.ca/fr/secretariat-conseil-tresor/services/perfectionnement-professionnel/echanges-batir-canada.html"
+    }
+  >
+    {chunks}
+  </Link>
+);
 
 export const Component = () => {
   const intl = useIntl();
@@ -238,6 +254,32 @@ export const Component = () => {
               defaultMessage: "How it works",
               id: "xHfMmx",
               description: "Heading for the how it works section",
+            })}
+          </Heading>
+          <p className="mb-6">
+            {intl.formatMessage({
+              defaultMessage:
+                "Fellows take on full-time, targeted, time-limited assignments with federal departments and work alongside public servants on priority digital initiatives.",
+              id: "9xd/+L",
+              description: "Paragraph 1, how it works",
+            })}
+          </p>
+          <p>
+            {intl.formatMessage(
+              {
+                defaultMessage:
+                  "For initial Fellowship opportunities, assignments are expected to be arranged through <link>Build Canada Exchange</link>, a Government of Canada framework that supports temporary assignments between organizations.",
+                id: "eehEeX",
+                description: "Paragraph 2, how it works",
+              },
+              { link: (chunks) => buildCanadaExchangeLink(locale, chunks) },
+            )}
+          </p>
+          <Heading rank="h3" className="mb-0">
+            {intl.formatMessage({
+              defaultMessage: "What participation looks like",
+              id: "Xd/2qk",
+              description: "Heading for the what participation looks like",
             })}
           </Heading>
           <Button mode="inline" onClick={toggleInformation}>
