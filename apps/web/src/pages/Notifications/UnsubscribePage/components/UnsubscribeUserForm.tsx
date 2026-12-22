@@ -19,6 +19,7 @@ import { Card, Heading, Link, Notice } from "@gc-digital-talent/ui";
 
 import useRoutes from "~/hooks/useRoutes";
 
+import type { UnsubscribeLink } from "../unsubscribeLink";
 import useFamilyOptions from "./useFamilyOptions";
 
 const UnsubscribeUserFromEmailNotifications_Mutation = graphql(/* GraphQL */ `
@@ -52,20 +53,14 @@ export interface UserUnsubscribeChoices {
 
 interface UnsubscribeUserFormProps {
   title: string;
-  userId: string;
-  signature: string;
-  firstName?: string | null;
-  hasWorkEmail?: boolean;
+  link: UnsubscribeLink;
   onUnsubscribed: (choices: UserUnsubscribeChoices) => void;
 }
 
 /** Lets a user pick which notification families to unsubscribe their contact and work emails from. */
 const UnsubscribeUserForm = ({
   title,
-  userId,
-  signature,
-  firstName,
-  hasWorkEmail = false,
+  link: { userId, signature, firstName, hasWorkEmail },
   onUnsubscribed,
 }: UnsubscribeUserFormProps) => {
   const intl = useIntl();

@@ -12,17 +12,13 @@ import InvalidLinkNotice from "./components/InvalidLinkNotice";
 import UnsubscribedNotice from "./components/UnsubscribedNotice";
 import type { UserUnsubscribeChoices } from "./components/UnsubscribeUserForm";
 import UnsubscribeUserForm from "./components/UnsubscribeUserForm";
+import { parseUnsubscribeLink } from "./unsubscribeLink";
 
 export const Component = () => {
   const intl = useIntl();
   const paths = useRoutes();
   const [searchParams] = useSearchParams();
-  const userId = searchParams.get("userId");
-  const signature = searchParams.get("signature");
-  const firstName = searchParams.get("firstName");
-  const hasWorkEmail =
-    searchParams.get("hasWorkEmail") === "1" ||
-    searchParams.get("hasWorkEmail") === "true";
+  const link = parseUnsubscribeLink(searchParams);
   const [result, setResult] = useState<UserUnsubscribeChoices | null>(null);
 
   const pageTitle = intl.formatMessage({
@@ -42,7 +38,7 @@ export const Component = () => {
   });
 
   let content: ReactNode;
-  if (!userId || !signature) {
+  if (!link) {
     content = <InvalidLinkNotice />;
   } else if (result) {
     content = <UnsubscribedNotice result={result} />;
@@ -50,10 +46,7 @@ export const Component = () => {
     content = (
       <UnsubscribeUserForm
         title={formTitle}
-        userId={userId}
-        signature={signature}
-        firstName={firstName}
-        hasWorkEmail={hasWorkEmail}
+        link={link}
         onUnsubscribed={setResult}
       />
     );
