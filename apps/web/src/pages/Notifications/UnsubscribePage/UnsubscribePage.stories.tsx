@@ -59,7 +59,7 @@ export const NothingChosen: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
-      await canvas.findByRole("button", { name: /save my choices/i }),
+      await canvas.findByRole("button", { name: /^unsubscribe$/i }),
     );
     await expect(
       await canvas.findAllByText(/choose at least one notification/i),
@@ -84,7 +84,7 @@ export const Unsubscribed: Story = {
       workEmail.getByRole("checkbox", { name: /application updates/i }),
     );
     await userEvent.click(
-      canvas.getByRole("button", { name: /save my choices/i }),
+      canvas.getByRole("button", { name: /^unsubscribe$/i }),
     );
     await expect(
       await canvas.findByText(/contact email is unsubscribed from job alerts/i),
