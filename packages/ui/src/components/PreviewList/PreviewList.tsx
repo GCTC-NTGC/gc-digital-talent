@@ -1,3 +1,4 @@
+import PencilSquareIcon from "@heroicons/react/20/solid/PencilSquareIcon";
 import MagnifyingGlassPlusIcon from "@heroicons/react/24/outline/MagnifyingGlassPlusIcon";
 import type { ReactElement, ReactNode } from "react";
 import { forwardRef, Fragment } from "react";
@@ -124,6 +125,22 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ),
 );
 
+type EditButtonProps = Omit<BaseButtonProps, "icon">;
+
+const EditButton = forwardRef<HTMLButtonElement, EditButtonProps>(
+  ({ label, ...rest }: EditButtonProps, ref) => (
+    <BaseButton
+      ref={ref}
+      className="after:absolute after:inset-0 after:z-10 after:content-['']"
+      color="primary"
+      icon={PencilSquareIcon}
+      {...rest}
+    >
+      {label}
+    </BaseButton>
+  ),
+);
+
 interface LinkProps {
   href: BaseLinkProps["href"];
   label: string;
@@ -237,11 +254,25 @@ const TimelineWrapper = ({
   );
 };
 
+interface ActionWrapperProps {
+  action: ReactElement;
+  children: React.ReactNode;
+}
+
+// The list item decoration with the action in place of the timeline dot
+const ActionWrapper = ({ action, children }: ActionWrapperProps) => (
+  <li className={listItem({ class: "relative flex items-start gap-1.5" })}>
+    <div className="-mt-0.5 shrink-0">{action}</div>
+    <div className="grow">{children}</div>
+  </li>
+);
+
 // When mode is default, other props are not allowed
 interface DefaultItemProps extends ContentProps {
   mode?: "default";
   index?: never;
   groupLength?: never;
+  timelineAction?: never;
 }
 
 // when mode is experience, index and groupLength are mandatory
@@ -249,17 +280,32 @@ interface ExperienceItemProps extends ContentProps {
   mode: "experience";
   index: number;
   groupLength: number;
+  timelineAction?: ReactElement;
 }
 
 type ItemProps = DefaultItemProps | ExperienceItemProps;
 
 // Each individual list item composed of a list item wrapper containing a content item
-const Item = ({ mode, index, groupLength, ...rest }: ItemProps) => {
+const Item = ({
+  mode,
+  index,
+  groupLength,
+  timelineAction,
+  action,
+  ...rest
+}: ItemProps) => {
   if (mode == "experience") {
+    if (timelineAction) {
+      return (
+        <ActionWrapper action={timelineAction}>
+          <Content mode={mode} {...rest} />
+        </ActionWrapper>
+      );
+    }
     // for experience, wrap them with the timeline list item wrapper
     return (
       <TimelineWrapper index={index} groupLength={groupLength}>
-        <Content mode={mode} {...rest} />
+        <Content mode={mode} action={action} {...rest} />
       </TimelineWrapper>
     );
   }
@@ -267,7 +313,7 @@ const Item = ({ mode, index, groupLength, ...rest }: ItemProps) => {
   // for everything else, wrap them with the default list item wrapper
   return (
     <DefaultWrapper>
-      <Content mode={mode} {...rest} />
+      <Content mode={mode} action={action} {...rest} />
     </DefaultWrapper>
   );
 };
@@ -290,5 +336,6 @@ export default {
   Root,
   Item,
   Button,
+  EditButton,
   Link,
 };
