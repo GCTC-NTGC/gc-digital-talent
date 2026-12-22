@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import { useIntl } from "react-intl";
 
 import {
@@ -22,10 +23,12 @@ import { NotificationSettings_Fragment } from "./NotificationSettings";
 
 interface NotificationSettingsDisplayProps {
   userQuery: FragmentType<typeof NotificationSettings_Fragment>;
+  triggerRef?: Ref<HTMLButtonElement>;
 }
 
 const NotificationSettingsDisplay = ({
   userQuery,
+  triggerRef,
 }: NotificationSettingsDisplayProps) => {
   const intl = useIntl();
 
@@ -198,7 +201,7 @@ const NotificationSettingsDisplay = ({
         </div>
         <CardSeparator />
         <div className="mt-6">
-          <ToggleSection.Trigger>
+          <ToggleSection.Trigger ref={triggerRef}>
             <Button mode="inline">
               {intl.formatMessage({
                 defaultMessage: "Update notification settings",

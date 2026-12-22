@@ -11,12 +11,7 @@ import {
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
 import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
-import {
-  Button,
-  CardSeparator,
-  ScrollToLink,
-  ToggleSection,
-} from "@gc-digital-talent/ui";
+import { Button, CardSeparator, ScrollToLink } from "@gc-digital-talent/ui";
 
 import accountSettingsMessages from "./accountSettingsMessages";
 import { sections } from "./nav";
@@ -45,14 +40,17 @@ const UpdateEnabledNotifications_Mutation = graphql(/* GraphQL */ `
 
 interface NotificationSettingsFormProps {
   userQuery: FragmentType<typeof NotificationSettings_Fragment>;
+  onClose: () => void;
 }
 
 const NotificationSettingsForm = ({
   userQuery,
+  onClose,
 }: NotificationSettingsFormProps) => {
   const intl = useIntl();
-  const toggleSectionContext = ToggleSection.useContext();
-  const closeToggleSection = () => toggleSectionContext?.onOpenChange?.(false);
+  const closeToggleSection = () => {
+    onClose();
+  };
 
   const user = getFragment(NotificationSettings_Fragment, userQuery);
 

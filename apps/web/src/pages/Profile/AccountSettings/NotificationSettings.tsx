@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { useIntl } from "react-intl";
 
 import { graphql, type FragmentType } from "@gc-digital-talent/graphql";
@@ -23,9 +24,26 @@ interface NotificationSettingsProps {
 
 const NotificationSettings = ({ userQuery }: NotificationSettingsProps) => {
   const intl = useIntl();
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const shouldFocusTrigger = useRef<boolean>(false);
+
+  // Return focus to the trigger once it remounts after the form closes
+  useEffect(() => {
+    if (!isOpen && shouldFocusTrigger.current) {
+      shouldFocusTrigger.current = false;
+      triggerRef.current?.focus();
+    }
+  }, [isOpen]);
+
+  const handleFormClose = () => {
+    shouldFocusTrigger.current = true;
+    setIsOpen(false);
+  };
+
   return (
     <TableOfContents.Section id={sections.notificationSettings.id}>
-      <ToggleSection.Root>
+      <ToggleSection.Root open={isOpen} onOpenChange={setIsOpen}>
         <ToggleSection.Content>
           <ToggleSection.Header rank="h3" size="h6" className="mb-3">
             {intl.formatMessage({
@@ -43,10 +61,16 @@ const NotificationSettings = ({ userQuery }: NotificationSettingsProps) => {
             })}
           </p>
           <ToggleSection.InitialContent>
-            <NotificationSettingsDisplay userQuery={userQuery} />
+            <NotificationSettingsDisplay
+              userQuery={userQuery}
+              triggerRef={triggerRef}
+            />
           </ToggleSection.InitialContent>
           <ToggleSection.OpenContent>
-            <NotificationSettingsForm userQuery={userQuery} />
+            <NotificationSettingsForm
+              userQuery={userQuery}
+              onClose={handleFormClose}
+            />
           </ToggleSection.OpenContent>
         </ToggleSection.Content>
       </ToggleSection.Root>
