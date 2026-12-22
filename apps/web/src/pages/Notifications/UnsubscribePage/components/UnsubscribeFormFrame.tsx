@@ -99,10 +99,9 @@ const UnsubscribeFormFrame = <T extends FieldValues>({
           <div className="flex flex-col items-center gap-6 text-center xs:flex-row xs:text-left">
             <Submit
               text={intl.formatMessage({
-                defaultMessage: "Save my choices",
-                id: "GWp+W8",
-                description:
-                  "Button to unsubscribe from the chosen email notifications",
+                defaultMessage: "Unsubscribe",
+                id: "nMjcQS",
+                description: "Button to unsubscribe a user from emails",
               })}
             />
             <Link color="warning" mode="inline" href={paths.home()}>

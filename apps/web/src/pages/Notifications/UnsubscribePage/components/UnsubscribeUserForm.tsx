@@ -4,8 +4,7 @@ import { useIntl } from "react-intl";
 import { useMutation } from "urql";
 
 import { Checklist } from "@gc-digital-talent/forms";
-import type { NotificationFamily } from "@gc-digital-talent/graphql";
-import { graphql } from "@gc-digital-talent/graphql";
+import { NotificationFamily, graphql } from "@gc-digital-talent/graphql";
 
 import UnsubscribeFormFrame, {
   useNotificationsLink,
@@ -55,6 +54,10 @@ const UnsubscribeUserForm = ({
   const intl = useIntl();
   const notificationsLink = useNotificationsLink();
   const familyOptions = useFamilyOptions();
+  // System messages always go to the contact email, so it can't be unsubscribed
+  const contactEmailFamilyOptions = familyOptions.filter(
+    (option) => option.value !== NotificationFamily.SystemMessage,
+  );
   const [{ error: mutationError }, executeMutation] = useMutation(
     UnsubscribeUserFromEmailNotifications_Mutation,
   );
@@ -103,10 +106,10 @@ const UnsubscribeUserForm = ({
         )}
         {intl.formatMessage({
           defaultMessage:
-            "Select the notifications you would like to unsubscribe from for your contact email and your work email.",
-          id: "xBMWzk",
+            "Select the notifications you would like to unsubscribe from.",
+          id: "wStYEm",
           description:
-            "Introduction to the form for choosing contact and work email notifications to unsubscribe from",
+            "Introduction to the form for choosing email notifications to unsubscribe from",
         })}
       </p>
       <p className="mb-6">
@@ -126,12 +129,12 @@ const UnsubscribeUserForm = ({
           idPrefix="contactEmailFamilies"
           name="contactEmailFamilies"
           legend={intl.formatMessage({
-            defaultMessage: "Contact email",
-            id: "F5Aw3V",
+            defaultMessage: "Contact email options",
+            id: "cGxQRp",
             description:
               "Legend for the list of contact email notifications to unsubscribe from",
           })}
-          items={familyOptions}
+          items={contactEmailFamilyOptions}
           rules={{ validate: somethingChosen, deps: ["workEmailFamilies"] }}
         />
         {hasWorkEmail && (
@@ -139,8 +142,8 @@ const UnsubscribeUserForm = ({
             idPrefix="workEmailFamilies"
             name="workEmailFamilies"
             legend={intl.formatMessage({
-              defaultMessage: "Work email",
-              id: "gTeM/D",
+              defaultMessage: "Work email options",
+              id: "xLpPay",
               description:
                 "Legend for the list of work email notifications to unsubscribe from",
             })}
