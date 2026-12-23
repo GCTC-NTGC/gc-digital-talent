@@ -21,9 +21,8 @@ const appInsights = new AppInsights.ApplicationInsights({
     autoTrackPageVisitTime: true,
     disableFetchTracking: false,
     connectionString: aiConnectionString,
-    // 3 = eUrlRedactionOptions.appendToDefault
-    redactUrls: 3,
-    redactQueryParams: ["firstName", "signature"],
+    redactUrls: 3, // 3 = eUrlRedactionOptions.appendToDefault
+    redactQueryParams: ["signature"],
   },
 });
 
