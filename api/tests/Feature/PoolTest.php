@@ -614,6 +614,53 @@ class PoolTest extends TestCase
             ->assertJsonFragment(['isComplete' => false]);
     }
 
+    public function testPartialSpecialNoteIgnoredWhenPolicyComplianceOn(): void
+    {
+        $queryPool = <<<'GRAPHQL'
+            query pool($id: UUID!) {
+                pool(id: $id) {
+                    isComplete
+                }
+            }
+            GRAPHQL;
+
+        $publishPool = <<<'GRAPHQL'
+            mutation PublishPool($id: ID!) {
+                publishPool(id: $id) {
+                    id
+                }
+            }
+            GRAPHQL;
+
+        $pool = Pool::factory()
+            ->published()
+            ->create([
+                'published_at' => null,
+                'closing_date' => config('constants.far_future_datetime'),
+                'special_note' => ['en' => 'English only note', 'fr' => null],
+            ]);
+
+        config(['feature.job_poster_policy_compliance' => false]);
+
+        $this->actingAs($this->adminUser, 'api')
+            ->graphQL($queryPool, ['id' => $pool->id])
+            ->assertJsonFragment(['isComplete' => false]);
+
+        $this->actingAs($this->communityAdmin, 'api')
+            ->graphQL($publishPool, ['id' => $pool->id])
+            ->assertGraphQLErrorMessage('The special note.fr field is required when special note.en is present.');
+
+        config(['feature.job_poster_policy_compliance' => true]);
+
+        $this->actingAs($this->adminUser, 'api')
+            ->graphQL($queryPool, ['id' => $pool->id])
+            ->assertJsonFragment(['isComplete' => true]);
+
+        $this->actingAs($this->communityAdmin, 'api')
+            ->graphQL($publishPool, ['id' => $pool->id])
+            ->assertSuccessful();
+    }
+
     public function testAssessmentStepValidation(): void
     {
         Classification::factory()->create();
