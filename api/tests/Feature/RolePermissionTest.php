@@ -145,7 +145,6 @@ class RolePermissionTest extends TestCase
             'create-any-jobPosterTemplate',
             'update-any-jobPosterTemplate',
             'delete-any-jobPosterTemplate',
-            'create-any-trainingOpportunity',
             'create-any-workStream',
             'update-any-workStream',
             'update-any-communityTalentCoordinatorMembership',

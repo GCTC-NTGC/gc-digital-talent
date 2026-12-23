@@ -427,18 +427,6 @@ const getRoutes = (lang: Locales) => {
     certificationExamVouchers: () =>
       [baseUrl, "it-training-fund", "certification-exam-vouchers"].join("/"),
 
-    // Training Opportunities (Admin)
-    trainingOpportunitiesIndex: () =>
-      [adminUrl, "training-opportunities"].join("/"),
-    trainingOpportunityCreate: () =>
-      [adminUrl, "training-opportunities", "create"].join("/"),
-    trainingOpportunityView: (trainingOpportunityId: string) =>
-      [adminUrl, "training-opportunities", trainingOpportunityId].join("/"),
-    trainingOpportunityUpdate: (trainingOpportunityId: string) =>
-      [adminUrl, "training-opportunities", trainingOpportunityId, "edit"].join(
-        "/",
-      ),
-
     // Admin - Work Streams
     workStreamTable: () => [adminUrl, "settings", "work-streams"].join("/"),
     workStreamCreate: () =>

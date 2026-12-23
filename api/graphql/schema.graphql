@@ -1730,20 +1730,6 @@ type SitewideAnnouncement {
   updatedAt: DateTime! @rename(attribute: "updated_at")
 }
 
-type TrainingOpportunity {
-  id: UUID!
-  title: LocalizedString
-  courseLanguage: LocalizedCourseLanguage @rename(attribute: "course_language")
-  registrationDeadline: Date @rename(attribute: "registration_deadline")
-  registrationDeadlineStatus: LocalizedDeadlineStatus
-  trainingStart: Date @rename(attribute: "training_start")
-  trainingEnd: Date @rename(attribute: "training_end")
-  description: LocalizedString
-  applicationUrl: LocalizedString @rename(attribute: "application_url")
-  courseFormat: LocalizedCourseFormat @rename(attribute: "course_format")
-  pinned: Boolean!
-}
-
 input TrainingOpportunitiesFilterInput {
   hidePassedRegistrationDeadline: Boolean @scope
   opportunityLanguage: CourseLanguage @scope
@@ -2026,17 +2012,6 @@ type Query {
   ): [TalentNominationGroup!]!
     @all(scopes: ["withPolicyEagerLoads", "authorizedToView"])
     @guard
-
-  trainingOpportunity(id: UUID! @eq): TrainingOpportunity @find
-  trainingOpportunitiesPaginated(
-    where: TrainingOpportunitiesFilterInput
-    orderBy: _ @orderBy(columnsEnum: "TrainingOpportunitiesOrderByColumn")
-  ): [TrainingOpportunity]
-    @paginate(
-      defaultCount: 10
-      maxCount: 1000
-      model: "App\\Models\\TrainingOpportunity"
-    )
 
   localizedEnumOptions(
     enumName: String!
@@ -4346,13 +4321,6 @@ type Mutation {
   updateSitewideAnnouncement(
     sitewideAnnouncementInput: SitewideAnnouncementInput! @spread
   ): SitewideAnnouncement @guard
-
-  createTrainingOpportunity(
-    createTrainingOpportunity: CreateTrainingOpportunityInput! @spread
-  ): TrainingOpportunity @create @guard @canModel(ability: "create")
-  updateTrainingOpportunity(
-    updateTrainingOpportunity: UpdateTrainingOpportunityInput! @spread
-  ): TrainingOpportunity @update @guard @canModel(ability: "update")
 
   # Development/professionalization mutations
   createOrRestoreCommunityDevelopmentProgram(

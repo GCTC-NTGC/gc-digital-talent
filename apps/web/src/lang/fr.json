@@ -1426,10 +1426,6 @@
     "defaultMessage": "Rôles liés à un ministère",
     "description": "Heading for updating a user's department roles"
   },
-  "3YO9gR": {
-    "defaultMessage": "La possibilité de formation a été mise à jour avec succès!",
-    "description": "Message displayed to user after training opportunity is updated successfully."
-  },
   "3Z4fra": {
     "defaultMessage": "Pour postuler à cet emploi, vous devrez être en mesure de démontrer que vous possédez <strong>toutes les compétences</strong> marquées <heavySecondary>« Requise »</heavySecondary>. Si vous possédez l'une des compétences <heavyPrimary>« Facultative »</heavyPrimary> nous vous recommandons de l'inclure, car elle augmentera vos chances de trouver un emploi.",
     "description": "Descriptive text about how skills are defined and used for pool advertisements and applications"
@@ -2018,10 +2014,6 @@
     "defaultMessage": "<strong>Les candidats du bassin</strong> sont des personnes ayant été qualifiées dans le cadre d'un processus de recrutement mené par une collectivité ou un ministère.",
     "description": "Description for pool candidates talent source filter in search form"
   },
-  "5pf2qR": {
-    "defaultMessage": "Modifier une possibilité de formation",
-    "description": "Page title for the training opportunity edit page"
-  },
   "5qDoKZ": {
     "defaultMessage": "Lorsqu’un employé fait l’objet d’une nomination, celle-ci s’affiche automatiquement ici.",
     "description": "Message displayed when an employee has not received any nominations"
@@ -2377,10 +2369,6 @@
   "7KfLEe": {
     "defaultMessage": "Une nouvelle occasion est maintenant offerte, {displayName}. Découvrez si elle correspond à votre profil et présentez votre candidature.",
     "description": "Message for new job posted notification"
-  },
-  "7L19hE": {
-    "defaultMessage": "En savoir plus sur cette possibilité de formation et présenter une demande.",
-    "description": "Subtitle for training opportunity single page"
   },
   "7Q61+y": {
     "defaultMessage": "Confirmation de l'adresse courriel",
@@ -3762,10 +3750,6 @@
     "defaultMessage": "Sauvegarder et revenir en arrière",
     "description": "Text for save button on profile form."
   },
-  "Cvl9dd": {
-    "defaultMessage": "Langue de la formation",
-    "description": "The language of the training opportunity"
-  },
   "CwGljY": {
     "defaultMessage": "Votre première langue officielle",
     "description": "Legend first official language status in language information form"
@@ -4158,10 +4142,6 @@
     "defaultMessage": "Toutes les compétences",
     "description": "Label for removing the skill family filter"
   },
-  "EInfnR": {
-    "defaultMessage": "Modifier les informations sur la possibilité de formation",
-    "description": "Link to edit the currently viewed training opportunity"
-  },
   "EJ09b7": {
     "defaultMessage": "Types d'expérience que vous pouvez ajouter",
     "description": "Button text to open section describing experience types"
@@ -4417,10 +4397,6 @@
   "FNgThS": {
     "defaultMessage": "Détails sur l'offre d'emploi",
     "description": "Form header for filling in job opportunity information section."
-  },
-  "FO0HTu": {
-    "defaultMessage": "Date limite de présentation des demandes",
-    "description": "The application deadline of the training opportunity"
   },
   "FPMibV": {
     "defaultMessage": "<strong>Note :</strong> Les résultats tiendront compte de toute personne candidate qui correspond à <strong>l’un ou plusieurs</strong> des groupes d’équité en matière d’emploi sélectionnés",
@@ -4929,10 +4905,6 @@
     "defaultMessage": "Retirer du processus",
     "description": "Button label for the form to remove a process role from a user"
   },
-  "Hc3RTQ": {
-    "defaultMessage": "Erreur : la création de la possibilité de formation a échoué",
-    "description": "Message displayed to user after a training opportunity fails to get created."
-  },
   "Hd0nHP": {
     "defaultMessage": "(À déterminer)",
     "description": "Message displayed when a pool has no expiry date yet"
@@ -5100,10 +5072,6 @@
   "IFNjtT": {
     "defaultMessage": "Les compétences techniques constituant un atout ont été mises à jour avec succès.",
     "description": "Message displayed when a user successfully updates the nonessential technical skills"
-  },
-  "IFTwDy": {
-    "defaultMessage": "Description du cours",
-    "description": "Heading for section course description"
   },
   "IFjA9G": {
     "defaultMessage": "Vue collectivité",
@@ -6691,10 +6659,6 @@
     "defaultMessage": "Sélectionnez la collectivité",
     "description": "Placeholder text for community selection input"
   },
-  "OU/MkT": {
-    "defaultMessage": "Annuler et revenir aux possibilités de formation",
-    "description": "Button label to return to the opportunities table"
-  },
   "OUcpGx": {
     "defaultMessage": "Stade de la présélection",
     "description": "Title for the screening stage of an application"
@@ -6898,10 +6862,6 @@
     "defaultMessage": "Nous publions constamment de nouvelles offres. En créant votre profil dès maintenant, vous pourrez soumettre des demandes à la vitesse de l’éclair le moment venu.",
     "description": "Text describing upcoming opportunities instructing users to create a profile when anonymous"
   },
-  "PH68o/": {
-    "defaultMessage": "Présenter une demande",
-    "description": "Label for apply now button in instructor led training"
-  },
   "PIJLkW": {
     "defaultMessage": "Avancement",
     "description": "Label for the advancement nomination type"
@@ -7017,10 +6977,6 @@
   "PbUHEk": {
     "defaultMessage": "Sélectionner une expérience d’études ou de certification",
     "description": "Label for the education experience dropdown in the link experience dialog"
-  },
-  "PdkgWB": {
-    "defaultMessage": "Créer une possibilité de formation",
-    "description": "Title for link to page to create a training opportunity (imperative in French)"
   },
   "PerY/b": {
     "defaultMessage": "Reproduction non commerciale",
@@ -7161,10 +7117,6 @@
   "QAO9u9": {
     "defaultMessage": "Sélectionner un ministère",
     "description": "Placeholder text for department selection input"
-  },
-  "QAo1Vy": {
-    "defaultMessage": "La possibilité de formation {trainingOpportunityId} n'a pas été trouvée.",
-    "description": "Message displayed for training opportunity not found."
   },
   "QBUhi7": {
     "defaultMessage": "Le commissaire à l’accessibilité est responsable de faire appliquer la <acaLink>Loi canadienne sur l’accessibilité</acaLink> et le <acrLink>Règlement canadien sur l’accessibilité</acrLink> dans la fonction publique fédérale. Le commissaire traitera également certaines <complaintsLink>plaintes en matière d’accessibilité</complaintsLink>. Le commissaire à l’accessibilité est membre de la Commission canadienne des droits de la personne (CCDP).",
@@ -7821,10 +7773,6 @@
     "defaultMessage": "Les rôles de l'utilisateur ont été mis à jour avec succès.",
     "description": "Success message when updating a users roles"
   },
-  "Shp2Bo": {
-    "defaultMessage": "Épinglé en haut des possibilités de formation",
-    "description": "Message displayed indicating a training opportunity is pinned to the top of the list"
-  },
   "SiMZMx": {
     "defaultMessage": "Cette section n’a pas encore été remplie. Utilisez le bouton « Modifier les tâches principales » pour commencer.",
     "description": "Null message for key tasks form"
@@ -7964,10 +7912,6 @@
   "TF3Bvn": {
     "defaultMessage": "{poolName} a été retiré du tableau de bord avec succès.",
     "description": "Success message for pool no longer visible in dashboard"
-  },
-  "TFAsYS": {
-    "defaultMessage": "Créer la possibilité de formation",
-    "description": "Button label to submit the create an opportunity form"
   },
   "TFDGG/": {
     "defaultMessage": "Si vous faites actuellement partie du personnel du gouvernement du Canada, vérifiez votre courriel au travail et assurez-vous que votre expérience de travail est à jour pour pouvoir utiliser les outils destinés au personnel. Les nominations liées à des postes précédents au gouvernement du Canada continueront de s’afficher ici.",
@@ -8412,10 +8356,6 @@
     "defaultMessage": "Il s’agit d’une possibilité d’emploi annoncée à l’externe (emploi ouvert au public).",
     "description": "Message displayed for an external poster"
   },
-  "V95g4E": {
-    "defaultMessage": "Possibilités de formation",
-    "description": "Title for the index training opportunities page"
-  },
   "V9lxDE": {
     "defaultMessage": "Il semble que vous n’ayez pas encore répondu aux questions de sélection.",
     "description": "Null state message in screening questions section of the application review page."
@@ -8748,10 +8688,6 @@
     "defaultMessage": "La personne nominée a un rendement inférieur aux attentes, mais un fort potentiel en matière de leadership. Un transfert latéral vers un poste correspondant mieux à ses forces, accompagné d’un encadrement et d’objectifs clairs, pourrait lui permettre de développer son potentiel.",
     "description": "Nine-box recommendation description for low performance and high leadership potential"
   },
-  "WWrQYI": {
-    "defaultMessage": "Erreur : la mise à jour de la possibilité de formation a échoué",
-    "description": "Message displayed to user after training opportunity fails to get updated."
-  },
   "WY7q+L": {
     "defaultMessage": "Les compétences en vedette vous permettent de démontrer comment vous avez utilisé ou perfectionné des ensembles de compétences particulièrement importants dans le cadre de votre expérience. Lorsque vous posez votre candidature sur la plateforme, vous êtes invité à lier des compétences essentielles requises pour l’emploi à vos expériences de la même manière, ce qui vous permet de dresser un portrait d’ensemble de vos compétences. Les compétences que vous liez lorsque vous posez votre candidature apparaîtront également ici et pourront être modifiées ultérieurement.",
     "description": "Description blurb for skills on Experience form"
@@ -8964,10 +8900,6 @@
     "defaultMessage": "Réfléchissez maintenant aux compétences techniques que le ou la titulaire du poste pourrait devoir posséder. Essayez d’inclure des compétences qui sont couramment demandées pour ce type d’emploi ou qui sont la norme dans l’industrie. Un modèle devrait viser à fournir en tout 8 à 12 exemples de compétences parmi lesquelles les gestionnaires pourront choisir, mais n’oubliez pas qu’ils seront libres d’ajouter ou de retirer des compétences au besoin.",
     "description": "Lead-in text for job poster template technical skills section, paragraph 1"
   },
-  "XKpHTN": {
-    "defaultMessage": "La possibilité de formation a été créée avec succès!",
-    "description": "Message displayed to user after a training opportunity is created successfully."
-  },
   "XLJuh+": {
     "defaultMessage": "Entrez le code envoyé à votre adresse courriel dans ConnexionCanada.",
     "description": "Text for first registrion step enter code sent to email"
@@ -9175,10 +9107,6 @@
   "YCv/4v": {
     "defaultMessage": "Durée pendant laquelle le candidat sera pris en considération pour une affectation à la suite de cette procédure. La durée habituelle est de 2 ans.",
     "description": "Help text for setting a candidate expiry date"
-  },
-  "YEYD5j": {
-    "defaultMessage": "Créer<hidden> une possibilité de formation</hidden>",
-    "description": "Breadcrumb title for the create training opportunity page link."
   },
   "YFEaeG": {
     "defaultMessage": "Candidats",
@@ -9968,10 +9896,6 @@
     "defaultMessage": "Il s’agissait d’un rôle comme membre du personnel ou comme entrepreneur(euse) dans un ministère ou un organisme fédéral.",
     "description": "Description for the goc employment category option in work experience"
   },
-  "bg8KBg": {
-    "defaultMessage": "Date de fin de la formation",
-    "description": "The training end date of the training opportunity"
-  },
   "bh6bGz": {
     "defaultMessage": "est en mesure de consulter les profils des membres du personnel qui montrent un intérêt concernant des possibilités d’emploi et de formation dans leur collectivité;",
     "description": "Description of the permission to view users who expressed interest in their community"
@@ -10059,10 +9983,6 @@
   "bw4CAS": {
     "defaultMessage": "Bon retour<hidden> sur votre tableau de bord de la candidate ou du candidat</hidden>, {name}",
     "description": "Title for applicant dashboard on the talent cloud admin portal."
-  },
-  "bwoJyk": {
-    "defaultMessage": "Informations sur la possibilité de formation",
-    "description": "Heading for the opportunity form information section"
   },
   "bz55F8": {
     "defaultMessage": "Si vous avez des demandes d'accommodements ou des questions relativement à ce processus, veuillez écrire à l'équipe de recrutement à l'adresse <link>{contactEmail}</link>.",
@@ -11502,10 +11422,6 @@
     "defaultMessage": "Candidatures",
     "description": "Job applications title"
   },
-  "h3mdZ3": {
-    "defaultMessage": "URL de la demande",
-    "description": "The application URL of the training opportunity"
-  },
   "h4BQ8C": {
     "defaultMessage": "Si vous avez déjà utilisé ConnexionCanada pour un autre service, vous pouvez entrer votre adresse courriel et votre mot de passe et passer directement à l’étape 2.",
     "description": "Text for first registrion step if user has an existing canada login account"
@@ -11513,10 +11429,6 @@
   "h4E9+K": {
     "defaultMessage": "De quelle manière sera vérifié le statut?",
     "description": "Heading for the self-declaration verification dialog"
-  },
-  "h4qlyy": {
-    "defaultMessage": "Épinglé",
-    "description": "Label for pinning something to the top of a list"
   },
   "h7IJnu": {
     "defaultMessage": "Profil complet",
@@ -12693,10 +12605,6 @@
     "defaultMessage": "Canada.ca",
     "description": "Alt text for the Canada logo link in the Footer."
   },
-  "m3c4o8": {
-    "defaultMessage": "Sélectionnez un format",
-    "description": "Placeholder displayed on the select input for a format"
-  },
   "m3qn9l": {
     "defaultMessage": "Groupes visés par l’équité en matière d’emploi",
     "description": "Legend for the employment equity checklist"
@@ -13196,10 +13104,6 @@
   "nup4Ey": {
     "defaultMessage": "Vous pouvez gérer votre profil et vos paramètres de sécurité ConnexionCanada sur le site de ConnexionCanada.",
     "description": "Text for first registration -> create step."
-  },
-  "nvPSBj": {
-    "defaultMessage": "Non épinglé en haut des possibilités de formation",
-    "description": "Message displayed indicating a training opportunity is not pinned to the top of the list"
   },
   "nvpGHw": {
     "defaultMessage": "Nomination par {nominatorName} pour {nominationOptions}",
@@ -14117,10 +14021,6 @@
     "defaultMessage": "Trouvez des employées et employés du GC intéressés par des possibilités de mobilité des talents au sein de votre collectivité.",
     "description": "Subtitle explaining the community talent table"
   },
-  "rTBi+P": {
-    "defaultMessage": "Créer une possibilité de formation",
-    "description": "Page title for the training opportunity creation page (infinitive in French)"
-  },
   "rTu/kK": {
     "defaultMessage": "Confirmez votre courriel et ajoutez votre expérience de travail au GC pour pouvoir rejoindre une collectivité fonctionnelle.",
     "description": "Message displayed for community interests when the user is not a verified employee"
@@ -14905,10 +14805,6 @@
     "defaultMessage": "{experienceCount, plural, =0 {0 expérience} one {# expérience} other {# expériences}}",
     "description": "list a number of unknown experiences"
   },
-  "uup5F2": {
-    "defaultMessage": "Sélectionnez une langue",
-    "description": "Placeholder displayed on the user form preferred communication language field."
-  },
   "uvsHJU": {
     "defaultMessage": "Zone de sélection variable",
     "description": "Legend for the sliding area of selection field"
@@ -15440,10 +15336,6 @@
     "defaultMessage": "peut créer, modifier et supprimer les ébauches de processus de recrutement;",
     "description": "Description of the permission to create/edit/delete draft processes"
   },
-  "xCjb82": {
-    "defaultMessage": "Date de début de la formation",
-    "description": "The training start date of the training opportunity"
-  },
   "xCoGIm": {
     "defaultMessage": "Envisagez d’ajouter au moins une méthode d’évaluation pour améliorer la qualité de votre bassin de candidats.",
     "description": "Description for warning message when the user has few assessments to the assessment plan"
@@ -15558,10 +15450,6 @@
   "xhJI+V": {
     "defaultMessage": "Soutien en matière d’analyse et de planification",
     "description": "Title for information about analytics and planning for HR professionals"
-  },
-  "xhdl6Q": {
-    "defaultMessage": "Modifier <hidden>la possibilité de formation</hidden>",
-    "description": "Breadcrumb title for the edit training opportunity page link."
   },
   "xjdD1/": {
     "defaultMessage": "Retirer de la collectivité",
@@ -15715,14 +15603,6 @@
     "defaultMessage": "Choisissez le critère auquel vous répondez.",
     "description": "Heading for radio group section in application education page."
   },
-  "yK0vlP": {
-    "defaultMessage": "Dates de la formation",
-    "description": "Label for training dates meta data"
-  },
-  "yKDTtM": {
-    "defaultMessage": "Épingler en haut des possibilités de formation",
-    "description": "Label to pin an opportunity to the top of the list"
-  },
   "yKQGy8": {
     "defaultMessage": "Niveaux de compétence comportementale",
     "description": "Heading for the skills level definitions of behavioural skills"
@@ -15787,10 +15667,6 @@
     "defaultMessage": "Compétences techniques essentielles",
     "description": "The essential technical skills of a job poster template"
   },
-  "yWen8A": {
-    "defaultMessage": "Format",
-    "description": "The format of the training opportunity"
-  },
   "yYQ9yi": {
     "defaultMessage": "Lier un programme, une certification ou une licence à {communityName}",
     "description": "Dialog subtitle for adding a professionalization"
@@ -15802,10 +15678,6 @@
   "yaf/jx": {
     "defaultMessage": "Un code d’identification de dossier personnel (CIDP)",
     "description": "Item 4 in the candidate list in the 'Indigenous talent ready for IT apprenticeships' section"
-  },
-  "yd+VEB": {
-    "defaultMessage": "Date de la formation",
-    "description": "Label for training date meta data"
   },
   "ye4m17": {
     "defaultMessage": "Fonds de formation et de perfectionnement de la collectivité de la TI",
@@ -15822,10 +15694,6 @@
   "yiqfHr": {
     "defaultMessage": "<strong>Oui</strong>, j’utilise cette compétence dans mon rôle actuel.",
     "description": "Option for when a skill is currently being used"
-  },
-  "yjZ5Lz": {
-    "defaultMessage": "Informations sur le cours",
-    "description": "Heading for section course details"
   },
   "ylP4yv": {
     "defaultMessage": "la conformité aux règles d’accessibilité <wcagLink>WCAG 2.1</wcagLink>;",

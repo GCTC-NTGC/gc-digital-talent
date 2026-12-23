@@ -127,10 +127,6 @@ export default [
               "./pages/InstructorLedTrainingPage/InstructorLedTrainingPage.tsx",
             ),
             route(
-              "instructor-led-training/:id",
-              "./pages/TrainingOpportunities/TrainingOpportunityPage.tsx",
-            ),
-            route(
               "certification-exam-vouchers",
               "./pages/CertificationExamVouchersPage/CertificationExamVouchersPage.tsx",
             ),
@@ -454,25 +450,6 @@ export default [
                   route("tracking", "./pages/TalentRequests/Tracking.tsx"),
                 ]),
               ]),
-            ]),
-
-            // Admin - Training opportunities
-            ...prefix("training-opportunities", [
-              index(
-                "./pages/TrainingOpportunities/IndexTrainingOpportunitiesPage.tsx",
-              ),
-              route(
-                "create",
-                "./pages/TrainingOpportunities/CreateTrainingOpportunityPage.tsx",
-              ),
-              route(
-                ":trainingOpportunityId",
-                "./pages/TrainingOpportunities/ViewTrainingOpportunityPage.tsx",
-              ),
-              route(
-                ":trainingOpportunityId/edit",
-                "./pages/TrainingOpportunities/UpdateTrainingOpportunityPage.tsx",
-              ),
             ]),
 
             // Admin - Users
