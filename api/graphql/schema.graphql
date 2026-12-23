@@ -811,17 +811,9 @@ type Classification {
   level: Int!
   minSalary: Int @rename(attribute: "min_salary")
   maxSalary: Int @rename(attribute: "max_salary")
-  genericJobTitles: [GenericJobTitle] @belongsToMany
   isAvailableInSearch: Boolean @rename(attribute: "is_available_in_search")
   groupAndLevel: String! @rename(attribute: "formattedGroupAndLevel")
   displayName: String!
-}
-
-type GenericJobTitle {
-  id: ID!
-  key: GenericJobTitleKey!
-  name: LocalizedString
-  classification: Classification @belongsTo
 }
 
 type Department implements HasRoleAssignments {
@@ -3124,9 +3116,6 @@ input EducationExperienceHasMany {
 }
 input AwardExperienceHasMany {
   create: [AwardExperienceInput!]
-}
-input GenericJobTitleBelongsToMany {
-  sync: [ID!]
 }
 
 input CreatePoolInput {
