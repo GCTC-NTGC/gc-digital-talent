@@ -668,6 +668,7 @@ const Test_GetPoolsDocument = /* GraphQL */ `
           }
         }
         employmentLengthYears
+        employmentLengthMonths
         isRemote
         location {
           en

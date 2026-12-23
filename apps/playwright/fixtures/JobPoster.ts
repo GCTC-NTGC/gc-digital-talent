@@ -208,7 +208,7 @@ class JobPosterPage extends AppPage {
               - listitem:
                 - paragraph: ${JSON.stringify({ en: `Specified period staffing mechanism: ${specificStaffing}`, fr: `Mécanismes de dotation pour une période déterminée : ${specificStaffing}` }[locale].trim())}
               - listitem:
-                - paragraph: ${JSON.stringify({ en: `Employment length: ${pool.employmentLengthYears ?? ""} years`, fr: `Durée de l'emploi : ${pool.employmentLengthYears ?? ""} ans` }[locale].trim())}`;
+                - paragraph: ${JSON.stringify({ en: `Employment length: ${pool.employmentLengthYears ?? ""} years ${pool.employmentLengthMonths ?? ""} months`, fr: `Durée de l'emploi : ${pool.employmentLengthYears ?? ""} ans ${pool.employmentLengthMonths ?? ""} mois` }[locale].trim())}`;
       await expect(this.locators[FIELD.ARCHIVE]).toMatchAriaSnapshot(
         {
           en: `
