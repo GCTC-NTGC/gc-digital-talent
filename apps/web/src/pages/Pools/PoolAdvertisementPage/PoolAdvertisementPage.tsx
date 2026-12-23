@@ -63,7 +63,10 @@ import useBreadcrumbs from "~/hooks/useBreadcrumbs";
 import useRequiredParams from "~/hooks/useRequiredParams";
 import useRoutes from "~/hooks/useRoutes";
 import processMessages from "~/messages/processMessages";
-import { positionDurationLabels } from "~/pages/Pools/EditPoolPage/components/AreaOfSelectionSection/utils";
+import {
+  employmentLengthMessages,
+  positionDurationLabels,
+} from "~/pages/Pools/EditPoolPage/components/AreaOfSelectionSection/utils";
 import type { ClassificationGroup } from "~/types/classificationGroup";
 import { isClassificationGroup } from "~/types/classificationGroup";
 import {
@@ -390,13 +393,14 @@ export const PoolPoster = ({
         .join(", ")
     : notAvailable;
 
-  const specifiedPeriodLength = pool.employmentLengthYears
-    ? `${intl.formatNumber(pool.employmentLengthYears)} ${intl.formatMessage({
-        defaultMessage: "Years",
-        id: "+3c9wk",
-        description: "Label for the employment length years field",
-      })}`
+  const employmentLengthYears = pool.employmentLengthYears
+    ? `${pool.employmentLengthYears} ${intl.formatMessage(employmentLengthMessages.yearsLabel)}`
     : "";
+  const employmentLengthMonths = pool.employmentLengthMonths
+    ? `${pool.employmentLengthMonths} ${intl.formatMessage(employmentLengthMessages.monthsLabel)}`
+    : "";
+  const specifiedPeriodLength =
+    `${employmentLengthYears} ${employmentLengthMonths}`.trim();
 
   const positionDuration = pool.positionDuration?.length
     ? unpackMaybes(pool.positionDuration)
