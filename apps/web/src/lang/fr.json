@@ -6695,6 +6695,10 @@
     "defaultMessage": "Revoir et soumettre",
     "description": "Heading for submit page of an form"
   },
+  "O6hN7m": {
+    "defaultMessage": "Le Programme permet à des spécialistes d'expérience issus du secteur privé, du milieu académique et de l'ensemble de l'écosystème de l'innovation de se joindre à la fonction publique fédérale pour des affectations ciblées et de durée déterminée.",
+    "description": "Paragraph 2, Prime Minister's Innovation Fellows Program home page"
+  },
   "O7ubAh": {
     "defaultMessage": "Une adresse courriel de correspondance confirmée est requise",
     "description": "Error message displayed during application when missing a verified email"
@@ -11797,6 +11801,10 @@
   "hQ2+aE": {
     "defaultMessage": "Enregistrer la décision",
     "description": "Save button label for screening decision dialogs"
+  },
+  "hQqI8+": {
+    "defaultMessage": "Le Programme de résidence en innovation du Premier ministre offre la possibilité de mettre une expertise spécialisée au service du Canada.",
+    "description": "Paragraph 1, Prime Minister's Innovation Fellows Program home page"
   },
   "hR7Cxv": {
     "defaultMessage": "Quelles collectivités fonctionnelles utilisent la plateforme?",

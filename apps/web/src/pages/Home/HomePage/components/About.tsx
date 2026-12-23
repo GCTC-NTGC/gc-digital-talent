@@ -89,16 +89,18 @@ const About = () => {
               {intl.formatMessage({
                 defaultMessage:
                   "The Prime Minister's Innovation Fellows Program is an opportunity to put specialized expertise to work in service of Canada.",
-                id: "+Pfuv4",
-                description: "Paragraph 1, information on how it works",
+                id: "hQqI8+",
+                description:
+                  "Paragraph 1, Prime Minister's Innovation Fellows Program home page",
               })}
             </p>
             <p>
               {intl.formatMessage({
                 defaultMessage:
-                  "The program brings experts from industry, academia, and the broader innovation ecosystem into government for targeted, time-limited assignments. Working alongside public servants, fellows bring specialized expertise to complex challenges, advance important initiatives, and help turn priorities into results.",
-                id: "MVxuDn",
-                description: "Paragraph 2, information on how it works",
+                  "The program brings experts from industry, academia, and the broader innovation ecosystem into government for targeted, time-limited assignments.",
+                id: "O6hN7m",
+                description:
+                  "Paragraph 2, Prime Minister's Innovation Fellows Program home page",
               })}
             </p>
           </CardFlat>
