@@ -131,6 +131,10 @@
     "defaultMessage": "Correspondance des compétences",
     "description": "Heading displayed on the candidate skill match dialog."
   },
+  "+Pfuv4": {
+    "defaultMessage": "Le Programme de résidence en innovation du Premier ministre offre la possibilité de mettre une expertise spécialisée au service du Canada.",
+    "description": "Paragraph 1, information on how it works"
+  },
   "+SbEuu": {
     "defaultMessage": "Ajouter {name} à vos signets.",
     "description": "Bookmarking button label for an object"
@@ -346,6 +350,10 @@
   "/SOIpV": {
     "defaultMessage": "En indiquant que la formation ou le perfectionnement vous intéresse, vous acceptez de partager les informations de votre profil avec l'équipe de recrutement et les gestionnaires d'embauche de cette collectivité fonctionnelle.",
     "description": "Context for the 'I'm interested in training opportunities within this community' radio option"
+  },
+  "/SsJlk": {
+    "defaultMessage": "Les affectations sont établies en fonction des priorités numériques du gouvernement du Canada et de l’expertise nécessaire pour les réaliser. Le programme continue de développer son éventail d’affectations possibles. Il se peut donc qu’aucune possibilité ne corresponde à votre expertise pour le moment.",
+    "description": "Paragraph 2, how it works"
   },
   "/UKT+/": {
     "defaultMessage": "Compétences",
@@ -749,6 +757,10 @@
   "0r1Pr3": {
     "defaultMessage": "Modifier les détails de la nomination",
     "description": "Link text to edit a nominations details information"
+  },
+  "0sAYOg": {
+    "defaultMessage": "Vos modalités de travail, y compris les heures de travail et les congés, sont établies en fonction de celles de votre organisation d'accueil.",
+    "description": "Description for information about host organization"
   },
   "0vNb2/": {
     "defaultMessage": "Nombre d'employées et employés",
@@ -1489,6 +1501,10 @@
   "3jpTNK": {
     "defaultMessage": "Cette revendication a été vérifiée",
     "description": "Label for the verified claim option"
+  },
+  "3kvhI3": {
+    "defaultMessage": "Votre déclaration d’intérêt sera examinée et contribuera à mieux faire connaître les expertises auxquelles le gouvernement du Canada pourra faire appel lorsque de nouvelles possibilités se présenteront. Si une possibilité correspond à votre expertise, nous pourrions communiquer avec vous pour discuter des prochaines étapes.",
+    "description": "Paragraph 2, express your interest in a fellowship"
   },
   "3lu+JJ": {
     "defaultMessage": "Si vous êtes à l'emploi du gouvernement, il s’agit de la dernière étape pour déverrouiller les outils destinés aux employés.",
@@ -2526,6 +2542,10 @@
     "defaultMessage": "On vous demandera de confirmer les renseignements que vous avez fournis.",
     "description": "How it works, step 3 content sentence 1"
   },
+  "83YgOT": {
+    "defaultMessage": "Cybersécurité et sécurité de l'information",
+    "description": "List item cybersecurity"
+  },
   "83aYHF": {
     "defaultMessage": "Autorité mandataire",
     "description": "Label displayed on the community form mandate authority field"
@@ -2725,6 +2745,10 @@
   "8wU0cq": {
     "defaultMessage": "La formation ne m'intéresse pas",
     "description": "Phrase marking lack of interest in community training opportunities"
+  },
+  "8ww99N": {
+    "defaultMessage": "L'expertise que nous recherchons",
+    "description": "Heading for the expertise we're looking for"
   },
   "8zdTVe": {
     "defaultMessage": "Modifier le niveau",
@@ -3045,6 +3069,10 @@
   "9xH8D8": {
     "defaultMessage": "Outils d'assistance",
     "description": "Title of admin user support tools section"
+  },
+  "9xd/+L": {
+    "defaultMessage": "Les personnes qui prennent part au Programme de résidence en innovation du Premier ministre effectuent des affectations ciblées et de durée déterminée au sein d'organisations fédérales. Elles travaillent aux côtés des fonctionnaires pour faire progresser des initiatives numériques prioritaires.",
+    "description": "Paragraph 1, how it works"
   },
   "9yKptF": {
     "defaultMessage": "Enregistrer les filtres",
@@ -3402,6 +3430,10 @@
     "defaultMessage": "À moins d’avis contraire, il est interdit de reproduire le contenu de ce site, en totalité ou en partie, à des fins de diffusion commerciale sans avoir obtenu au préalable la permission écrite de l’administrateur du droit d’auteur. Si vous souhaitez obtenir les droits de reproduction du contenu du gouvernement du Canada du présent site à des fins commerciales, écrivez aux :",
     "description": "Commercial reproduction list description in ownership and usage section"
   },
+  "BAuJT9": {
+    "defaultMessage": "Nous recherchons des spécialistes d'expérience qui possèdent une expertise reconnue et un solide parcours de réalisations. Que vous ayez conçu des produits, mené des projets complexes, développé des technologies, fait croître des entreprises ou contribué à faire avancer votre domaine, votre expérience vous a appris à composer avec la complexité. Vous savez mettre votre expertise à profit pour faire avancer les choses.",
+    "description": "Paragraph 1, the expertise we're looking for"
+  },
   "BDQ9ZB": {
     "defaultMessage": "Recommandée",
     "description": "Status item in a nomination list, true"
@@ -3529,6 +3561,10 @@
   "BqeIyx": {
     "defaultMessage": "Compétences comportementales facultatives",
     "description": "Heading for optional behavioural skills section"
+  },
+  "BrOp7U": {
+    "defaultMessage": "répondre aux exigences du poste, telles que l’expérience, la cote de sécurité ou les titres professionnels",
+    "description": "List item 3 for information about preconditions"
   },
   "BrtEPe": {
     "defaultMessage": "Créer un événement de gestion des talents",
@@ -3818,6 +3854,10 @@
     "defaultMessage": "Langue des postes pour lesquels vous souhaitez être pris en considération",
     "description": "Legend for considered position languages check list in language information form"
   },
+  "D1osFh": {
+    "defaultMessage": "sont à l'aise dans des environnements complexes et savent composer avec l'ambiguïté",
+    "description": "List item 1, mindset to make a difference"
+  },
   "D3mwyg": {
     "defaultMessage": "Le Programme d’apprentissage en TI pour les personnes autochtones est une initiative novatrice du gouvernement du Canada qui offre une voie d’accès à l’emploi dans la fonction publique fédérale aux personnes autochtones passionnées par les technologies de l’information.",
     "description": "Paragraph 1 of the 'About the program' section"
@@ -4025,6 +4065,10 @@
   "DoZebI": {
     "defaultMessage": "« B » indique un niveau intermédiaire.",
     "description": "Proficiency level on language requirements dialog"
+  },
+  "DovAvl": {
+    "defaultMessage": "Les affectations durent généralement d’un à trois ans, sous réserve des exigences et des approbations applicables.",
+    "description": "Description for information about time-limited assignments"
   },
   "DqM+mu": {
     "defaultMessage": "Erreur : Le désarchivage du processus a échoué",
@@ -4277,6 +4321,10 @@
   "EhRf8u": {
     "defaultMessage": "Retirer le drapeau de {candidateName} pour les utilisateurs autorisés.",
     "description": "Un-flag button label for applicant assessment tracking."
+  },
+  "EiPGTu": {
+    "defaultMessage": "Génie logiciel et développement d'applications",
+    "description": "List item software engineering"
   },
   "EmCkeP": {
     "defaultMessage": "Modifier une éducation ou un certificat",
@@ -4642,6 +4690,10 @@
     "defaultMessage": "Fournir quelques détails",
     "description": "Heading for the experience type section fo the experience form"
   },
+  "GCD8th": {
+    "defaultMessage": "Exprimez votre intérêt pour la résidence",
+    "description": "Paragraph 2, job opportunities in digital government"
+  },
   "GDCKBX": {
     "defaultMessage": "Objectifs et style de travail",
     "description": "Title for goals and work style section"
@@ -4813,6 +4865,10 @@
     "defaultMessage": "Chaque année, la collectivité de la gestion financière recueille des renseignements sur son effectif des cadres afin de maintenir l'excellence en matière de leadership et d'anticiper les besoins futurs.",
     "description": "Summary on the talent management for comptrollership executives callout"
   },
+  "GxdU0u": {
+    "defaultMessage": "La capacité du Canada à soutenir la concurrence, à protéger ses intérêts et à répondre aux besoins des Canadiennes et des Canadiens repose sur de solides capacités numériques. Pour les renforcer, le Canada a besoin de personnes qui possèdent l’expertise et l’expérience nécessaires pour relever certains de ses plus grands défis.",
+    "description": "Paragraph 1, information on how to contribute to a stronger digital Canada"
+  },
   "Gz6GUr": {
     "defaultMessage": "Comment lier votre profil antérieur à votre nouvelle méthode d’ouverture de session",
     "description": "Heading for the instructions section of the already have a profile dialog"
@@ -4860,6 +4916,10 @@
   "H91k3/": {
     "defaultMessage": "Les personnes retenues doivent travailler sur place conformément à l’Orientation concernant la présence prescrite au lieu de travail. Celles qui résident à 125 km ou plus du bureau désigné pourraient devoir déménager.",
     "description": "Description of hybrid office presence"
+  },
+  "HAhEOJ": {
+    "defaultMessage": "Si vous avez l'expérience et l'expertise recherchées, ainsi qu'une organisation d'attache admissible qui accepte de soutenir votre participation, nous vous invitons à nous faire part de votre intérêt pour de futures opportunités de résidence.",
+    "description": "Paragraph 3, mindset to make a difference"
   },
   "HBmwNb": {
     "defaultMessage": "Messages du système",
@@ -4964,6 +5024,10 @@
   "Ho4kfT": {
     "defaultMessage": "À l'étape d'évaluation",
     "description": "Status label for an application under assessment"
+  },
+  "HpHCZp": {
+    "defaultMessage": "Exprimez votre intérêt",
+    "description": "Link label to express your interest in a fellowship"
   },
   "HqKGaJ": {
     "defaultMessage": "Consulter les détails de la nomination de {nominatorName}",
@@ -5604,6 +5668,10 @@
     "defaultMessage": "Les hyperliens menant à des sites Web qui ne sont pas gérés par le gouvernement du Canada, y compris ceux qui mènent à nos comptes de médias sociaux, sont offerts uniquement par commodité aux visiteurs de notre site Web. Nous n’assumons aucune responsabilité quant à la précision, l’actualité ou la fiabilité du contenu de ces sites. Le gouvernement du Canada n’offre aucune garantie à cet égard, n’assume aucune responsabilité concernant l’information obtenue au moyen de ces liens et n’approuve ni ces sites, ni leur contenu.",
     "description": "Paragraph describing linking to gov section"
   },
+  "JzJDKL": {
+    "defaultMessage": "Ces domaines sont donnés à titre d'exemple et ne constituent pas une liste exhaustive. Les opportunités dépendront des priorités du Programme et de l'expertise nécessaire pour les faire avancer.",
+    "description": "Note for the expertise we're looking for"
+  },
   "K+F5H7": {
     "defaultMessage": "Lieux de travail",
     "description": "Job locations label"
@@ -5619,6 +5687,14 @@
   "K1bWGG": {
     "defaultMessage": "Masquer tout<hidden>es les sections de candidatures et processus</hidden>",
     "description": "Button text to hide all applications and processes sections"
+  },
+  "K496oy": {
+    "defaultMessage": "Possibilités d’emploi au sein du gouvernement numérique",
+    "description": "Title for job opportunities in digital government"
+  },
+  "K54HdF": {
+    "defaultMessage": "Votre organisation d'attache continue de vous verser votre salaire et de vous fournir vos avantages sociaux. L'organisation d'accueil rembourse généralement ces coûts à votre organisation d'attache, selon les modalités convenues.",
+    "description": "Description for information about unchanged salary"
   },
   "K5x0Ph": {
     "defaultMessage": "Classifications pour lesquelles cette personne peut être recommandée en vue d'un avancement",
@@ -6251,6 +6327,10 @@
     "defaultMessage": "Il n’existe aucun résultat correspondant.",
     "description": "Title for when no skills match a users filters."
   },
+  "MVxuDn": {
+    "defaultMessage": "Le Programme permet à des spécialistes d'expérience issus du secteur privé, du milieu académique et de l'ensemble de l'écosystème de l'innovation de se joindre à la fonction publique fédérale pour des affectations ciblées et de durée déterminée. En collaboration avec les fonctionnaires, les personnes participantes mettent leur expertise spécialisée au service de défis complexes, font avancer des initiatives importantes et contribuent à transformer les priorités en résultats concrets.",
+    "description": "Paragraph 2, information on how it works"
+  },
   "MXZ8Ms": {
     "defaultMessage": "Si vous êtes membre d’un <link>groupe visé par l’équité en matière d’emploi</link>, vous pouvez choisir de vous autodéclarer lorsque vous créez votre profil.",
     "description": "Paragraph 1, importance of self-declaration"
@@ -6446,6 +6526,10 @@
   "N832OY": {
     "defaultMessage": "Un ou plusieurs des niveaux de langue ne sont plus valides.",
     "description": "Message for exam validity field display"
+  },
+  "N9R0ns": {
+    "defaultMessage": "Gouvernance des TI, approvisionnement et gestion des risques",
+    "description": "List item IT governance"
   },
   "NBf3bX": {
     "defaultMessage": "Retirer {userName} de {departmentName}.",
@@ -6751,6 +6835,10 @@
     "defaultMessage": "Admissibilité à la retraite",
     "description": "Label for an employee profile career development preference field"
   },
+  "OfjVQP": {
+    "defaultMessage": "Maintien de votre emploi au sein de votre organisation",
+    "description": "Heading for information about continued employment"
+  },
   "OgbLp1": {
     "defaultMessage": "Ministère ou organisation d'embauche",
     "description": "Label for department select input in the request form"
@@ -6778,6 +6866,10 @@
     "defaultMessage": "Un modèle préétabli contenant des informations sur l'offre d'emploi et des recommandations sur les tâches et les compétences.",
     "description": "Subtitle for the 'job poster template' page"
   },
+  "OlJKdX": {
+    "defaultMessage": "Vous conservez votre lien d'emploi et demeurez assujetti aux conditions d'emploi de votre organisation d'attache pendant toute la durée de votre affectation.",
+    "description": "Description for information about continued employment"
+  },
   "OleLgS": {
     "defaultMessage": "Ajouter « {title} » à votre profil",
     "description": "Heading for the add employment equity option to profile dialogs"
@@ -6802,6 +6894,10 @@
     "defaultMessage": "Mois",
     "description": "Label for the employment length months field"
   },
+  "OquJ3b": {
+    "defaultMessage": "sont capables de transformer des idées complexes en solutions concrètes et de faire avancer les choses",
+    "description": "List item 3, mindset to make a difference"
+  },
   "Osh6TL": {
     "defaultMessage": "Découvrez les ressources d'aide aux spécialistes en RH et en recrutement au sein du gouvernement, dont la bibliothèque de compétences et les modèles d'offre d'emploi.",
     "description": "Description of platform resources for HR."
@@ -6825,6 +6921,10 @@
   "OyDaNz": {
     "defaultMessage": "Nous avons migré à ConnexionCanada et nous avons ainsi remplacé cléGC comme principale méthode d’ouverture de session. Les utilisateurs actuels de Talents numériques du GC peuvent en apprendre davantage sur la façon de lier leur profil ci‑dessous. S’il s’agit de votre première visite, aucune mesure n’est requise.",
     "description": "Body of the notice that account systems have been migrated"
+  },
+  "Oz8SWY": {
+    "defaultMessage": "accepter de respecter les codes de conduite pertinents de l’organisation d’accueil",
+    "description": "List item 4 for information about preconditions"
   },
   "Ozwufr": {
     "defaultMessage": "Processus partagés",
@@ -7122,6 +7222,10 @@
     "defaultMessage": "Apprenez-en davantage sur les divers rôles et les différentes autorisations des collectivités sur notre plateforme.",
     "description": "Description of the page outlining different roles and permissions of the application"
   },
+  "Pz7FpE": {
+    "defaultMessage": "La déclaration d'intérêt ne constitue pas une candidature à un poste précis au sein du gouvernement du Canada et ne garantit ni une entrevue, ni une affectation, ni une offre d'emploi.",
+    "description": "Note for express your interest in a fellowship"
+  },
   "PzQ0E1": {
     "defaultMessage": "Le volet de travail {workStreamId} n'a pas été trouvé.",
     "description": "Message displayed for work stream not found."
@@ -7153,6 +7257,10 @@
   "Q6ws0E": {
     "defaultMessage": "Il semblerait que vous soyez sur une page qui n'existe pas ou qui a été déplacée.",
     "description": "Body text for the 404 page not found page."
+  },
+  "Q70GIS": {
+    "defaultMessage": "Science des données, analyse de données et ingénierie des données",
+    "description": "List item data science"
   },
   "Q79qKT": {
     "defaultMessage": "<strong>Heures d’ouverture :</strong> Du lundi au vendredi, de 8 h à 20 h (heure de l’Est)",
@@ -7458,6 +7566,10 @@
     "defaultMessage": "Présélection et évaluation",
     "description": "Heading for the information of an application"
   },
+  "R8wGxQ": {
+    "defaultMessage": "savent établir des relations de confiance et collaborer efficacement avec différentes équipes et organisations",
+    "description": "List item 2, mindset to make a difference"
+  },
   "RA4afJ": {
     "defaultMessage": "Approbation pour les programmes de perfectionnement",
     "description": "Label for an nomination for development programs decision"
@@ -7620,6 +7732,10 @@
   "Ri477F": {
     "defaultMessage": "Possibilités d'emploi ouvertes",
     "description": "Name of open opportunities page"
+  },
+  "RiWeqb": {
+    "defaultMessage": "Intelligence artificielle et apprentissage automatique",
+    "description": "List item artificial intelligence"
   },
   "RjKlKz": {
     "defaultMessage": "Créer un volet de travail",
@@ -7988,6 +8104,10 @@
   "TFDGG/": {
     "defaultMessage": "Si vous faites actuellement partie du personnel du gouvernement du Canada, vérifiez votre courriel au travail et assurez-vous que votre expérience de travail est à jour pour pouvoir utiliser les outils destinés au personnel. Les nominations liées à des postes précédents au gouvernement du Canada continueront de s’afficher ici.",
     "description": "Notice description on sections for employee profile page when not a verified employee."
+  },
+  "TFHxWt": {
+    "defaultMessage": "Le Programme de résidence en innovation du Premier ministre n’est pas le seul moyen de mettre vos compétences et votre expérience au service du gouvernement du Canada.",
+    "description": "Paragraph 1, job opportunities in digital government"
   },
   "THsT/q": {
     "defaultMessage": "Période de nomination",
@@ -8944,6 +9064,10 @@
     "defaultMessage": "Aller à GCÉchange",
     "description": "Title for GCXchange link"
   },
+  "X93qU6": {
+    "defaultMessage": "être employé par votre organisation d’attache depuis au moins 6 mois",
+    "description": "List item 1 for information about preconditions"
+  },
   "XB3D2p": {
     "defaultMessage": "Justification fournie",
     "description": "Justification section"
@@ -9047,6 +9171,10 @@
   "XbsYGW": {
     "defaultMessage": "L'expérience d'éducation vous permet de présenter vos diplômes, certificats, cours en ligne, apprentissages, permis ou autres titres de compétences obtenus auprès d'établissements d'enseignement.",
     "description": "Description for education experience card header"
+  },
+  "Xd/2qk": {
+    "defaultMessage": "Ce que signifie participer",
+    "description": "Heading for the what participation looks like"
   },
   "XdynkW": {
     "defaultMessage": "Voulez-vous vraiment supprimer cette notification?",
@@ -9263,6 +9391,10 @@
   "YSnedz": {
     "defaultMessage": "Ayant eu le privilège de travailler en étroite collaboration avec les apprenti·es autochtones et de constater l’immense talent et le potentiel qu’ils possèdent, notre équipe à IRCC est convaincue que cet investissement apportera une valeur considérable à la fois à notre ministère et à nos apprenti·es eux·elles-mêmes.",
     "description": "Quote from Darcy Pierlot about working with apprentices"
+  },
+  "YTVO3X": {
+    "defaultMessage": "Transformation numérique et architecture d'entreprise",
+    "description": "List item digital transformation"
   },
   "YV3EoS": {
     "defaultMessage": "Modifier les compétences comportementales pour les améliorer",
@@ -9608,6 +9740,14 @@
     "defaultMessage": "Félicitations pour votre nomination aux fins de {eventName}.",
     "description": "Title for important update notice"
   },
+  "ZlGtw1": {
+    "defaultMessage": "Mettez votre expertise numérique au service du pays. Contribuez à bâtir le Canada de demain.",
+    "description": "Description of Prime Minister's Innovation Fellows Program page"
+  },
+  "ZoCPb9": {
+    "defaultMessage": "En quoi consiste le Programme de résidence en innovation du Premier ministre?",
+    "description": "Heading for What is the Prime Minister's Innovation Fellows Program?"
+  },
   "ZoYqEo": {
     "defaultMessage": "Date limite",
     "description": "Title for deadline to apply"
@@ -9820,6 +9960,10 @@
     "defaultMessage": "Votre numéro de suivi pour cette demande est : <strong>{requestId}</strong>",
     "description": "Message to the user about the ID of their request for referencing the request"
   },
+  "anA2d2": {
+    "defaultMessage": "Conditions préalables à la participation",
+    "description": "Heading for information about preconditions"
+  },
   "aqlXBz": {
     "defaultMessage": "Courriel professionnel de la personne de référence",
     "description": "Reference work email field"
@@ -9939,6 +10083,10 @@
   "bNSeBU": {
     "defaultMessage": "J’ai fait l’objet d’une évaluation par la Commission de la fonction publique dans ma deuxième langue officielle.",
     "description": "Label for official exam status in language information form"
+  },
+  "bNTnGr": {
+    "defaultMessage": "Stratégie et architecture technologiques",
+    "description": "List item technology strategy"
   },
   "bNc3Zd": {
     "defaultMessage": "Rechercher des rôles liés à un ministère",
@@ -10244,6 +10392,10 @@
     "defaultMessage": "Selon la <italic>Loi sur l’équité en matière d’emploi</italic>, un Autochtone est une personne faisant partie du groupe des Indiens de l’Amérique du Nord ou d’une Première Nation ou qui est Métis ou Inuit. Les termes « Indien de l’Amérique du Nord » et « Première Nation » désignent les Indiens inscrits, les Indiens non-inscrits et les Indiens visés par un traité.",
     "description": "Definition of Indigenous person"
   },
+  "cbeQtI": {
+    "defaultMessage": "Le Programme s'adresse aux personnes qui :",
+    "description": "Paragraph 2, mindset to make a difference"
+  },
   "cbwWa0": {
     "defaultMessage": "Note spéciale pour ce processus",
     "description": "Heading for a special note in pool advertisement."
@@ -10335,6 +10487,10 @@
   "ctOBXo": {
     "defaultMessage": "L’employé n’a ajouté aucun renseignement concernant son prochain poste ni son objectif de carrière à son profil.",
     "description": "Message displayed if employee hasn't filled out next role or career objective"
+  },
+  "cvBcEV": {
+    "defaultMessage": "Mettre son expertise au service du gouvernement, c'est relever des défis complexes dans un environnement différent. Cela demande plus qu'une connaissance approfondie de son domaine. Il faut aussi faire preuve de curiosité et d'initiative, remettre en question les idées reçues, savoir composer avec l'ambiguïté et travailler avec les autres pour faire avancer les choses.",
+    "description": "Paragraph 1, mindset to make a difference"
   },
   "cvI3z6": {
     "defaultMessage": "Porté du prix",
@@ -10550,6 +10706,10 @@
   "dl0HbD": {
     "defaultMessage": "(Expiré)",
     "description": "Label for draft applications after deadline"
+  },
+  "dmrBFJ": {
+    "defaultMessage": "Pour les premières possibilités offertes dans le cadre du Programme, les affectations seront organisées par l'intermédiaire d’<link>Échanges pour bâtir le Canada</link>, un mécanisme du gouvernement du Canada qui facilite les affectations temporaires entre organisations.",
+    "description": "Paragraph 3, how it works"
   },
   "dnKWUf": {
     "defaultMessage": "Ajouter des compétences à cette liste.",
@@ -11010,6 +11170,10 @@
     "defaultMessage": "Programme en cours, achèvement prévu en {date}",
     "description": "Message displayed when a user is enrolled in a development program"
   },
+  "fFl0xX": {
+    "defaultMessage": "Contribuez à un Canada numérique plus fort",
+    "description": "Title for information on how to contribute to a stronger digital Canada"
+  },
   "fHEsA5": {
     "defaultMessage": "Le BIA a pour mission d’intégrer les talents autochtones dans la main-d’œuvre des TI du GC et de simplifier le processus d’embauche pour vous.",
     "description": "Paragraph 1 for the 'Indigenous talent ready for IT apprenticeships' section"
@@ -11314,6 +11478,10 @@
     "defaultMessage": "Présélection des candidatures - {skillName}",
     "description": "Header for application screening decision dialog."
   },
+  "gHCoBL": {
+    "defaultMessage": "font preuve de jugement, prennent des initiatives et savent prendre des décisions même lorsque la voie à suivre n'est pas évidente",
+    "description": "List item 4, mindset to make a difference"
+  },
   "gHMj31": {
     "defaultMessage": "Aucune expérience trouvée",
     "description": "Null state messages for career timeline list when no experiences are found."
@@ -11449,6 +11617,10 @@
   "gmymLN": {
     "defaultMessage": "Programme de perfectionnement {developmentProgramId} introuvable.",
     "description": "Message displayed for development program not found."
+  },
+  "gnKCrg": {
+    "defaultMessage": "Ce qu'il faut pour faire la différence",
+    "description": "Heading for mindset to make a difference"
   },
   "gnoNDM": {
     "defaultMessage": "Nous ajoutons au besoin, pour répondre à des exigences opérationnelles précises, des compétences spécialisées dont les descriptions sont plus détaillées.",
@@ -12141,6 +12313,10 @@
     "defaultMessage": "Mise à jour de la classification réussie!",
     "description": "Message displayed to user after classification is updated successfully."
   },
+  "jLXZtn": {
+    "defaultMessage": "souhaitent mettre leur expertise à contribution, soutenir les autres et contribuer au développement de capacités durables",
+    "description": "List item 5, mindset to make a difference"
+  },
   "jMeCzL": {
     "defaultMessage": "Autres renseignements sur l’offre d’emploi",
     "description": "Label for a process additional information"
@@ -12388,6 +12564,10 @@
   "kPQVe/": {
     "defaultMessage": "Gérer la durée pendant laquelle le candidat sera dans ce bassin",
     "description": "Subtitle for dialog to update an application expiry date"
+  },
+  "kR/Kop": {
+    "defaultMessage": "Programme de résidence en innovation du Premier ministre",
+    "description": "Title for Prime Minister's Innovation Fellows Program page"
   },
   "kTCdxh": {
     "defaultMessage": "Plage de dates",
@@ -12676,6 +12856,10 @@
   "lmD1ef": {
     "defaultMessage": "Sélection des compétences",
     "description": "title of 'skill selection' section of the 'assessment details' dialog"
+  },
+  "lmY9QT": {
+    "defaultMessage": "Soumettez une courte déclaration d'intérêt pour nous présenter votre expérience, votre expertise et vos domaines d'intérêt.",
+    "description": "Paragraph 1, express your interest in a fellowship"
   },
   "loDwKe": {
     "defaultMessage": "À propos du Portail des talents autochtones",
@@ -13089,6 +13273,10 @@
     "defaultMessage": "Date limite",
     "description": "Label for deadline metadata"
   },
+  "nJASd9": {
+    "defaultMessage": "Le travail à accomplir est vaste et déterminant pour l'avenir du pays. Il passe par la modernisation des systèmes et des services sur lesquels comptent les Canadiennes et les Canadiens, le renforcement de la cybersécurité, l'avancement des technologies émergentes et le développement d'infrastructures numériques essentielles. Les décisions prises aujourd'hui contribueront à façonner la capacité du Canada à innover, à s'adapter et à prospérer dans les années à venir.",
+    "description": "Paragraph 2, information on how to contribute to a stronger digital Canada"
+  },
   "nKCUhO": {
     "defaultMessage": "Ce processus <heavyRed>a pris fin</heavyRed> le <heavyRed>{closingDate}</heavyRed> et n’accepte plus de demandes.",
     "description": "Message displayed to admins when a process is closed or archived"
@@ -13297,6 +13485,10 @@
     "defaultMessage": "Vous n'avez rejoint aucune collectivité fonctionnelle.",
     "description": "Label for when user has not expressed interest in any communities"
   },
+  "o8jvMV": {
+    "defaultMessage": "Heures de travail et congés de votre organisation d’accueil",
+    "description": "Heading for information about host organization"
+  },
   "oAC+SM": {
     "defaultMessage": "Je suis une personne occupant un rôle de cadre supérieur désigné (CSD).",
     "description": "Message when user is a Senior Designated Official"
@@ -13352,6 +13544,14 @@
   "oIfVFk": {
     "defaultMessage": "Vous n'avez pas encore ajouté d'expérience.",
     "description": "Text in experience timeline card when user has no experiences"
+  },
+  "oIrHie": {
+    "defaultMessage": "ne pas avoir participé à une affectation dans le cadre d’Échanges pour bâtir le Canada au cours des 2 dernières années",
+    "description": "List item 2 for information about preconditions"
+  },
+  "oKwwQp": {
+    "defaultMessage": "Gestion des produits numériques",
+    "description": "List item digital product management"
   },
   "oN0FFl": {
     "defaultMessage": "Activités au sein de votre collectivité qui vous ont aidé à vous perfectionner, y compris le bénévolat et l'organisation de cérémonies ou d'autres activités.",
@@ -13512,6 +13712,10 @@
   "p5qn9H": {
     "defaultMessage": "Vous avez indiqué que vous répondez à <strong>l’exigence académique ou à l’expérience minimale (obtention d’un diplôme)</strong> avec les expériences suivantes dans le cadre de votre chronologie de carrière :",
     "description": "Message on education requirements card on the application review page."
+  },
+  "p5vdKp": {
+    "defaultMessage": "Salaire et avantages sociaux identiques",
+    "description": "Heading for information about unchanged salary"
   },
   "p6y+4U": {
     "defaultMessage": "Les renseignements des personnes suivies ont été mis à jour avec succès.",
@@ -13708,6 +13912,10 @@
   "pgbkdx": {
     "defaultMessage": "Autorisé",
     "description": "Indication a specific permission is allowed for a specific role"
+  },
+  "pgg7Mo": {
+    "defaultMessage": "Mettez votre expérience à profit",
+    "description": "Title for information about how to put your experience to work"
   },
   "phluwu": {
     "defaultMessage": "Votre information sur l’annonce et votre plan d'évaluation sont complets.",
@@ -14013,6 +14221,10 @@
     "defaultMessage": "Ce que signifie une nomination pour « {nominationOptions} »",
     "description": "Label for the meaning of a nomination status, with the status name as a variable"
   },
+  "r+7TxC": {
+    "defaultMessage": "Conception de services numériques et expérience utilisateur",
+    "description": "List item digital service design"
+  },
   "r01z4D": {
     "defaultMessage": "Afin de garantir que le programme reste accessible aux peuples autochtones du Canada, vous devez remplir le formulaire d’auto-déclaration des peuples autochtones et confirmer que vous êtes membre d’une ou plusieurs des communautés autochtones du Canada.",
     "description": "Paragraph three for the self-declaration explanation dialog"
@@ -14276,6 +14488,10 @@
   "s/BI/4": {
     "defaultMessage": "Au fil des ans, des centaines de candidats de différents groupes et niveaux ont été nominés aux tables rondes en gestion des talents; EXposition ciblant les cadres supérieurs et Prolonger EXposition se concentrant sur les candidats de groupes et niveaux EX équivalents et EX moins un.  Les nominations sont compilées dans la base de données en gestion des talents numériques. Cette base de données constitue la source principale de données lorsque les organisations veulent d'obtenir des références tout au long de l'année.",
     "description": "Description of identifying digital talents"
+  },
+  "s/JYJh": {
+    "defaultMessage": "Domaines d'expertise recherchés",
+    "description": "Heading for areas of interest"
   },
   "s3JBjM": {
     "defaultMessage": "Le processus a été archivé avec succès!",
@@ -14629,6 +14845,10 @@
     "defaultMessage": "Non intéressé(e)",
     "description": "Not interested in job offers"
   },
+  "tYeGcT": {
+    "defaultMessage": "Si d'autres possibilités au sein de la fonction publique fédérale vous intéressent, parcourez les possibilités d'emploi sur Talents numériques du GC.",
+    "description": "Paragraph 2, job opportunities in digital government"
+  },
   "tZsKb7": {
     "defaultMessage": "Échanger avec nous sur les médias sociaux",
     "description": "Title for the social media section."
@@ -14733,6 +14953,10 @@
     "defaultMessage": "Emploi à l'interne",
     "description": "Combined eligibility string for 'employees only' with no other limitations"
   },
+  "u+2Eun": {
+    "defaultMessage": "Pour être admissible à une affectation d’Échanges pour bâtir le Canada, vous devez aussi :",
+    "description": "Description for information about preconditions"
+  },
   "u+3kse": {
     "defaultMessage": "Pour empêcher temporairement cette candidature de figurer dans les demandes de talents, utilisez l'option suivante.",
     "description": "Blurb for the pause candidate's referral status dialog"
@@ -14768,6 +14992,10 @@
   "uBmoxQ": {
     "defaultMessage": "Rôle",
     "description": "Title displayed for the role table display name column"
+  },
+  "uByJEz": {
+    "defaultMessage": "Informatique en nuage et infrastructure informatique",
+    "description": "List item cloud computing"
   },
   "uD105N": {
     "defaultMessage": "Non lus",
@@ -15157,6 +15385,10 @@
     "defaultMessage": "Renseignements sur le poste",
     "description": "Heading for the work experience form"
   },
+  "vkOc3d": {
+    "defaultMessage": "Affectations de durée déterminée",
+    "description": "Heading for information about time-limited assignments"
+  },
   "voH+OJ": {
     "defaultMessage": "Identifiant de référence",
     "description": "The reference id for a job poster template"
@@ -15495,6 +15727,10 @@
   "xHQdue": {
     "defaultMessage": "Cet outil est accessible aux employés du gouvernement du Canada seulement.",
     "description": "Notice title on sections for employee profile page when not a verified employee."
+  },
+  "xHfMmx": {
+    "defaultMessage": "Comment fonctionne le Programme",
+    "description": "Heading for the how it works section"
   },
   "xIniPc": {
     "defaultMessage": "Critères de compétences essentielles",
