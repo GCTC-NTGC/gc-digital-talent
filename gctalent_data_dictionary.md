@@ -490,6 +490,18 @@ Junction table recording the classifications an admin has approved a nominee for
 
 ---
 
+## classification_job_alert_filter
+
+Junction table storing the classifications a job alert filter matches. Owned by [job_alert_filters](#job_alert_filters). A new pool matches when its `classification_id` is any of the filter's classifications.
+
+| Column                | Description                                 | Relationship                | Constraints                                                                               |
+| --------------------- | ------------------------------------------- | --------------------------- | ----------------------------------------------------------------------------------------- |
+| `id`                  | Unique identifier for this link.            |                             |                                                                                           |
+| `classification_id`   | FK to the classification being filtered on. | FK → `classifications.id`   | Unique per (classification_id, job_alert_filter_id); must exist when the alert is created |
+| `job_alert_filter_id` | FK to the job alert filter.                 | FK → `job_alert_filters.id` | Cascades on filter delete; indexed                                                        |
+
+---
+
 ## classifications
 
 Reference table of GC occupational group and level classifications (e.g. EC-06, CS-03, AS-04). Referenced by most other significant data models in some way.
@@ -509,7 +521,7 @@ Reference table of GC occupational group and level classifications (e.g. EC-06, 
 | `deleted_at`             | Soft-delete timestamp; null means the classification is active.                                                           |              |                                                                                             |
 | `is_available_in_search` | Purely used for UI: controls whether this classification appears in search filters on the Find Talent page.               |              | Not null, default false                                                                     |
 
-**Referenced by:** `applicant_filter_classification.classification_id`, `applicant_filter_qualified_classification.classification_id`, `classification_community_development_program.classification_id`, `classification_development_program.classification_id`, `classification_pool_candidate_filter.classification_id`, `classification_talent_nomination_advancement.classification_id`, `classification_talent_nomination_group_advancement.classification_id`, `classification_talent_nomination_group_lateral_movement.classification_id`, `generic_job_titles.classification_id`, `job_poster_templates.classification_id`, `off_platform_recruitment_processes.classification_id`, `pools.classification_id`, `talent_nomination_groups.classification_at_time_of_last_approval_id`, `talent_nominations.advancement_reference_fallback_classification_id`, `talent_nominations.nominator_fallback_classification_id`, `users.career_objective_classification_id`, `users.computed_classification`, `users.next_role_classification_id`, `work_experiences.classification_id`
+**Referenced by:** `applicant_filter_classification.classification_id`, `applicant_filter_qualified_classification.classification_id`, `classification_community_development_program.classification_id`, `classification_development_program.classification_id`, `classification_job_alert_filter.classification_id`, `classification_pool_candidate_filter.classification_id`, `classification_talent_nomination_advancement.classification_id`, `classification_talent_nomination_group_advancement.classification_id`, `classification_talent_nomination_group_lateral_movement.classification_id`, `generic_job_titles.classification_id`, `job_poster_templates.classification_id`, `off_platform_recruitment_processes.classification_id`, `pools.classification_id`, `talent_nomination_groups.classification_at_time_of_last_approval_id`, `talent_nominations.advancement_reference_fallback_classification_id`, `talent_nominations.nominator_fallback_classification_id`, `users.career_objective_classification_id`, `users.computed_classification`, `users.next_role_classification_id`, `work_experiences.classification_id`
 
 ---
 
@@ -633,6 +645,18 @@ Records a user's expressed interest in a specific community, including whether t
 | `procurement_is_sdo`        | Procurement-community specific: whether the user is a Departmental Security Officer.                                                                                                                                                                  |                       | Only allowed when community key is `procurement`                                                                                                                                                                                                                                                            |
 
 **Referenced by:** `community_interest_work_stream.community_interest_id`, `development_program_interests.community_interest_id`
+
+---
+
+## department_job_alert_filter
+
+Junction table storing the departments a job alert filter matches. Owned by [job_alert_filters](#job_alert_filters). A new pool matches when its `department_id` is any of the filter's departments.
+
+| Column                | Description                             | Relationship                | Constraints                                                                           |
+| --------------------- | --------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------- |
+| `id`                  | Unique identifier for this link.        |                             |                                                                                       |
+| `department_id`       | FK to the department being filtered on. | FK → `departments.id`       | Unique per (department_id, job_alert_filter_id); must exist when the alert is created |
+| `job_alert_filter_id` | FK to the job alert filter.             | FK → `job_alert_filters.id` | Cascades on filter delete; indexed                                                    |
 
 ---
 
@@ -894,6 +918,42 @@ Reference table of standardized plain-language job titles mapped to GC classific
 | `classification_id` | FK to the GC classification this title maps to. | FK → `classifications.id` |  |
 
 **Referenced by:** `generic_job_title_user.generic_job_title_id`
+
+---
+
+## job_alert_filters
+
+The search criteria of a job alert: one row per alert. The columns match the Browse jobs search (`PublishedPoolsSearchInput`), so a saved filter turns straight back into search arguments and new pools are matched with the same scopes as the live search. Within a filter, every criterion that is set must match (AND). Departments and classifications are in [department_job_alert_filter](#department_job_alert_filter) and [classification_job_alert_filter](#classification_job_alert_filter). Created with its alert and can't be changed afterwards: to change the criteria, the user deletes the alert and creates a new one. Owned by [job_alerts](#job_alerts).
+
+| Column           | Description                                                                                                                                                                                                                                                        | Relationship         | Constraints                                                                                                                                                   |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`             | Unique identifier for the filter.                                                                                                                                                                                                                                  |                      |                                                                                                                                                               |
+| `job_alert_id`   | FK to the job alert this filter belongs to.                                                                                                                                                                                                                        | FK → `job_alerts.id` | Cascades on alert delete; indexed                                                                                                                             |
+| `keyword_search` | Keywords matched against the pool name in English or French (case-insensitive, partial match). Every keyword must appear.                                                                                                                                          |                      | JSON array of strings; blank keywords rejected. Example: `["data", "analyst"]`                                                                                |
+| `eligibility`    | Who may apply to the pool: PUBLIC = open to the public; EMPLOYEES = GC employees only.                                                                                                                                                                             |                      | JSON array of `PoolAreaOfSelection`: PUBLIC, EMPLOYEES                                                                                                        |
+| `languages`      | Language abilities of required for the position. ENGLISH matches English-only pools, FRENCH matches French-only pools, and BILINGUAL matches pools requiring any bilingual level. Pools open to English or French (`advertisement_language` VARIOUS) always match. |                      | JSON array of `LanguageAbility`: ENGLISH, FRENCH, BILINGUAL                                                                                                   |
+| `salary_range`   | Salary range wanted. A pool matches when the minimum salary of its classification falls within the range.                                                                                                                                                          |                      | Enum `SalaryRange`: BETWEEN_0_39999, BETWEEN_40000_59999, BETWEEN_60000_79999, BETWEEN_80000_99999, BETWEEN_100000_119999, BETWEEN_120000_149999, OVER_150000 |
+| `created_at`     | Timestamp when the filter was created.                                                                                                                                                                                                                             |                      |                                                                                                                                                               |
+| `updated_at`     | Timestamp when the filter was last modified.                                                                                                                                                                                                                       |                      |                                                                                                                                                               |
+
+**Referenced by:** `classification_job_alert_filter.job_alert_filter_id`, `department_job_alert_filter.job_alert_filter_id`
+
+---
+
+## job_alerts
+
+Saved job searches that email users about new matching job advertisements. Used as of January 2027, replacing the `NewJobPosted` notification sent for every new pool (see [notifications](#notifications)). Each alert has one [job_alert_filters](#job_alert_filters) row. Every night the `SendNotificationsJobFilterAlerts` command finds pools published the previous day that are still open, not archived and not hidden, matches them against each user's unpaused alerts, and sends each user one `JobFilterAlert` email listing all their matches. Only users with the JOB_ALERT family in `users.enabled_email_notifications` or `users.enabled_work_email_notifications` get it; it's email-only, so no row is stored in [notifications](#notifications). Owned by [users](#users). 
+
+| Column       | Description                                                                                               | Relationship    | Constraints                                                                       |
+| ------------ | --------------------------------------------------------------------------------------------------------- | --------------- | --------------------------------------------------------------------------------- |
+| `id`         | Unique identifier for the job alert.                                                                      |                 |                                                                                   |
+| `user_id`    | FK to the user who owns the alert. Only that user can update or delete it.                                | FK → `users.id` | Cascades on user delete; indexed. At most 3 alerts per user, paused ones included |
+| `name`       | Name the user gave the alert.                                                                             |                 | Max 255 characters; can't be empty                                                |
+| `is_paused`  | Whether the user has paused the alert. Paused alerts send nothing but still count towards the limit of 3. |                 | NOT NULL, default false                                                           |
+| `created_at` | Timestamp when the alert was created.                                                                     |                 |                                                                                   |
+| `updated_at` | Timestamp when the alert was last modified.                                                               |                 |                                                                                   |
+
+**Referenced by:** `job_alert_filters.job_alert_id`
 
 ---
 
