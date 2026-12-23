@@ -54,6 +54,32 @@ class GcNotifyApiRequest implements ShouldQueue
     ) {}
 
     /**
+     * Message variables that should not be written to the logs.
+     *
+     * @var string[]
+     */
+    private const REDACTED_MESSAGE_VARIABLES = [
+        'unsubscribe_user_url',
+    ];
+
+    /**
+     * Replace the values of sensitive message variables so they can be safely logged.
+     *
+     * @param  array<string, mixed>  $messageVariables
+     * @return array<string, mixed>
+     */
+    private function redactMessageVariables(array $messageVariables): array
+    {
+        foreach (self::REDACTED_MESSAGE_VARIABLES as $key) {
+            if (array_key_exists($key, $messageVariables)) {
+                $messageVariables[$key] = '[REDACTED]';
+            }
+        }
+
+        return $messageVariables;
+    }
+
+    /**
      * Execute the job.
      */
     public function handle(): void
@@ -73,7 +99,7 @@ class GcNotifyApiRequest implements ShouldQueue
         Log::channel('jobs')->info('Sent message: '.$response->status(),
             [
                 'EventID' => TbsSecurityLoggingEventId::EMAIL_SENT->value,
-                'MessageVariables' => $this->message->messageVariables,
+                'MessageVariables' => $this->redactMessageVariables($this->message->messageVariables),
             ]);
 
         // special case: too many requests so we can retry later
