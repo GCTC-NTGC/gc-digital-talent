@@ -22,9 +22,20 @@ fail() { log "ERROR: $*" >&2; exit 1; }
 [[ -d "$OUTPUT_DIR" ]] || fail "OUTPUT_DIR $OUTPUT_DIR does not exist"
 
 [[ "$MIN_FREE_GB" =~ ^[0-9]+$ ]] || fail "MIN_FREE_GB must be a whole number, got '$MIN_FREE_GB'"
+
+# The new file is written while the previous export is still here, so the new one
+# needs about as much room as the last one, plus MIN_FREE_GB to spare.
+prev_kb=$(find "$OUTPUT_DIR" -maxdepth 1 -name 'gctalent_db_*.dump' -exec du -k {} + | awk '$1 > max { max = $1 } END { print max + 0 }')
+need_kb=$((prev_kb + MIN_FREE_GB * 1024 * 1024))
 free_kb=$(df -Pk "$OUTPUT_DIR" | awk 'NR == 2 { print $4 }')
-free_gb=$((free_kb / 1024 / 1024))
-((free_gb >= MIN_FREE_GB)) || fail "only ${free_gb}GB free in $OUTPUT_DIR, need at least ${MIN_FREE_GB}GB (MIN_FREE_GB)"
+((free_kb >= need_kb)) || fail "only $((free_kb / 1024 / 1024))GB free in $OUTPUT_DIR, need $((need_kb / 1024 / 1024))GB (last export + MIN_FREE_GB)"
+
+# On boot, a missed run (Persistent=true) can start before the database accepts connections.
+for _ in $(seq 30); do
+  pg_isready -q -d "$DB_NAME" && break
+  sleep 10
+done
+pg_isready -q -d "$DB_NAME" || fail "database $DB_NAME isn't accepting connections after 5 minutes"
 
 final_file="$OUTPUT_DIR/gctalent_db_$(date +%Y_%m_%d).dump"
 partial_file="$final_file.partial"

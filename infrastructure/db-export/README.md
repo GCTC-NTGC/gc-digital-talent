@@ -4,7 +4,8 @@ Dump (weekly by default) of the prod `gctalent` database for the PSC data team. 
 
 - Files are written to `/backups/gctalent-export` (set by `OUTPUT_DIR`), named `gctalent_db_YYYY_MM_DD.dump` ([`pg_dump` custom format](https://www.postgresql.org/docs/current/app-pgdump.html)) and are written as `.partial` first, then renamed when complete.
 - Files aren't encrypted. IMTD handles access to the folder, the transfer, and deleting each file afterwards.
-- Before dumping, the script checks there's at least `MIN_FREE_GB` (default 2) free on the output disk. If not, it stops with an error and writes nothing.
+- Before dumping, the script checks the output disk has room for another copy of the last export plus `MIN_FREE_GB` (default 2) spare, since the new file is written before the old one is deleted. If not, it stops with an error and writes nothing.
+- It waits up to 5 minutes for the database to accept connections, so a run that fires right at boot doesn't fail.
 - As a fallback, each run deletes any earlier export once the new one finishes, so there's never more than one file left in the folder. If a run fails, the previous file stays.
 - PSC restores with:
 
@@ -45,7 +46,7 @@ Needs `postgresql-client` (same major version as the server or newer).
 
 3. Check `/etc/gctalent-db-export.env`.
 
-4. Run it once by hand and check the output:
+4. Run it once by hand and check the output. Use `systemctl start` (not `sudo` on the script), so it runs as `postgres`:
 
    ```sh
    sudo systemctl daemon-reload
@@ -63,7 +64,7 @@ Needs `postgresql-client` (same major version as the server or newer).
 
 ## Changing the frequency
 
-Defaults to weekly, Sundays at 02:00. The schedule lives in the systemd timer, not the env file. To change it:
+Defaults to weekly, Sundays at 02:00 Eastern (`America/Toronto`, whatever timezone the VM uses). The schedule lives in the systemd timer, not the env file. To change it:
 
 ```sh
 sudo systemctl edit gctalent-db-export.timer
@@ -71,17 +72,17 @@ sudo systemctl edit gctalent-db-export.timer
 
 Paste one of these in the editor that opens:
 
-| Frequency                            | Override                        |
-| ------------------------------------ | ------------------------------- |
-| Daily at 02:00                       | `OnCalendar=*-*-* 02:00:00`     |
-| Weekly, Sundays at 02:00 (default)   | `OnCalendar=Sun *-*-* 02:00:00` |
-| Every 2 weeks, 1st and 15th at 02:00 | `OnCalendar=*-*-01,15 02:00:00` |
-| Monthly, 1st at 02:00                | `OnCalendar=*-*-01 02:00:00`    |
+| Frequency                            | Override                                        |
+| ------------------------------------ | ----------------------------------------------- |
+| Daily at 02:00                       | `OnCalendar=*-*-* 02:00:00 America/Toronto`     |
+| Weekly, Sundays at 02:00 (default)   | `OnCalendar=Sun *-*-* 02:00:00 America/Toronto` |
+| Every 2 weeks, 1st and 15th at 02:00 | `OnCalendar=*-*-01,15 02:00:00 America/Toronto` |
+| Monthly, 1st at 02:00                | `OnCalendar=*-*-01 02:00:00 America/Toronto`    |
 
 ```ini
 [Timer]
 OnCalendar=
-OnCalendar=*-*-01 02:00:00
+OnCalendar=*-*-01 02:00:00 America/Toronto
 ```
 
 The empty `OnCalendar=` clears the default. Then check the next run time:
