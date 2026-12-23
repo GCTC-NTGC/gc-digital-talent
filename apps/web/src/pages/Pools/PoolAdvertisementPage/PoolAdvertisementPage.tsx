@@ -363,6 +363,7 @@ export const PoolPoster = ({
   const showSpecialNote = !!pool.specialNote?.localized;
   const showWhatToExpect = !!pool.whatToExpect?.localized;
   const showWhatToExpectAdmission = !!pool.whatToExpectAdmission?.localized;
+  const showAdditionalInformation = !!pool.additionalInformation?.localized;
 
   const opportunityLength = localizedString(pool.opportunityLength?.label, {
     fallback: "",
@@ -1160,6 +1161,19 @@ export const PoolPoster = ({
                   <RichTextRenderer
                     node={htmlToRichTextJSON(
                       localizedString(pool.aboutUs, { intl }),
+                    )}
+                  />
+                </>
+              )}
+              {showAdditionalInformation && (
+                <>
+                  <Heading rank="h3" size="h4" className="mb-6 font-bold">
+                    {intl.formatMessage(processMessages.additionalInformation)}
+                  </Heading>
+                  <RichTextRenderer
+                    node={htmlToRichTextJSON(
+                      pool.additionalInformation?.localized ??
+                        intl.formatMessage(commonMessages.notAvailable),
                     )}
                   />
                 </>
