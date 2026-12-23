@@ -51,6 +51,10 @@ export default [
             "notifications/unsubscribe",
             "./pages/Notifications/UnsubscribePage/UnsubscribePage.tsx",
           ),
+          route(
+            "prime-ministers-innovation-fellows-program",
+            "./pages/PrimeMinistersInnovationFellowsProgramPage/PrimeMinistersInnovationFellowsProgramPage.tsx",
+          ),
 
           // Registration
           ...prefix("registration", [
