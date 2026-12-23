@@ -14761,6 +14761,10 @@
     "defaultMessage": "J'ai suivi ce programme avec succès.",
     "description": "Option for the 'completed' choice of program participation"
   },
+  "tHDh3q": {
+    "defaultMessage": "En savoir plus<hidden> sur le Programme de résidence en innovation du Premier ministre</hidden>",
+    "description": "Link text to the Prime Minister's Innovation Fellows Program"
+  },
   "tIz8qw": {
     "defaultMessage": "Intérêt pour les offres d'emploi",
     "description": "Job offer interest label"
