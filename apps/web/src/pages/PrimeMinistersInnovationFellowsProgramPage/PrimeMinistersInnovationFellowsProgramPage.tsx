@@ -101,7 +101,7 @@ export const Component = () => {
               "Title for information on how to contribute to a stronger digital Canada",
           })}
         </Heading>
-        <p className="mb-6">
+        <p className="mb-3">
           {intl.formatMessage({
             defaultMessage:
               "Canada's ability to compete, protect its interests, and deliver for Canadians depends on strong digital capabilities. Building these capabilities requires people with the expertise and experience to take on some of the country's most important challenges.",
@@ -110,7 +110,7 @@ export const Component = () => {
               "Paragraph 1, information on how to contribute to a stronger digital Canada",
           })}
         </p>
-        <p className="mb-6">
+        <p className="mb-3">
           {intl.formatMessage({
             defaultMessage:
               "From modernizing the systems and services Canadians depend on to strengthening cybersecurity, advancing emerging technologies and building critical digital infrastructure, the work is consequential. The decisions made today will shape Canada's ability to innovate, adapt, and thrive in the years ahead.",
@@ -128,7 +128,7 @@ export const Component = () => {
               "Heading for What is the Prime Minister's Innovation Fellows Program?",
           })}
         </Heading>
-        <p className="mb-6">
+        <p className="mb-3">
           {intl.formatMessage({
             defaultMessage:
               "The Prime Minister's Innovation Fellows Program is an opportunity to put specialized expertise to work in service of Canada.",
@@ -136,7 +136,7 @@ export const Component = () => {
             description: "Paragraph 1, information on how it works",
           })}
         </p>
-        <p className="mb-6">
+        <p className="mb-3">
           {intl.formatMessage({
             defaultMessage:
               "The program brings experts from industry, academia, and the broader innovation ecosystem into government for targeted, time-limited assignments. Working alongside public servants, fellows bring specialized expertise to complex challenges, advance important initiatives, and help turn priorities into results.",
@@ -151,7 +151,7 @@ export const Component = () => {
             description: "Heading for the expertise we're looking for",
           })}
         </Heading>
-        <p className="mb-6">
+        <p className="mb-3">
           {intl.formatMessage({
             defaultMessage:
               "We're looking for accomplished professionals with demonstrated expertise and a track record of results. Whether you've built products, led complex initiatives, developed technologies, scaled businesses, or advanced your field, you know how to navigate complexity and turn expertise into action.",
@@ -240,7 +240,7 @@ export const Component = () => {
             })}
           </li>
         </Ul>
-        <p className="mb-6 text-sm">
+        <p className="mb-3 text-sm">
           {intl.formatMessage({
             defaultMessage:
               "These areas are illustrative, not exhaustive. Opportunities will depend on program priorities and the expertise needed to advance them.",
@@ -261,7 +261,7 @@ export const Component = () => {
               description: "Heading for the how it works section",
             })}
           </Heading>
-          <p className="mb-6">
+          <p className="mb-3">
             {intl.formatMessage({
               defaultMessage:
                 "Fellows take on full-time, targeted, time-limited assignments with federal departments and work alongside public servants on priority digital initiatives.",
@@ -269,7 +269,7 @@ export const Component = () => {
               description: "Paragraph 1, how it works",
             })}
           </p>
-          <p className="mb-6">
+          <p className="mb-3">
             {intl.formatMessage({
               defaultMessage:
                 "Assignments are shaped around the Government of Canada's digital priorities and the expertise needed to advance them. The program is building its pipeline of assignment opportunities, and there may not be an immediate opportunity that aligns with your expertise.",
@@ -514,7 +514,7 @@ export const Component = () => {
             })}
           </li>
         </Ul>
-        <p className="mb-6">
+        <p className="mb-3">
           {intl.formatMessage({
             defaultMessage:
               "If you have the experience, expertise, and an eligible sponsoring organization willing to support your participation, we invite you to express your interest in future fellow opportunities.",
@@ -526,7 +526,7 @@ export const Component = () => {
           rank="h2"
           icon={CodeBracketSquareIcon}
           color="primary"
-          className="mb-6"
+          className="mb-3"
         >
           {intl.formatMessage({
             defaultMessage: "Put your experience to work",
@@ -551,7 +551,7 @@ export const Component = () => {
               },
             ]}
           >
-            <p className="mb-6">
+            <p className="mb-3">
               {intl.formatMessage({
                 defaultMessage:
                   "The Prime Minister's Innovation Fellows Program isn't the only way to bring your skills and experience to the Government of Canada.",
@@ -595,7 +595,7 @@ export const Component = () => {
               },
             ]}
           >
-            <p className="mb-6">
+            <p className="mb-3">
               {intl.formatMessage({
                 defaultMessage:
                   "Submit a short expression of interest to tell us about your experience, expertise, and areas of interest.",
