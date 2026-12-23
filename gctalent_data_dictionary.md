@@ -977,6 +977,23 @@ Queues are slot-scoped because generated user files are written to the app servi
 
 ---
 
+## locations
+
+Reference table of Canadian places (cities, towns, regions, airports, national parks and so on) that recruiters can pick as a pool's office locations, used as of January 2027 in place of the free-text `pools.advertisement_location`. Pools link to them through [location_pool](#location_pool). Anyone can read them through the paginated `locations` GraphQL query, which searches English and French names and province names.
+
+| Column               | Description                                                                                                                                                                                                    | Relationship | Constraints                                                                                                                                                                                                                  |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                 | Unique identifier for the location.                                                                                                                                                                            |              |                                                                                                                                                                                                                              |
+| `province_territory` | Province or territory the place is in. Shown after the name (e.g. "Calgary International Airport, Alberta"). A pool with an office in Nunavut or Yukon must record the matching `pools.land_claim_agreements`. |              | NOT NULL. Enum `ProvinceOrTerritory`: BRITISH_COLUMBIA, ALBERTA, SASKATCHEWAN, MANITOBA, ONTARIO, QUEBEC, NEW_BRUNSWICK, NOVA_SCOTIA, PRINCE_EDWARD_ISLAND, NEWFOUNDLAND_AND_LABRADOR, YUKON, NORTHWEST_TERRITORIES, NUNAVUT |
+| `name`               | Bilingual name of the place, without the province.                                                                                                                                                             |              | Localized JSON (en, fr); NOT NULL. Example: `{"en": "Banff National Park of Canada", "fr": "Parc national du Canada Banff"}`                                                                                                 |
+| `deleted_at`         | Allows for soft deletes, if locations need to be removed from future options without impacting historical pool data.                                                                                           |              |                                                                                                                                                                                                                              |
+| `created_at`         | Timestamp when the location was created.                                                                                                                                                                       |              |                                                                                                                                                                                                                              |
+| `updated_at`         | Timestamp when the location was last modified.                                                                                                                                                                 |              |                                                                                                                                                                                                                              |
+
+**Referenced by:** `location_pool.location_id`
+
+---
+
 ## migrations
 
 Laravel database migrations tracking table. Records which migration files have been run against this database, preventing re-execution.
