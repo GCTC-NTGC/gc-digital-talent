@@ -2451,7 +2451,7 @@
     "description": "Description for the applicant profile section"
   },
   "7k74PH": {
-    "defaultMessage": "Ces notifications sont envoyées en fonction des alertes d’emploi que vous avez créées. Vous pouvez mettre sur pause ou supprimer les alertes d’emploi dans <link>la section des alertes d’emploi</link>.",
+    "defaultMessage": "Ces notifications sont envoyées en fonction des alertes-emplois que vous avez créées. Vous pouvez mettre sur pause ou supprimer les alertes-emplois dans <link>la section des alertes-emplois</link>.",
     "description": "Subtitle for job alerts checklist"
   },
   "7lCUIL": {
@@ -3439,7 +3439,7 @@
     "description": "Subject line for contact email to find pre-qualified executive talent"
   },
   "BGg6Cb": {
-    "defaultMessage": "Gérer les renseignements du compte, les paramètres de notification et les alertes d'emploi",
+    "defaultMessage": "Gérer les renseignements du compte, les paramètres de notification et les alertes-emplois",
     "description": "Subtitle for the account settings page."
   },
   "BH5pJe": {
@@ -9021,7 +9021,7 @@
     "description": "Button text to update a users subject"
   },
   "Wzf+SZ": {
-    "defaultMessage": "Gérer les alertes d’emploi",
+    "defaultMessage": "Gérer les alertes-emplois",
     "description": "Title for the job alerts."
   },
   "X0BQfY": {
@@ -15226,7 +15226,7 @@
     "description": "Learn more dialog question eleven paragraph one"
   },
   "vBukDO": {
-    "defaultMessage": "Options de notification des alertes d’emploi",
+    "defaultMessage": "Options de notification des alertes-emplois",
     "description": "Legend for job alerts checklist"
   },
   "vC8yrC": {
