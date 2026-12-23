@@ -28,7 +28,6 @@ use App\Models\User;
 use App\Models\WorkExperience;
 use Carbon\Carbon;
 use Database\Seeders\ClassificationSeeder;
-use Database\Seeders\GenericJobTitleSeeder;
 use Database\Seeders\RolePermissionSeeder;
 use Database\Seeders\SkillFamilySeeder;
 use Database\Seeders\SkillSeeder;
@@ -139,7 +138,6 @@ class PoolApplicationTest extends TestCase
         Notify::spy(); // don't send any notifications
         // Run necessary seeders
         $this->seed(ClassificationSeeder::class);
-        $this->seed(GenericJobTitleSeeder::class);
         $this->seed(SkillFamilySeeder::class);
         $this->seed(SkillSeeder::class);
         $this->seed(RolePermissionSeeder::class);
