@@ -61,6 +61,7 @@
             <li>
                 <x-text-label>@lang('job_poster.employment_details.label_employment_length')</x-text-label>
                 {{ $pool->employment_length_years }} @lang('job_poster.employment_details.employment_length_years')
+                {{ $pool->employment_length_months }} @lang('job_poster.employment_details.employment_length_months')
             </li>
         @endif
 

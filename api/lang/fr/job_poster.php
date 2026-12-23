@@ -16,6 +16,7 @@ return [
         'label_specified_period_staffing' => 'Mécanismes de dotation pour une période déterminée',
         'label_employment_length' => 'Durée de l\'emploi',
         'employment_length_years' => 'ans',
+        'employment_length_months' => 'mois',
         'label_employment_length_url_label' => 'Apprenez-en davantage sur les durées d\'emploi (s\'ouvre dans un nouvel onglet)',
         'label_employment_length_url' => 'https://www.canada.ca/fr/services-publics-approvisionnement/services/paye-pension/communaute-remuneration/procedures-soutien-employeur/emploi-fonction-publique-federale.html#a4',
         'label_department_work_location' => 'Lieu de travail',
