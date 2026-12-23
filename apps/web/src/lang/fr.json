@@ -2266,10 +2266,6 @@
     "defaultMessage": "Cette possibilité d'emploi est réservée aux employés actuels du gouvernement du Canada ou aux personnes employées par une agence du gouvernement du Canada. En postulant, vous confirmez que vous êtes un employé en service et que les informations sur l'employé que vous fournissez dans votre profil sont à jour.",
     "description": "Body of a note describing that a pool is only open to employees"
   },
-  "6tqGpT": {
-    "defaultMessage": "En savoir plus<hidden> le Programme d’apprentissage en TI pour les populations autochtones</hidden>",
-    "description": "Link text to the IT Apprenticeship Program for Indigenous Peoples"
-  },
   "6uONjQ": {
     "defaultMessage": "La personne nominée a un rendement inférieur aux attentes, mais un potentiel manifeste en matière de leadership. Un soutien et un encadrement ciblés pourraient la préparer à assumer des responsabilités dans ce domaine.",
     "description": "Nine-box recommendation description for low performance and moderate leadership potential"
@@ -6699,6 +6695,10 @@
     "defaultMessage": "Revoir et soumettre",
     "description": "Heading for submit page of an form"
   },
+  "O6hN7m": {
+    "defaultMessage": "Le Programme permet à des spécialistes d'expérience issus du secteur privé, du milieu académique et de l'ensemble de l'écosystème de l'innovation de se joindre à la fonction publique fédérale pour des affectations ciblées et de durée déterminée.",
+    "description": "Paragraph 2, Prime Minister's Innovation Fellows Program home page"
+  },
   "O7ubAh": {
     "defaultMessage": "Une adresse courriel de correspondance confirmée est requise",
     "description": "Error message displayed during application when missing a verified email"
@@ -8152,10 +8152,6 @@
   "TU9sk7": {
     "defaultMessage": "Soumettez votre demande filtrée pour obtenir un talent.",
     "description": "Subtitle displayed on hero for Search and Request pages."
-  },
-  "TUi+jx": {
-    "defaultMessage": "Conçu par la communauté autochtone pour la communauté autochtone, ce programme recrute des candidats au niveau débutant pour des occasions d’apprentissage et de perfectionnement en matière de TI au sein du gouvernement.",
-    "description": "Summary of the IT Apprenticeship Program for Indigenous Peoples for the homepage"
   },
   "TYdl+S": {
     "defaultMessage": "Filtres de collectivités",
@@ -11806,6 +11802,10 @@
     "defaultMessage": "Enregistrer la décision",
     "description": "Save button label for screening decision dialogs"
   },
+  "hQqI8+": {
+    "defaultMessage": "Le Programme de résidence en innovation du Premier ministre offre la possibilité de mettre une expertise spécialisée au service du Canada.",
+    "description": "Paragraph 1, Prime Minister's Innovation Fellows Program home page"
+  },
   "hR7Cxv": {
     "defaultMessage": "Quelles collectivités fonctionnelles utilisent la plateforme?",
     "description": "Question about functional communities"
@@ -14768,6 +14768,10 @@
   "tGTM5i": {
     "defaultMessage": "J'ai suivi ce programme avec succès.",
     "description": "Option for the 'completed' choice of program participation"
+  },
+  "tHDh3q": {
+    "defaultMessage": "En savoir plus<hidden> sur le Programme de résidence en innovation du Premier ministre</hidden>",
+    "description": "Link text to the Prime Minister's Innovation Fellows Program"
   },
   "tIz8qw": {
     "defaultMessage": "Intérêt pour les offres d'emploi",
