@@ -360,7 +360,8 @@ export const PoolPoster = ({
     : localizedString(pool.location, { intl });
 
   const showAboutUs = !!pool.aboutUs?.localized;
-  const showSpecialNote = !!pool.specialNote?.localized;
+  const showSpecialNote =
+    !jobPosterPolicyCompliance && !!pool.specialNote?.localized;
   const showWhatToExpect = !!pool.whatToExpect?.localized;
   const showWhatToExpectAdmission = !!pool.whatToExpectAdmission?.localized;
   const showAdditionalInformation = !!pool.additionalInformation?.localized;
