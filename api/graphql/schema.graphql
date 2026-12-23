@@ -1730,20 +1730,6 @@ type SitewideAnnouncement {
   updatedAt: DateTime! @rename(attribute: "updated_at")
 }
 
-input TrainingOpportunitiesFilterInput {
-  hidePassedRegistrationDeadline: Boolean @scope
-  opportunityLanguage: CourseLanguage @scope
-}
-
-enum TrainingOpportunitiesOrderByColumn {
-  TITLE_EN @enum(value: "title->en")
-  TITLE_FR @enum(value: "title->fr")
-  COURSE_LANGUAGE @enum(value: "course_language")
-  REGISTRATION_DEADLINE @enum(value: "registration_deadline")
-  TRAINING_START @enum(value: "training_start")
-  TRAINING_END @enum(value: "training_end")
-}
-
 enum UsersOrderByColumn {
   ID @enum(value: "id")
   FIRST_NAME @enum(value: "first_name")
@@ -3293,30 +3279,6 @@ input UpdateAssessmentResultInput
   assessmentDecisionLevel: AssessmentDecisionLevel
     @rename(attribute: "assessment_decision_level")
   skillDecisionNotes: String @rename(attribute: "skill_decision_notes")
-}
-input CreateTrainingOpportunityInput {
-  title: LocalizedStringInput!
-  courseLanguage: CourseLanguage! @rename(attribute: "course_language")
-  registrationDeadline: Date! @rename(attribute: "registration_deadline")
-  trainingStart: Date! @rename(attribute: "training_start")
-  trainingEnd: Date @rename(attribute: "training_end")
-  description: LocalizedStringInput!
-  applicationUrl: LocalizedStringInput! @rename(attribute: "application_url")
-  courseFormat: CourseFormat! @rename(attribute: "course_format")
-  pinned: Boolean!
-}
-
-input UpdateTrainingOpportunityInput {
-  id: UUID!
-  title: LocalizedStringInput
-  courseLanguage: CourseLanguage @rename(attribute: "course_language")
-  registrationDeadline: Date @rename(attribute: "registration_deadline")
-  trainingStart: Date @rename(attribute: "training_start")
-  trainingEnd: Date @rename(attribute: "training_end")
-  description: LocalizedStringInput
-  applicationUrl: LocalizedStringInput @rename(attribute: "application_url")
-  courseFormat: CourseFormat @rename(attribute: "course_format")
-  pinned: Boolean
 }
 
 input PoolSkillBelongsToMany {

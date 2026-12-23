@@ -144,11 +144,6 @@ type LocalizedCourseFormat implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
-type LocalizedCourseLanguage implements LocalizedEnumOption {
-  value: CourseLanguage!
-  label: LocalizedString!
-}
-
 type LocalizedDeadlineStatus implements LocalizedEnumOption {
   value: DeadlineStatus!
   label: LocalizedString!
@@ -973,12 +968,6 @@ enum CommunityInterestAdditionalDuty {
 enum CourseFormat {
   ON_SITE
   VIRTUAL
-}
-
-enum CourseLanguage {
-  ENGLISH
-  FRENCH
-  BILINGUAL
 }
 
 enum DeadlineStatus {

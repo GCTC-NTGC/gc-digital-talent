@@ -133,11 +133,6 @@ type LocalizedCourseFormat implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
-type LocalizedCourseLanguage implements LocalizedEnumOption {
-  value: CourseLanguage!
-  label: LocalizedString!
-}
-
 type LocalizedDeadlineStatus implements LocalizedEnumOption {
   value: DeadlineStatus!
   label: LocalizedString!
@@ -1253,12 +1248,6 @@ enum CommunityInterestAdditionalDuty {
 enum CourseFormat {
   ON_SITE
   VIRTUAL
-}
-
-enum CourseLanguage {
-  ENGLISH
-  FRENCH
-  BILINGUAL
 }
 
 enum DeadlineStatus {
@@ -3390,20 +3379,6 @@ type SitewideAnnouncement {
   updatedAt: DateTime!
 }
 
-input TrainingOpportunitiesFilterInput {
-  hidePassedRegistrationDeadline: Boolean
-  opportunityLanguage: CourseLanguage
-}
-
-enum TrainingOpportunitiesOrderByColumn {
-  TITLE_EN
-  TITLE_FR
-  COURSE_LANGUAGE
-  REGISTRATION_DEADLINE
-  TRAINING_START
-  TRAINING_END
-}
-
 enum UsersOrderByColumn {
   ID
   FIRST_NAME
@@ -4478,31 +4453,6 @@ input UpdateAssessmentResultInput {
   justifications: [AssessmentResultJustification]
   assessmentDecisionLevel: AssessmentDecisionLevel
   skillDecisionNotes: String
-}
-
-input CreateTrainingOpportunityInput {
-  title: LocalizedStringInput!
-  courseLanguage: CourseLanguage!
-  registrationDeadline: Date!
-  trainingStart: Date!
-  trainingEnd: Date
-  description: LocalizedStringInput!
-  applicationUrl: LocalizedStringInput!
-  courseFormat: CourseFormat!
-  pinned: Boolean!
-}
-
-input UpdateTrainingOpportunityInput {
-  id: UUID!
-  title: LocalizedStringInput
-  courseLanguage: CourseLanguage
-  registrationDeadline: Date
-  trainingStart: Date
-  trainingEnd: Date
-  description: LocalizedStringInput
-  applicationUrl: LocalizedStringInput
-  courseFormat: CourseFormat
-  pinned: Boolean
 }
 
 input PoolSkillBelongsToMany {
