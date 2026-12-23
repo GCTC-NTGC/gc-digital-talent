@@ -176,7 +176,6 @@ class Pool extends Model
             'name',
             'your_impact',
             'key_tasks',
-            'special_note',
             'about_us',
             'what_to_expect_admission',
         ],
@@ -195,6 +194,7 @@ class Pool extends Model
 
         'bilingual' => [
             'advertisement_location',
+            'special_note',
         ],
     ];
 
