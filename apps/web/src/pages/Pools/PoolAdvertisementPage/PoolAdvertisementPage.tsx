@@ -395,12 +395,13 @@ export const PoolPoster = ({
 
   const employmentLengthYears = pool.employmentLengthYears
     ? `${pool.employmentLengthYears} ${intl.formatMessage(employmentLengthMessages.yearsLabel)}`
-    : "";
+    : null;
   const employmentLengthMonths = pool.employmentLengthMonths
     ? `${pool.employmentLengthMonths} ${intl.formatMessage(employmentLengthMessages.monthsLabel)}`
-    : "";
-  const specifiedPeriodLength =
-    `${employmentLengthYears} ${employmentLengthMonths}`.trim();
+    : null;
+  const specifiedPeriodLength = [employmentLengthYears, employmentLengthMonths]
+    .filter(notEmpty)
+    .join(", ");
 
   const positionDuration = pool.positionDuration?.length
     ? unpackMaybes(pool.positionDuration)
