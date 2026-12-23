@@ -2,13 +2,16 @@
 
 namespace App\GraphQL\Validators;
 
+use App\Enums\AreaOfSelectionScope;
 use App\Enums\ErrorCode;
 use App\Enums\PoolAreaOfSelection;
 use App\Enums\PoolLanguage;
 use App\Enums\PoolSelectionLimitation;
+use App\Enums\PositionDuration;
 use App\Enums\ProcessIntent;
 use App\Enums\ProvinceOrTerritory;
 use App\Enums\SecurityStatus;
+use App\Enums\SelectionScope;
 use App\Rules\SkillNotDeleted;
 use Carbon\Carbon;
 use Closure;
@@ -74,6 +77,7 @@ final class PoolIsCompleteValidator extends Validator
             'what_to_expect_admission.en' => ['required_with:what_to_expect_admission.fr', 'string', 'nullable'],
             'what_to_expect_admission.fr' => ['required_with:what_to_expect_admission.en', 'string', 'nullable'],
             ...$this->advertisementDetailRules(),
+            ...$this->areaOfSelectionRules(),
             'selection_limitations' => ['nullable', 'array', 'distinct'],
             'selection_limitations.*' => [
                 Rule::in(array_column(PoolSelectionLimitation::cases(), 'name')),
@@ -106,6 +110,28 @@ final class PoolIsCompleteValidator extends Validator
         return [
             'opportunity_length' => ['required', 'string'],
             'area_of_selection' => ['required', Rule::in(array_column(PoolAreaOfSelection::cases(), 'name'))],
+        ];
+    }
+
+    private function areaOfSelectionRules(): array
+    {
+        if (! config('feature.job_poster_policy_compliance')) {
+            return [];
+        }
+
+        return [
+            'selection_scope' => [
+                'required',
+                Rule::in(array_column(SelectionScope::cases(), 'name')),
+            ],
+            'area_of_selection_scope' => [
+                'required',
+                Rule::in(array_column(AreaOfSelectionScope::cases(), 'name')),
+            ],
+            'position_duration' => ['required', 'array'],
+            'position_duration.*' => [
+                Rule::in(array_column(PositionDuration::cases(), 'name')),
+            ],
         ];
     }
 
