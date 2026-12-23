@@ -1447,13 +1447,13 @@ Assigns roles to users, optionally scoped to a specific team. Drives role-based 
 
 ## roles
 
-Reference table of platform roles (e.g. Admin, Pool Operator, Applicant, Community Manager). Roles group permissions and are assigned to users platform-wide or within teams. Managed by [Laratrust](https://laratrust.santigarcor.me/) (`santigarcor/laratrust`, configured in `config/laratrust.php`). Roles and permissions are defined in `config/rolepermission.php` and seeded by `RolePermissionSeeder`.
+Reference table of platform roles (e.g. Platform Administrator, Process Operator, Community Recruiter, Department Administrator). Roles group permissions and are assigned to users platform-wide or within teams. Managed by [Laratrust](https://laratrust.santigarcor.me/) (`santigarcor/laratrust`, configured in `config/laratrust.php`). Roles and permissions are defined in `config/rolepermission.php` and seeded by `RolePermissionSeeder`. Every new user is given the `base_user` role when their account is created at first sign-in. An `applicant` role used to exist alongside it; it was merged into `base_user` and removed in November 2026, since in practice all users were given both roles.
 
 | Column | Description | Relationship | Constraints |
 |--------|-------------|--------------|-------------|
 | `id` | Unique identifier for the role. |  |  |
-| `name` | Human-readable role slug (e.g. process_operator, community_recruiter). |  | Unique. Seeded: base_user, applicant, process_operator, community_recruiter, community_admin, platform_admin, community_talent_coordinator, department_admin, department_hr_advisor |
-| `display_name` | Bilingual human-readable label for the role. |  | Example: `{"en": "Applicant", "fr": "Candidat"}` |
+| `name` | Human-readable role slug (e.g. process_operator, community_recruiter). |  | Unique. Seeded: base_user, process_operator, community_recruiter, community_admin, platform_admin, community_talent_coordinator, department_admin, department_hr_advisor |
+| `display_name` | Bilingual human-readable label for the role. |  | Example: `{"en": "Base User", "fr": "Utilisateur de base"}` |
 | `description` | Bilingual description of what this role can do. |  | Example: `{"en": "Available to any logged-in user.", "fr": "Accessibles à tout utilisateur qui a ouvert une session."}` |
 | `created_at` | Timestamp when the role was created. |  |  |
 | `updated_at` | Timestamp when the role was last modified. |  |  |
