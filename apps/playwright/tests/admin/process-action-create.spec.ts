@@ -19,6 +19,7 @@ import {
   publishPool,
   retirePublishedPool,
   updatePool,
+  updateProcessAreaOfSelection,
 } from "~/utils/pools";
 import { getSkills } from "~/utils/skills";
 import { getWorkStreams } from "~/utils/workStreams";
@@ -131,6 +132,7 @@ test.describe("Process candidate assessment", { tag: "@uat" }, () => {
         contactEmail: "admin@test.com",
       },
     });
+    await updateProcessAreaOfSelection(adminCtx, { poolId });
 
     // Fetch pool Skills and Add assessment step through API
     const poolSkills = await getPoolSkills(adminCtx, { poolId });
