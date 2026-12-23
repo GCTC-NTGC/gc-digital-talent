@@ -1,6 +1,6 @@
 # GC Digital Talent — Data dictionary
 
-**84 tables · 833 columns · 150 foreign key relationships**
+**90 tables · 886 columns · 158 foreign key relationships**
 
 > GC Digital Talent is the Government of Canada platform for managing recruitment pools, job postings, talent nominations, and applicant tracking across the federal public service. Data is bilingual (English/French stored as jsonb), uses UUIDs as primary keys, and soft-deletes via `deleted_at`.
 
@@ -26,6 +26,7 @@
 - [classification_talent_nomination_advancement](#classification_talent_nomination_advancement)
 - [classification_talent_nomination_group_advancement](#classification_talent_nomination_group_advancement)
 - [classification_talent_nomination_group_lateral_movement](#classification_talent_nomination_group_lateral_movement)
+- [classification_job_alert_filter](#classification_job_alert_filter)
 - [classifications](#classifications)
 - [communities](#communities)
 - [community_development_program](#community_development_program)
@@ -34,6 +35,7 @@
 - [community_experiences](#community_experiences)
 - [community_interest_work_stream](#community_interest_work_stream)
 - [community_interests](#community_interests)
+- [department_job_alert_filter](#department_job_alert_filter)
 - [department_user_career_objective](#department_user_career_objective)
 - [department_user_next_role](#department_user_next_role)
 - [departments](#departments)
@@ -49,10 +51,14 @@
 - [general_questions](#general_questions)
 - [generic_job_title_user](#generic_job_title_user)
 - [generic_job_titles](#generic_job_titles)
+- [job_alert_filters](#job_alert_filters)
+- [job_alerts](#job_alerts)
 - [job_poster_archives](#job_poster_archives)
 - [job_poster_template_skill](#job_poster_template_skill)
 - [job_poster_templates](#job_poster_templates)
 - [jobs](#jobs)
+- [location_pool](#location_pool)
+- [locations](#locations)
 - [migrations](#migrations)
 - [notifications](#notifications)
 - [off_platform_recruitment_processes](#off_platform_recruitment_processes)
