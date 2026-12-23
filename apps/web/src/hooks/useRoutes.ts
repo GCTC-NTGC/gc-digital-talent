@@ -380,6 +380,8 @@ const getRoutes = (lang: Locales) => {
 
     // Account Settings
     accountSettings: () => [applicantUrl, "settings"].join("/"),
+    notificationSettings: () =>
+      [applicantUrl, "settings", "notification-settings"].join("/"),
 
     // Community interests
     createCommunityInterest: (opts?: { from?: string }) => {

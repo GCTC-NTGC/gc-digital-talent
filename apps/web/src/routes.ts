@@ -148,6 +148,10 @@ export default [
               "./pages/Profile/AccountSettings/AccountSettingsPage.tsx",
             ),
             route(
+              "settings/notification-settings",
+              "./pages/Profile/AccountSettings/NotificationSettingsRedirect.tsx",
+            ),
+            route(
               "notifications",
               "./pages/Notifications/NotificationsPage/NotificationsPage.tsx",
             ),

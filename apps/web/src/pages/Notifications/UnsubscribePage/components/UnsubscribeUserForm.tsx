@@ -66,9 +66,7 @@ const UnsubscribeUserForm = ({
   const intl = useIntl();
   const paths = useRoutes();
   const notificationsLink = (chunks: ReactNode) => (
-    <Link href={`${paths.accountSettings()}#notification-settings`}>
-      {chunks}
-    </Link>
+    <Link href={paths.notificationSettings()}>{chunks}</Link>
   );
   const contactEmailFamilyOptions = useFamilyOptions("contact");
   const workEmailFamilyOptions = useFamilyOptions("work");
