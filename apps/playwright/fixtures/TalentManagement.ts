@@ -86,6 +86,14 @@ const FIELD = {
   EDIT_TALENT_EVENT_LINK: "editTalentEventLink",
   SAVE_CHANGES: "saveChanges",
   CLOSED_EVENT_DIALOG: "closedEventDialog",
+  ADD_DEVELOPMENT_OPPORTUNITY: "addDevelopmentOpportunity",
+  DEVELOPMENT_OPPORTUNITY_DIALOG: "developmentOpportunityDialog",
+  PROFESSIONALIZATION: "professionalization",
+  NOMINATION_CONTEXT_EN: "nominationContextEn",
+  NOMINATION_CONTEXT_FR: "nominationContextFr",
+  SAVE_DEVELOPMENT_OPPORTUNITY: "saveDevelopmentOpportunity",
+  EDIT_DEVELOPMENT_OPPORTUNITY: "editDevelopmentOpportunity",
+  REMOVE_DEVELOPMENT_OPPORTUNITY: "removeDevelopmentOpportunity",
 } as const;
 
 type ObjectValues<T> = T[keyof T];
@@ -229,6 +237,9 @@ class TalentManagement extends AppPage {
 
   constructor(page: Page) {
     super(page);
+    const developmentOpportunityDialog = page.getByRole("dialog", {
+      name: /add a development opportunity/i,
+    });
     this.locators = {
       [FIELD.TALENT_MANAGEMENT_LINK]: page.getByRole("link", {
         name: /talent management/i,
@@ -436,6 +447,32 @@ class TalentManagement extends AppPage {
       [FIELD.SAVE_CHANGES]: page.getByRole("button", { name: /save changes/i }),
       [FIELD.CLOSED_EVENT_DIALOG]: page.getByRole("dialog", {
         name: /closed nomination event/i,
+      }),
+      [FIELD.ADD_DEVELOPMENT_OPPORTUNITY]: page.getByRole("button", {
+        name: /add an opportunity/i,
+      }),
+      [FIELD.DEVELOPMENT_OPPORTUNITY_DIALOG]: developmentOpportunityDialog,
+      [FIELD.PROFESSIONALIZATION]: developmentOpportunityDialog.getByRole(
+        "combobox",
+        { name: /professionalization/i },
+      ),
+      // The dialog reuses the event form's description_en/_fr ids, so these fields take the form's "Description" label as their accessible name
+      [FIELD.NOMINATION_CONTEXT_EN]: developmentOpportunityDialog.locator(
+        'textarea[name="description.en"]',
+      ),
+      [FIELD.NOMINATION_CONTEXT_FR]: developmentOpportunityDialog.locator(
+        'textarea[name="description.fr"]',
+      ),
+      [FIELD.SAVE_DEVELOPMENT_OPPORTUNITY]:
+        developmentOpportunityDialog.getByRole("button", {
+          name: /save changes/i,
+        }),
+      [FIELD.EDIT_DEVELOPMENT_OPPORTUNITY]: page.getByRole("menuitem", {
+        name: /edit details/i,
+      }),
+      [FIELD.REMOVE_DEVELOPMENT_OPPORTUNITY]: page.getByRole("menuitem", {
+        name: "Remove",
+        exact: true,
       }),
     };
   }
@@ -802,6 +839,33 @@ class TalentManagement extends AppPage {
     await expect(this.locators[FIELD.ALERT_MESSAGE].last()).toContainText(
       /updated successfully/i,
     );
+  }
+
+  async addDevelopmentOpportunity(programName: string, context: string) {
+    await this.locators[FIELD.EDIT_TALENT_EVENT_LINK].click();
+    await this.locators[FIELD.ADD_DEVELOPMENT_OPPORTUNITY].click();
+    await this.locators[FIELD.PROFESSIONALIZATION].selectOption({
+      label: programName,
+    });
+    await this.locators[FIELD.NOMINATION_CONTEXT_EN].fill(context);
+    await this.locators[FIELD.NOMINATION_CONTEXT_FR].fill(context);
+    await this.locators[FIELD.SAVE_DEVELOPMENT_OPPORTUNITY].click();
+    await expect(
+      this.locators[FIELD.DEVELOPMENT_OPPORTUNITY_DIALOG],
+    ).toBeHidden();
+    await this.locators[FIELD.SAVE_CHANGES].click();
+    await expect(this.locators[FIELD.ALERT_MESSAGE].last()).toContainText(
+      /updated successfully/i,
+    );
+  }
+
+  async openDevelopmentOpportunityActions(programName: string) {
+    await this.locators[FIELD.EDIT_TALENT_EVENT_LINK].click();
+    await this.page
+      .getByRole("button", {
+        name: `More actions for development opportunity ${programName}`,
+      })
+      .click();
   }
 
   async viewNominationHistory() {
