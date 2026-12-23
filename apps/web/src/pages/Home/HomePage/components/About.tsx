@@ -2,10 +2,11 @@ import NewspaperIcon from "@heroicons/react/24/outline/NewspaperIcon";
 import type { ReactNode } from "react";
 import { useIntl } from "react-intl";
 
-import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
+import { getLocale } from "@gc-digital-talent/i18n";
 import { CardFlat, Container, Heading } from "@gc-digital-talent/ui";
 
 import useRoutes from "~/hooks/useRoutes";
+import pageTitles from "~/messages/pageTitles";
 import { wrapAbbr } from "~/utils/nameUtils";
 
 const About = () => {
@@ -67,28 +68,39 @@ const About = () => {
           </CardFlat>
           <CardFlat
             color="black"
-            title={intl.formatMessage(commonMessages.iapTitle)}
+            title={intl.formatMessage(
+              pageTitles.primeMinistersInnovationFellowsProgram,
+            )}
             links={[
               {
                 mode: "solid",
-                href: paths.iap(),
+                href: paths.primeMinistersInnovationFellowsProgram(),
                 label: intl.formatMessage({
                   defaultMessage:
-                    "Learn more<hidden> about the IT Apprenticeship Program for Indigenous Peoples</hidden>",
-                  id: "6tqGpT",
+                    "Learn more<hidden> about the Prime Minister's Innovation Fellows Program</hidden>",
+                  id: "tHDh3q",
                   description:
-                    "Link text to the IT Apprenticeship Program for Indigenous Peoples",
+                    "Link text to the Prime Minister's Innovation Fellows Program",
                 }),
               },
             ]}
           >
-            <p>
+            <p className="mb-3">
               {intl.formatMessage({
                 defaultMessage:
-                  "Designed by the Indigenous community for the Indigenous community, this program recruits entry-level applicants for learning and development IT opportunities across government.",
-                id: "TUi+jx",
+                  "The Prime Minister’s Innovation Fellows Program is an opportunity to put specialized expertise to work in service of Canada.",
+                id: "G/Ct0N",
                 description:
-                  "Summary of the IT Apprenticeship Program for Indigenous Peoples for the homepage",
+                  "Paragraph 1, Prime Minister's Innovation Fellows Program home page section",
+              })}
+            </p>
+            <p className="mb-3">
+              {intl.formatMessage({
+                defaultMessage:
+                  "The program brings experts from industry, academia, and the broader innovation ecosystem into government for targeted, time-limited assignments.",
+                id: "MLcSuG",
+                description:
+                  "Paragraph 2, Prime Minister's Innovation Fellows Program home page section",
               })}
             </p>
           </CardFlat>
