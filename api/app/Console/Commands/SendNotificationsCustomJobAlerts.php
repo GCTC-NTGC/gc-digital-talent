@@ -47,7 +47,7 @@ class SendNotificationsCustomJobAlerts extends Command
             $progressBar = $this->output->createProgressBar($userCount);
             $notification = new AdHocEmail('f57d16d8-4146-4530-a735-e766c9f9cc4a', '9cd7fcfc-f056-490b-9b86-88c9bf0d4024');
 
-            $users->chunk(200, function (Collection $chunkOfUsers) use (&$successCount, &$failureCount, $progressBar, $notification) {
+            $users->chunkById(200, function (Collection $chunkOfUsers) use (&$successCount, &$failureCount, $progressBar, $notification) {
                 /** @var User $user */
                 foreach ($chunkOfUsers as $user) {
                     try {
