@@ -2,7 +2,6 @@
 export interface UnsubscribeLink {
   userId: string;
   signature: string;
-  firstName: string | null;
   hasWorkEmail: boolean;
 }
 
@@ -18,7 +17,6 @@ export const parseUnsubscribeLink = (
     ? {
         userId,
         signature,
-        firstName: searchParams.get("firstName"),
         hasWorkEmail: hasWorkEmail === "1" || hasWorkEmail === "true",
       }
     : null;

@@ -60,7 +60,7 @@ interface UnsubscribeUserFormProps {
 /** Lets a user pick which notification families to unsubscribe their contact and work emails from. */
 const UnsubscribeUserForm = ({
   title,
-  link: { userId, signature, firstName, hasWorkEmail },
+  link: { userId, signature, hasWorkEmail },
   onUnsubscribed,
 }: UnsubscribeUserFormProps) => {
   const intl = useIntl();
@@ -116,19 +116,6 @@ const UnsubscribeUserForm = ({
       <FormProvider {...methods}>
         <form onSubmit={methods.handleSubmit(handleSubmit)}>
           <p className="mb-3">
-            {firstName && (
-              <>
-                {intl.formatMessage(
-                  {
-                    defaultMessage: "Hi {firstName}.",
-                    id: "rr6+ji",
-                    description:
-                      "Greeting to the user at the start of the form for choosing email notifications to unsubscribe from",
-                  },
-                  { firstName },
-                )}{" "}
-              </>
-            )}
             {intl.formatMessage({
               defaultMessage:
                 "Select the notifications you would like to unsubscribe from.",

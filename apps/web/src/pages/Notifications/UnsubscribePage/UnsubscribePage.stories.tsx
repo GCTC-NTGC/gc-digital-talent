@@ -7,7 +7,7 @@ import UnsubscribePage from "./UnsubscribePage";
 
 const path = "/en/notifications/unsubscribe";
 const baseLink = `${path}?userId=9b8f5c1e-3a2d-4f6b-8c7e-1d2a3b4c5d6e&signature=mock-signature`;
-const validLink = `${baseLink}&firstName=Jane&hasWorkEmail=1`;
+const validLink = `${baseLink}&hasWorkEmail=1`;
 
 const meta = {
   component: UnsubscribePage,
