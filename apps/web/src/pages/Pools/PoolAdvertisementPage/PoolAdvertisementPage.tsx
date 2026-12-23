@@ -1173,8 +1173,7 @@ export const PoolPoster = ({
                   </Heading>
                   <RichTextRenderer
                     node={htmlToRichTextJSON(
-                      pool.additionalInformation?.localized ??
-                        intl.formatMessage(commonMessages.notAvailable),
+                      localizedString(pool.additionalInformation, { intl }),
                     )}
                   />
                 </>
