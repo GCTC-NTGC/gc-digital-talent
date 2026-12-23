@@ -113,13 +113,26 @@ const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
               : intl.formatMessage(commonMessages.no)}
           </ToggleForm.FieldDisplay>
           <ToggleForm.FieldDisplay
-            hasError={!customAreaOfSelection?.localized}
+            hasError={!customAreaOfSelection?.en}
             label={intl.formatMessage(customAreaOfSelectionLabel)}
-            className="xs:col-span-2"
+            appendLanguageToLabel={"en"}
           >
-            {customAreaOfSelection?.localized ? (
+            {customAreaOfSelection?.en ? (
               <RichTextRenderer
-                node={htmlToRichTextJSON(customAreaOfSelection.localized)}
+                node={htmlToRichTextJSON(customAreaOfSelection.en)}
+              />
+            ) : (
+              notProvided
+            )}
+          </ToggleForm.FieldDisplay>
+          <ToggleForm.FieldDisplay
+            hasError={!customAreaOfSelection?.fr}
+            label={intl.formatMessage(customAreaOfSelectionLabel)}
+            appendLanguageToLabel={"fr"}
+          >
+            {customAreaOfSelection?.fr ? (
+              <RichTextRenderer
+                node={htmlToRichTextJSON(customAreaOfSelection.fr)}
               />
             ) : (
               notProvided
