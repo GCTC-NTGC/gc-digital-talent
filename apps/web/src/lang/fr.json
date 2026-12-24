@@ -483,6 +483,10 @@
     "defaultMessage": "Tâches courantes dans ce poste",
     "description": "Label for a process work tasks"
   },
+  "/yWZCX": {
+    "defaultMessage": "À distance",
+    "description": "Label for a job permitting remote work"
+  },
   "/zVZCP": {
     "defaultMessage": "Collectivité des cadres",
     "description": "Heading for executive jobs in government"
@@ -4681,6 +4685,10 @@
   "GAYZpV": {
     "defaultMessage": "Fermer",
     "description": "Button text used to close an skills match dialog"
+  },
+  "GAna/T": {
+    "defaultMessage": "Hybride",
+    "description": "Label for a job with hybrid office presence"
   },
   "GB3LDj": {
     "defaultMessage": "Fournir quelques détails",
@@ -10408,6 +10416,10 @@
     "defaultMessage": "Langue de communication",
     "description": "Legend text for communication language preference"
   },
+  "cfe5dN": {
+    "defaultMessage": "Sur place",
+    "description": "Label for a job requiring full on-site presence"
+  },
   "cgLdec": {
     "defaultMessage": "<strong>Les compétences techniques</strong> sont des connaissances précises que l’on peut enseigner et qui sont pertinentes pour certains emplois ou postes au sein d’une organisation. On les acquiert habituellement au cours d’études, de formations ou d’une expérience de travail pratique.",
     "description": "Definition of technical skills"
@@ -14108,6 +14120,10 @@
   "qWew0O": {
     "defaultMessage": "La nomination a été créée avec succès",
     "description": "Toast for successful nomination creation"
+  },
+  "qWudzd": {
+    "defaultMessage": "{location}, et autres",
+    "description": "Label for a job with a main office and further offices"
   },
   "qX9s0l": {
     "defaultMessage": "Vous pouvez également changer l’ordre dans lequel vous prévoyez effectuer ces évaluations. Les seules exceptions sont les évaluations de « présélection des candidatures » et de « questions de présélection (au moment de la candidature) » qui constitueront toujours la première et la deuxième étape pour tout processus d’évaluation.",

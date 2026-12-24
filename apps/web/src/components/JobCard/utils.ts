@@ -1,10 +1,11 @@
 import { defineMessage } from "react-intl";
-import type { IntlShape } from "react-intl";
+import type { IntlShape, MessageDescriptor } from "react-intl";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
   getFragment,
   graphql,
+  OfficePresence,
   ProcessIntent,
 } from "@gc-digital-talent/graphql";
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
@@ -18,9 +19,7 @@ export const JobCardWorkLocation_Fragment = graphql(/* GraphQL */ `
       value
     }
     officePresence {
-      label {
-        localized
-      }
+      value
     }
     locations {
       id
@@ -45,17 +44,28 @@ const variousLocations = defineMessage({
 });
 
 const mainOfficeAndOthers = defineMessage({
-  defaultMessage: "{location} and others",
-  id: "wG2DJK",
+  defaultMessage: "{location}, and others",
+  id: "qWudzd",
   description: "Label for a job with a main office and further offices",
 });
 
-const officePresenceWithLocations = defineMessage({
-  defaultMessage: "{presence} - {locations}",
-  id: "x8FK9G",
-  description:
-    "Label combining the office presence and office locations of a job",
-});
+const officePresenceLabels: Record<OfficePresence, MessageDescriptor> = {
+  [OfficePresence.OnSite]: defineMessage({
+    defaultMessage: "Onsite",
+    id: "cfe5dN",
+    description: "Label for a job requiring full on-site presence",
+  }),
+  [OfficePresence.Hybrid]: defineMessage({
+    defaultMessage: "Hybrid",
+    id: "GAna/T",
+    description: "Label for a job with hybrid office presence",
+  }),
+  [OfficePresence.Remote]: defineMessage({
+    defaultMessage: "Remote",
+    id: "/yWZCX",
+    description: "Label for a job permitting remote work",
+  }),
+};
 
 export const getWorkLocation = (
   intl: IntlShape,
@@ -82,11 +92,10 @@ export const getWorkLocation = (
         : mainOfficeName;
 
   const presence = unpackMaybes(pool.officePresence)
-    .map(({ label }) => label.localized)
+    .map(({ value }) => officePresenceLabels[value])
     .filter(notEmpty)
+    .map((label) => intl.formatMessage(label))
     .join(", ");
 
-  return presence
-    ? intl.formatMessage(officePresenceWithLocations, { presence, locations })
-    : locations;
+  return presence ? `${presence} - ${locations}` : locations;
 };
