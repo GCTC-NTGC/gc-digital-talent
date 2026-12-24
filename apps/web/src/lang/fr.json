@@ -275,6 +275,10 @@
     "defaultMessage": "Demande de {fullName},{department}",
     "description": "Subtitle for a talent request"
   },
+  "/4oe7T": {
+    "defaultMessage": "les utilisateurs ne recevront pas de notification lorsque le processus d’emploi sera publié",
+    "description": "Hidden process description list item 2"
+  },
   "/4z9lj": {
     "defaultMessage": "De la même manière que pour les compétences techniques essentielles, cette liste propose des recommandations concernant les compétences comportementales généralement requises dans le cadre de ce poste. Nous recommandons de limiter les compétences comportementales essentielles aux exigences exactes de votre poste ou de votre équipe afin d’aider les personnes candidates à mettre en évidence l’expérience la plus pertinente.",
     "description": "Description displayed on the job poster template 'essential behavioural skills' section."
@@ -490,10 +494,6 @@
   "0/jj1v": {
     "defaultMessage": "Réinitialiser tous les filtres",
     "description": "Button text to reset a filter form"
-  },
-  "GhKt6X": {
-    "defaultMessage": "Texte standard fourni par chaque ministère.",
-    "description": "Body for the departmental area of selection informational notice"
   },
   "00j3Hy": {
     "defaultMessage": "La description d’une compétence en explique clairement la portée. Nous tâchons de rédiger des descriptions plutôt générales pour qu’elles soient applicables dans tous les ministères.",
@@ -1941,14 +1941,6 @@
   "5W/J8m": {
     "defaultMessage": "Souhaitez-vous annuler cette décision et rétablir la candidature au statut « À évaluer »?",
     "description": "Confirmation question for reverting a decision of an application"
-  },
-  "w7CBcx": {
-    "defaultMessage": "ans",
-    "description": "Lowercase label for the employment length years, shown inline in a sentence"
-  },
-  "fWqmm5": {
-    "defaultMessage": "mois",
-    "description": "Lowercase label for the employment length months, shown inline in a sentence"
   },
   "5WEzE3": {
     "defaultMessage": "Cherchez dans notre base de données de compétences et associez-en une à votre profil.",
@@ -3486,6 +3478,10 @@
     "defaultMessage": "Renseignements propres à la collectivité",
     "description": "Title for community-specific information section"
   },
+  "BSIGCI": {
+    "defaultMessage": "il ne figurera pas sur la page Parcourir les offres d’emplois",
+    "description": "Hidden process description list item 1"
+  },
   "BSSYnh": {
     "defaultMessage": "Nous voulons vous informer qu’entre-temps, des mises à jour sont apportées à ce site qui permettront aux personnes autochtones qui souhaitent se joindre au Programme d’apprentissage en TI de présenter une demande en ligne.",
     "description": "Second paragraph for apply now dialog"
@@ -3761,6 +3757,10 @@
   "CeWqSY": {
     "defaultMessage": "Vous n’avez pas à posséder une cote ou une autorisation de sécurité pour postuler aux offres d’emploi publiées sur Talents numériques du GC. Toutefois, vous devrez vous soumettre à une enquête de sécurité au cours du processus d’embauche, généralement, une fois toutes les autres évaluations effectuées.",
     "description": "First paragraph for the security clearance dialog"
+  },
+  "CeYvMt": {
+    "defaultMessage": "Les personnes retenues doivent travailler sur place. Le travail à distance n’est autorisé qu’à titre exceptionnel avec l’approbation de la direction. Les personnes retenues doivent résider à une distance raisonnable du bureau désigné.",
+    "description": "Description of on-site office presence"
   },
   "Cf8mWv": {
     "defaultMessage": "<strong>Je réponds à l’option de désignation professionnelle</strong>",
@@ -4813,6 +4813,10 @@
     "defaultMessage": "Notre équipe de développement prête une attention particulière aux éléments suivants :",
     "description": "Intro to list of items developers consider for accessibility"
   },
+  "GhKt6X": {
+    "defaultMessage": "Texte standard fourni par chaque ministère.",
+    "description": "Body for the departmental area of selection informational notice"
+  },
   "GhZU2m": {
     "defaultMessage": "Programme de perfectionnement",
     "description": "Title for development program"
@@ -4916,10 +4920,6 @@
   "H6seW1": {
     "defaultMessage": "Numéro du processus de sélection",
     "description": "Label for pool advertisement selection process number"
-  },
-  "dhAh3t": {
-    "defaultMessage": "Les personnes retenues doivent travailler sur place conformément à <italic>l’Orientation concernant la présence prescrite au lieu de travail</italic>. Celles qui résident à 125 km ou plus du bureau désigné pourraient devoir déménager.",
-    "description": "Description of hybrid office presence"
   },
   "HAhEOJ": {
     "defaultMessage": "Si vous avez l'expérience et l'expertise recherchées, ainsi qu'une organisation d'attache admissible qui accepte de soutenir votre participation, nous vous invitons à nous faire part de votre intérêt pour de futures opportunités de résidence.",
@@ -5584,10 +5584,6 @@
     "defaultMessage": "Informations sur l'employé(e) du gouvernement",
     "description": "Title for the government employee information section"
   },
-  "dI2g+y": {
-    "defaultMessage": "les utilisateurs devront recevoir un lien menant directement à la page de l’offre d’emploi pour être en mesure d’y postuler",
-    "description": "Hidden process description list item 3"
-  },
   "Jfsdrg": {
     "defaultMessage": "Les ministères ne doivent utiliser la présente section qu’en cas d’absolue nécessité. Les renseignements fournis ici doivent se limiter aux éléments importants de ce processus particulier qui ne figurent pas ailleurs.",
     "description": "Message explaining that the additional information section should only be used when necessary."
@@ -5735,6 +5731,10 @@
   "KD5H5s": {
     "defaultMessage": "Oui, je suis un(e) employé(e) du gouvernement du Canada.",
     "description": "Message to state user is employed by government"
+  },
+  "KDY0z8": {
+    "defaultMessage": "Mécanismes de dotation pour une durée indéterminée",
+    "description": "Label for pool advertisement indeterminate staffing mechanism"
   },
   "KDcgMh": {
     "defaultMessage": "Je consens à travailler sur place dans un lieu ministériel désigné au moins quatre jours par semaine, et à distance les autres jours.",
@@ -7182,10 +7182,6 @@
     "defaultMessage": "Renseignements manquants",
     "description": "Missing information, warning"
   },
-  "SibgjN": {
-    "defaultMessage": "Les personnes résidant au Canada, ainsi que résidents permanents et citoyens canadiens résidant à l’étranger peuvent postuler.",
-    "description": "Body for the national area of selection informational notice"
-  },
   "PnWNZn": {
     "defaultMessage": "Questions générales",
     "description": "Title of general questions"
@@ -7666,10 +7662,6 @@
     "defaultMessage": "{label} navigation de page",
     "description": "Label for the table pagination"
   },
-  "BSIGCI": {
-    "defaultMessage": "il ne figurera pas sur la page Parcourir les offres d’emplois",
-    "description": "Hidden process description list item 1"
-  },
   "RSUgO3": {
     "defaultMessage": "Ajouter une compétence",
     "description": "Button text to open the skill dialog and add a skill"
@@ -7969,6 +7961,10 @@
     "defaultMessage": "Cette section n’a pas encore été remplie. Utilisez le bouton « Modifier les tâches principales » pour commencer.",
     "description": "Null message for key tasks form"
   },
+  "SibgjN": {
+    "defaultMessage": "Les personnes résidant au Canada, ainsi que résidents permanents et citoyens canadiens résidant à l’étranger peuvent postuler.",
+    "description": "Body for the national area of selection informational notice"
+  },
   "SjISKL": {
     "defaultMessage": "Indiquez la raison du changement.",
     "description": "Help text for justifying updating published pool"
@@ -8220,6 +8216,10 @@
   "ToJGtJ": {
     "defaultMessage": "Les nominations contenant ce perfectionnement professionnel à titre de possibilité de perfectionnement continueront de le conserver à des fins d’archivage",
     "description": "Fourth list item in warning message before removing a professionalization"
+  },
+  "ToPnW+": {
+    "defaultMessage": "le processus et les candidats qui y participent ne figureront pas dans les demandes de talents",
+    "description": "Hidden process description list item 4"
   },
   "TpSJAv": {
     "defaultMessage": "En savoir plus sur <accessibilityLink>l’engagement de l’équipe en faveur de l’accessibilité</accessibilityLink> et nos premiers travaux de <researchLink>recherche et développement</researchLink> sur la création d’une plateforme inclusive.",
@@ -9076,6 +9076,10 @@
     "defaultMessage": "Justification fournie",
     "description": "Justification section"
   },
+  "XB7RwS": {
+    "defaultMessage": "Ce champ est obligatoire lorsque vous sélectionnez une zone de sélection personnalisée. Sélectionnez au moins une des options.",
+    "description": "Required error for the area of selection criteria field"
+  },
   "XBN7Po": {
     "defaultMessage": "<strong>{name}</strong> a réintégré",
     "description": "Label for activity log item reinstated action"
@@ -9127,10 +9131,6 @@
   "XNzRga": {
     "defaultMessage": "Compétences techniques constituant un atout",
     "description": "Title for the nonessential technical skills"
-  },
-  "ToPnW+": {
-    "defaultMessage": "le processus et les candidats qui y participent ne figureront pas dans les demandes de talents",
-    "description": "Hidden process description list item 4"
   },
   "XPJs0+": {
     "defaultMessage": "Modifier une classification",
@@ -9259,22 +9259,6 @@
   "Xvvcsg": {
     "defaultMessage": "Je suis autochtone, mais je ne trouve pas ma communauté ici",
     "description": "Label for not represented community"
-  },
-  "XB7RwS": {
-    "defaultMessage": "Ce champ est obligatoire lorsque vous sélectionnez une zone de sélection personnalisée. Sélectionnez au moins une des options.",
-    "description": "Required error for the area of selection criteria field"
-  },
-  "zOlQhG": {
-    "defaultMessage": "La durée du poste comprend une durée indéterminée. Sélectionnez au moins un mécanisme de dotation pour une durée indéterminée.",
-    "description": "Required error for the indeterminate staffing mechanism field"
-  },
-  "wOA4HF": {
-    "defaultMessage": "La durée du poste comprend une période déterminée. Sélectionnez au moins un mécanisme de dotation pour une période déterminée.",
-    "description": "Required error for the specified period staffing mechanism field"
-  },
-  "ZQsVhw": {
-    "defaultMessage": "Mécanismes de dotation pour une durée indéterminée",
-    "description": "Legend for the indeterminate staffing mechanism field"
   },
   "XzyFuo": {
     "defaultMessage": "Restez au courant des prochaines échéances de candidature, des changements de statut, etc.",
@@ -9703,6 +9687,10 @@
   "ZPedK3": {
     "defaultMessage": "Rechercher le courriel professionnel de la personne de référence",
     "description": "Label for search reference input field on a nomination"
+  },
+  "ZQsVhw": {
+    "defaultMessage": "Mécanismes de dotation pour une durée indéterminée",
+    "description": "Legend for the indeterminate staffing mechanism field"
   },
   "ZT4chj": {
     "defaultMessage": "Ajouter un partenaire de collectivité fonctionnelle",
@@ -10600,6 +10588,10 @@
     "defaultMessage": "La sauvegarde des étapes d’évaluation ont été sauvegardées!",
     "description": "Success message displayed after all steps were saved"
   },
+  "dI2g+y": {
+    "defaultMessage": "les utilisateurs devront recevoir un lien menant directement à la page de l’offre d’emploi pour être en mesure d’y postuler",
+    "description": "Hidden process description list item 3"
+  },
   "dImJqI": {
     "defaultMessage": "Publiez votre annonce pour commencer à recevoir des candidatures",
     "description": "Instructions on a draft process on how to start getting applicants"
@@ -10698,6 +10690,10 @@
   "dh2xc5": {
     "defaultMessage": "Ces renseignements seront communiqués aux gestionnaires d'embauche.",
     "description": "Explanation on how employment equity information will be used, item one"
+  },
+  "dhAh3t": {
+    "defaultMessage": "Les personnes retenues doivent travailler sur place conformément à <italic>l’Orientation concernant la présence prescrite au lieu de travail</italic>. Celles qui résident à 125 km ou plus du bureau désigné pourraient devoir déménager.",
+    "description": "Description of hybrid office presence"
   },
   "diSBjl": {
     "defaultMessage": "Langues officielles",
@@ -11082,10 +11078,6 @@
     "defaultMessage": "{count, plural, one {La candidature de la personne a été envoyée une fois.} other {La candidature de la personne a été envoyée # fois.}}",
     "description": "Count of how many times a user has been referred across all talent requests"
   },
-  "KDY0z8": {
-    "defaultMessage": "Mécanismes de dotation pour une durée indéterminée",
-    "description": "Label for pool advertisement indeterminate staffing mechanism"
-  },
   "ewol2W": {
     "defaultMessage": "Ajoutons un prix ou une reconnaissance à votre profil. Au moment de décrire une expérience, il est important de garder à l'esprit les questions classiques de qui, quand, où, quoi, pourquoi et comment. Vous répondrez d'abord à quelques questions générales sur le prix ou la reconnaissance, puis vous présenterez les compétences qui vous ont permis de l'obtenir.",
     "description": "Introduction for the award experience form"
@@ -11109,6 +11101,10 @@
   "ezbo2U": {
     "defaultMessage": "Adresse courriel de l'équipe responsable de l'événement",
     "description": "Label displayed on the talent nomination event contact email field"
+  },
+  "f+nTry": {
+    "defaultMessage": "Ce numéro de processus provient de votre conseillère ou conseiller en RH.",
+    "description": "Additional context describing the pools process number."
   },
   "f/Dl7M": {
     "defaultMessage": "Ces notifications sont toujours activées; elles incluent la vérification des courriels et d’autres communications importantes.",
@@ -11161,10 +11157,6 @@
   "fAJPpJ": {
     "defaultMessage": "Le processus pour {poolName} prend fin le {closingDate}. Continuer votre soumission.",
     "description": "Message for application deadline approaching notification"
-  },
-  "CeYvMt": {
-    "defaultMessage": "Les personnes retenues doivent travailler sur place. Le travail à distance n’est autorisé qu’à titre exceptionnel avec l’approbation de la direction. Les personnes retenues doivent résider à une distance raisonnable du bureau désigné.",
-    "description": "Description of on-site office presence"
   },
   "fDaeWB": {
     "defaultMessage": "Les collectivités fonctionnelles organisent parfois des activités de gestion des talents qui mettent en valeur les membres du personnel démontrant un rendement élevé, faisant preuve de leadership ou possédant des compétences recherchées. Dans certains cas, la gestion ou la haute direction pourrait vous nommer et préciser que vous avez le bon profil pour obtenir une promotion, effectuer un transfert latéral ou profiter de possibilités de formation particulières. Toute nomination approuvée s’affichera automatiquement ici; vous n’aurez aucune mesure à prendre pour qu’elle soit prise en considération.",
@@ -11277,6 +11269,10 @@
   "fWNqcM": {
     "defaultMessage": "Lien externe vers de l'information",
     "description": "Label displayed on the community form information URL field"
+  },
+  "fWqmm5": {
+    "defaultMessage": "mois",
+    "description": "Lowercase label for the employment length months, shown inline in a sentence"
   },
   "fY0W2V": {
     "defaultMessage": "Vous avez déjà une demande dans ce bassin.",
@@ -14461,10 +14457,6 @@
     "defaultMessage": "La personne pourra être recommandée pour les classifications sélectionnées ci-dessus jusqu'à cette date (inclusivement).",
     "description": "Help text for referral expiry date field"
   },
-  "/4oe7T": {
-    "defaultMessage": "les utilisateurs ne recevront pas de notification lorsque le processus d’emploi sera publié",
-    "description": "Hidden process description list item 2"
-  },
   "rpM/Sw": {
     "defaultMessage": "Gérer les modèles d’emploi",
     "description": "Long title for the index job poster template page"
@@ -14884,10 +14876,6 @@
   "tc3sSC": {
     "defaultMessage": "L'équipe",
     "description": "Card title, team"
-  },
-  "f+nTry": {
-    "defaultMessage": "Ce numéro de processus provient de votre conseillère ou conseiller en RH.",
-    "description": "Additional context describing the pools process number."
   },
   "tgPKAn": {
     "defaultMessage": "Nominations",
@@ -15493,6 +15481,10 @@
     "defaultMessage": "Consulter un résumé de tous les événements de gestion des talents et de leur statut.",
     "description": "Subtitle for talent event table"
   },
+  "w7CBcx": {
+    "defaultMessage": "ans",
+    "description": "Lowercase label for the employment length years, shown inline in a sentence"
+  },
   "w7E0He": {
     "defaultMessage": "Compétences essentielles",
     "description": "Title for the required skills snapshot section"
@@ -15544,6 +15536,10 @@
   "wO1c70": {
     "defaultMessage": "Cette section demande des renseignements standards sur le recrutement, tels que la classification, le titre du poste et la date de clôture.",
     "description": "Sub title for basic information"
+  },
+  "wOA4HF": {
+    "defaultMessage": "La durée du poste comprend une période déterminée. Sélectionnez au moins un mécanisme de dotation pour une période déterminée.",
+    "description": "Required error for the specified period staffing mechanism field"
   },
   "wORNl0": {
     "defaultMessage": "Sélectionnez un groupe ou plus",
@@ -16318,6 +16314,10 @@
   "zNgDex": {
     "defaultMessage": "Zone de sélection",
     "description": "Label for a process' area of selection"
+  },
+  "zOlQhG": {
+    "defaultMessage": "La durée du poste comprend une durée indéterminée. Sélectionnez au moins un mécanisme de dotation pour une durée indéterminée.",
+    "description": "Required error for the indeterminate staffing mechanism field"
   },
   "zRw5Fs": {
     "defaultMessage": "Retirez {userName} de {poolName}.",
