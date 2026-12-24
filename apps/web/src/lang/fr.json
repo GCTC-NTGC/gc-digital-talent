@@ -6140,7 +6140,7 @@
     "description": "Count of nominees"
   },
   "LjYzkS": {
-    "defaultMessage": "Postulez le ou avant le {closingDate}",
+    "defaultMessage": "Postulez au plus tard le {closingDate}",
     "description": "Message to apply to the pool before deadline"
   },
   "LlE+CS": {
