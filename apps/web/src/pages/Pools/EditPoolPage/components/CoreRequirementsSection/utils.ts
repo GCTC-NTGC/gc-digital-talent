@@ -186,14 +186,14 @@ export const officePresenceDescriptions: Record<
 > = {
   [OfficePresence.OnSite]: defineMessage({
     defaultMessage:
-      "Successful candidates are required to work onsite. Telework in only permitted as an exception with management approval. Successful candidates are required to reside within commutable distance of the designated office location.",
-    id: "fCyT8r",
+      "Successful candidates are required to work onsite. Telework is only permitted as an exception with management approval. Successful candidates are required to reside within commutable distance of the designated office location.",
+    id: "CeYvMt",
     description: "Description of on-site office presence",
   }),
   [OfficePresence.Hybrid]: defineMessage({
     defaultMessage:
-      "Successful candidates are expected to work onsite in accordance with the Direction on Prescribed Presence in the Workplace. Those who reside 125 km or more from the designated office location may be required to relocate.",
-    id: "H91k3/",
+      "Successful candidates are expected to work onsite in accordance with the <italic>Direction on Prescribed Presence in the Workplace</italic>. Those who reside 125 km or more from the designated office location may be required to relocate.",
+    id: "dhAh3t",
     description: "Description of hybrid office presence",
   }),
   [OfficePresence.Remote]: defineMessage({

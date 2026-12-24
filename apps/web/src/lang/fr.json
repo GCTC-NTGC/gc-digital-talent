@@ -4917,8 +4917,8 @@
     "defaultMessage": "Numéro du processus de sélection",
     "description": "Label for pool advertisement selection process number"
   },
-  "H91k3/": {
-    "defaultMessage": "Les personnes retenues doivent travailler sur place conformément à l’Orientation concernant la présence prescrite au lieu de travail. Celles qui résident à 125 km ou plus du bureau désigné pourraient devoir déménager.",
+  "dhAh3t": {
+    "defaultMessage": "Les personnes retenues doivent travailler sur place conformément à <italic>l’Orientation concernant la présence prescrite au lieu de travail</italic>. Celles qui résident à 125 km ou plus du bureau désigné pourraient devoir déménager.",
     "description": "Description of hybrid office presence"
   },
   "HAhEOJ": {
@@ -11162,7 +11162,7 @@
     "defaultMessage": "Le processus pour {poolName} prend fin le {closingDate}. Continuer votre soumission.",
     "description": "Message for application deadline approaching notification"
   },
-  "fCyT8r": {
+  "CeYvMt": {
     "defaultMessage": "Les personnes retenues doivent travailler sur place. Le travail à distance n’est autorisé qu’à titre exceptionnel avec l’approbation de la direction. Les personnes retenues doivent résider à une distance raisonnable du bureau désigné.",
     "description": "Description of on-site office presence"
   },
