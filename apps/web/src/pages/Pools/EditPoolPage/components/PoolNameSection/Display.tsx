@@ -34,7 +34,6 @@ const Display = ({
     department,
     workStream,
     name,
-    opportunityLength,
     isHidden,
   } = pool;
 
@@ -162,12 +161,6 @@ const Display = ({
           {department
             ? localizedString(department.name, { intl })
             : notProvided}
-        </ToggleForm.FieldDisplay>
-        <ToggleForm.FieldDisplay
-          hasError={!opportunityLength}
-          label={intl.formatMessage(processMessages.employmentDuration)}
-        >
-          {localizedString(opportunityLength?.label, { intl })}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           label={intl.formatMessage(processMessages.hiddenProcess)}
