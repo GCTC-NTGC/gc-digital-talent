@@ -142,8 +142,8 @@ const ProcessNumberSection = ({
                   label={intl.formatMessage(processMessages.processNumber)}
                   context={intl.formatMessage({
                     defaultMessage:
-                      "This process number is obtained from your HR advisor",
-                    id: "teUR2H",
+                      "This process number is obtained from your HR advisor.",
+                    id: "f+nTry",
                     description:
                       "Additional context describing the pools process number.",
                   })}
