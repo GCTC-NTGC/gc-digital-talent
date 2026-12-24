@@ -882,6 +882,7 @@ export const PoolPoster = ({
                           }) + intl.formatMessage(commonMessages.dividingColon)
                         }
                         value={specifiedPeriodStaffing}
+                        suffix={<StaffingMechanismDialog />}
                       />
                     )}
                   </>
