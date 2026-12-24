@@ -194,6 +194,22 @@ const messages = defineMessages({
     id: "35K7H5",
     description: "Label for the city name of a location",
   },
+  yearsLabel: {
+    defaultMessage: "Years",
+    id: "+3c9wk",
+    description: "Label for the employment length years field",
+  },
+  monthsLabel: {
+    defaultMessage: "Months",
+    id: "Oqa0HN",
+    description: "Label for the employment length months field",
+  },
+  minimumError: {
+    defaultMessage: "Employment length must be at least one month.",
+    id: "nLCKh7",
+    description:
+      "Error shown when the employment length is set to zero years and zero months",
+  },
 });
 
 export default messages;

@@ -39,6 +39,7 @@ import { Button, Link, Notice, ToggleSection } from "@gc-digital-talent/ui";
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
 import { FRENCH_WORDS_PER_ENGLISH_WORD } from "~/constants/talentSearchConstants";
 import useToggleSectionInfo from "~/hooks/useToggleSectionInfo";
+import processMessages from "~/messages/processMessages";
 
 import type { SectionProps } from "../../types";
 import ActionWrapper from "../ActionWrapper";
@@ -56,7 +57,6 @@ import {
   departmentalAreaOfSelectionNotice,
   employmentLengthLegend,
   exclusionReasonLabel,
-  employmentLengthMessages,
   formValuesToSubmitData,
   indeterminateAppointmentNote,
   nationalAreaOfSelectionNotice,
@@ -433,7 +433,7 @@ const AreaOfSelectionSection = ({
   const validateEmploymentLength = (): string | true =>
     Number(selectedEmploymentLengthYears) === 0 &&
     Number(selectedEmploymentLengthMonths) === 0
-      ? intl.formatMessage(employmentLengthMessages.minimumError)
+      ? intl.formatMessage(processMessages.minimumError)
       : true;
 
   const atLevelOpportunityItems: CheckboxOption[] = [
@@ -714,9 +714,7 @@ const AreaOfSelectionSection = ({
                       <Select
                         id="employmentLengthYears"
                         name="employmentLengthYears"
-                        label={intl.formatMessage(
-                          employmentLengthMessages.yearsLabel,
-                        )}
+                        label={intl.formatMessage(processMessages.yearsLabel)}
                         nullSelection={intl.formatMessage(
                           uiMessages.nullSelectionOption,
                         )}
@@ -731,9 +729,7 @@ const AreaOfSelectionSection = ({
                       <Select
                         id="employmentLengthMonths"
                         name="employmentLengthMonths"
-                        label={intl.formatMessage(
-                          employmentLengthMessages.monthsLabel,
-                        )}
+                        label={intl.formatMessage(processMessages.monthsLabel)}
                         nullSelection={intl.formatMessage(
                           uiMessages.nullSelectionOption,
                         )}
