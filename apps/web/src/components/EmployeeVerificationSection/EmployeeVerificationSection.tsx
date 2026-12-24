@@ -279,7 +279,7 @@ const EmployeeVerificationSection = ({
                   </Link>
                 ) : (
                   <Link
-                    href={paths.createExperience()}
+                    href={paths.createExperienceType("work")}
                     mode="inline"
                     color="secondary"
                   >
