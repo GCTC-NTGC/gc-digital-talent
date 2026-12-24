@@ -9,7 +9,7 @@ import type {
   ViewTrainingOpportunityPageQuery,
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   NotFound,
   Heading,
@@ -81,14 +81,13 @@ export const ViewTrainingOpportunityForm = ({
           </FieldDisplay>
           <FieldDisplay label={intl.formatMessage(formLabels.courseLanguage)}>
             <Chip color="primary">
-              {getLocalizedName(
-                trainingOpportunity.courseLanguage?.label,
+              {localizedString(trainingOpportunity.courseLanguage?.label, {
                 intl,
-              )}
+              })}
             </Chip>
           </FieldDisplay>
           <FieldDisplay label={intl.formatMessage(formLabels.format)}>
-            {getLocalizedName(trainingOpportunity.courseFormat?.label, intl)}
+            {localizedString(trainingOpportunity.courseFormat?.label, { intl })}
           </FieldDisplay>
           <FieldDisplay
             label={intl.formatMessage(formLabels.applicationDeadline)}
@@ -193,10 +192,9 @@ const ViewTrainingOpportunityPage = ({
   const { trainingOpportunityId } = useRequiredParams<RouteParams>(
     "trainingOpportunityId",
   );
-  const trainingOpportunityName = getLocalizedName(
-    trainingOpportunity.title,
+  const trainingOpportunityName = localizedString(trainingOpportunity.title, {
     intl,
-  );
+  });
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [
@@ -241,8 +239,7 @@ const ViewTrainingOpportunityPage_Query = graphql(/* GraphQL */ `
   query ViewTrainingOpportunityPage($id: UUID!) {
     trainingOpportunity(id: $id) {
       title {
-        en
-        fr
+        localized
       }
       ...TrainingOpportunityView
     }

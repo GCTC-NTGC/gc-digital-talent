@@ -85,8 +85,7 @@ export const WorkExperienceDialog_Fragment = graphql(/* GraphQL */ `
     cSuiteRoleTitle {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     department {
@@ -103,14 +102,12 @@ export const WorkExperienceDialog_Fragment = graphql(/* GraphQL */ `
     workStreams {
       id
       name {
-        en
-        fr
+        localized
       }
       community {
         id
         name {
-          en
-          fr
+          localized
         }
       }
     }

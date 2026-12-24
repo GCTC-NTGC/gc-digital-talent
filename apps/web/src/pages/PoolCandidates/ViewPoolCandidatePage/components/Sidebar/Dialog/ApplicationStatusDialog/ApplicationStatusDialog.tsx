@@ -9,7 +9,7 @@ import {
   getFragment,
   graphql,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import type { StatusButtonProps } from "@gc-digital-talent/ui";
 import { Dialog, StatusButton } from "@gc-digital-talent/ui";
@@ -110,8 +110,9 @@ const ApplicationStatusDialog = ({ query }: ApplicationStatusDialogProps) => {
           icon={PencilSquareIcon}
           block
         >
-          {application.applicationStatusData?.status?.label.localized ??
-            intl.formatMessage(commonMessages.notAvailable)}
+          {localizedString(application.applicationStatusData?.status?.label, {
+            intl,
+          })}
         </StatusButton>
       </Dialog.Trigger>
       <Dialog.Content>

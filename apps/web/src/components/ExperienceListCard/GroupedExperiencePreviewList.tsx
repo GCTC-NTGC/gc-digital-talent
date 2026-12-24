@@ -8,7 +8,7 @@ import {
   type FragmentType,
 } from "@gc-digital-talent/graphql";
 import { groupBy } from "@gc-digital-talent/helpers";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { CardSeparator, PreviewList } from "@gc-digital-talent/ui";
 
 import useRoutes from "~/hooks/useRoutes";
@@ -53,14 +53,12 @@ export const GroupedExperiencePreviewList_Fragment = graphql(/* GraphQL */ `
       }
       department {
         name {
-          en
-          fr
+          localized
         }
       }
       cafForce {
         label {
-          en
-          fr
+          localized
         }
       }
       ...WorkExperienceItem
@@ -114,9 +112,9 @@ const GroupedExperiencePreviewList = ({
             exp.organization ?? intl.formatMessage(commonMessages.notAvailable)
           );
         case EmploymentCategory.GovernmentOfCanada:
-          return getLocalizedName(exp.department?.name, intl);
+          return localizedString(exp.department?.name, { intl });
         case EmploymentCategory.CanadianArmedForces:
-          return getLocalizedName(exp.cafForce?.label, intl);
+          return localizedString(exp.cafForce?.label, { intl });
       }
     }
 

@@ -42,7 +42,7 @@
     "react-intl": "^10.1.26",
     "react-router": "^8.5.4",
     "tsconfig": "workspace:*",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "vitest": "^5.0.5",
     "yargs": "^18.2.1"

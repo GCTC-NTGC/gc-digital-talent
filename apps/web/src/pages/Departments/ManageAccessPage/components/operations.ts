@@ -13,8 +13,7 @@ export const UpdateUserDepartmentRoles_Mutation = graphql(/* GraphQL */ `
           name
           isTeamBased
           displayName {
-            en
-            fr
+            localized
           }
         }
       }
@@ -36,8 +35,7 @@ export const DepartmentManageAccessPage_DepartmentFragment = graphql(
           name
           isTeamBased
           displayName {
-            en
-            fr
+            localized
           }
         }
         user {

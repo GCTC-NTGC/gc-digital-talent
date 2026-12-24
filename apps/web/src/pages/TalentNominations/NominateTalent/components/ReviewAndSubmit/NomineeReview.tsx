@@ -6,7 +6,7 @@ import {
   graphql,
   TalentNominationStep,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 
 import FieldDisplay from "~/components/FieldDisplay/FieldDisplay";
 import { getFullNameLabel } from "~/utils/nameUtils";
@@ -91,8 +91,10 @@ const NomineeReview = ({ nomineeQuery }: NomineeReviewProps) => {
             description: "Label for the nominee's department",
           })}
         >
-          {talentNomination?.nominee?.department?.name.localized ??
-            intl.formatMessage(commonMessages.notProvided)}
+          {localizedString(talentNomination?.nominee?.department?.name, {
+            intl,
+            fallback: commonMessages.notProvided,
+          })}
         </FieldDisplay>
       </div>
     </>

@@ -13,9 +13,9 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import {
+  localizedString,
   commonMessages,
   formMessages,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import {
@@ -148,8 +148,7 @@ const UpdateTrainingOpportunityPage_Query = graphql(/* GraphQL */ `
   query UpdateTrainingOpportunityPage($id: UUID!) {
     trainingOpportunity(id: $id) {
       title {
-        en
-        fr
+        localized
       }
       ...TrainingOpportunityView
     }
@@ -188,9 +187,9 @@ const UpdateTrainingOpportunityPage = () => {
       return Promise.reject(new Error(result.error?.toString()));
     });
 
-  const trainingOpportunityName = getLocalizedName(
+  const trainingOpportunityName = localizedString(
     data?.trainingOpportunity?.title,
-    intl,
+    { intl },
   );
 
   const navigationCrumbs = useBreadcrumbs({

@@ -4,7 +4,7 @@ import { useQuery } from "urql";
 import { htmlToRichTextJSON, RichTextRenderer } from "@gc-digital-talent/forms";
 import { graphql } from "@gc-digital-talent/graphql";
 import { NotFoundError } from "@gc-digital-talent/helpers";
-import { commonMessages, navigationMessages } from "@gc-digital-talent/i18n";
+import { localizedString, navigationMessages } from "@gc-digital-talent/i18n";
 import { Breadcrumbs, Container, Loading, Notice } from "@gc-digital-talent/ui";
 
 import SEO from "~/components/SEO/SEO";
@@ -48,9 +48,7 @@ const JobPosterArchivePage = () => {
       description: "Label for an item that has been closed",
     },
     {
-      title:
-        data?.pool?.name?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+      title: localizedString(data?.pool?.name, { intl }),
     },
   );
 

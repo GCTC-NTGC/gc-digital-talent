@@ -27,13 +27,13 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
-  formMessages,
-  uiMessages,
   ENUM_SORT_ORDER,
-  sortLocalizedEnumOptions,
-  getLocalizedName,
+  formMessages,
   narrowEnumType,
+  sortLocalizedEnumOptions,
+  uiMessages,
 } from "@gc-digital-talent/i18n";
 import { Button, Notice, ToggleSection, Ul } from "@gc-digital-talent/ui";
 
@@ -63,22 +63,19 @@ const EditPoolName_Fragment = graphql(/* GraphQL */ `
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     opportunityLength {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     workStream {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     classification {
@@ -92,8 +89,7 @@ const EditPoolName_Fragment = graphql(/* GraphQL */ `
       id
       departmentNumber
       name {
-        en
-        fr
+        localized
       }
     }
     name {
@@ -103,15 +99,13 @@ const EditPoolName_Fragment = graphql(/* GraphQL */ `
     areaOfSelection {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     selectionLimitations {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     isHidden
@@ -130,8 +124,7 @@ const PoolNameOptions_Query = graphql(/* GraphQL */ `
     workStreams {
       id
       name {
-        en
-        fr
+        localized
       }
       community {
         id
@@ -332,8 +325,8 @@ const PoolNameSection = ({
 
   const subtitle = intl.formatMessage({
     defaultMessage:
-      "This section covers the process's basics, including classification, job title, and closing date.",
-    id: "7Yacsa",
+      "This section covers the process’s basics, such as the classification and job title.",
+    id: "Wf0eIO",
     description: "Describes selecting a advertisement details for a process.",
   });
 
@@ -458,7 +451,7 @@ const PoolNameSection = ({
                   )}
                   options={workStreamsFiltered.map((workStream) => ({
                     value: workStream.id,
-                    label: getLocalizedName(workStream?.name, intl),
+                    label: localizedString(workStream?.name, { intl }),
                   }))}
                   disabled={formDisabled}
                 />

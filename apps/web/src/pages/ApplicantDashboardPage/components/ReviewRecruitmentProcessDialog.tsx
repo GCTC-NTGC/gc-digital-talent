@@ -12,6 +12,7 @@ import { RadioGroup } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import {
+  localizedString,
   commonMessages,
   formMessages,
   getLocale,
@@ -255,7 +256,10 @@ const ReviewRecruitmentProcessDialog = ({
               label={intl.formatMessage(talentRequestMessages.jobTitle)}
               className="xs:col-span-2"
             >
-              {pool.name?.localized ?? nullMessage}
+              {localizedString(pool.name, {
+                intl,
+                fallback: commonMessages.notFound,
+              })}
             </FieldDisplay>
             <FieldDisplay
               label={intl.formatMessage(talentRequestMessages.classification)}

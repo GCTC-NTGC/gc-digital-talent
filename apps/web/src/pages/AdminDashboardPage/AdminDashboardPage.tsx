@@ -22,8 +22,8 @@ import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
-  getLocalizedName,
   navigationMessages,
 } from "@gc-digital-talent/i18n";
 import {
@@ -79,7 +79,7 @@ const RoleChips = ({ roles, intl }: RoleChipsProps) => {
   const roleChips = uniqueRoles
     ? orderRoles(uniqueRoles, intl).map((role) => (
         <Chip color="warning" key={role.id} className="mr-1.5">
-          {getLocalizedName(role.displayName, intl)}
+          {localizedString(role.displayName, { intl })}
         </Chip>
       ))
     : null;

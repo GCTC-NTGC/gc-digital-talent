@@ -1,4 +1,7 @@
+import InformationCircleIcon from "@heroicons/react/24/outline/InformationCircleIcon";
+import { Suspense } from "react";
 import { defineMessage, useIntl } from "react-intl";
+import { Await, useLoaderData } from "react-router";
 import { useMutation, useQuery, type OperationContext } from "urql";
 
 import { ROLE_NAME } from "@gc-digital-talent/auth";
@@ -7,10 +10,12 @@ import {
   graphql,
   type FragmentType,
 } from "@gc-digital-talent/graphql";
-import { navigationMessages } from "@gc-digital-talent/i18n";
+import { navigationMessages, uiMessages } from "@gc-digital-talent/i18n";
 import { useLocalStorage } from "@gc-digital-talent/storage";
 import {
   Link,
+  Loading,
+  Notice,
   Pending,
   Separator,
   TableOfContents,
@@ -28,6 +33,7 @@ import { PAGE_SECTION_ID } from "~/constants/sections/userProfile";
 import { KEY_NEW_USER_LANGUAGE_PRESET } from "~/constants/storageKeys";
 import useRoutes from "~/hooks/useRoutes";
 import profileMessages from "~/messages/profileMessages";
+import { getUrl } from "~/utils/pscQuestionnaire";
 
 const ProfileUpdateUser_Mutation = graphql(/* GraphQL */ `
   mutation UpdateUserAsUser($id: ID!, $user: UpdateUserAsUserInput!) {
@@ -55,6 +61,10 @@ export interface ProfilePageProps {
   userQuery: FragmentType<typeof UserProfile_Fragment>;
 }
 
+export const clientLoader = () => ({
+  pscQuestionnaireUrl: getUrl().catch(() => null),
+});
+
 export const ProfileForm = ({ userQuery }: ProfilePageProps) => {
   const intl = useIntl();
   const paths = useRoutes();
@@ -75,6 +85,7 @@ export const ProfileForm = ({ userQuery }: ProfilePageProps) => {
       return res.data?.updateUserAsUser;
     });
   };
+  const { pscQuestionnaireUrl } = useLoaderData<typeof clientLoader>();
 
   const sectionProps = {
     query: user,
@@ -127,6 +138,58 @@ export const ProfileForm = ({ userQuery }: ProfilePageProps) => {
           </TableOfContents.Section>
           <TableOfContents.Section id={PAGE_SECTION_ID.DEI}>
             <DiversityEquityInclusion {...sectionProps} />
+            <Suspense
+              fallback={
+                <Loading inline={true}>
+                  {intl.formatMessage(uiMessages.loadingTitle)}
+                </Loading>
+              }
+            >
+              <Await resolve={pscQuestionnaireUrl}>
+                {(url) =>
+                  url ? (
+                    <Notice.Root mode="inline" className="mt-6">
+                      <Notice.Title icon={InformationCircleIcon} as="h2">
+                        {intl.formatMessage({
+                          defaultMessage:
+                            "Public Service Commission (PSC) Diversity Questionnaire",
+                          id: "LN3Xj2",
+                          description: "PSC Questionnaire title",
+                        })}
+                      </Notice.Title>
+                      <Notice.Content>
+                        <p className="mb-6">
+                          {intl.formatMessage({
+                            defaultMessage:
+                              "Help the PSC understand who applies to federal public service jobs and whether that reflects Canada’s diversity.",
+                            id: "5lMOHk",
+                            description: "PSC Questionnaire description 1",
+                          })}
+                        </p>
+                        <p>
+                          {intl.formatMessage({
+                            defaultMessage:
+                              "Participation is voluntary and confidential and will only take a few minutes.",
+                            id: "vInWZ3",
+                            description: "PSC Questionnaire description 2",
+                          })}
+                        </p>
+                      </Notice.Content>
+                      <Notice.Actions>
+                        <Link mode="inline" color="black" href={url} external>
+                          {intl.formatMessage({
+                            defaultMessage:
+                              "Public Service Commission Diversity Questionnaire",
+                            id: "l13uC0",
+                            description: "PSC Questionnaire action link",
+                          })}
+                        </Link>
+                      </Notice.Actions>
+                    </Notice.Root>
+                  ) : null
+                }
+              </Await>
+            </Suspense>
           </TableOfContents.Section>
           <TableOfContents.Section
             id={PAGE_SECTION_ID.CITIZEN_VETERAN_PRIORITY}

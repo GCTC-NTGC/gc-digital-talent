@@ -42,14 +42,12 @@ export const UserEmployeeVerification_Fragment = graphql(/* GraphQL */ `
       }
       department {
         name {
-          en
-          fr
+          localized
         }
       }
       cafForce {
         label {
-          en
-          fr
+          localized
         }
       }
     }

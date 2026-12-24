@@ -9,7 +9,7 @@ import {
   PoolAreaOfSelection,
   PoolSelectionLimitation,
 } from "@gc-digital-talent/graphql";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
 import processMessages from "~/messages/processMessages";
@@ -64,7 +64,10 @@ const Display = ({
               hasError={!areaOfSelection}
               label={intl.formatMessage(processMessages.areaOfSelection)}
             >
-              {getLocalizedName(areaOfSelection?.label, intl) || notProvided}
+              {localizedString(areaOfSelection?.label, {
+                intl,
+                fallback: commonMessages.notProvided,
+              })}
             </ToggleForm.FieldDisplay>
             {areaOfSelection && possibleEmployeeLimitations.length > 0 ? (
               <ToggleForm.FieldDisplay
@@ -126,7 +129,7 @@ const Display = ({
           hasError={!workStream}
           label={intl.formatMessage(processMessages.stream)}
         >
-          {getLocalizedName(workStream?.name, intl)}
+          {localizedString(workStream?.name, { intl })}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           hasError={!name?.en}
@@ -156,16 +159,16 @@ const Display = ({
           hasError={!department}
           label={intl.formatMessage(commonMessages.department)}
         >
-          {department ? getLocalizedName(department.name, intl) : notProvided}
+          {department
+            ? localizedString(department.name, { intl })
+            : notProvided}
         </ToggleForm.FieldDisplay>
-        {!jobPosterPolicyCompliance && (
-          <ToggleForm.FieldDisplay
-            hasError={!opportunityLength}
-            label={intl.formatMessage(processMessages.employmentDuration)}
-          >
-            {getLocalizedName(opportunityLength?.label, intl)}
-          </ToggleForm.FieldDisplay>
-        )}
+        <ToggleForm.FieldDisplay
+          hasError={!opportunityLength}
+          label={intl.formatMessage(processMessages.employmentDuration)}
+        >
+          {localizedString(opportunityLength?.label, { intl })}
+        </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           label={intl.formatMessage(processMessages.hiddenProcess)}
         >

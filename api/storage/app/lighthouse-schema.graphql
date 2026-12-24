@@ -884,10 +884,6 @@ enum Permission {
   ViewAnyDevelopmentProgram
   CreateAnyDevelopmentProgram
   UpdateAnyDevelopmentProgram
-  ViewAnyGenericJobTitle
-  CreateAnyGenericJobTitle
-  UpdateAnyGenericJobTitle
-  DeleteAnyGenericJobTitle
   ViewAnySkill
   CreateAnySkill
   UpdateAnySkill
@@ -1570,16 +1566,6 @@ enum FlexibleWorkLocation {
   REMOTE
   HYBRID
   ONSITE
-}
-
-enum GenericJobTitleKey {
-  TECHNICIAN_IT01
-  ANALYST_IT02
-  TEAM_LEADER_IT03
-  TECHNICAL_ADVISOR_IT03
-  SENIOR_ADVISOR_IT04
-  MANAGER_IT04
-  DIGITAL_LEADER_EX_03
 }
 
 enum GovContractorRoleSeniority {
@@ -2671,17 +2657,9 @@ type Classification {
   level: Int!
   minSalary: Int
   maxSalary: Int
-  genericJobTitles: [GenericJobTitle]
   isAvailableInSearch: Boolean
   groupAndLevel: String!
   displayName: String!
-}
-
-type GenericJobTitle {
-  id: ID!
-  key: GenericJobTitleKey!
-  name: LocalizedString
-  classification: Classification
 }
 
 type Department implements HasRoleAssignments {
@@ -4353,10 +4331,6 @@ input EducationExperienceHasMany {
 
 input AwardExperienceHasMany {
   create: [AwardExperienceInput!]
-}
-
-input GenericJobTitleBelongsToMany {
-  sync: [ID!]
 }
 
 input CreatePoolInput {

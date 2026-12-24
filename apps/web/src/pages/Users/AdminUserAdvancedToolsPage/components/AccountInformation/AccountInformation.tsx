@@ -13,6 +13,7 @@ import type { FragmentType, Language } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes, workEmailDomainRegex } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -162,7 +163,7 @@ const AccountInformation = ({
     "Language",
   ).map(({ value, label }) => ({
     value,
-    label: label.localized ?? intl.formatMessage(commonMessages.notAvailable),
+    label: localizedString(label, { intl }),
   }));
 
   const handleSubmit = async (values: FormValues) => {

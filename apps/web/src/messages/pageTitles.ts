@@ -132,4 +132,9 @@ export default defineMessages({
     id: "yIoVwH",
     description: "Title for professional HR resources page",
   },
+  primeMinistersInnovationFellowsProgram: {
+    defaultMessage: "Prime Minister's Innovation Fellows Program",
+    id: "kR/Kop",
+    description: "Title for Prime Minister's Innovation Fellows Program page",
+  },
 });

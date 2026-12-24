@@ -29,6 +29,7 @@ import {
 } from "@gc-digital-talent/helpers";
 import type { Locales } from "@gc-digital-talent/i18n";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -451,9 +452,10 @@ const CareerObjectiveSection = ({
     options.communities,
   ).map((community) => ({
     value: community.id,
-    label:
-      community.name?.localized ??
-      intl.formatMessage(commonMessages.notProvided),
+    label: localizedString(community.name, {
+      intl,
+      fallback: commonMessages.notProvided,
+    }),
   }));
   communityOptions = alphaSortOptions(communityOptions);
   communityOptions = [
@@ -469,17 +471,19 @@ const CareerObjectiveSection = ({
       .find((community) => community?.id === watchCommunityId)
       ?.workStreams?.map((workStream) => ({
         value: workStream.id,
-        label:
-          workStream.name?.localized ??
-          intl.formatMessage(commonMessages.notProvided),
+        label: localizedString(workStream.name, {
+          intl,
+          fallback: commonMessages.notProvided,
+        }),
       })) ?? [];
   workStreamOptions.sort(sortAlphaBy((ws) => nodeToString(ws.label)));
   const departmentOptions: ComponentProps<typeof Combobox>["options"] =
     unpackMaybes(options.departments)?.map((department) => ({
       value: department.id,
-      label:
-        department.name?.localized ??
-        intl.formatMessage(commonMessages.notProvided),
+      label: localizedString(department.name, {
+        intl,
+        fallback: commonMessages.notProvided,
+      }),
     })) ?? [];
   departmentOptions.sort(
     sortAlphaBy((department) => nodeToString(department.label)),
@@ -490,9 +494,10 @@ const CareerObjectiveSection = ({
       "CSuiteRoleTitle",
     ).map((cSuiteRoleTitle) => ({
       value: cSuiteRoleTitle.value,
-      label:
-        cSuiteRoleTitle?.label?.localized ??
-        intl.formatMessage(commonMessages.notProvided),
+      label: localizedString(cSuiteRoleTitle?.label, {
+        intl,
+        fallback: commonMessages.notProvided,
+      }),
     }));
 
   return (

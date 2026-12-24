@@ -36,6 +36,24 @@ class AuthControllerTest extends TestCase
         $this->assertSame($query['code_challenge'], rtrim(strtr(base64_encode(hash('sha256', $codeVerifier, true)), '+/', '-_'), '='));
     }
 
+    public function testLoginStoresDevServerInSessionInLocalEnvironment()
+    {
+        $this->app['env'] = 'local';
+
+        $this->call('GET', '/login', ['devServer' => '1']);
+
+        $this->assertSame('1', $this->app['session']->get('devServer'));
+    }
+
+    public function testLoginDiscardsDevServerOutsideLocalEnvironment()
+    {
+        $this->app['env'] = 'production';
+
+        $this->call('GET', '/login', ['devServer' => '1']);
+
+        $this->assertNull($this->app['session']->get('devServer'));
+    }
+
     public function testAuthCallbackSendsCodeVerifierToTokenEndpoint()
     {
         $this->seed(RolePermissionSeeder::class);
@@ -306,6 +324,82 @@ class AuthControllerTest extends TestCase
         Http::assertNothingSent();
     }
 
+    public function testAuthCallbackRedirectsToRelativeFromPath()
+    {
+        $this->seed(RolePermissionSeeder::class);
+        config([
+            'app.url' => 'https://talent.example.ca',
+            'oauth.post_login_redirect' => 'https://talent.example.ca/dashboard',
+        ]);
+        User::factory()->create(['sub' => 'existing-sub']);
+
+        $response = $this->loginWithIdTokenClaims([
+            'sub' => 'existing-sub',
+            'nonce' => 'abc',
+            'state' => 'abc',
+        ], ['from' => '/applications']);
+
+        $this->assertStringStartsWith('https://talent.example.ca/applications?', $response->headers->get('Location'));
+    }
+
+    public function testAuthCallbackRejectsProtocolRelativeFromPath()
+    {
+        $this->seed(RolePermissionSeeder::class);
+        config([
+            'app.url' => 'https://talent.example.ca',
+            'oauth.post_login_redirect' => 'https://talent.example.ca/dashboard',
+        ]);
+        User::factory()->create(['sub' => 'existing-sub']);
+
+        $response = $this->loginWithIdTokenClaims([
+            'sub' => 'existing-sub',
+            'nonce' => 'abc',
+            'state' => 'abc',
+        ], ['from' => '//evil.example.com']);
+
+        $location = $response->headers->get('Location');
+        $this->assertStringStartsWith('https://talent.example.ca/dashboard?', $location);
+        $this->assertStringNotContainsString('evil.example.com', $location);
+    }
+
+    public function testAuthCallbackRejectsBackslashProtocolRelativeFromPath()
+    {
+        $this->seed(RolePermissionSeeder::class);
+        config([
+            'app.url' => 'https://talent.example.ca',
+            'oauth.post_login_redirect' => 'https://talent.example.ca/dashboard',
+        ]);
+        User::factory()->create(['sub' => 'existing-sub']);
+
+        $response = $this->loginWithIdTokenClaims([
+            'sub' => 'existing-sub',
+            'nonce' => 'abc',
+            'state' => 'abc',
+        ], ['from' => '/\\evil.example.com']);
+
+        $location = $response->headers->get('Location');
+        $this->assertStringStartsWith('https://talent.example.ca/dashboard?', $location);
+        $this->assertStringNotContainsString('evil.example.com', $location);
+    }
+
+    public function testAuthCallbackRejectsProtocolRelativeFromPathForNewUser()
+    {
+        $this->seed(RolePermissionSeeder::class);
+        config([
+            'oauth.post_login_registration_redirect' => 'https://talent.example.ca/getting-started',
+        ]);
+
+        $response = $this->loginWithIdTokenClaims([
+            'sub' => 'brand-new-sub',
+            'nonce' => 'abc',
+            'state' => 'abc',
+        ], ['from' => '//evil.example.com']);
+
+        $location = $response->headers->get('Location');
+        $this->assertStringStartsWith('https://talent.example.ca/getting-started?', $location);
+        $this->assertStringNotContainsString('evil.example.com', $location);
+    }
+
     public function testRefreshAcceptsTokenViaPostBody()
     {
         Http::fake([
@@ -416,7 +510,7 @@ class AuthControllerTest extends TestCase
      * Run the auth callback with an unsigned id_token built from the given claims.
      * The callback does not verify the token signature.
      */
-    private function loginWithIdTokenClaims(array $claims)
+    private function loginWithIdTokenClaims(array $claims, array $session = [])
     {
         $encode = fn (array $data) => rtrim(strtr(base64_encode(json_encode($data)), '+/', '-_'), '=');
         $idToken = $encode(['alg' => 'HS256', 'typ' => 'JWT']).'.'.$encode($claims).'.'.base64_encode('signature');
@@ -425,10 +519,10 @@ class AuthControllerTest extends TestCase
             ->push(['id_token' => $idToken], 200)
             ->whenEmpty(Http::response());
 
-        return $this->withSession([
+        return $this->withSession(array_merge([
             'state' => $claims['state'],
             'nonce' => $claims['nonce'],
-        ])->call('GET', '/auth-callback', [
+        ], $session))->call('GET', '/auth-callback', [
             'state' => $claims['state'],
             'nonce' => $claims['nonce'],
             'code' => 'code',

@@ -58,7 +58,6 @@ return [
         'classification' => 'classification',
         'department' => 'department',
         'developmentProgram' => 'developmentProgram',
-        'genericJobTitle' => 'genericJobTitle',
         'skill' => 'skill',
         'skillFamily' => 'skillFamily',
         'user' => 'user',
@@ -77,7 +76,7 @@ return [
         'applicationAssessment' => 'applicationAssessment',
         'applicationDecision' => 'applicationDecision',
         'applicationPlacement' => 'applicationPlacement',
-        'applicationStatus' => 'applicationStatus', // TODO: remove - to be replaced by applicationAssessment and applicationDecision, but can't be fully removed until after #8671.
+        'applicationStatus' => 'applicationStatus',
         'applicantCount' => 'applicantCount',
         'jobPosterTemplate' => 'jobPosterTemplate',
         'talentRequest' => 'talentRequest',
@@ -169,23 +168,6 @@ return [
         'update-any-developmentProgram' => [
             'en' => 'Update Any Development program',
             'fr' => 'Mettre à jour tout programme de perfectionnement',
-        ],
-
-        'view-any-genericJobTitle' => [
-            'en' => 'View Any Generic Job Title',
-            'fr' => 'Visionner tout titre générique de l\'emploi',
-        ],
-        'create-any-genericJobTitle' => [
-            'en' => 'Create Any Generic Job Title',
-            'fr' => 'Créer tout titre générique de l\'emploi',
-        ],
-        'update-any-genericJobTitle' => [
-            'en' => 'Update Any Generic Job Title',
-            'fr' => 'Mettre à jour tout titre générique de l\'emploi',
-        ],
-        'delete-any-genericJobTitle' => [
-            'en' => 'Delete Any Generic Job Title',
-            'fr' => 'Supprimer tout titre générique de l\'emploi',
         ],
 
         'view-any-skill' => [
@@ -907,9 +889,6 @@ return [
             'developmentProgram' => [
                 'any' => ['view'],
             ],
-            'genericJobTitle' => [
-                'any' => ['view'],
-            ],
             'skill' => [
                 'any' => ['view'],
             ],
@@ -1159,9 +1138,6 @@ return [
             ],
             'developmentProgram' => [
                 'any' => ['create', 'update'],
-            ],
-            'genericJobTitle' => [
-                'any' => ['create', 'update', 'delete'],
             ],
             'skill' => [
                 'any' => ['create', 'update', 'delete'],

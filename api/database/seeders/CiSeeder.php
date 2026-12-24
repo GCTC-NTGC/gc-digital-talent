@@ -16,11 +16,11 @@ class CiSeeder extends Seeder
             RolePermissionSeeder::class,
             ClassificationSeeder::class,
             DepartmentSeeder::class,
-            GenericJobTitleSeeder::class,
             SkillFamilySeeder::class,
             SkillSeeder::class,
             CommunitySeeder::class,
             WorkStreamSeeder::class,
+            LocationSeeder::class,
             JobPosterTemplateSeeder::class,
 
             // convenient test data

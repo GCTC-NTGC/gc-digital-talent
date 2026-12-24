@@ -811,17 +811,9 @@ type Classification {
   level: Int!
   minSalary: Int @rename(attribute: "min_salary")
   maxSalary: Int @rename(attribute: "max_salary")
-  genericJobTitles: [GenericJobTitle] @belongsToMany
   isAvailableInSearch: Boolean @rename(attribute: "is_available_in_search")
   groupAndLevel: String! @rename(attribute: "formattedGroupAndLevel")
   displayName: String!
-}
-
-type GenericJobTitle {
-  id: ID!
-  key: GenericJobTitleKey!
-  name: LocalizedString
-  classification: Classification @belongsTo
 }
 
 type Department implements HasRoleAssignments {
@@ -3125,9 +3117,6 @@ input EducationExperienceHasMany {
 input AwardExperienceHasMany {
   create: [AwardExperienceInput!]
 }
-input GenericJobTitleBelongsToMany {
-  sync: [ID!]
-}
 
 input CreatePoolInput {
   classification: ClassificationBelongsTo
@@ -3851,11 +3840,10 @@ type Mutation {
     talentRequestId: UUID!
   ): Boolean
     @guard
-    @canFind(
-      ability: "update"
-      find: "talentRequestId"
+    @canModel(
+      ability: "createTrackedUsers"
       model: "TalentRequest"
-      scopes: ["withPolicyEagerLoads"]
+      injectArgs: true
     )
     @field(resolver: "TalentRequestTrackedUserMutator@bulkCreateReferred")
     @validator
@@ -3865,11 +3853,10 @@ type Mutation {
     notReferredReason: TalentRequestTrackedUserNotReferredReason!
   ): Boolean
     @guard
-    @canFind(
-      ability: "update"
-      find: "talentRequestId"
+    @canModel(
+      ability: "createTrackedUsers"
       model: "TalentRequest"
-      scopes: ["withPolicyEagerLoads"]
+      injectArgs: true
     )
     @field(resolver: "TalentRequestTrackedUserMutator@bulkCreateNotReferred")
     @validator
@@ -3919,11 +3906,10 @@ type Mutation {
     input: CreateTalentRequestTrackedUserInput! @spread
   ): TalentRequestTrackedUser!
     @guard
-    @canFind(
-      ability: "update" # If the user can update the talent request, they can create tracked user
-      find: "talent_request_id"
+    @canModel(
+      ability: "createTrackedUsers"
       model: "TalentRequest"
-      scopes: ["withPolicyEagerLoads"]
+      injectArgs: true
     )
     @create
     @validator
