@@ -74,8 +74,6 @@ if
         /var/site/storage/logs \
         /var/site/bootstrap/cache && \
     touch /var/site/storage/logs/laravel.log && \
-    chown -R www-data:www-data /var/site && \
-    chmod -R 775 /var/site && \
     php artisan lighthouse:print-schema --write ;
 then
     add_section_block ":white_check_mark: Laravel cache setup *successful*."
@@ -135,6 +133,13 @@ if php artisan optimize ; then
     add_section_block ":white_check_mark: Laravel optimize *successful*."
 else
     add_section_block ":X: Laravel optimize *failed*. $MENTION"
+fi
+
+# Runs after the artisan steps so nothing they create stays owned by root
+if chown -R www-data:www-data /var/site && chmod -R 775 /var/site ; then
+    add_section_block ":white_check_mark: Storage ownership *successful*."
+else
+    add_section_block ":X: Storage ownership *failed*. $MENTION"
 fi
 
 # Load Laravel Scheduler cron
