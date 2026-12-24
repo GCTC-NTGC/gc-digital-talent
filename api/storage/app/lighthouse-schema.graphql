@@ -128,16 +128,6 @@ type LocalizedCommunityInterestAdditionalDuty implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
-type LocalizedCourseFormat implements LocalizedEnumOption {
-  value: CourseFormat!
-  label: LocalizedString!
-}
-
-type LocalizedDeadlineStatus implements LocalizedEnumOption {
-  value: DeadlineStatus!
-  label: LocalizedString!
-}
-
 type LocalizedDegreeType implements LocalizedEnumOption {
   value: DegreeType!
   label: LocalizedString!
@@ -1243,16 +1233,6 @@ enum CommunityInterestAdditionalDuty {
   PROCUREMENT
   PROJECT_MANAGEMENT
   REAL_PROPERTY_MANAGEMENT
-}
-
-enum CourseFormat {
-  ON_SITE
-  VIRTUAL
-}
-
-enum DeadlineStatus {
-  PUBLISHED
-  EXPIRED
 }
 
 enum DegreeType {
