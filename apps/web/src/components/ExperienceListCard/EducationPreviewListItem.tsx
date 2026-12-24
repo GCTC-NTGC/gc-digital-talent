@@ -57,6 +57,7 @@ const EducationPreviewListItem = ({
   showEdit,
   headingAs,
   renderAction,
+  renderTimelineAction,
   details,
 }: ExperienceItemProps<
   FragmentType<typeof EducationExperienceItem_Fragment>
@@ -111,6 +112,7 @@ const EducationPreviewListItem = ({
         )
       }
       mode="experience"
+      timelineAction={renderTimelineAction?.(title)}
       headingAs={headingAs}
       details={details}
       index={index}

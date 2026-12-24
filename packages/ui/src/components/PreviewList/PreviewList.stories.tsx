@@ -281,3 +281,56 @@ MultipleTimelineExperiences.args = {
     </>
   ),
 };
+
+export const SingleTimelineEditExperience = Template.bind({});
+SingleTimelineEditExperience.args = {
+  children: (
+    <>
+      <PreviewList.Item
+        title="IT-01: Junior application developer"
+        metaData={experienceDetails}
+        timelineAction={
+          <PreviewList.EditButton
+            label="Edit IT-01: Junior application developer"
+            onClick={() => {
+              action("edit button one clicked")();
+            }}
+          />
+        }
+        mode="experience"
+        index={0}
+        groupLength={1}
+      >
+        <p>{faker.lorem.sentence()}</p>
+      </PreviewList.Item>
+    </>
+  ),
+};
+
+export const MultipleTimelineEditExperiences = Template.bind({});
+MultipleTimelineEditExperiences.args = {
+  children: (
+    <>
+      {[0, 1, 2].map((index) => (
+        <PreviewList.Item
+          key={index}
+          title="IT-01: Junior application developer"
+          metaData={experienceDetails}
+          timelineAction={
+            <PreviewList.EditButton
+              label={`Edit experience ${index + 1}`}
+              onClick={() => {
+                action(`edit button ${index + 1} clicked`)();
+              }}
+            />
+          }
+          mode="experience"
+          index={index}
+          groupLength={3}
+        >
+          <p>{faker.lorem.sentences(2)}</p>
+        </PreviewList.Item>
+      ))}
+    </>
+  ),
+};
