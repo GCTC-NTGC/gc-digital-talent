@@ -58,7 +58,7 @@
     "@vitest/coverage-v8": "^5.0.5",
     "eslint-plugin-formatjs": "^6.4.19",
     "eslint-plugin-testing-library": "^7.16.3",
-    "eslint-plugin-turbo": "^2.11.14",
+    "eslint-plugin-turbo": "^2.11.17",
     "jsdom": "^31.0.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
@@ -66,7 +66,7 @@
     "playwright": "^1.65.2",
     "storybook": "^10.6.10",
     "storybook-react-intl": "^10.2.2",
-    "turbo": "^2.11.14",
+    "turbo": "^2.11.17",
     "vitest": "^5.0.5"
   }
 }
