@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "34a0f7419aed99012ff88f10438e06f2",
+    "content-hash": "b436cd24db66ca8f41f7d2af37053950",
     "packages": [
         {
             "name": "beyondcode/laravel-server-timing",
@@ -13426,11 +13426,11 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.5.12"
+        "php": "^8.5.14"
     },
     "platform-dev": {},
     "platform-overrides": {
-        "php": "8.5.12"
+        "php": "8.5.14"
     },
     "plugin-api-version": "2.9.0"
 }
