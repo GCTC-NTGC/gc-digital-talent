@@ -24,6 +24,7 @@ use Illuminate\Support\Str;
  * @property ?Carbon $updated_at
  * @property ?Carbon $deleted_at
  * @property string $formatted_name
+ * @property LocationPool $pivot
  */
 class Location extends Model
 {
