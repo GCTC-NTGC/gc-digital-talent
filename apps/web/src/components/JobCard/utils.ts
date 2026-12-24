@@ -9,6 +9,7 @@ import {
   ProcessIntent,
 } from "@gc-digital-talent/graphql";
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
+import { UNICODE_CHAR } from "@gc-digital-talent/ui";
 
 import { getLocationName } from "~/utils/poolUtils";
 
@@ -37,8 +38,8 @@ export const JobCardWorkLocation_Fragment = graphql(/* GraphQL */ `
 `);
 
 const variousLocations = defineMessage({
-  defaultMessage: "Various locations.",
-  id: "pEo8FD",
+  defaultMessage: "Various locations",
+  id: "8voJUk",
   description:
     "Message for a hiring process with an unspecified or unknown number of office locations",
 });
@@ -97,5 +98,7 @@ export const getWorkLocation = (
     .map((label) => intl.formatMessage(label))
     .join(", ");
 
-  return presence ? `${presence} - ${locations}` : locations;
+  return presence
+    ? `${presence} ${UNICODE_CHAR.BULLET} ${locations}`
+    : locations;
 };

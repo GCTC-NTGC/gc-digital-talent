@@ -2742,6 +2742,10 @@
     "defaultMessage": "* La préférence sera accordée aux personnes employées par les ministères ou agences (ministère) suivants : {department}.",
     "description": "Fine print of a note describing that a pool is only open to employees with departmental preference"
   },
+  "8voJUk": {
+    "defaultMessage": "Divers emplacements",
+    "description": "Message for a hiring process with an unspecified or unknown number of office locations"
+  },
   "8wU0cq": {
     "defaultMessage": "La formation ne m'intéresse pas",
     "description": "Phrase marking lack of interest in community training opportunities"
