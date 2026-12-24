@@ -12,7 +12,7 @@ return [
         'label_position_duration' => 'Position duration',
         'position_duration_permanent' => 'Indeterminate',
         'position_duration_specified_period' => 'Specified period',
-        'label_indeterminate_staffing' => 'Indeterminate Staffing mechanism',
+        'label_indeterminate_staffing' => 'Indeterminate staffing mechanisms',
         'label_specified_period_staffing' => 'Specified period staffing mechanism',
         'label_employment_length' => 'Employment length',
         'employment_length_years' => 'years',

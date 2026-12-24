@@ -12,7 +12,7 @@ return [
         'label_position_duration' => 'Durée du poste',
         'position_duration_permanent' => 'Durée indéterminée',
         'position_duration_specified_period' => 'Période déterminée',
-        'label_indeterminate_staffing' => 'Mécanisme de dotation pour une durée indéterminée',
+        'label_indeterminate_staffing' => 'Mécanismes de dotation pour une durée indéterminée',
         'label_specified_period_staffing' => 'Mécanismes de dotation pour une période déterminée',
         'label_employment_length' => 'Durée de l\'emploi',
         'employment_length_years' => 'ans',

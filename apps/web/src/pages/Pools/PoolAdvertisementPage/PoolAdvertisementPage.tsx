@@ -859,8 +859,8 @@ export const PoolPoster = ({
                         alignToTop
                         label={
                           intl.formatMessage({
-                            defaultMessage: "Indeterminate staffing mechanism",
-                            id: "eweqEs",
+                            defaultMessage: "Indeterminate staffing mechanisms",
+                            id: "KDY0z8",
                             description:
                               "Label for pool advertisement indeterminate staffing mechanism",
                           }) + intl.formatMessage(commonMessages.dividingColon)

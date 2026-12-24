@@ -209,8 +209,8 @@ export const indeterminateAppointmentNote = defineMessage({
 });
 
 export const indeterminateStaffingLegend = defineMessage({
-  defaultMessage: "Indeterminate staffing mechanism",
-  id: "XxmrLU",
+  defaultMessage: "Indeterminate staffing mechanisms",
+  id: "ZQsVhw",
   description: "Legend for the indeterminate staffing mechanism field",
 });
 

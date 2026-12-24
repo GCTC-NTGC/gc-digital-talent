@@ -203,7 +203,7 @@ class JobPosterPage extends AppPage {
                 - paragraph: ${JSON.stringify({ en: `Position duration: ${positionDurationLabel}`, fr: `Durée du poste : ${positionDurationLabel}` }[locale].trim())}`;
       const indeterminateStaffingItem = `
               - listitem:
-                - paragraph: ${JSON.stringify({ en: `Indeterminate Staffing mechanism: ${indeterminateStaffing}`, fr: `Mécanisme de dotation pour une durée indéterminée : ${indeterminateStaffing}` }[locale].trim())}`;
+                - paragraph: ${JSON.stringify({ en: `Indeterminate staffing mechanisms: ${indeterminateStaffing}`, fr: `Mécanismes de dotation pour une durée indéterminée : ${indeterminateStaffing}` }[locale].trim())}`;
       const specifiedPeriodItems = `
               - listitem:
                 - paragraph: ${JSON.stringify({ en: `Specified period staffing mechanism: ${specificStaffing}`, fr: `Mécanismes de dotation pour une période déterminée : ${specificStaffing}` }[locale].trim())}
