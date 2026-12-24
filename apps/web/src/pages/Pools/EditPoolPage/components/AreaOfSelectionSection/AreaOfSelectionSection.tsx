@@ -250,7 +250,13 @@ const AREA_OF_SELECTION_SPOTLIGHT_URL =
   "https://www.canada.ca/en/public-service-commission/services/appointment-framework/guides-tools-appointment-framework/spotlight-on-area-of-selection.html";
 
 const spotlightLink = (chunks: ReactNode) => (
-  <Link newTab external href={AREA_OF_SELECTION_SPOTLIGHT_URL} color="primary">
+  <Link
+    newTab
+    external
+    href={AREA_OF_SELECTION_SPOTLIGHT_URL}
+    color="primary"
+    inHeading
+  >
     {chunks}
   </Link>
 );
