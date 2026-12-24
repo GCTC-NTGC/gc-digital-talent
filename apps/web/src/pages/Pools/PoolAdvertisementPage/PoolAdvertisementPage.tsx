@@ -68,6 +68,7 @@ import type { ClassificationGroup } from "~/types/classificationGroup";
 import { isClassificationGroup } from "~/types/classificationGroup";
 import {
   contactEmailTag,
+  formatEmploymentLength,
   getFullPoolTitleLabel,
   getLocationName,
   getShortPoolTitleLabel,
@@ -390,13 +391,11 @@ export const PoolPoster = ({
         .join(", ")
     : notAvailable;
 
-  const specifiedPeriodLength = pool.employmentLengthYears
-    ? `${intl.formatNumber(pool.employmentLengthYears)} ${intl.formatMessage({
-        defaultMessage: "Years",
-        id: "+3c9wk",
-        description: "Label for the employment length years field",
-      })}`
-    : "";
+  const specifiedPeriodLength = formatEmploymentLength({
+    years: pool.employmentLengthYears,
+    months: pool.employmentLengthMonths,
+    intl,
+  });
 
   const positionDuration = pool.positionDuration?.length
     ? unpackMaybes(pool.positionDuration)

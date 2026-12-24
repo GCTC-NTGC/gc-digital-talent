@@ -5057,6 +5057,10 @@
     "defaultMessage": "Les commentaires ou les contributions seront supprimés s’ils :",
     "description": "Comments or contributions list title"
   },
+  "I3NPp7": {
+    "defaultMessage": "{months, plural, one {# mois} other {# mois}}",
+    "description": "Number of months in an employment length"
+  },
   "I5K1zI": {
     "defaultMessage": "Possibilités de formation et de perfectionnement",
     "description": "Heading for the 'Training and development opportunities' section"
@@ -10965,6 +10969,10 @@
   "etD6Xy": {
     "defaultMessage": "Courriel de correspondance",
     "description": "Title for contact email input"
+  },
+  "euYCmq": {
+    "defaultMessage": "{years, plural, one {# an} other {# ans}}",
+    "description": "Number of years in an employment length"
   },
   "evoQw5": {
     "defaultMessage": "Ce champ accepte une liste de mots-clés liés à l’emploi séparée par des virgules.",
