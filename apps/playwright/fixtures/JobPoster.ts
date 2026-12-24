@@ -93,6 +93,14 @@ class JobPosterPage extends AppPage {
     }
   }
 
+  private employmentLengthPart(
+    count: number | null | undefined,
+    locale: Locale,
+    units: Record<Locale, [string, string]>,
+  ) {
+    return count ? `${count} ${units[locale][count === 1 ? 0 : 1]}` : null;
+  }
+
   private skillLevelText(poolSkill: PoolSkill, locale: Locale) {
     const category = poolSkill.skill?.category.value ?? SkillCategory.Technical;
     const levelName = poolSkill.requiredLevel
@@ -231,6 +239,18 @@ class JobPosterPage extends AppPage {
                   - text: ${JSON.stringify({ en: `Indeterminate Staffing mechanism: ${indeterminateStaffing}`, fr: `Mécanisme de dotation pour une durée indéterminée : ${indeterminateStaffing}` }[locale].trim())}
                   - link "[${staffingMechanismFootnote}]":
                     - /url: /${locale}/jobs/closed/${pool.id}#footnote-${staffingMechanismFootnote}`;
+      const employmentLength = [
+        this.employmentLengthPart(pool.employmentLengthYears, locale, {
+          en: ["year", "years"],
+          fr: ["an", "ans"],
+        }),
+        this.employmentLengthPart(pool.employmentLengthMonths, locale, {
+          en: ["month", "months"],
+          fr: ["mois", "mois"],
+        }),
+      ]
+        .filter(Boolean)
+        .join(", ");
       const specifiedPeriodItems = `
               - listitem:
                 - paragraph:
@@ -238,7 +258,7 @@ class JobPosterPage extends AppPage {
                   - link "[${staffingMechanismFootnote}]":
                     - /url: /${locale}/jobs/closed/${pool.id}#footnote-${staffingMechanismFootnote}
               - listitem:
-                - paragraph: ${JSON.stringify({ en: `Employment length: ${pool.employmentLengthYears ?? ""} years`, fr: `Durée de l'emploi : ${pool.employmentLengthYears ?? ""} ans` }[locale].trim())}`;
+                - paragraph: ${JSON.stringify({ en: `Employment length: ${employmentLength}`, fr: `Durée de l'emploi : ${employmentLength}` }[locale].trim())}`;
       await expect(this.locators[FIELD.ARCHIVE]).toMatchAriaSnapshot(
         {
           en: `
