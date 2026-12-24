@@ -289,8 +289,8 @@ export const nationalAreaOfSelectionNotice = defineMessages({
   },
   body: {
     defaultMessage:
-      "“Persons residing in Canada, and Canadian citizens and permanent residents abroad”",
-    id: "PnVs9d",
+      "Persons residing in Canada, and Canadian citizens and permanent residents abroad.",
+    id: "SibgjN",
     description: "Body for the national area of selection informational notice",
   },
 });
@@ -303,8 +303,8 @@ export const departmentalAreaOfSelectionNotice = defineMessages({
       "Title for the departmental area of selection informational notice",
   },
   body: {
-    defaultMessage: "“Standard text provided by each department.”",
-    id: "0/uqUK",
+    defaultMessage: "Standard text provided by each department.",
+    id: "GhKt6X",
     description:
       "Body for the departmental area of selection informational notice",
   },

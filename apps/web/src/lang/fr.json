@@ -491,9 +491,9 @@
     "defaultMessage": "Réinitialiser tous les filtres",
     "description": "Button text to reset a filter form"
   },
-  "0/uqUK": {
+  "GhKt6X": {
     "defaultMessage": "Texte standard fourni par chaque ministère.",
-    "description": "Error message when the full name field is empty"
+    "description": "Body for the departmental area of selection informational notice"
   },
   "00j3Hy": {
     "defaultMessage": "La description d’une compétence en explique clairement la portée. Nous tâchons de rédiger des descriptions plutôt générales pour qu’elles soient applicables dans tous les ministères.",
@@ -7174,7 +7174,7 @@
     "defaultMessage": "Renseignements manquants",
     "description": "Missing information, warning"
   },
-  "PnVs9d": {
+  "SibgjN": {
     "defaultMessage": "Les personnes résidant au Canada, ainsi que résidents permanents et citoyens canadiens résidant à l’étranger peuvent postuler.",
     "description": "Body for the national area of selection informational notice"
   },
