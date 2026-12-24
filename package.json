@@ -59,7 +59,7 @@
     "eslint-plugin-formatjs": "^6.4.19",
     "eslint-plugin-testing-library": "^7.16.3",
     "eslint-plugin-turbo": "^2.11.17",
-    "jsdom": "^31.0.0",
+    "jsdom": "^31.3.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "oxlint-tsgolint": "^7.0.2009",
