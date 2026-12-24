@@ -227,8 +227,8 @@ importers:
         specifier: ^10.6.10
         version: 10.6.10(@types/react@19.3.3)(prettier@3.10.0)(react@19.3.1)
       storybook-react-intl:
-        specifier: ^10.2.2
-        version: 10.2.2(react-intl@10.1.26(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.0)(react@19.3.1))
+        specifier: ^11.1.0
+        version: 11.1.0(react-intl@10.1.26(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.0)(react@19.3.1))
       turbo:
         specifier: ^2.11.14
         version: 2.11.14
@@ -6273,16 +6273,16 @@ packages:
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
 
-  storybook-i18n@10.1.2:
-    resolution: {integrity: sha512-2hL7QlLmwRpPZFelCNjFtKvCauStB+fceSTKcJgsoa3cH/oEYz7RzjDO6uw/pYeaPABKY4fveBuGQWw8AYI1XQ==}
+  storybook-i18n@11.0.1:
+    resolution: {integrity: sha512-t6CEj/h18EeUfFiev24OgA4FUHgDaK0kEdOrMVvjlcwcKVKdcnFM9kuFf9AHIHg2dmMyPDG5zhBsFjR+m71/gQ==}
     peerDependencies:
-      storybook: ^9.0.0 || ^10.0.0
+      storybook: ^9.0.0 || ^10.0.0 || ^11.0.0-beta
 
-  storybook-react-intl@10.2.2:
-    resolution: {integrity: sha512-FUoquAW6reGeZXpr/tWXEgpnaJ8W+VBWvrpX07iFoS8Kd59xktvYA5cDJEXdfqX9rVoDQwCTdPcSHqsCT6+Dhw==}
+  storybook-react-intl@11.1.0:
+    resolution: {integrity: sha512-wrA+1r7U0O5hwZP4plokKF++xfUjd+oSIFW6hzRike3hBPYg8NwCHh+9BVYE0lfp+VBGoPbiilRLbKERJyZQxQ==}
     peerDependencies:
-      react-intl: ^5.24.0 || ^6.0.0 || ^7.0.0 || ^8.0.0 || ^10.0.0
-      storybook: ^9.0.0 || ^10.0.0
+      react-intl: ^5.24.0 || ^6.0.0 || ^7.0.0 || ^8.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0
+      storybook: ^9.0.0 || ^10.0.0 || ^11.0.0-beta
 
   storybook@10.6.10:
     resolution: {integrity: sha512-WYwBuVXbSwCc4sGlF9UBQK5PUjhhMj6Ifp0LtgKpPwvVE5R/G/F0Z0KvnuH5pxKaeds52NeW6TuO2Qu4RYIdpQ==}
@@ -11645,18 +11645,18 @@ snapshots:
 
   std-env@4.3.0: {}
 
-  storybook-i18n@10.1.2(react@19.3.1)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.0)(react@19.3.1)):
+  storybook-i18n@11.0.1(react@19.3.1)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.0)(react@19.3.1)):
     dependencies:
       '@storybook/icons': 2.1.0(react@19.3.1)
       storybook: 10.6.10(@types/react@19.3.3)(prettier@3.10.0)(react@19.3.1)
     transitivePeerDependencies:
       - react
 
-  storybook-react-intl@10.2.2(react-intl@10.1.26(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.0)(react@19.3.1)):
+  storybook-react-intl@11.1.0(react-intl@10.1.26(@types/react@19.3.3)(react@19.3.1))(react@19.3.1)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.0)(react@19.3.1)):
     dependencies:
       react-intl: 10.1.26(@types/react@19.3.3)(react@19.3.1)
       storybook: 10.6.10(@types/react@19.3.3)(prettier@3.10.0)(react@19.3.1)
-      storybook-i18n: 10.1.2(react@19.3.1)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.0)(react@19.3.1))
+      storybook-i18n: 11.0.1(react@19.3.1)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.0)(react@19.3.1))
     transitivePeerDependencies:
       - react
 
