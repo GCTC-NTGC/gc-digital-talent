@@ -2418,10 +2418,6 @@
     "defaultMessage": "artisanat confectionné à la main de fleurs et de feuilles perlées.",
     "description": "Description of a decorative image of some beaded artwork"
   },
-  "7Yacsa": {
-    "defaultMessage": "Cette section couvre les éléments de base du processus, y compris la classification, le titre du poste et la date de clôture",
-    "description": "Describes selecting a advertisement details for a process."
-  },
   "7Yj7lq": {
     "defaultMessage": "Erreur : la mise à jour du perfectionnement professionnel a échoué",
     "description": "Message displayed to user after professionalization fails to get updated."
@@ -8903,6 +8899,10 @@
   "We0XLh": {
     "defaultMessage": "Cette nomination pour un transfert latéral est approuvée.",
     "description": "Label for lateral movement nomination is approved"
+  },
+  "Wf0eIO": {
+    "defaultMessage": "Cette section couvre les éléments de base du processus, tels que la classification et le titre du poste.",
+    "description": "Describes selecting a advertisement details for a process."
   },
   "WfX9z1": {
     "defaultMessage": "Intérêt pour la formation ou le perfectionnement",

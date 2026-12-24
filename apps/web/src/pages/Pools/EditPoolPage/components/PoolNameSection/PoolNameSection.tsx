@@ -325,8 +325,8 @@ const PoolNameSection = ({
 
   const subtitle = intl.formatMessage({
     defaultMessage:
-      "This section covers the process's basics, including classification, job title, and closing date.",
-    id: "7Yacsa",
+      "This section covers the process’s basics, such as the classification and job title.",
+    id: "Wf0eIO",
     description: "Describes selecting a advertisement details for a process.",
   });
 
