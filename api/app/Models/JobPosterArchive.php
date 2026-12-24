@@ -28,6 +28,7 @@ class JobPosterArchive extends Model
     public static $generationEagerLoads = [
         'classification',
         'department',
+        'locations',
         'poolSkills.skill',
         'workStream',
     ];
