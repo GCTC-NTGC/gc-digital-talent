@@ -384,3 +384,19 @@ const Template: StoryFn<typeof JobCard> = () => (
 );
 
 export const AllCards = Template.bind({});
+
+const WorkLocationTemplate: StoryFn<typeof JobCard> = () => (
+  <div className="flex flex-col gap-6">
+    {fakedPools.map((pool) => (
+      <JobCard
+        key={pool.id}
+        poolQuery={makeFragmentData(pool, JobCard_Fragment)}
+      />
+    ))}
+  </div>
+);
+
+export const WorkLocations = WorkLocationTemplate.bind({});
+WorkLocations.parameters = {
+  featureFlags: { jobPosterPolicyCompliance: true },
+};
