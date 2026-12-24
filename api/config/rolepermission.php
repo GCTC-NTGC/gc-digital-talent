@@ -91,7 +91,6 @@ return [
         'talentNominationGroup' => 'talentNominationGroup',
         'talentNominationGroupAsNominee' => 'talentNominationGroupAsNominee',
         'pastTalentNomination' => 'pastTalentNomination',
-        'trainingOpportunity' => 'trainingOpportunity',
         'workStream' => 'workStream',
         'communityInterest' => 'communityInterest',
         'communityTalent' => 'communityTalent',
@@ -634,11 +633,6 @@ return [
         'view-team-departmentTeamMembers' => [
             'en' => 'View the members of this department',
             'fr' => 'Voir les membres de ce département',
-        ],
-
-        'create-any-trainingOpportunity' => [
-            'en' => 'Create or update a training opportunity',
-            'fr' => 'Créer ou mettre à jour une opportunité de formation',
         ],
 
         'view-any-talentNominationEvent' => [
@@ -1225,9 +1219,6 @@ return [
             ],
             'departmentTeamMembers' => [
                 'any' => ['view'],
-            ],
-            'trainingOpportunity' => [
-                'any' => ['create'],
             ],
             'workStream' => [
                 'any' => ['create', 'update'],

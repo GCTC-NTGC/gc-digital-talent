@@ -128,21 +128,6 @@ type LocalizedCommunityInterestAdditionalDuty implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
-type LocalizedCourseFormat implements LocalizedEnumOption {
-  value: CourseFormat!
-  label: LocalizedString!
-}
-
-type LocalizedCourseLanguage implements LocalizedEnumOption {
-  value: CourseLanguage!
-  label: LocalizedString!
-}
-
-type LocalizedDeadlineStatus implements LocalizedEnumOption {
-  value: DeadlineStatus!
-  label: LocalizedString!
-}
-
 type LocalizedDegreeType implements LocalizedEnumOption {
   value: DegreeType!
   label: LocalizedString!
@@ -574,7 +559,6 @@ type Query {
   talentNomination(id: UUID!): TalentNomination
   talentNominationGroup(id: UUID!): TalentNominationGroup
   talentNominationGroupsByNominee(nomineeUserId: UUID!): [TalentNominationGroup!]!
-  trainingOpportunity(id: UUID!): TrainingOpportunity
   localizedEnumOptions(enumName: String!): [LocalizedEnumOption!]
   canMigrateMyAccount: Boolean!
   usersPaginated(
@@ -680,16 +664,6 @@ type Query {
     "The offset from which items are returned."
     page: Int
   ): NotificationPaginator!
-  trainingOpportunitiesPaginated(
-    where: TrainingOpportunitiesFilterInput
-    orderBy: [QueryTrainingOpportunitiesPaginatedOrderByOrderByClause!]
-
-    "Limits number of fetched items. Maximum allowed value: 1000."
-    first: Int! = 10
-
-    "The offset from which items are returned."
-    page: Int
-  ): TrainingOpportunityPaginator!
   communityInterestsPaginated(
     where: CommunityInterestFilterInput
     orderByClassification: SortOrder
@@ -836,8 +810,6 @@ type Mutation {
   updateAssessmentResult(updateAssessmentResult: UpdateAssessmentResultInput!): AssessmentResult
   deleteAssessmentResult(id: UUID!): AssessmentResult
   updateSitewideAnnouncement(sitewideAnnouncementInput: SitewideAnnouncementInput!): SitewideAnnouncement
-  createTrainingOpportunity(createTrainingOpportunity: CreateTrainingOpportunityInput!): TrainingOpportunity
-  updateTrainingOpportunity(updateTrainingOpportunity: UpdateTrainingOpportunityInput!): TrainingOpportunity
   createOrRestoreCommunityDevelopmentProgram(createCommunityDevelopmentProgram: CreateCommunityDevelopmentProgramInput!): CommunityDevelopmentProgram
   updateCommunityDevelopmentProgram(updateCommunityDevelopmentProgram: UpdateCommunityDevelopmentProgramInput!): CommunityDevelopmentProgram
   deleteCommunityDevelopmentProgram(id: UUID!): CommunityDevelopmentProgram
@@ -996,7 +968,6 @@ enum Permission {
   ViewTeamCommunityTeamMembers
   ViewAnyDepartmentTeamMembers
   ViewTeamDepartmentTeamMembers
-  CreateAnyTrainingOpportunity
   ViewAnyTalentNominationEvent
   CreateAnyTalentNominationEvent
   CreateTeamTalentNominationEvent
@@ -1258,22 +1229,6 @@ enum CommunityInterestAdditionalDuty {
   PROCUREMENT
   PROJECT_MANAGEMENT
   REAL_PROPERTY_MANAGEMENT
-}
-
-enum CourseFormat {
-  ON_SITE
-  VIRTUAL
-}
-
-enum CourseLanguage {
-  ENGLISH
-  FRENCH
-  BILINGUAL
-}
-
-enum DeadlineStatus {
-  PUBLISHED
-  EXPIRED
 }
 
 enum DegreeType {
@@ -3382,34 +3337,6 @@ type SitewideAnnouncement {
   updatedAt: DateTime!
 }
 
-type TrainingOpportunity {
-  id: UUID!
-  title: LocalizedString
-  courseLanguage: LocalizedCourseLanguage
-  registrationDeadline: Date
-  registrationDeadlineStatus: LocalizedDeadlineStatus
-  trainingStart: Date
-  trainingEnd: Date
-  description: LocalizedString
-  applicationUrl: LocalizedString
-  courseFormat: LocalizedCourseFormat
-  pinned: Boolean!
-}
-
-input TrainingOpportunitiesFilterInput {
-  hidePassedRegistrationDeadline: Boolean
-  opportunityLanguage: CourseLanguage
-}
-
-enum TrainingOpportunitiesOrderByColumn {
-  TITLE_EN
-  TITLE_FR
-  COURSE_LANGUAGE
-  REGISTRATION_DEADLINE
-  TRAINING_START
-  TRAINING_END
-}
-
 enum UsersOrderByColumn {
   ID
   FIRST_NAME
@@ -4482,31 +4409,6 @@ input UpdateAssessmentResultInput {
   skillDecisionNotes: String
 }
 
-input CreateTrainingOpportunityInput {
-  title: LocalizedStringInput!
-  courseLanguage: CourseLanguage!
-  registrationDeadline: Date!
-  trainingStart: Date!
-  trainingEnd: Date
-  description: LocalizedStringInput!
-  applicationUrl: LocalizedStringInput!
-  courseFormat: CourseFormat!
-  pinned: Boolean!
-}
-
-input UpdateTrainingOpportunityInput {
-  id: UUID!
-  title: LocalizedStringInput
-  courseLanguage: CourseLanguage
-  registrationDeadline: Date
-  trainingStart: Date
-  trainingEnd: Date
-  description: LocalizedStringInput
-  applicationUrl: LocalizedStringInput
-  courseFormat: CourseFormat
-  pinned: Boolean
-}
-
 input PoolSkillBelongsToMany {
   sync: [UUID!]!
 }
@@ -4831,15 +4733,6 @@ type NotificationPaginator {
   data: [Notification!]!
 }
 
-"A paginated list of TrainingOpportunity items."
-type TrainingOpportunityPaginator {
-  "Pagination information about the list of items."
-  paginatorInfo: PaginatorInfo!
-
-  "A list of TrainingOpportunity items."
-  data: [TrainingOpportunity!]!
-}
-
 "A paginated list of CommunityInterestWithSkillCount items."
 type CommunityInterestWithSkillCountPaginator {
   "Pagination information about the list of items."
@@ -4898,15 +4791,6 @@ input QueryPoolsPaginatedOrderByRelationOrderByClause {
 input QueryPublishedPoolsSearchOrderByOrderByClause {
   "The column that is used for ordering."
   column: PublishedPoolsSearchOrderByColumn!
-
-  "The direction that is used for ordering."
-  order: SortOrder!
-}
-
-"Order by clause for Query.trainingOpportunitiesPaginated.orderBy."
-input QueryTrainingOpportunitiesPaginatedOrderByOrderByClause {
-  "The column that is used for ordering."
-  column: TrainingOpportunitiesOrderByColumn!
 
   "The direction that is used for ordering."
   order: SortOrder!

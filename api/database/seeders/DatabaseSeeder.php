@@ -34,7 +34,6 @@ class DatabaseSeeder extends Seeder
             PoolTestSeeder::class,
             PoolCandidateTestSeeder::class,
             AssessmentResultTestSeeder::class,
-            TrainingOpportunityTestSeeder::class,
             EmployeeProfileTalentNominationTestSeeder::class,
             TalentCoordinatorNominationTestSeeder::class,
             TalentRequestTestSeeder::class,
@@ -44,7 +43,6 @@ class DatabaseSeeder extends Seeder
             UserRandomSeeder::class,
             // AssessmentResultRandomSeeder::class,
             TalentRequestRandomSeeder::class,
-            TrainingOpportunityRandomSeeder::class,
             CommunityRandomSeeder::class,
         ]);
     }
