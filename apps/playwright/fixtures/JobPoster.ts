@@ -118,8 +118,37 @@ class JobPosterPage extends AppPage {
   }
 
   async validateArchiveSections(pool: Pool, locale: Locale = "en") {
-    const languageFootnote = 3;
-    const securityFootnote = 4;
+    const isForPoolCandidates =
+      pool.processIntent?.value === ProcessIntent.PoolCandidates;
+    const positionDurationValues = (pool.positionDuration ?? []).map(
+      (duration) => duration?.value,
+    );
+    const isPermanent = positionDurationValues.includes(
+      PositionDuration.Permanent,
+    );
+    const isTemporary = positionDurationValues.includes(
+      PositionDuration.Temporary,
+    );
+
+    const footnoteOrder = [
+      "salaryRange",
+      "deadline",
+      "positionDuration",
+      ...(isPermanent || isTemporary ? ["staffingMechanism"] : []),
+      "processIntent",
+      "officeLocation",
+      ...(isForPoolCandidates ? [] : ["officePresence"]),
+      "languageRequirement",
+      "securityClearance",
+    ];
+    const footnote = (name: string) => footnoteOrder.indexOf(name) + 1;
+    const positionDurationFootnote = footnote("positionDuration");
+    const staffingMechanismFootnote = footnote("staffingMechanism");
+    const processIntentFootnote = footnote("processIntent");
+    const officeLocationFootnote = footnote("officeLocation");
+    const officePresenceFootnote = footnote("officePresence");
+    const languageFootnote = footnote("languageRequirement");
+    const securityFootnote = footnote("securityClearance");
 
     await test.step("Employment details", async () => {
       const salaryRange = [
@@ -135,8 +164,6 @@ class JobPosterPage extends AppPage {
           }).format(salary ?? 0),
         )
         .join(" - ");
-      const isForPoolCandidates =
-        pool.processIntent?.value === ProcessIntent.PoolCandidates;
       const variousLocations = {
         en: "Various locations.",
         fr: "Divers emplacements.",
@@ -172,16 +199,10 @@ class JobPosterPage extends AppPage {
                 - paragraph: ${JSON.stringify({ en: `Number of positions: ${numberOfPositions}`, fr: `Nombre de postes : ${numberOfPositions}` }[locale].trim())}`;
       const officePresenceItem = `
               - listitem:
-                - paragraph: ${JSON.stringify({ en: `In-office presence: ${officePresence}`, fr: `Présence au bureau : ${officePresence}` }[locale].trim())}`;
-      const positionDurationValues = (pool.positionDuration ?? []).map(
-        (duration) => duration?.value,
-      );
-      const isPermanent = positionDurationValues.includes(
-        PositionDuration.Permanent,
-      );
-      const isTemporary = positionDurationValues.includes(
-        PositionDuration.Temporary,
-      );
+                - paragraph:
+                  - text: ${JSON.stringify({ en: `In-office presence: ${officePresence}`, fr: `Présence au bureau : ${officePresence}` }[locale].trim())}
+                  - link "[${officePresenceFootnote}]":
+                    - /url: /${locale}/jobs/closed/${pool.id}#footnote-${officePresenceFootnote}`;
       const positionDurationLabel = [
         isPermanent
           ? { en: "Indeterminate", fr: "Durée indéterminée" }[locale]
@@ -200,13 +221,22 @@ class JobPosterPage extends AppPage {
         .join(", ");
       const positionDurationItem = `
               - listitem:
-                - paragraph: ${JSON.stringify({ en: `Position duration: ${positionDurationLabel}`, fr: `Durée du poste : ${positionDurationLabel}` }[locale].trim())}`;
+                - paragraph:
+                  - text: ${JSON.stringify({ en: `Position duration: ${positionDurationLabel}`, fr: `Durée du poste : ${positionDurationLabel}` }[locale].trim())}
+                  - link "[${positionDurationFootnote}]":
+                    - /url: /${locale}/jobs/closed/${pool.id}#footnote-${positionDurationFootnote}`;
       const indeterminateStaffingItem = `
               - listitem:
-                - paragraph: ${JSON.stringify({ en: `Indeterminate Staffing mechanism: ${indeterminateStaffing}`, fr: `Mécanisme de dotation pour une durée indéterminée : ${indeterminateStaffing}` }[locale].trim())}`;
+                - paragraph:
+                  - text: ${JSON.stringify({ en: `Indeterminate Staffing mechanism: ${indeterminateStaffing}`, fr: `Mécanisme de dotation pour une durée indéterminée : ${indeterminateStaffing}` }[locale].trim())}
+                  - link "[${staffingMechanismFootnote}]":
+                    - /url: /${locale}/jobs/closed/${pool.id}#footnote-${staffingMechanismFootnote}`;
       const specifiedPeriodItems = `
               - listitem:
-                - paragraph: ${JSON.stringify({ en: `Specified period staffing mechanism: ${specificStaffing}`, fr: `Mécanismes de dotation pour une période déterminée : ${specificStaffing}` }[locale].trim())}
+                - paragraph:
+                  - text: ${JSON.stringify({ en: `Specified period staffing mechanism: ${specificStaffing}`, fr: `Mécanismes de dotation pour une période déterminée : ${specificStaffing}` }[locale].trim())}
+                  - link "[${staffingMechanismFootnote}]":
+                    - /url: /${locale}/jobs/closed/${pool.id}#footnote-${staffingMechanismFootnote}
               - listitem:
                 - paragraph: ${JSON.stringify({ en: `Employment length: ${pool.employmentLengthYears ?? ""} years`, fr: `Durée de l'emploi : ${pool.employmentLengthYears ?? ""} ans` }[locale].trim())}`;
       await expect(this.locators[FIELD.ARCHIVE]).toMatchAriaSnapshot(
@@ -229,9 +259,15 @@ class JobPosterPage extends AppPage {
                   - link "[2]":
                     - /url: /en/jobs/closed/${pool.id}#footnote-2${positionDurationItem}${isPermanent ? indeterminateStaffingItem : ""}${isTemporary ? specifiedPeriodItems : ""}
               - listitem:
-                - paragraph: ${JSON.stringify(`Intent of this process: ${processIntent}`.trim())}${isForPoolCandidates ? "" : numberOfPositionsItem}
+                - paragraph:
+                  - text: ${JSON.stringify(`Intent of this process: ${processIntent}`.trim())}
+                  - link "[${processIntentFootnote}]":
+                    - /url: /en/jobs/closed/${pool.id}#footnote-${processIntentFootnote}${isForPoolCandidates ? "" : numberOfPositionsItem}
               - listitem:
-                - paragraph: ${JSON.stringify(`Office locations: ${officeLocations.join(". ")}`.trim())}${isForPoolCandidates ? "" : officePresenceItem}
+                - paragraph:
+                  - text: ${JSON.stringify(`Office locations: ${officeLocations.join(". ")}`.trim())}
+                  - link "[${officeLocationFootnote}]":
+                    - /url: /en/jobs/closed/${pool.id}#footnote-${officeLocationFootnote}${isForPoolCandidates ? "" : officePresenceItem}
               - listitem:
                 - paragraph:
                   - text: ${JSON.stringify(`Language requirement: ${pool.language?.label?.en}`)}
@@ -263,9 +299,15 @@ class JobPosterPage extends AppPage {
                   - link "[2]":
                     - /url: /fr/jobs/closed/${pool.id}#footnote-2${positionDurationItem}${isPermanent ? indeterminateStaffingItem : ""}${isTemporary ? specifiedPeriodItems : ""}
               - listitem:
-                - paragraph: ${JSON.stringify(`Objectif du processus : ${processIntent}`.trim())}${isForPoolCandidates ? "" : numberOfPositionsItem}
+                - paragraph:
+                  - text: ${JSON.stringify(`Objectif du processus : ${processIntent}`.trim())}
+                  - link "[${processIntentFootnote}]":
+                    - /url: /fr/jobs/closed/${pool.id}#footnote-${processIntentFootnote}${isForPoolCandidates ? "" : numberOfPositionsItem}
               - listitem:
-                - paragraph: ${JSON.stringify(`Emplacements de bureaux : ${officeLocations.join(". ")}`.trim())}${isForPoolCandidates ? "" : officePresenceItem}
+                - paragraph:
+                  - text: ${JSON.stringify(`Emplacements de bureaux : ${officeLocations.join(". ")}`.trim())}
+                  - link "[${officeLocationFootnote}]":
+                    - /url: /fr/jobs/closed/${pool.id}#footnote-${officeLocationFootnote}${isForPoolCandidates ? "" : officePresenceItem}
               - listitem:
                 - paragraph:
                   - text: ${JSON.stringify(`Exigences relatives à la langue : ${pool.language?.label?.fr}`)}
