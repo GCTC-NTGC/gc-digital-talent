@@ -72,6 +72,8 @@ const getRoutes = (lang: Locales) => {
     skills: () => [baseUrl, "skills"].join("/"),
     inclusivityEquity: () => [baseUrl, "inclusivity-equity"].join("/"),
     professionalHRResources: () => `${baseUrl}/hr/resources`,
+    primeMinistersInnovationFellowsProgram: () =>
+      [baseUrl, "prime-ministers-innovation-fellows-program"].join("/"),
 
     // Applicant
     applicantDashboard: (section?: ApplicantDashboardSectionId) => {
@@ -422,22 +424,8 @@ const getRoutes = (lang: Locales) => {
     itTrainingFund: () => [baseUrl, "it-training-fund"].join("/"),
     instructorLedTraining: () =>
       [baseUrl, "it-training-fund", "instructor-led-training"].join("/"),
-    instructorLedTrainingOpportunity: (id: string) =>
-      [baseUrl, "it-training-fund", "instructor-led-training", id].join("/"),
     certificationExamVouchers: () =>
       [baseUrl, "it-training-fund", "certification-exam-vouchers"].join("/"),
-
-    // Training Opportunities (Admin)
-    trainingOpportunitiesIndex: () =>
-      [adminUrl, "training-opportunities"].join("/"),
-    trainingOpportunityCreate: () =>
-      [adminUrl, "training-opportunities", "create"].join("/"),
-    trainingOpportunityView: (trainingOpportunityId: string) =>
-      [adminUrl, "training-opportunities", trainingOpportunityId].join("/"),
-    trainingOpportunityUpdate: (trainingOpportunityId: string) =>
-      [adminUrl, "training-opportunities", trainingOpportunityId, "edit"].join(
-        "/",
-      ),
 
     // Admin - Work Streams
     workStreamTable: () => [adminUrl, "settings", "work-streams"].join("/"),

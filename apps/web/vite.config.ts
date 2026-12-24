@@ -20,7 +20,7 @@ const getEnvVar = (
 
 const runtimeConfig = getRuntimeConfig();
 
-export default defineConfig(({ command }) => {
+export default defineConfig(({ command, mode }) => {
   return {
     resolve: {
       alias: { "~": path.resolve(import.meta.dirname, "src") },
@@ -95,7 +95,9 @@ export default defineConfig(({ command }) => {
       reactRouter(),
       gitVersionPlugin(),
       tailwindcss(),
-      compression({ exclude: [/\.(html)$/] }),
+      ...(mode === "production"
+        ? [compression({ exclude: [/\.(html)$/], algorithms: ["gzip"] })]
+        : []),
     ],
 
     ssr: {

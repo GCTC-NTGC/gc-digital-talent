@@ -67,8 +67,7 @@ final class PoolIsCompleteValidator extends Validator
             ...$this->coreRequirementRules(),
             'additional_information.en' => ['required_with:additional_information.fr', 'string', 'nullable'],
             'additional_information.fr' => ['required_with:additional_information.en', 'string', 'nullable'],
-            'special_note.en' => ['required_with:special_note.fr', 'string'],
-            'special_note.fr' => ['required_with:special_note.en', 'string'],
+            ...$this->specialNoteRules(),
             'about_us.en' => ['required_with:about_us.fr', 'string', 'nullable'],
             'about_us.fr' => ['required_with:about_us.en', 'string', 'nullable'],
             'what_to_expect_admission.en' => ['required_with:what_to_expect_admission.fr', 'string', 'nullable'],
@@ -85,6 +84,18 @@ final class PoolIsCompleteValidator extends Validator
                 ),
             ],
             'contact_email' => ['required', 'string'],
+        ];
+    }
+
+    private function specialNoteRules(): array
+    {
+        if (config('feature.job_poster_policy_compliance')) {
+            return [];
+        }
+
+        return [
+            'special_note.en' => ['required_with:special_note.fr', 'string'],
+            'special_note.fr' => ['required_with:special_note.en', 'string'],
         ];
     }
 

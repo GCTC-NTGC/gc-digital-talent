@@ -15,7 +15,6 @@ import {
   formatDate,
   parseDateTimeUtc,
 } from "@gc-digital-talent/date-helpers";
-import { useFeatureFlags } from "@gc-digital-talent/env";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
   getFragment,
@@ -205,11 +204,10 @@ const JobCard = ({ poolQuery, headingRank = "h3" }: JobCardProps) => {
   const intl = useIntl();
   const locale = getLocale(intl);
   const paths = useRoutes();
-  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const pool = getFragment(JobCard_Fragment, poolQuery);
   const now = useStableDate();
 
-  const areaOfSelection = jobPosterPolicyCompliance
+  const areaOfSelection = pool.selectionScope?.value
     ? selectionScopeToAreaOfSelection(pool.selectionScope?.value)
     : pool.areaOfSelection?.value;
 
