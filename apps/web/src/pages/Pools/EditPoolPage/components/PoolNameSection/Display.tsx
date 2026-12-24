@@ -163,12 +163,14 @@ const Display = ({
             ? localizedString(department.name, { intl })
             : notProvided}
         </ToggleForm.FieldDisplay>
-        <ToggleForm.FieldDisplay
-          hasError={!opportunityLength}
-          label={intl.formatMessage(processMessages.employmentDuration)}
-        >
-          {localizedString(opportunityLength?.label, { intl })}
-        </ToggleForm.FieldDisplay>
+        {!jobPosterPolicyCompliance && (
+          <ToggleForm.FieldDisplay
+            hasError={!opportunityLength}
+            label={intl.formatMessage(processMessages.employmentDuration)}
+          >
+            {localizedString(opportunityLength?.label, { intl })}
+          </ToggleForm.FieldDisplay>
+        )}
         <ToggleForm.FieldDisplay
           label={intl.formatMessage(processMessages.hiddenProcess)}
         >
