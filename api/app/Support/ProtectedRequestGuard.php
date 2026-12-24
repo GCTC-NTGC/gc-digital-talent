@@ -18,6 +18,12 @@ class ProtectedRequestGuard
         'base_user',
     ];
 
+    public static function isProtectedContext(): bool
+    {
+        return (bool) Request::instance()->attributes->get('isProtectedRequest')
+            || is_null(Route::current());
+    }
+
     // decide if it is safe for the current user to use the given role
     public static function isSafeToUseRole(string|array|BackedEnum $name, bool $requireAll = false): bool
     {
