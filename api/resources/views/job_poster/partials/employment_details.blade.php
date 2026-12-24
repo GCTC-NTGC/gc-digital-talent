@@ -42,13 +42,14 @@
         @endphp
         <li>
             <x-text-label>@lang('job_poster.employment_details.label_position_duration')</x-text-label>
-            {{ implode(', ', $positionDurationLabels) }}
+            {{ implode(', ', $positionDurationLabels) }} <x-footnote-ref :id="$positionDurationFootnote" />
         </li>
 
         @if (in_array(PositionDuration::PERMANENT->name, $pool->position_duration ?? []))
             <li>
                 <x-text-label>@lang('job_poster.employment_details.label_indeterminate_staffing')</x-text-label>
                 @enums($pool->indeterminate_staffing_type, IndeterminateType::class)
+                <x-footnote-ref :id="$staffingMechanismFootnote" />
             </li>
         @endif
 
@@ -56,6 +57,7 @@
             <li>
                 <x-text-label>@lang('job_poster.employment_details.label_specified_period_staffing')</x-text-label>
                 @enums($pool->specific_staffing_type, SpecificStaffingType::class)
+                <x-footnote-ref :id="$staffingMechanismFootnote" />
             </li>
 
             <li>
@@ -67,6 +69,7 @@
         <li>
             <x-text-label>@lang('job_poster.employment_details.label_process_intent')</x-text-label>
             @enum($pool->process_intent, ProcessIntent::class)
+            <x-footnote-ref :id="$processIntentFootnote" />
         </li>
 
         @unless ($pool->process_intent === ProcessIntent::POOL_CANDIDATES->name)
@@ -82,13 +85,14 @@
 
         <li>
             <x-text-label>@lang('job_poster.employment_details.label_office_locations')</x-text-label>
-            {{ $pool->formatted_locations }}
+            {{ $pool->formatted_locations }} <x-footnote-ref :id="$officeLocationFootnote" />
         </li>
 
         @unless ($pool->process_intent === ProcessIntent::POOL_CANDIDATES->name)
             <li>
                 <x-text-label>@lang('job_poster.employment_details.label_in_office_presence')</x-text-label>
                 @enums($pool->office_presence, OfficePresence::class)
+                <x-footnote-ref :id="$officePresenceFootnote" />
             </li>
         @endunless
     @else
