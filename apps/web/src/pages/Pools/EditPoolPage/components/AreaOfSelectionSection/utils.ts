@@ -259,6 +259,18 @@ export const employmentLengthMessages = defineMessages({
     id: "Oqa0HN",
     description: "Label for the employment length months field",
   },
+  yearsLabelLowercase: {
+    defaultMessage: "years",
+    id: "w7CBcx",
+    description:
+      "Lowercase label for the employment length years, shown inline in a sentence",
+  },
+  monthsLabelLowercase: {
+    defaultMessage: "months",
+    id: "fWqmm5",
+    description:
+      "Lowercase label for the employment length months, shown inline in a sentence",
+  },
   minimumError: {
     defaultMessage: "Employment length must be at least one month.",
     id: "nLCKh7",

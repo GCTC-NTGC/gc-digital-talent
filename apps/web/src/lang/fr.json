@@ -1942,6 +1942,14 @@
     "defaultMessage": "Souhaitez-vous annuler cette décision et rétablir la candidature au statut « À évaluer »?",
     "description": "Confirmation question for reverting a decision of an application"
   },
+  "w7CBcx": {
+    "defaultMessage": "ans",
+    "description": "Lowercase label for the employment length years, shown inline in a sentence"
+  },
+  "fWqmm5": {
+    "defaultMessage": "mois",
+    "description": "Lowercase label for the employment length months, shown inline in a sentence"
+  },
   "5WEzE3": {
     "defaultMessage": "Cherchez dans notre base de données de compétences et associez-en une à votre profil.",
     "description": "Subtitle for the find a skill dialog within the skill portfolio"

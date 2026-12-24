@@ -52,13 +52,15 @@ const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
       ? [
           employmentLengthYears != null
             ? `${intl.formatNumber(employmentLengthYears)} ${intl.formatMessage(
-                employmentLengthMessages.yearsLabel,
+                employmentLengthMessages.yearsLabelLowercase,
               )}`
             : null,
           employmentLengthMonths != null
             ? `${intl.formatNumber(
                 employmentLengthMonths,
-              )} ${intl.formatMessage(employmentLengthMessages.monthsLabel)}`
+              )} ${intl.formatMessage(
+                employmentLengthMessages.monthsLabelLowercase,
+              )}`
             : null,
         ]
           .filter(Boolean)
