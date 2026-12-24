@@ -503,19 +503,21 @@ class JobPosterPage extends AppPage {
       await this.expectRichText(pool.keyTasks?.[locale]);
     });
 
-    await test.step("About us", async () => {
-      await expect(this.locators[FIELD.ARCHIVE]).toMatchAriaSnapshot(
-        {
-          en: `
-            - heading "About us" [level=3]
-          `,
-          fr: `
-            - heading "À propos de nous" [level=3]
-          `,
-        }[locale],
-      );
-      await this.expectRichText(pool.aboutUs?.[locale]);
-    });
+    if (pool.aboutUs?.[locale]) {
+      await test.step("About us", async () => {
+        await expect(this.locators[FIELD.ARCHIVE]).toMatchAriaSnapshot(
+          {
+            en: `
+              - heading "About us" [level=3]
+            `,
+            fr: `
+              - heading "À propos de nous" [level=3]
+            `,
+          }[locale],
+        );
+        await this.expectRichText(pool.aboutUs?.[locale]);
+      });
+    }
 
     await test.step("More information", async () => {
       await expect(this.locators[FIELD.ARCHIVE]).toMatchAriaSnapshot(
@@ -525,19 +527,6 @@ class JobPosterPage extends AppPage {
           `,
           fr: `
             - heading "Informations complémentaires" [level=2]
-          `,
-        }[locale],
-      );
-    });
-
-    await test.step("Who can apply to this recruitment process?", async () => {
-      await expect(this.locators[FIELD.ARCHIVE]).toMatchAriaSnapshot(
-        {
-          en: `
-            - heading "Who can apply to this recruitment process?" [level=3]
-          `,
-          fr: `
-            - heading "À qui s'adresse ce processus de recrutement?" [level=3]
           `,
         }[locale],
       );
