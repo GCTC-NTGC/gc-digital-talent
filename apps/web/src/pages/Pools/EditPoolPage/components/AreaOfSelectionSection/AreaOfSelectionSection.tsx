@@ -49,6 +49,7 @@ import {
   advertisementScopeLegend,
   applicantScopeLegend,
   areaOfSelectionCriteriaLegend,
+  areaOfSelectionCriteriaRequiredError,
   areaOfSelectionLearnMore,
   atLevelOpportunityMessages,
   customAreaOfSelectionLabel,
@@ -65,7 +66,9 @@ import {
   selectionScopeDescriptions,
   slidingAreaMessages,
   specifiedPeriodStaffingLegend,
+  specifiedPeriodStaffingRequiredError,
   indeterminateStaffingLegend,
+  indeterminateStaffingRequiredError,
 } from "./utils";
 
 const EditPoolAreaOfSelection_Fragment = graphql(/* GraphQL */ `
@@ -562,7 +565,9 @@ const AreaOfSelectionSection = ({
                       legend={intl.formatMessage(areaOfSelectionCriteriaLegend)}
                       disabled={formDisabled}
                       rules={{
-                        required: intl.formatMessage(errorMessages.required),
+                        required: intl.formatMessage(
+                          areaOfSelectionCriteriaRequiredError,
+                        ),
                       }}
                       items={areaOfSelectionCriteriaItems}
                     />
@@ -693,7 +698,9 @@ const AreaOfSelectionSection = ({
                     legend={intl.formatMessage(indeterminateStaffingLegend)}
                     disabled={formDisabled}
                     rules={{
-                      required: intl.formatMessage(errorMessages.required),
+                      required: intl.formatMessage(
+                        indeterminateStaffingRequiredError,
+                      ),
                     }}
                     items={indeterminateTypeItems}
                   />
@@ -706,7 +713,9 @@ const AreaOfSelectionSection = ({
                     legend={intl.formatMessage(specifiedPeriodStaffingLegend)}
                     disabled={formDisabled}
                     rules={{
-                      required: intl.formatMessage(errorMessages.required),
+                      required: intl.formatMessage(
+                        specifiedPeriodStaffingRequiredError,
+                      ),
                     }}
                     items={specificStaffingItems}
                   />

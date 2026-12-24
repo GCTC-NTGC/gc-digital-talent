@@ -9252,6 +9252,18 @@
     "defaultMessage": "Je suis autochtone, mais je ne trouve pas ma communauté ici",
     "description": "Label for not represented community"
   },
+  "XB7RwS": {
+    "defaultMessage": "Ce champ est obligatoire lorsque vous sélectionnez une zone de sélection personnalisée. Sélectionnez au moins une des options.",
+    "description": "Required error for the area of selection criteria field"
+  },
+  "zOlQhG": {
+    "defaultMessage": "La durée du poste comprend une durée indéterminée. Sélectionnez au moins un mécanisme de dotation pour une durée indéterminée.",
+    "description": "Required error for the indeterminate staffing mechanism field"
+  },
+  "wOA4HF": {
+    "defaultMessage": "La durée du poste comprend une période déterminée. Sélectionnez au moins un mécanisme de dotation pour une période déterminée.",
+    "description": "Required error for the specified period staffing mechanism field"
+  },
   "ZQsVhw": {
     "defaultMessage": "Mécanismes de dotation pour une durée indéterminée",
     "description": "Legend for the indeterminate staffing mechanism field"

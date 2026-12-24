@@ -162,6 +162,13 @@ export const areaOfSelectionCriteriaLegend = defineMessage({
   description: "Legend for the area of selection criteria field",
 });
 
+export const areaOfSelectionCriteriaRequiredError = defineMessage({
+  defaultMessage:
+    "This field is required when you select a custom area of selection. Select at least one of the options.",
+  id: "XB7RwS",
+  description: "Required error for the area of selection criteria field",
+});
+
 export const customAreaOfSelectionLabel = defineMessage({
   defaultMessage: "Area of selection",
   id: "zNgDex",
@@ -214,10 +221,25 @@ export const indeterminateStaffingLegend = defineMessage({
   description: "Legend for the indeterminate staffing mechanism field",
 });
 
+export const indeterminateStaffingRequiredError = defineMessage({
+  defaultMessage:
+    "The position duration includes indeterminate. Select at least one indeterminate period staffing mechanism.",
+  id: "zOlQhG",
+  description: "Required error for the indeterminate staffing mechanism field",
+});
+
 export const specifiedPeriodStaffingLegend = defineMessage({
   defaultMessage: "Specified period staffing mechanisms",
   id: "JvHaiQ",
   description: "Legend for the specified period staffing mechanism field",
+});
+
+export const specifiedPeriodStaffingRequiredError = defineMessage({
+  defaultMessage:
+    "The position duration includes a specified period. Select at least one specified period staffing mechanism.",
+  id: "wOA4HF",
+  description:
+    "Required error for the specified period staffing mechanism field",
 });
 
 export const employmentLengthLegend = defineMessage({
