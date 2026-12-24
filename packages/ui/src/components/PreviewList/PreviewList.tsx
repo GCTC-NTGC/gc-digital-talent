@@ -1,7 +1,7 @@
 import PencilSquareIcon from "@heroicons/react/20/solid/PencilSquareIcon";
 import MagnifyingGlassPlusIcon from "@heroicons/react/24/outline/MagnifyingGlassPlusIcon";
 import type { ReactElement, ReactNode } from "react";
-import { forwardRef, Fragment } from "react";
+import { Fragment } from "react";
 import type { VariantProps } from "tailwind-variants";
 import { tv } from "tailwind-variants";
 
@@ -111,34 +111,28 @@ interface ButtonProps extends Omit<BaseButtonProps, "icon"> {
   mode?: VariantProps<typeof actionBaseButton>["mode"];
 }
 
-const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ onClick, label, mode = "default", ...rest }: ButtonProps, ref) => (
-    <BaseButton
-      ref={ref}
-      className={actionBaseButton({ mode: mode })}
-      {...actionProps}
-      onClick={onClick}
-      {...rest}
-    >
-      {label}
-    </BaseButton>
-  ),
+const Button = ({ onClick, label, mode = "default", ...rest }: ButtonProps) => (
+  <BaseButton
+    className={actionBaseButton({ mode: mode })}
+    {...actionProps}
+    onClick={onClick}
+    {...rest}
+  >
+    {label}
+  </BaseButton>
 );
 
 type EditButtonProps = Omit<BaseButtonProps, "icon">;
 
-const EditButton = forwardRef<HTMLButtonElement, EditButtonProps>(
-  ({ label, ...rest }: EditButtonProps, ref) => (
-    <BaseButton
-      ref={ref}
-      className="after:absolute after:inset-0 after:z-10 after:content-['']"
-      color="primary"
-      icon={PencilSquareIcon}
-      {...rest}
-    >
-      {label}
-    </BaseButton>
-  ),
+const EditButton = ({ label, ...rest }: EditButtonProps) => (
+  <BaseButton
+    className="after:absolute after:inset-0 after:z-10 after:content-['']"
+    color="primary"
+    icon={PencilSquareIcon}
+    {...rest}
+  >
+    {label}
+  </BaseButton>
 );
 
 interface LinkProps {
