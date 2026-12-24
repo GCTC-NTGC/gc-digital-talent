@@ -34,18 +34,45 @@ export const SkillExperiencesCardExperience_Fragment = graphql(/** GraphQL */ `
     ...ExperienceSkillFormDialogExperience
     ...ExperienceSkillFormExperience
     ... on AwardExperience {
+      issuedBy
+      awardedDate
       ...AwardExperienceItem
     }
     ... on CommunityExperience {
+      organization
+      startDate
+      endDate
       ...CommunityExperienceItem
     }
     ... on EducationExperience {
+      institution
+      startDate
+      endDate
       ...EducationExperienceItem
     }
     ... on PersonalExperience {
+      organization
+      startDate
+      endDate
       ...PersonalExperienceItem
     }
     ... on WorkExperience {
+      organization
+      startDate
+      endDate
+      employmentCategory {
+        value
+      }
+      department {
+        name {
+          localized
+        }
+      }
+      cafForce {
+        label {
+          localized
+        }
+      }
       ...WorkExperienceItem
     }
   }
@@ -126,7 +153,7 @@ const SkillExperiencesCard = ({
           {skillExperiences.map((experience) => (
             <SkillExperienceRow
               key={experience.id}
-              experience={experience}
+              experiences={[experience]}
               skill={skill}
               headingAs={incrementHeadingRank(headingAs)}
               readOnly={readOnly}
