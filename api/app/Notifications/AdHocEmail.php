@@ -6,6 +6,7 @@ use App\Contracts\LowPriorityJob;
 use App\Enums\Language;
 use App\Models\User;
 use App\Notifications\Messages\GcNotifyEmailMessage;
+use App\Notifications\Utils\UnsubscribeUtils;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
 
@@ -58,6 +59,8 @@ class AdHocEmail extends Notification implements CanBeSentViaGcNotifyEmail, LowP
             [
                 'first_name' => $notifiable->first_name,
                 'last_name' => $notifiable->last_name,
+                'name' => trim($notifiable->first_name.' '.$notifiable->last_name),
+                'unsubscribe_user_url' => UnsubscribeUtils::generateUserUrl($notifiable),
             ]
         );
 

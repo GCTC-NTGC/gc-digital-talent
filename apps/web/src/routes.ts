@@ -48,6 +48,10 @@ export default [
           route("login-info", "./pages/Auth/SignInPage/SignInPage.tsx"),
           route("logged-out", "./pages/Auth/SignedOutPage/SignedOutPage.tsx"),
           route(
+            "notifications/unsubscribe",
+            "./pages/Notifications/UnsubscribePage/UnsubscribePage.tsx",
+          ),
+          route(
             "prime-ministers-innovation-fellows-program",
             "./pages/PrimeMinistersInnovationFellowsProgramPage/PrimeMinistersInnovationFellowsProgramPage.tsx",
           ),
@@ -146,6 +150,10 @@ export default [
             route(
               "settings",
               "./pages/Profile/AccountSettings/AccountSettingsPage.tsx",
+            ),
+            route(
+              "settings/notification-settings",
+              "./pages/Profile/AccountSettings/NotificationSettingsRedirect.tsx",
             ),
             route(
               "notifications",
