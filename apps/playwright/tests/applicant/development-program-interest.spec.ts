@@ -8,6 +8,8 @@ import type {
 import { DevelopmentProgramParticipationStatus } from "@gc-digital-talent/graphql/schema-types";
 
 import { test, expect } from "~/fixtures";
+import CommunityInterestPage from "~/fixtures/CommunityInterest";
+import ExperiencePage from "~/fixtures/ExperiencePage";
 import {
   createCommunity,
   createCommunityInterest,
@@ -15,189 +17,180 @@ import {
   createCommunityDevelopmentProgram,
   createDevelopmentProgram,
   assignCommunityAdminRole,
-  assignCommunityTalentCoordinatorRole,
 } from "~/utils/communities";
 import { createEducationExperience } from "~/utils/experiences";
 import type { GraphQLContext } from "~/utils/graphql";
 import graphql from "~/utils/graphql";
 import { generateUniqueTestId } from "~/utils/id";
-import { createTalentNominationEvent } from "~/utils/talentNominations";
-import { createUserWithRoles, deleteUser, me } from "~/utils/user";
-import { createWorkStream } from "~/utils/workStreams";
+import { createUserWithRoles, deleteUser } from "~/utils/user";
 
 import { loginBySub } from "../../utils/auth";
 
-const uniqueId = generateUniqueTestId();
+test.describe("Development Program Interest", { tag: "@uat" }, () => {
+  test.describe.configure({ mode: "serial" });
+  test.slow();
+  let applicantEmployee: User | undefined;
+  let crossCommunityApplicant: User | undefined;
+  let communityAdminEmployee: User | undefined;
+  let communityInterest: CommunityInterest | undefined;
+  let communityInterestA: CommunityInterest | undefined;
+  let communityInterestB: CommunityInterest | undefined;
+  let devProgram: DevelopmentProgram | undefined;
+  let crossExperience: EducationExperience | undefined;
+  let applicantExperience: EducationExperience | undefined;
+  let swapExperience: EducationExperience | undefined;
+  let communityInterestPage: CommunityInterestPage;
+  let experiencePage: ExperiencePage;
+  const uniqueTestId = generateUniqueTestId();
+  const applicantSub = `playwright.sub.${uniqueTestId}.applicantEmployee`;
+  const crossCommunityApplicantSub = `playwright.sub.${uniqueTestId}.crossCommunityApplicant`;
+  const communityAdminSub = `playwright.sub.${uniqueTestId}.communityAdmin`;
+  let platformAdminCtx: GraphQLContext,
+    communityAdminCtx: GraphQLContext,
+    applicantCtx: GraphQLContext,
+    crossCommunityApplicantCtx: GraphQLContext;
 
-async function createDisposableTestUsers(
-  platformAdminCtx: GraphQLContext,
-  applicantSub: string,
-  communityAdminSub: string,
-) {
-  const [applicantEmployee, communityAdminEmployee] = await Promise.all([
-    createUserWithRoles(platformAdminCtx, {
-      user: {
-        email: `${applicantSub}@example.org`,
-        sub: applicantSub,
-        isGovEmployee: true,
-        workEmail: `${applicantSub}@gc.ca`,
-        workEmailVerifiedAt: nowUTCDateTime(),
-      },
-      roles: ["base_user"],
-    }),
-    createUserWithRoles(platformAdminCtx, {
-      user: {
-        email: `${communityAdminSub}@example.org`,
-        sub: communityAdminSub,
-      },
-      roles: ["base_user"],
-    }),
-  ]);
-  if (!applicantEmployee) throw new Error("Applicant user creation failed");
-  if (!communityAdminEmployee)
-    throw new Error("Community admin user creation failed");
-
-  const [applicantCtx, communityAdminCtx] = await Promise.all([
-    graphql.newContext(applicantSub),
-    graphql.newContext(communityAdminSub),
-  ]);
-
-  return {
-    applicantEmployee,
-    communityAdminEmployee,
-    applicantCtx,
-    communityAdminCtx,
-  };
-}
-
-test.describe(
-  "Cross-community development program status",
-  { tag: "@uat" },
-  () => {
-    test.describe.configure({ mode: "serial" });
-    test.slow();
-    let applicantEmployee: User | undefined;
-    let communityAdminEmployee: User | undefined;
-    let communityInterestA: CommunityInterest | undefined;
-    let communityInterestB: CommunityInterest | undefined;
-    const uniqueTestId = generateUniqueTestId();
-    const applicantSub = `playwright.sub.${uniqueTestId}.applicantEmployee`;
-    const communityAdminSub = `playwright.sub.${uniqueTestId}.communityAdmin`;
-    let platformAdminCtx: GraphQLContext,
-      communityAdminCtx: GraphQLContext,
-      communityTalentCoordinatorCtx: GraphQLContext,
-      applicantCtx: GraphQLContext;
-
-    test.beforeAll(async () => {
-      [platformAdminCtx, communityTalentCoordinatorCtx] = await Promise.all([
-        graphql.newContext(),
-        graphql.newContext(
-          process.env.PLAYWRIGHT_COMMUNITY_TALENT_COORDINATOR_SUB ??
-            "talent-coordinator@test.com",
+  test.beforeAll(async () => {
+    platformAdminCtx = await graphql.newContext();
+    [applicantEmployee, crossCommunityApplicant, communityAdminEmployee] =
+      await Promise.all([
+        ...[applicantSub, crossCommunityApplicantSub].map((sub) =>
+          createUserWithRoles(platformAdminCtx, {
+            user: {
+              email: `${sub}@example.org`,
+              sub,
+              isGovEmployee: true,
+              workEmail: `${sub}@gc.ca`,
+              workEmailVerifiedAt: nowUTCDateTime(),
+            },
+            roles: ["base_user"],
+          }),
         ),
-      ]);
-
-      ({
-        applicantEmployee,
-        communityAdminEmployee,
-        applicantCtx,
-        communityAdminCtx,
-      } = await createDisposableTestUsers(
-        platformAdminCtx,
-        applicantSub,
-        communityAdminSub,
-      ));
-
-      const [applicantUser, communityA, communityB] = await Promise.all([
-        me(applicantCtx, {}),
-        createCommunity(platformAdminCtx, {
-          key: `playwright-cross-community-a-${uniqueId}`,
-          name: {
-            en: `Cross Community A EN ${uniqueId}`,
-            fr: `Cross Community A FR ${uniqueId}`,
+        createUserWithRoles(platformAdminCtx, {
+          user: {
+            email: `${communityAdminSub}@example.org`,
+            sub: communityAdminSub,
           },
-        }),
-        createCommunity(platformAdminCtx, {
-          key: `playwright-cross-community-b-${uniqueId}`,
-          name: {
-            en: `Cross Community B EN ${uniqueId}`,
-            fr: `Cross Community B FR ${uniqueId}`,
-          },
+          roles: ["base_user"],
         }),
       ]);
-
-      if (!communityA) throw new Error("Community A creation failed");
-      if (!communityB) throw new Error("Community B creation failed");
-
-      // createTalentNominationEvent below needs the coordinator to hold the
-      // team-scoped role on these brand-new communities' teams first.
-      const coordinatorUser = await me(communityTalentCoordinatorCtx, {});
+    if (!applicantEmployee || !crossCommunityApplicant)
+      throw new Error("Applicant user creation failed");
+    if (!communityAdminEmployee)
+      throw new Error("Community admin user creation failed");
+    [applicantCtx, crossCommunityApplicantCtx, communityAdminCtx] =
       await Promise.all([
-        assignCommunityTalentCoordinatorRole(platformAdminCtx, {
-          userId: coordinatorUser.id,
-          teamId: communityA.teamIdForRoleAssignment!,
-        }),
-        assignCommunityTalentCoordinatorRole(platformAdminCtx, {
-          userId: coordinatorUser.id,
-          teamId: communityB.teamIdForRoleAssignment!,
-        }),
+        graphql.newContext(applicantSub),
+        graphql.newContext(crossCommunityApplicantSub),
+        graphql.newContext(communityAdminSub),
       ]);
-
-      const [devProgram, educationExperience] = await Promise.all([
-        createDevelopmentProgram(platformAdminCtx, {
+    const [
+      communityA,
+      communityB,
+      createdDevProgram,
+      createdCrossExperience,
+      createdApplicantExperience,
+      createdSwapExperience,
+    ] = await Promise.all([
+      createCommunity(platformAdminCtx, {
+        key: `playwright-cross-community-a-${uniqueTestId}`,
+        name: {
+          en: `Cross Community A EN ${uniqueTestId}`,
+          fr: `Cross Community A FR ${uniqueTestId}`,
+        },
+        description: {
+          en: `Description for Cross community A EN ${uniqueTestId}`,
+          fr: `Description for Cross community A FR ${uniqueTestId}`,
+        },
+      }),
+      createCommunity(platformAdminCtx, {
+        key: `playwright-cross-community-b-${uniqueTestId}`,
+        name: {
+          en: `Cross Community B EN ${uniqueTestId}`,
+          fr: `Cross Community B FR ${uniqueTestId}`,
+        },
+        description: {
+          en: `Description for Cross community B EN ${uniqueTestId}`,
+          fr: `Description for Cross community B FR ${uniqueTestId}`,
+        },
+      }),
+      createDevelopmentProgram(platformAdminCtx, {
+        developmentProgram: {
           name: {
-            en: `Cross-community dev program EN ${uniqueId}`,
-            fr: `Cross-community dev program FR ${uniqueId}`,
+            en: `Playwright dev program EN ${uniqueTestId}`,
+            fr: `Playwright dev program FR ${uniqueTestId}`,
           },
-        }),
-        createEducationExperience(applicantCtx, {
-          userId: applicantUser.id,
-          educationExperience: {
-            institution: `Cross-community University ${uniqueId}`,
-            areaOfStudy: "Computer Science",
-            startDate: "2018-09-01",
-            endDate: "2022-05-01",
+          descriptionForProfile: {
+            en: `Playwright dev program description EN ${uniqueTestId}`,
+            fr: `Playwright dev program description FR ${uniqueTestId}`,
           },
-        }),
-        assignCommunityAdminRole(platformAdminCtx, {
-          userId: communityAdminEmployee.id,
-          teamId: communityA.teamIdForRoleAssignment!,
-        }),
-        assignCommunityAdminRole(platformAdminCtx, {
-          userId: communityAdminEmployee.id,
-          teamId: communityB.teamIdForRoleAssignment!,
-        }),
-        createTalentNominationEvent(communityTalentCoordinatorCtx, {
-          community: { connect: communityA.id },
-        }),
-        createTalentNominationEvent(communityTalentCoordinatorCtx, {
-          community: { connect: communityB.id },
-        }),
-        createWorkStream(platformAdminCtx, {
-          community: { connect: communityA.id },
-        }),
-        createWorkStream(platformAdminCtx, {
-          community: { connect: communityB.id },
-        }),
-      ]);
-
-      if (!devProgram) throw new Error("Development program creation failed");
-      if (!educationExperience)
-        throw new Error("Education experience creation failed");
-
-      await Promise.all([
-        createCommunityDevelopmentProgram(communityAdminCtx, {
-          communityId: communityA.id,
-          developmentProgramId: devProgram.id,
-        }),
-        createCommunityDevelopmentProgram(communityAdminCtx, {
-          communityId: communityB.id,
-          developmentProgramId: devProgram.id,
-        }),
-      ]);
-
-      communityInterestA = await createCommunityInterest(applicantCtx, {
-        userId: applicantUser.id,
+        },
+      }),
+      createEducationExperience(crossCommunityApplicantCtx, {
+        userId: crossCommunityApplicant.id,
+        educationExperience: {
+          institution: `Cross-community University ${uniqueTestId}`,
+          areaOfStudy: "Computer Science",
+          startDate: "2018-09-01",
+          endDate: "2022-05-01",
+        },
+      }),
+      createEducationExperience(applicantCtx, {
+        userId: applicantEmployee.id,
+        educationExperience: {
+          institution: `Playwright University ${uniqueTestId}`,
+          areaOfStudy: "Computer Science",
+          startDate: "2018-09-01",
+          endDate: "2022-05-01",
+        },
+      }),
+      createEducationExperience(crossCommunityApplicantCtx, {
+        userId: crossCommunityApplicant.id,
+        educationExperience: {
+          institution: `Swap University ${uniqueTestId}`,
+          areaOfStudy: "Data Science",
+          startDate: "2019-09-01",
+          endDate: "2023-05-01",
+        },
+      }),
+    ]);
+    if (!communityA) throw new Error("Community A creation failed");
+    if (!communityB) throw new Error("Community B creation failed");
+    if (!createdDevProgram)
+      throw new Error("Development program creation failed");
+    if (
+      !createdCrossExperience ||
+      !createdApplicantExperience ||
+      !createdSwapExperience
+    )
+      throw new Error("Education experience creation failed");
+    devProgram = createdDevProgram;
+    crossExperience = createdCrossExperience;
+    applicantExperience = createdApplicantExperience;
+    swapExperience = createdSwapExperience;
+    await Promise.all([
+      assignCommunityAdminRole(platformAdminCtx, {
+        userId: communityAdminEmployee.id,
+        teamId: communityA.teamIdForRoleAssignment!,
+      }),
+      assignCommunityAdminRole(platformAdminCtx, {
+        userId: communityAdminEmployee.id,
+        teamId: communityB.teamIdForRoleAssignment!,
+      }),
+    ]);
+    await Promise.all([
+      createCommunityDevelopmentProgram(communityAdminCtx, {
+        communityId: communityA.id,
+        developmentProgramId: devProgram.id,
+      }),
+      createCommunityDevelopmentProgram(communityAdminCtx, {
+        communityId: communityB.id,
+        developmentProgramId: devProgram.id,
+      }),
+    ]);
+    [communityInterestA, communityInterest] = await Promise.all([
+      createCommunityInterest(crossCommunityApplicantCtx, {
+        userId: crossCommunityApplicant.id,
         communityInterest: {
           communityId: communityA.id,
           consentToShareProfile: true,
@@ -209,152 +202,14 @@ test.describe(
             developmentProgramId: devProgram.id,
             participationStatus:
               DevelopmentProgramParticipationStatus.Completed,
-            educationExperienceId: educationExperience.id,
+            educationExperienceId: crossExperience.id,
           },
         ],
-      });
-
-      // No developmentPrograms passed here -- tests that the shared record from Community A carries over
-      communityInterestB = await createCommunityInterest(applicantCtx, {
-        userId: applicantUser.id,
-        communityInterest: {
-          communityId: communityB.id,
-          consentToShareProfile: true,
-          jobInterest: true,
-          trainingInterest: true,
-        },
-      });
-
-      if (!communityInterestB)
-        throw new Error("Community Interest B creation failed");
-    });
-
-    test.afterAll(async () => {
-      if (communityInterestA?.id) {
-        await deleteCommunityInterest(applicantCtx, {
-          id: communityInterestA.id,
-        });
-      }
-      if (communityInterestB?.id) {
-        await deleteCommunityInterest(applicantCtx, {
-          id: communityInterestB.id,
-        });
-      }
-      if (applicantEmployee?.id) {
-        await deleteUser(platformAdminCtx, { id: applicantEmployee.id });
-      }
-      if (communityAdminEmployee?.id) {
-        await deleteUser(platformAdminCtx, { id: communityAdminEmployee.id });
-      }
-    });
-
-    test("Opening a second community interest pre-populates completed status and linked experience from the shared dev program record", async ({
-      appPage,
-    }) => {
-      await loginBySub(appPage.page, applicantSub);
-      await appPage.page.goto(
-        `/en/applicant/community-interests/${communityInterestB?.id}`,
-      );
-      await appPage.waitForGraphqlResponse("UpdateCommunityInterest_Query");
-
-      // Pre-selected via the shared record, not the (absent) status passed at creation
-      await expect(
-        appPage.page.getByRole("radio", { name: /successfully completed/i }),
-      ).toBeChecked();
-
-      await expect(appPage.page.getByText("Computer Science")).toBeVisible();
-    });
-  },
-);
-
-test.describe("Development Program Interest", { tag: "@uat" }, () => {
-  test.describe.configure({ mode: "serial" });
-  test.slow();
-
-  let applicantEmployee: User | undefined;
-  let communityAdminEmployee: User | undefined;
-  let communityInterest: CommunityInterest | undefined;
-  let devProgram: DevelopmentProgram | undefined;
-  let educationExperience: EducationExperience | undefined;
-  const uniqueTestId = generateUniqueTestId();
-  const applicantSub = `playwright.sub.${uniqueTestId}.applicantEmployee`;
-  const communityAdminSub = `playwright.sub.${uniqueTestId}.communityAdmin`;
-  let platformAdminCtx: GraphQLContext,
-    communityAdminCtx: GraphQLContext,
-    communityTalentCoordinatorCtx: GraphQLContext,
-    applicantCtx: GraphQLContext;
-
-  test.beforeAll(async () => {
-    [platformAdminCtx, communityTalentCoordinatorCtx] = await Promise.all([
-      graphql.newContext(),
-      graphql.newContext(
-        process.env.PLAYWRIGHT_COMMUNITY_TALENT_COORDINATOR_SUB ??
-          "talent-coordinator@test.com",
-      ),
-    ]);
-
-    ({
-      applicantEmployee,
-      communityAdminEmployee,
-      applicantCtx,
-      communityAdminCtx,
-    } = await createDisposableTestUsers(
-      platformAdminCtx,
-      applicantSub,
-      communityAdminSub,
-    ));
-
-    const [applicantUser, community] = await Promise.all([
-      me(applicantCtx, {}),
-      createCommunity(platformAdminCtx, {}),
-    ]);
-
-    if (!community) throw new Error("Community creation failed");
-
-    // createTalentNominationEvent below needs the coordinator to hold the
-    // team-scoped role on this brand-new community's team first.
-    const coordinatorUser = await me(communityTalentCoordinatorCtx, {});
-    await assignCommunityTalentCoordinatorRole(platformAdminCtx, {
-      userId: coordinatorUser.id,
-      teamId: community.teamIdForRoleAssignment!,
-    });
-
-    const [resolvedDevProgram] = await Promise.all([
-      createDevelopmentProgram(platformAdminCtx, {
-        name: {
-          en: `Playwright dev program EN ${uniqueId}`,
-          fr: `Playwright dev program FR ${uniqueId}`,
-        },
-        descriptionForProfile: {
-          en: `Playwright dev program description EN ${uniqueId}`,
-          fr: `Playwright dev program description FR ${uniqueId}`,
-        },
       }),
-      assignCommunityAdminRole(platformAdminCtx, {
-        userId: communityAdminEmployee.id,
-        teamId: community.teamIdForRoleAssignment!,
-      }),
-      createTalentNominationEvent(communityTalentCoordinatorCtx, {
-        community: { connect: community.id },
-      }),
-      createWorkStream(platformAdminCtx, {
-        community: { connect: community.id },
-      }),
-    ]);
-
-    devProgram = resolvedDevProgram;
-    if (!devProgram) throw new Error("Development program creation failed");
-
-    await createCommunityDevelopmentProgram(communityAdminCtx, {
-      communityId: community.id,
-      developmentProgramId: devProgram.id,
-    });
-
-    const [resolvedInterest, resolvedExp] = await Promise.all([
       createCommunityInterest(applicantCtx, {
-        userId: applicantUser.id,
+        userId: applicantEmployee.id,
         communityInterest: {
-          communityId: community.id,
+          communityId: communityA.id,
           consentToShareProfile: true,
           jobInterest: true,
           trainingInterest: true,
@@ -367,23 +222,28 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
           },
         ],
       }),
-      createEducationExperience(applicantCtx, {
-        userId: applicantUser.id,
-        educationExperience: {
-          institution: `Playwright University ${uniqueId}`,
-          areaOfStudy: "Computer Science",
-          startDate: "2018-09-01",
-          endDate: "2022-05-01",
-        },
-      }),
     ]);
-
-    communityInterest = resolvedInterest;
-    educationExperience = resolvedExp;
+    communityInterestB = await createCommunityInterest(
+      crossCommunityApplicantCtx,
+      {
+        userId: crossCommunityApplicant.id,
+        communityInterest: {
+          communityId: communityB.id,
+          consentToShareProfile: true,
+          jobInterest: true,
+          trainingInterest: true,
+        },
+      },
+    );
     if (!communityInterest)
       throw new Error("Community interest creation failed");
-    if (!educationExperience)
-      throw new Error("Education experience creation failed");
+    if (!communityInterestB)
+      throw new Error("Community Interest B creation failed");
+  });
+
+  test.beforeEach(({ appPage }) => {
+    communityInterestPage = new CommunityInterestPage(appPage.page);
+    experiencePage = new ExperiencePage(appPage.page);
   });
 
   test.afterAll(async () => {
@@ -392,12 +252,44 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
         id: communityInterest.id,
       });
     }
+    if (communityInterestA?.id) {
+      await deleteCommunityInterest(crossCommunityApplicantCtx, {
+        id: communityInterestA.id,
+      });
+    }
+    if (communityInterestB?.id) {
+      await deleteCommunityInterest(crossCommunityApplicantCtx, {
+        id: communityInterestB.id,
+      });
+    }
     if (applicantEmployee?.id) {
       await deleteUser(platformAdminCtx, { id: applicantEmployee.id });
+    }
+    if (crossCommunityApplicant?.id) {
+      await deleteUser(platformAdminCtx, { id: crossCommunityApplicant.id });
     }
     if (communityAdminEmployee?.id) {
       await deleteUser(platformAdminCtx, { id: communityAdminEmployee.id });
     }
+  });
+
+  test("Opening a second community interest pre-populates completed status and linked experience from the shared dev program record", async ({
+    appPage,
+  }) => {
+    await loginBySub(appPage.page, crossCommunityApplicantSub);
+    await appPage.page.goto(
+      `/en/applicant/community-interests/${communityInterestB?.id}`,
+    );
+    await appPage.waitForGraphqlResponse("UpdateCommunityInterest_Query");
+    await expect(
+      appPage.page.getByRole("radio", { name: /successfully completed/i }),
+    ).toBeChecked();
+
+    await expect(
+      experiencePage.linkedEducationExperience(
+        crossExperience?.areaOfStudy ?? "",
+      ),
+    ).toBeVisible();
   });
 
   test("Development program section is visible with participation options", async ({
@@ -451,17 +343,13 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
     );
     await appPage.waitForGraphqlResponse("UpdateCommunityInterest_Query");
 
-    await appPage.page
-      .getByRole("radio", { name: /successfully completed/i })
-      .click();
+    await communityInterestPage.markDevelopmentProgramCompleted(
+      devProgram?.name?.en ?? "",
+    );
 
-    await expect(
-      appPage.page.getByRole("button", { name: /link existing experience/i }),
-    ).toBeVisible();
+    await expect(experiencePage.locators.linkExistingExperience).toBeVisible();
 
-    await expect(
-      appPage.page.getByRole("link", { name: /add a new experience/i }),
-    ).toBeVisible();
+    await expect(experiencePage.locators.addNewExperience).toBeVisible();
   });
 
   test("Link experience dialog has correct content and allows linking", async ({
@@ -473,16 +361,12 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
     );
     await appPage.waitForGraphqlResponse("UpdateCommunityInterest_Query");
 
-    await appPage.page
-      .getByRole("radio", { name: /successfully completed/i })
-      .click();
+    await communityInterestPage.markDevelopmentProgramCompleted(
+      devProgram?.name?.en ?? "",
+    );
 
-    await appPage.page
-      .getByRole("button", { name: /link existing experience/i })
-      .click();
-
-    const dialog = appPage.page.getByRole("dialog");
-    await expect(dialog).toBeVisible();
+    await experiencePage.openLinkExperienceDialog("link");
+    const dialog = experiencePage.locators.linkExperienceDialog;
 
     await expect(
       dialog.getByRole("heading", {
@@ -490,64 +374,141 @@ test.describe("Development Program Interest", { tag: "@uat" }, () => {
       }),
     ).toBeVisible();
 
-    const devProgramDescription = `Playwright dev program description EN ${uniqueId}`;
+    const devProgramDescription = devProgram?.descriptionForProfile?.en ?? "";
     await expect(dialog.getByText(devProgramDescription)).toBeVisible();
 
+    await expect(experiencePage.locators.experienceSelect).toBeVisible();
+
+    await experiencePage.selectAndLinkEducationExperience(
+      `${applicantExperience?.institution} – ${applicantExperience?.areaOfStudy}`,
+    );
+
     await expect(
-      dialog.getByRole("combobox", {
-        name: /select education or certificate experience/i,
-      }),
+      experiencePage.linkedEducationExperience(
+        applicantExperience?.areaOfStudy ?? "",
+      ),
     ).toBeVisible();
+  });
 
-    const expLabel = `Playwright University ${uniqueId} – Computer Science`;
-    await dialog
-      .getByRole("combobox", {
-        name: /select education or certificate experience/i,
-      })
-      .selectOption({ label: expLabel });
+  test("Linked education experience can be swapped for the completed development program in any community interest", async ({
+    appPage,
+  }) => {
+    await loginBySub(appPage.page, crossCommunityApplicantSub);
 
-    await dialog.getByRole("button", { name: /link experience/i }).click();
-    await expect(dialog).toBeHidden();
+    await test.step("Open the swap experience dialog from the linked education experience in community B", async () => {
+      await appPage.page.goto(
+        `/en/applicant/community-interests/${communityInterestB?.id}`,
+      );
+      await appPage.waitForGraphqlResponse("UpdateCommunityInterest_Query");
+      await expect(
+        experiencePage.linkedEducationExperience(
+          crossExperience?.areaOfStudy ?? "",
+        ),
+      ).toBeVisible();
+      await experiencePage.openLinkExperienceDialog("swap");
+    });
 
-    await expect(appPage.page.getByText(`Computer Science`)).toBeVisible();
+    await test.step("Select a different education experience from the dropdown, link it and save", async () => {
+      await experiencePage.selectAndLinkEducationExperience(
+        `${swapExperience?.institution} – ${swapExperience?.areaOfStudy}`,
+      );
+      await communityInterestPage.saveCommunityInterest();
+    });
+
+    for (const [community, interestId] of [
+      ["B", communityInterestB?.id],
+      ["A", communityInterestA?.id],
+    ]) {
+      await test.step(`Swapped education experience is linked in community ${community}`, async () => {
+        await appPage.page.goto(
+          `/en/applicant/community-interests/${interestId}`,
+        );
+        await appPage.waitForGraphqlResponse("UpdateCommunityInterest_Query");
+        await expect(
+          experiencePage.linkedEducationExperience(
+            swapExperience?.areaOfStudy ?? "",
+          ),
+        ).toBeVisible();
+        await expect(
+          experiencePage.linkedEducationExperience(
+            crossExperience?.areaOfStudy ?? "",
+          ),
+        ).toBeHidden();
+      });
+    }
+  });
+
+  test("New education experience can be added and linked when the development program changes from not interested to completed", async ({
+    appPage,
+  }) => {
+    const newExperience = {
+      institution: `New Experience University ${uniqueTestId}`,
+      areaOfStudy: "Software Engineering",
+      startDate: "2019-09-01",
+      endDate: "2023-05-01",
+    };
+    await loginBySub(appPage.page, applicantSub);
+
+    await test.step("Change community A development program from not interested to completed with a new linked education experience", async () => {
+      await appPage.page.goto(
+        `/en/applicant/community-interests/${communityInterest?.id}`,
+      );
+      await appPage.waitForGraphqlResponse("UpdateCommunityInterest_Query");
+      await communityInterestPage.markDevelopmentProgramCompleted(
+        devProgram?.name?.en ?? "",
+      );
+      const experienceTab = await experiencePage.openAddNewExperienceTab();
+      await new ExperiencePage(experienceTab).addEducationExperience(
+        newExperience,
+      );
+      await experienceTab.close();
+      await experiencePage.openLinkExperienceDialog("link");
+      await experiencePage.selectAndLinkEducationExperience(
+        `${newExperience.institution} – ${newExperience.areaOfStudy}`,
+      );
+      await communityInterestPage.saveCommunityInterest();
+    });
+
+    await test.step("New education experience is linked after saving", async () => {
+      await appPage.page.goto(
+        `/en/applicant/community-interests/${communityInterest?.id}`,
+      );
+      await appPage.waitForGraphqlResponse("UpdateCommunityInterest_Query");
+      await expect(
+        appPage.page.getByRole("radio", { name: /successfully completed/i }),
+      ).toBeChecked();
+      await expect(
+        experiencePage.linkedEducationExperience(newExperience.areaOfStudy),
+      ).toBeVisible();
+    });
   });
 
   test("Linked experience can be removed", async ({ appPage }) => {
-    await loginBySub(appPage.page, applicantSub);
-    await appPage.page.goto(
-      `/en/applicant/community-interests/${communityInterest?.id}`,
-    );
-    await appPage.waitForGraphqlResponse("UpdateCommunityInterest_Query");
+    await loginBySub(appPage.page, crossCommunityApplicantSub);
 
-    // Re-select "completed" for test independence, in case this test runs on its own
-    const completedRadio = appPage.page.getByRole("radio", {
-      name: /successfully completed/i,
+    await test.step("Remove the linked education experience in community B and save", async () => {
+      await appPage.page.goto(
+        `/en/applicant/community-interests/${communityInterestB?.id}`,
+      );
+      await appPage.waitForGraphqlResponse("UpdateCommunityInterest_Query");
+      await experiencePage.removeLinkedEducationExperience();
+      await expect(
+        experiencePage.locators.linkExistingExperience,
+      ).toBeVisible();
+      await communityInterestPage.saveCommunityInterest();
     });
-    await completedRadio.click();
 
-    const linkBtn = appPage.page.getByRole("button", {
-      name: /link existing experience/i,
+    await test.step("No education experience is linked after saving", async () => {
+      await appPage.page.goto(
+        `/en/applicant/community-interests/${communityInterestB?.id}`,
+      );
+      await appPage.waitForGraphqlResponse("UpdateCommunityInterest_Query");
+      await expect(
+        appPage.page.getByRole("radio", { name: /successfully completed/i }),
+      ).toBeChecked();
+      await expect(
+        experiencePage.locators.linkExistingExperience,
+      ).toBeVisible();
     });
-    await expect(linkBtn).toBeVisible();
-    await linkBtn.click();
-    const dialog = appPage.page.getByRole("dialog");
-    await dialog
-      .getByRole("combobox", {
-        name: /select education or certificate experience/i,
-      })
-      .selectOption({ index: 1 });
-    await dialog.getByRole("button", { name: /link experience/i }).click();
-    await expect(dialog).toBeHidden();
-
-    await appPage.page
-      .getByRole("button", { name: /edit linked education experience/i })
-      .click();
-    await appPage.page
-      .getByRole("menuitem", { name: /remove experience/i })
-      .click();
-
-    await expect(
-      appPage.page.getByRole("button", { name: /link existing experience/i }),
-    ).toBeVisible();
   });
 });
