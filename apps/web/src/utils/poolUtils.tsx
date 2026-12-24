@@ -511,15 +511,11 @@ export function formatEmploymentLength({
 }: FormatEmploymentLengthArgs): string {
   return !!years || !!months
     ? [
-        years != null
-          ? `${intl.formatNumber(years)} ${intl.formatMessage(
-              processMessages.yearsLabel,
-            )}`
+        years
+          ? intl.formatMessage(processMessages.yearsCount, { years })
           : null,
-        months != null
-          ? `${intl.formatNumber(
-              months,
-            )} ${intl.formatMessage(processMessages.monthsLabel)}`
+        months
+          ? intl.formatMessage(processMessages.monthsCount, { months })
           : null,
       ]
         .filter(Boolean)

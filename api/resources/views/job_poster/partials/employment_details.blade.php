@@ -58,10 +58,24 @@
                 @enums($pool->specific_staffing_type, SpecificStaffingType::class)
             </li>
 
+            @php
+                $employmentLengthParts = [];
+                if ($pool->employment_length_years) {
+                    $employmentLengthParts[] = trans_choice(
+                        'job_poster.employment_details.employment_length_years',
+                        $pool->employment_length_years,
+                    );
+                }
+                if ($pool->employment_length_months) {
+                    $employmentLengthParts[] = trans_choice(
+                        'job_poster.employment_details.employment_length_months',
+                        $pool->employment_length_months,
+                    );
+                }
+            @endphp
             <li>
                 <x-text-label>@lang('job_poster.employment_details.label_employment_length')</x-text-label>
-                {{ $pool->employment_length_years }} @lang('job_poster.employment_details.employment_length_years')
-                {{ $pool->employment_length_months }} @lang('job_poster.employment_details.employment_length_months')
+                {{ implode(', ', $employmentLengthParts) }}
             </li>
         @endif
 
