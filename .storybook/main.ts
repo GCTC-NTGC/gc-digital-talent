@@ -1,8 +1,7 @@
-import { resolve, dirname } from "path";
+import { resolve } from "path";
 
 import type { StorybookConfig } from "@storybook/react-vite";
 import dotenv from "dotenv";
-import { fileURLToPath } from "node:url";
 
 const webStories = "../apps/web/src/**/*.stories.@(js|jsx|ts|tsx|mdx)";
 const designFormsStories =
@@ -24,16 +23,16 @@ const main: StorybookConfig = {
   stories,
   staticDirs: ["../apps/web/src/assets"],
   addons: [
-    getAbsolutePath("@storybook/addon-a11y"),
-    getAbsolutePath("@storybook/addon-designs"),
-    getAbsolutePath("@storybook/addon-themes"),
-    getAbsolutePath("storybook-react-intl"),
-    getAbsolutePath("@storybook/addon-vitest"),
+    "@storybook/addon-a11y",
+    "@storybook/addon-designs",
+    "@storybook/addon-themes",
+    "storybook-react-intl",
+    "@storybook/addon-vitest",
   ],
   core: {
-    builder: getAbsolutePath("@storybook/builder-vite"),
+    builder: "@storybook/builder-vite",
   },
-  framework: getAbsolutePath("@storybook/react-vite"),
+  framework: "@storybook/react-vite",
   async viteFinal(config) {
     const { mergeConfig } = await import("vite");
     return mergeConfig(config, {
@@ -58,11 +57,3 @@ const main: StorybookConfig = {
 };
 
 export default main;
-
-/**
- * This function is used to resolve the absolute path of a package.
- * It is needed in projects that are set up within a monorepo.
- */
-function getAbsolutePath(value: string): any {
-  return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)));
-}
