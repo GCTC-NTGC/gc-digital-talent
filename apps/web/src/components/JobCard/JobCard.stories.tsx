@@ -397,6 +397,3 @@ const WorkLocationTemplate: StoryFn<typeof JobCard> = () => (
 );
 
 export const WorkLocations = WorkLocationTemplate.bind({});
-WorkLocations.parameters = {
-  featureFlags: { jobPosterPolicyCompliance: true },
-};

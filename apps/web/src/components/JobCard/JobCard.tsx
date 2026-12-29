@@ -15,7 +15,6 @@ import {
   formatDate,
   parseDateTimeUtc,
 } from "@gc-digital-talent/date-helpers";
-import { useFeatureFlags } from "@gc-digital-talent/env";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
   getFragment,
@@ -209,7 +208,6 @@ const JobCard = ({ poolQuery, headingRank = "h3" }: JobCardProps) => {
   const paths = useRoutes();
   const pool = getFragment(JobCard_Fragment, poolQuery);
   const now = useStableDate();
-  const { jobPosterPolicyCompliance } = useFeatureFlags();
 
   const areaOfSelection = pool.selectionScope?.value
     ? selectionScopeToAreaOfSelection(pool.selectionScope?.value)
@@ -219,9 +217,7 @@ const JobCard = ({ poolQuery, headingRank = "h3" }: JobCardProps) => {
   const deprecatedLocation = pool.isRemote
     ? intl.formatMessage(commonMessages.remote)
     : pool.location?.localized;
-  const location = jobPosterPolicyCompliance
-    ? getWorkLocation(intl, pool)
-    : deprecatedLocation;
+  const location = getWorkLocation(intl, pool) ?? deprecatedLocation;
   const salaryRange = getSalaryRange(locale, pool.classification);
   const languageRequirement = pool.language?.value;
   const localizedLanguageLabel = pool.language?.label.localized;

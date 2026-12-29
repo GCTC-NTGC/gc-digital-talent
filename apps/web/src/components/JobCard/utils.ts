@@ -71,10 +71,16 @@ const officePresenceLabels: Record<OfficePresence, MessageDescriptor> = {
 export const getWorkLocation = (
   intl: IntlShape,
   query: FragmentType<typeof JobCardWorkLocation_Fragment>,
-): string => {
+): string | null => {
   const pool = getFragment(JobCardWorkLocation_Fragment, query);
 
   const offices = unpackMaybes(pool.locations);
+  const officePresence = unpackMaybes(pool.officePresence);
+
+  if (!offices.length && !officePresence.length && !pool.processIntent?.value) {
+    return null;
+  }
+
   const mainOffice = offices.find(({ isMainOffice }) => isMainOffice);
   const mainOfficeName = getLocationName(
     mainOffice?.name?.localized,
@@ -92,7 +98,7 @@ export const getWorkLocation = (
         ? intl.formatMessage(mainOfficeAndOthers, { location: mainOfficeName })
         : mainOfficeName;
 
-  const presence = unpackMaybes(pool.officePresence)
+  const presence = officePresence
     .map(({ value }) => officePresenceLabels[value])
     .filter(notEmpty)
     .map((label) => intl.formatMessage(label))
