@@ -95,8 +95,7 @@ export const RequestFormDepartment_Fragment = graphql(/* GraphQL */ `
     id
     departmentNumber
     name {
-      en
-      fr
+      localized
     }
   }
 `);
@@ -106,8 +105,7 @@ const RequestFormCommunity_Fragment = graphql(/* GraphQL */ `
     id
     key
     name {
-      en
-      fr
+      localized
     }
   }
 `);
@@ -132,8 +130,7 @@ const PoolsInFilter_Query = graphql(/* GraphQL */ `
       data {
         id
         name {
-          en
-          fr
+          localized
         }
         classification {
           id
@@ -145,8 +142,7 @@ const PoolsInFilter_Query = graphql(/* GraphQL */ `
         workStream {
           id
           name {
-            en
-            fr
+            localized
           }
         }
       }
@@ -212,8 +208,7 @@ const RequestOptions_Query = graphql(/* GraphQL */ `
       id
       key
       name {
-        en
-        fr
+        localized
       }
       community {
         id

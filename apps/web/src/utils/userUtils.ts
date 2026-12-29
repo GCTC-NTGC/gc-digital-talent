@@ -12,9 +12,9 @@ import type {
   TEmploymentDuration,
 } from "@gc-digital-talent/i18n";
 import {
+  localizedString,
   commonMessages,
   EmploymentDuration,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 
 // options on copy are TERM or INDETERMINATE
@@ -42,7 +42,6 @@ export function positionDurationToEmploymentDuration(
 }
 
 export const getEvaluatedLanguageLevels = (
-  intl: IntlShape,
   comprehensionLevel:
     | GenericLocalizedEnum<EvaluatedLanguageAbility>
     | null
@@ -57,16 +56,14 @@ export const getEvaluatedLanguageLevels = (
     | undefined,
 ): ReactNode => {
   return [
-    comprehensionLevel?.label
-      ? getLocalizedName(comprehensionLevel.label, intl)
-      : "",
-    writtenLevel?.label ? getLocalizedName(writtenLevel.label, intl) : "",
-    verbalLevel?.label ? getLocalizedName(verbalLevel.label, intl) : "",
+    localizedString(comprehensionLevel?.label, { fallback: "" }),
+    localizedString(writtenLevel?.label, { fallback: "" }),
+    localizedString(verbalLevel?.label, { fallback: "" }),
   ].join(", ");
 };
 
 interface LocationRegion {
-  label: LocalizedString;
+  label: Pick<LocalizedString, "localized">;
 }
 
 interface FormatLocationArgs {

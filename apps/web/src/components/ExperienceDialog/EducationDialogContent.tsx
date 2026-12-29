@@ -7,7 +7,7 @@ import {
   FellowshipType,
 } from "@gc-digital-talent/graphql";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 
 import { formattedDate } from "~/utils/dateUtils";
 import { getExperienceFormLabels } from "~/utils/experienceUtils";
@@ -90,7 +90,7 @@ const EducationDialogContent = ({
   return (
     <div className="flex flex-col gap-y-6">
       <ContentSection headingRank={headingRank} title={labels.educationType}>
-        {educationType?.label?.localized ?? notAvailable}
+        {localizedString(educationType?.label, { intl })}
       </ContentSection>
       {type === EducationType.Other && (
         <ContentSection
@@ -109,7 +109,7 @@ const EducationDialogContent = ({
             headingRank={headingRank}
             title={labels.fellowshipType}
           >
-            {fellowshipType?.label?.localized ?? notAvailable}
+            {localizedString(fellowshipType?.label, { intl })}
           </ContentSection>
           {fellowshipType?.value === FellowshipType.Other && (
             <ContentSection
@@ -124,7 +124,7 @@ const EducationDialogContent = ({
       {isDegree ? (
         <div className="grid gap-6 sm:grid-cols-2">
           <ContentSection headingRank={headingRank} title={labels.degreeType}>
-            {degreeType?.label?.localized ?? notAvailable}
+            {localizedString(degreeType?.label, { intl })}
           </ContentSection>
           {showAreaOfStudy && areaOfStudySection}
         </div>
@@ -150,7 +150,7 @@ const EducationDialogContent = ({
         </ContentSection>
       )}
       <ContentSection headingRank={headingRank} title={labels.educationStatus}>
-        {status?.label?.localized ?? notAvailable}
+        {localizedString(status?.label, { intl })}
       </ContentSection>
       {isLicenseOrCertification ? (
         !didNotComplete && (

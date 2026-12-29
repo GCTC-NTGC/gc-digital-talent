@@ -7,7 +7,7 @@ import {
   graphql,
   type FragmentType,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Button, Dialog, Ul } from "@gc-digital-talent/ui";
 
@@ -106,9 +106,10 @@ const RemoveDialog = ({
             },
             {
               professionalizationName,
-              communityName:
-                community?.name?.localized ??
-                intl.formatMessage(commonMessages.notProvided),
+              communityName: localizedString(community?.name, {
+                intl,
+                fallback: commonMessages.notProvided,
+              }),
             },
           )}
         >

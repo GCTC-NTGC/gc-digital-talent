@@ -22,8 +22,8 @@ import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
-  getLocalizedName,
   navigationMessages,
 } from "@gc-digital-talent/i18n";
 import {
@@ -79,7 +79,7 @@ const RoleChips = ({ roles, intl }: RoleChipsProps) => {
   const roleChips = uniqueRoles
     ? orderRoles(uniqueRoles, intl).map((role) => (
         <Chip color="warning" key={role.id} className="mr-1.5">
-          {getLocalizedName(role.displayName, intl)}
+          {localizedString(role.displayName, { intl })}
         </Chip>
       ))
     : null;
@@ -211,11 +211,6 @@ export const DashboardPage = ({ query }: DashboardPageProps) => {
     {
       label: intl.formatMessage(adminMessages.skillFamilies),
       href: adminRoutes.skillFamilyTable(),
-      roles: [ROLE_NAME.PlatformAdmin],
-    },
-    {
-      label: intl.formatMessage(pageTitles.trainingOpportunities),
-      href: adminRoutes.trainingOpportunitiesIndex(),
       roles: [ROLE_NAME.PlatformAdmin],
     },
     {

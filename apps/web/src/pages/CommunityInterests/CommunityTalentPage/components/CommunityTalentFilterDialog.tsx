@@ -17,6 +17,7 @@ import { graphql, WorkRegion } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import type { TEmploymentDuration } from "@gc-digital-talent/i18n";
 import {
+  localizedString,
   ENUM_SORT_ORDER,
   EmploymentDuration,
   commonMessages,
@@ -122,7 +123,6 @@ const CommunityTalentFilterDialog = ({
   initialValues,
 }: CommunityTalentFilterDialogProps) => {
   const intl = useIntl();
-  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
 
   const [{ data, fetching }] = useQuery({
     query: CommunityTalentFilterData_Query,
@@ -150,7 +150,7 @@ const CommunityTalentFilterDialog = ({
           label={intl.formatMessage(adminMessages.communities)}
           options={unpackMaybes(data?.communities).map(({ id, name }) => ({
             value: id,
-            label: name?.localized ?? notAvailable,
+            label: localizedString(name, { intl }),
           }))}
         />
         <Combobox
@@ -161,7 +161,7 @@ const CommunityTalentFilterDialog = ({
           label={intl.formatMessage(adminMessages.workStreams)}
           options={unpackMaybes(data?.workStreams).map((workStream) => ({
             value: workStream.id,
-            label: workStream.name?.localized ?? notAvailable,
+            label: localizedString(workStream.name, { intl }),
           }))}
         />
       </div>
@@ -267,7 +267,7 @@ const CommunityTalentFilterDialog = ({
             "LanguageAbility",
           ).map((languageAbility) => ({
             value: languageAbility.value,
-            label: languageAbility.label?.localized ?? notAvailable,
+            label: localizedString(languageAbility.label, { intl }),
           }))}
         />
         <Select
@@ -301,7 +301,7 @@ const CommunityTalentFilterDialog = ({
             ),
           ).map((flexibleWorkLocation) => ({
             value: flexibleWorkLocation.value,
-            label: flexibleWorkLocation.label?.localized ?? notAvailable,
+            label: localizedString(flexibleWorkLocation.label, { intl }),
           }))}
         />
         <Checklist
@@ -316,7 +316,7 @@ const CommunityTalentFilterDialog = ({
             .filter((workRegion) => workRegion.value !== WorkRegion.Telework)
             .map((workRegion) => ({
               value: workRegion.value,
-              label: workRegion.label?.localized ?? notAvailable,
+              label: localizedString(workRegion.label, { intl }),
             }))}
         />
         <div className="xs:col-span-2">
@@ -329,7 +329,7 @@ const CommunityTalentFilterDialog = ({
               "OperationalRequirement",
             ).map((operationalRequirement) => ({
               value: operationalRequirement.value,
-              label: operationalRequirement.label?.localized ?? notAvailable,
+              label: localizedString(operationalRequirement.label, { intl }),
             }))}
           />
         </div>
@@ -342,7 +342,7 @@ const CommunityTalentFilterDialog = ({
             label={intl.formatMessage(adminMessages.skills)}
             options={unpackMaybes(data?.skills).map(({ id, name }) => ({
               value: id,
-              label: name.localized ?? notAvailable,
+              label: localizedString(name, { intl }),
             }))}
           />
         </div>

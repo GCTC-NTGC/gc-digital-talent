@@ -55,8 +55,7 @@ const OrganizeSectionPool_Fragment = graphql(/* GraphQL */ `
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     ...AssessmentStepCardPool

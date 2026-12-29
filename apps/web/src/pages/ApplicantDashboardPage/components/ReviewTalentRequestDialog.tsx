@@ -1,12 +1,16 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
-import { useIntl } from "react-intl";
+import { defineMessage, useIntl } from "react-intl";
 import { useQuery } from "urql";
 
 import type { ReviewTalentRequestDialogQuery } from "@gc-digital-talent/graphql";
 import { graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages, getEmploymentDuration } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  getEmploymentDuration,
+} from "@gc-digital-talent/i18n";
 import {
   Accordion,
   Button,
@@ -98,15 +102,17 @@ interface ReviewTalentRequestDialogContentProps {
   request: NonNullable<ReviewTalentRequestDialogQuery["talentRequest"]>;
 }
 
+const noneSelected = defineMessage({
+  defaultMessage: "(None selected)",
+  id: "+O6J4u",
+  description: "Text shown when the filter was not selected",
+});
+
 const ReviewTalentRequestDialogContent = ({
   request,
 }: ReviewTalentRequestDialogContentProps) => {
   const intl = useIntl();
-  const nullMessage = intl.formatMessage({
-    defaultMessage: "(None selected)",
-    id: "+O6J4u",
-    description: "Text shown when the filter was not selected",
-  });
+  const nullMessage = intl.formatMessage(noneSelected);
   const statusChipSettings = request.talentRequestStatus
     ? {
         color:
@@ -133,7 +139,10 @@ const ReviewTalentRequestDialogContent = ({
             <FieldDisplay
               label={intl.formatMessage(talentRequestMessages.requestPurpose)}
             >
-              {request.reason?.label.localized ?? nullMessage}
+              {localizedString(request.reason?.label, {
+                intl,
+                fallback: noneSelected,
+              })}
             </FieldDisplay>
           </div>
           {statusChipSettings ? (
@@ -167,9 +176,8 @@ const ReviewTalentRequestDialogContent = ({
             label={intl.formatMessage(talentRequestMessages.workStream)}
           >
             {workStreams.length > 0
-              ? deriveSingleString(
-                  workStreams,
-                  (stream) => stream.name?.localized ?? "",
+              ? deriveSingleString(workStreams, (stream) =>
+                  localizedString(stream.name, { fallback: "" }),
                 )
               : nullMessage}
           </FieldDisplay>
@@ -177,8 +185,10 @@ const ReviewTalentRequestDialogContent = ({
           <FieldDisplay
             label={intl.formatMessage(talentRequestMessages.languageProfile)}
           >
-            {request.applicantFilter?.languageAbility?.label.localized ??
-              nullMessage}
+            {localizedString(request.applicantFilter?.languageAbility?.label, {
+              intl,
+              fallback: noneSelected,
+            })}
           </FieldDisplay>
 
           <FieldDisplay
@@ -242,7 +252,10 @@ const ReviewTalentRequestDialogContent = ({
                 <Ul>
                   {request.applicantFilter.skills.map((skill) => (
                     <li key={skill?.id}>
-                      {skill?.name.localized ?? nullMessage}
+                      {localizedString(skill?.name, {
+                        intl,
+                        fallback: noneSelected,
+                      })}
                     </li>
                   ))}
                 </Ul>
@@ -291,7 +304,10 @@ const ReviewTalentRequestDialogContent = ({
                   {request.applicantFilter.locationPreferences.map(
                     (locationPreference) => (
                       <li key={locationPreference?.value}>
-                        {locationPreference?.label.localized ?? nullMessage}
+                        {localizedString(locationPreference?.label, {
+                          intl,
+                          fallback: noneSelected,
+                        })}
                       </li>
                     ),
                   )}
@@ -320,7 +336,10 @@ const ReviewTalentRequestDialogContent = ({
                   {request.applicantFilter.operationalRequirements.map(
                     (operationalRequirement) => (
                       <li key={operationalRequirement?.value}>
-                        {operationalRequirement?.label.localized ?? nullMessage}
+                        {localizedString(operationalRequirement?.label, {
+                          intl,
+                          fallback: noneSelected,
+                        })}
                       </li>
                     ),
                   )}

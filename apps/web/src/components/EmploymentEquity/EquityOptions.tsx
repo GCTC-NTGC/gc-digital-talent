@@ -13,7 +13,7 @@ import {
   getEmploymentEquityStatement,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
-import { Notice, Heading, Accordion, Loading } from "@gc-digital-talent/ui";
+import { Notice, Heading, Accordion, Loading, Ol } from "@gc-digital-talent/ui";
 
 import profileMessages from "~/messages/profileMessages";
 
@@ -253,10 +253,9 @@ const EquityOptions = ({
                     )}
                     description={intl.formatMessage({
                       defaultMessage:
-                        '"Indigenous identity refers to whether the person identified with the Indigenous peoples of Canada. This includes those who identify as First Nations (North American Indian), Métis and/or Inuk (Inuit), and/or those who report being Registered or Treaty Indians (that is, registered under the Indian Act of Canada), and/or those who have membership in a First Nation or Indian band. Aboriginal peoples of Canada (referred to here as Indigenous peoples) are defined in the Constitution Act, 1982, Section 35 (2) as including the Indian, Inuit and Métis peoples of Canada."',
-                      id: "Is1RHA",
-                      description:
-                        "Definition of Indigenous identity from the StatsCan 'Indigenous identity of person' page.",
+                        "According to the <italic>Employment Equity Act</italic>, an Indigenous person is a North American Indian or a member of a First Nation, Métis, or Inuit. North American Indians or members of a First Nation include status, treaty, or registered Indians, as well as non-status and non-registered Indians.",
+                      id: "cb4LD8",
+                      description: "Definition of Indigenous person",
                     })}
                   />
                 ) : null}
@@ -271,13 +270,44 @@ const EquityOptions = ({
                     title={intl.formatMessage(
                       getEmploymentEquityGroup("disability"),
                     )}
-                    description={intl.formatMessage({
-                      defaultMessage:
-                        '"Refers to a person whose daily activities are limited as a result of an impairment or difficulty with particular tasks. The only exception to this is for developmental disabilities where a person is considered to be disabled if the respondent has been diagnosed with this condition."',
-                      id: "aK5Oop",
-                      description:
-                        "Definition of Person with a disability from the StatsCan 'Classification of Status of Disability' page.",
-                    })}
+                    description={
+                      <>
+                        {intl.formatMessage({
+                          defaultMessage:
+                            "According to the <italic>Employment Equity Act</italic>, a person with a disability is someone who has a long-term or recurring physical, mental, sensory, psychiatric, or learning impairment, and:",
+                          id: "ziDPa4",
+                          description:
+                            "Definition of Person with a disability 1",
+                        })}
+                        <Ol>
+                          <li>
+                            {intl.formatMessage({
+                              defaultMessage:
+                                "considers himself or herself to be disadvantaged in employment by reason of that impairment; or",
+                              id: "SlFceh",
+                              description:
+                                "Definition of Person with a disability 2",
+                            })}
+                          </li>
+                          <li>
+                            {intl.formatMessage({
+                              defaultMessage:
+                                "believes that an employer or potential employer is likely to consider him or her to be disadvantaged in employment by reason of that impairment,",
+                              id: "/QfyI9",
+                              description:
+                                "Definition of Person with a disability 3",
+                            })}
+                          </li>
+                        </Ol>
+                        {intl.formatMessage({
+                          defaultMessage:
+                            "and includes persons whose functional limitations owing to their impairment have been accommodated in their current job or workplace.",
+                          id: "mWijX9",
+                          description:
+                            "Definition of Person with a disability 4",
+                        })}
+                      </>
+                    }
                   />
                 )}
                 {!resolvedMinority && (
@@ -293,10 +323,10 @@ const EquityOptions = ({
                     )}
                     description={intl.formatMessage({
                       defaultMessage:
-                        '"Visible minority refers to whether a person is a visible minority or not, as defined by the Employment Equity Act. The Employment Equity Act defines visible minorities as "persons, other than Aboriginal peoples, who are non-Caucasian in race or non-white in colour". The visible minority population consists mainly of the following groups: South Asian, Chinese, Black, Filipino, Arab, Latin American, Southeast Asian, West Asian, Korean and Japanese."',
-                      id: "BDrP1l",
+                        "According to the <italic>Employment Equity Act</italic>, a person in a visible minority group in Canada is someone (other than an Indigenous person) who is non-Caucasian in race or non-white in colour, regardless of place of birth.",
+                      id: "jc4eEC",
                       description:
-                        "Definition of Visible minority from the StatsCan 'Visible minority of person' page.",
+                        "Definition of Visible minority from Employment Equity Act.",
                     })}
                   />
                 )}
@@ -311,8 +341,8 @@ const EquityOptions = ({
                     )}
                     description={intl.formatMessage({
                       defaultMessage:
-                        '"This category includes persons whose reported gender is female. It includes cisgender (cis) and transgender (trans) women."',
-                      id: "4rI0Yj",
+                        "This category includes persons whose reported gender is female. It includes cisgender (cis) and transgender (trans) women.",
+                      id: "6danS7",
                       description:
                         "Definition of the Woman category from the StatsCan 'Classification of gender' page.",
                     })}

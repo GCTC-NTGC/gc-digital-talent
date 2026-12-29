@@ -16,7 +16,7 @@ import {
   GovEmployeeType,
 } from "@gc-digital-talent/graphql";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Separator } from "@gc-digital-talent/ui";
 
 import { getExperienceFormLabels } from "~/utils/experienceUtils";
@@ -134,13 +134,17 @@ const WorkDialogContent = ({
                 headingRank={headingRank}
                 title={labels.extSizeOfOrganization}
               >
-                {extSizeOfOrganization?.label?.localized ?? notAvailable}
+                {localizedString(extSizeOfOrganization?.label, {
+                  intl,
+                })}
               </ContentSection>
               <ContentSection
                 headingRank={headingRank}
                 title={labels.extRoleSeniority}
               >
-                {extRoleSeniority?.label?.localized ?? notAvailable}
+                {localizedString(extRoleSeniority?.label, {
+                  intl,
+                })}
               </ContentSection>
             </div>
           </>
@@ -152,7 +156,9 @@ const WorkDialogContent = ({
                 headingRank={headingRank}
                 title={labels.department}
               >
-                {department?.name?.localized ?? notAvailable}
+                {localizedString(department?.name, {
+                  intl,
+                })}
               </ContentSection>
               {teamSection}
             </div>
@@ -161,14 +167,18 @@ const WorkDialogContent = ({
                 headingRank={headingRank}
                 title={labels.govEmploymentType}
               >
-                {govEmploymentType?.label?.localized ?? notAvailable}
+                {localizedString(govEmploymentType?.label, {
+                  intl,
+                })}
               </ContentSection>
               {govType === GovEmployeeType.Indeterminate && (
                 <ContentSection
                   headingRank={headingRank}
                   title={labels.govPositionType}
                 >
-                  {govPositionType?.label?.localized ?? notAvailable}
+                  {localizedString(govPositionType?.label, {
+                    intl,
+                  })}
                 </ContentSection>
               )}
             </div>
@@ -178,13 +188,17 @@ const WorkDialogContent = ({
                   headingRank={headingRank}
                   title={labels.govContractorRoleSeniority}
                 >
-                  {govContractorRoleSeniority?.label?.localized ?? notAvailable}
+                  {localizedString(govContractorRoleSeniority?.label, {
+                    intl,
+                  })}
                 </ContentSection>
                 <ContentSection
                   headingRank={headingRank}
                   title={labels.govContractorType}
                 >
-                  {govContractorType?.label?.localized ?? notAvailable}
+                  {localizedString(govContractorType?.label, {
+                    intl,
+                  })}
                 </ContentSection>
               </div>
             )}
@@ -224,13 +238,17 @@ const WorkDialogContent = ({
                 headingRank={headingRank}
                 title={labels.organization}
               >
-                {employmentCategory?.label?.localized ?? notAvailable}
+                {localizedString(employmentCategory?.label, {
+                  intl,
+                })}
               </ContentSection>
               <ContentSection
                 headingRank={headingRank}
                 title={labels.cafEmploymentType}
               >
-                {cafEmploymentType?.label?.localized ?? notAvailable}
+                {localizedString(cafEmploymentType?.label, {
+                  intl,
+                })}
               </ContentSection>
             </div>
             <ContentSection
@@ -241,10 +259,14 @@ const WorkDialogContent = ({
                 description: "Label for the military force radio group",
               })}
             >
-              {cafForce?.label?.localized ?? notAvailable}
+              {localizedString(cafForce?.label, {
+                intl,
+              })}
             </ContentSection>
             <ContentSection headingRank={headingRank} title={labels.cafRank}>
-              {cafRank?.label?.localized ?? notAvailable}
+              {localizedString(cafRank?.label, {
+                intl,
+              })}
             </ContentSection>
           </>
         )}

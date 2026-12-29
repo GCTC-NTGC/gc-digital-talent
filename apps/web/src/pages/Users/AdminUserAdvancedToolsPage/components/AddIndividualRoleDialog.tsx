@@ -5,6 +5,7 @@ import { useIntl } from "react-intl";
 
 import { Combobox } from "@gc-digital-talent/forms";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -61,9 +62,7 @@ const AddIndividualRoleDialog = ({ query, optionsQuery }: RoleTableProps) => {
       );
     })
     .map((role) => ({
-      label:
-        role.displayName?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+      label: localizedString(role.displayName, { intl }),
       value: role.id,
     }));
 

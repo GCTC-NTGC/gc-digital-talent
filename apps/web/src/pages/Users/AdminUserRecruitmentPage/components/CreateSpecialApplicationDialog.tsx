@@ -10,6 +10,7 @@ import type { FragmentType } from "@gc-digital-talent/graphql";
 import { graphql, PoolStatus, getFragment } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -57,13 +58,11 @@ const CreateSpecialApplicationDialogOptions_Query = graphql(/* GraphQL */ `
         workStream {
           id
           name {
-            en
-            fr
+            localized
           }
         }
         name {
-          en
-          fr
+          localized
         }
         classification {
           id
@@ -143,7 +142,10 @@ const CreateSpecialApplicationDialog = ({
     ),
   ).map((item) => ({
     value: item.value,
-    label: item.label.localized ?? intl.formatMessage(commonMessages.notFound),
+    label: localizedString(item.label, {
+      intl,
+      fallback: commonMessages.notFound,
+    }),
   }));
 
   const handleError = () => {

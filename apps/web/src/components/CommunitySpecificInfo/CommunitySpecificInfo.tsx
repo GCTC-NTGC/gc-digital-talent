@@ -3,7 +3,7 @@ import { useIntl } from "react-intl";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Accordion, ThrowNotFound } from "@gc-digital-talent/ui";
 
 import CommunityInterest from "../CommunityInterest/CommunityInterest";
@@ -78,9 +78,10 @@ const CommunitySpecificInfo = ({
                 "Subtitle for community-specific information section",
             },
             {
-              communityName:
-                communityInterest.community.name?.localized ??
-                intl.formatMessage(commonMessages.notFound),
+              communityName: localizedString(communityInterest.community.name, {
+                intl,
+                fallback: commonMessages.notFound,
+              }),
             },
           )}
         >

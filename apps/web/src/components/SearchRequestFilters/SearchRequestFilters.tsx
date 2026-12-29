@@ -1,4 +1,4 @@
-import { useIntl, type MessageDescriptor } from "react-intl";
+import { defineMessage, useIntl, type MessageDescriptor } from "react-intl";
 
 import {
   TalentRequestSource,
@@ -10,10 +10,10 @@ import {
   unpackMaybes,
 } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
+  commonMessages,
   getEmploymentDuration,
   getOperationalRequirement,
-  commonMessages,
-  getLocalizedName,
   type GenericLocalizedEnum,
 } from "@gc-digital-talent/i18n";
 import { Chip, Chips, Ul } from "@gc-digital-talent/ui";
@@ -50,15 +50,15 @@ const ApplicantFilters = ({
     .map((classification) => wrapAbbr(classification.groupAndLevel, intl));
 
   const skills: string[] | undefined = applicantFilter?.skills?.map((skill) => {
-    return (
-      skill?.name?.localized ??
-      intl.formatMessage({
+    return localizedString(skill?.name, {
+      intl,
+      fallback: defineMessage({
         defaultMessage: "Error: skill name not found",
         id: "0T3NB0",
         description:
           "Error message when skill name is not found on request page.",
-      })
-    );
+      }),
+    });
   });
 
   const employmentDuration: string | undefined =
@@ -95,9 +95,10 @@ const ApplicantFilters = ({
     operationalRequirementIds.map((id) =>
       intl.formatMessage(getOperationalRequirement(id)),
     );
-  const languageAbility: string =
-    applicantFilter?.languageAbility?.label.localized ??
-    intl.formatMessage(commonMessages.anyLanguage);
+  const languageAbility: string = localizedString(
+    applicantFilter?.languageAbility?.label,
+    { intl, fallback: commonMessages.anyLanguage },
+  );
 
   const workLocations = unpackMaybes(
     applicantFilter?.locationPreferences?.flatMap(
@@ -107,10 +108,10 @@ const ApplicantFilters = ({
 
   const streams = unpackMaybes(
     applicantFilter?.qualifiedInWorkStreams?.flatMap((stream) => stream?.name),
-  ).map((label) => getLocalizedName(label, intl));
+  ).map((label) => localizedString(label, { intl }));
 
   const communityName: string = applicantFilter?.community
-    ? getLocalizedName(applicantFilter.community.name, intl)
+    ? localizedString(applicantFilter.community.name, { intl })
     : intl.formatMessage({
         defaultMessage: "(None selected)",
         id: "+O6J4u",
@@ -150,8 +151,7 @@ const ApplicantFilters = ({
                     const messageDescriptor = talentSourceLabels[source.value];
                     const label = messageDescriptor
                       ? intl.formatMessage(messageDescriptor)
-                      : (source.label?.localized ??
-                        intl.formatMessage(commonMessages.notAvailable));
+                      : localizedString(source.label, { intl });
 
                     return (
                       <li key={source.value}>

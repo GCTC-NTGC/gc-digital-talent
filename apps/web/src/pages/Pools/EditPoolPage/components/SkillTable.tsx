@@ -11,7 +11,11 @@ import type {
   SkillTablePoolSkillFragment,
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages, getSkillLevelName } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  getSkillLevelName,
+} from "@gc-digital-talent/i18n";
 import { Button } from "@gc-digital-talent/ui";
 
 import SkillBrowserDialog from "~/components/SkillBrowser/SkillBrowserDialog";
@@ -31,22 +35,19 @@ export const SkillTableSkill_Fragment = graphql(/* GraphQL */ `
       localized
     }
     description {
-      en
-      fr
+      localized
     }
     category {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     families {
       id
       key
       name {
-        en
-        fr
+        localized
       }
     }
   }
@@ -66,22 +67,19 @@ export const SkillTablePoolSkill_Fragment = graphql(/* GraphQL */ `
         localized
       }
       description {
-        en
-        fr
+        localized
       }
       category {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       families {
         id
         key
         name {
-          en
-          fr
+          localized
         }
       }
     }
@@ -98,8 +96,7 @@ const ActionCell = (
   const intl = useIntl();
   const [isOpen] = useState<boolean>(false);
   const { id: poolSkillId, requiredLevel, skill } = poolSkill;
-  const localizedName =
-    skill?.name?.localized ?? intl.formatMessage(commonMessages.notAvailable);
+  const localizedName = localizedString(skill?.name, { intl });
 
   return (
     <div className="flex flex-wrap gap-1.5">
@@ -188,9 +185,7 @@ const SkillTable = ({
 
   let columns = [
     columnHelper.accessor(
-      (poolSkill) =>
-        poolSkill.skill?.name?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+      (poolSkill) => localizedString(poolSkill.skill?.name, { intl }),
       {
         id: "name",
         header: intl.formatMessage({

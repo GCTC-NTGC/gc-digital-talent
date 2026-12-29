@@ -39,6 +39,7 @@ Default.args = {
       roleName: {
         __typename: "LocalizedString",
         en: ROLE_NAME.DepartmentAdmin,
+        localized: ROLE_NAME.DepartmentAdmin,
       },
     },
   ],

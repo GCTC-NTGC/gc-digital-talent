@@ -7,6 +7,7 @@ import { Checkbox, Submit } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -51,10 +52,12 @@ const ReviewAndSubmit = ({
 
   const { watch } = useFormContext<FormValues>();
   const [selectedCommunityId] = watch(["communityId"]);
-  const selectedCommunityName =
+  const selectedCommunityName = localizedString(
     optionsData.communities.find(
       (community) => community?.id === selectedCommunityId,
-    )?.name?.localized ?? intl.formatMessage(commonMessages.notFound);
+    )?.name,
+    { intl, fallback: commonMessages.notFound },
+  );
 
   return (
     <div>

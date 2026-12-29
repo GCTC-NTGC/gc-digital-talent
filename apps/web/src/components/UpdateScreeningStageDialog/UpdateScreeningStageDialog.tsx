@@ -13,6 +13,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   ENUM_SORT_ORDER,
   errorMessages,
@@ -86,13 +87,13 @@ const UpdateScreeningStageDialog = ({
   const [{ fetching: mutating }, executeMutation] = useMutation(
     UpdateScreeningStage_Mutation,
   );
-  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
   const idx = getScreeningStageIndex(
     candidate.applicationStatusData?.screeningStage?.value,
   );
-  let label =
-    candidate.applicationStatusData?.screeningStage?.label.localized ??
-    notAvailable;
+  let label = localizedString(
+    candidate.applicationStatusData?.screeningStage?.label,
+    { intl },
+  );
   if (idx) {
     label = `${idx}. ${label}`;
   }
@@ -189,7 +190,7 @@ const UpdateScreeningStageDialog = ({
                   ),
                 ).map((screeningStage, index) => ({
                   value: screeningStage.value,
-                  label: `${index + 1}. ${screeningStage.label.localized ?? notAvailable}`,
+                  label: `${index + 1}. ${localizedString(screeningStage.label, { intl })}`,
                 }))}
               />
               <MoveToPreviousStepNotice

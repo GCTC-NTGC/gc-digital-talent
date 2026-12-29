@@ -47,6 +47,7 @@ const SidebarNotesForm = ({ values, onSave }: SidebarNotesFormProps) => {
           }),
         );
 
+        methods.reset(formValues);
         setIsEditing(false);
       })
       .catch(() => {

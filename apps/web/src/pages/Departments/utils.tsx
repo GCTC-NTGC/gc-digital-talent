@@ -6,7 +6,7 @@ import {
   getFragment,
   graphql,
 } from "@gc-digital-talent/graphql";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Chip } from "@gc-digital-talent/ui";
 
 export const TEXT_AREA_MAX_WORDS_EN = 60;
@@ -81,7 +81,7 @@ export function myRolesAccessor(
       roleDepartment.departmentId === departmentId,
   );
   const accessorString = departmentFiltered
-    .map((roleDepartment) => getLocalizedName(roleDepartment.roleName, intl))
+    .map((roleDepartment) => localizedString(roleDepartment.roleName, { intl }))
     .join(", ");
 
   return accessorString;
@@ -101,9 +101,9 @@ export function myRolesCell(
   const rolesChipsArray = departmentFiltered.map((roleDepartment) => (
     <Chip
       color="secondary"
-      key={`${departmentId}-${roleDepartment.roleName.en}`}
+      key={`${departmentId}-${roleDepartment.roleName?.localized}`}
     >
-      {getLocalizedName(roleDepartment.roleName, intl)}
+      {localizedString(roleDepartment.roleName, { intl })}
     </Chip>
   ));
 
@@ -117,8 +117,7 @@ const DepartmentRoleAssignment_Fragment = graphql(/* GraphQL */ `
       id
       name
       displayName {
-        en
-        fr
+        localized
       }
       isTeamBased
     }
@@ -126,8 +125,7 @@ const DepartmentRoleAssignment_Fragment = graphql(/* GraphQL */ `
       ... on Department {
         id
         name {
-          en
-          fr
+          localized
         }
       }
     }

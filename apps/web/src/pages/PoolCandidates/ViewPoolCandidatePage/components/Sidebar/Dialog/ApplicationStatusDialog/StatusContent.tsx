@@ -11,7 +11,11 @@ import {
   getFragment,
   graphql,
 } from "@gc-digital-talent/graphql";
-import { commonMessages, formMessages } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  formMessages,
+} from "@gc-digital-talent/i18n";
 import { Notice } from "@gc-digital-talent/ui";
 
 import type { FooterProps } from "../Footer";
@@ -78,9 +82,10 @@ export const Content = ({ query, reason, submitProps }: ContentProps) => {
               "Message indicating the application status and date it was updated",
           },
           {
-            status:
-              application.applicationStatusData?.status.label.localized ??
-              notAvailable,
+            status: localizedString(
+              application.applicationStatusData?.status.label,
+              { intl },
+            ),
             date: application.statusUpdatedAt
               ? formatDate({
                   date: parseDateTimeUtc(application.statusUpdatedAt),

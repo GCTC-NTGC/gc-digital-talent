@@ -11,11 +11,7 @@ import {
   graphql,
 } from "@gc-digital-talent/graphql";
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
-import {
-  commonMessages,
-  errorMessages,
-  getLocale,
-} from "@gc-digital-talent/i18n";
+import { commonMessages, errorMessages } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import {
   Button,
@@ -95,7 +91,6 @@ export const getPageInfo: GetPageNavInfo = ({
 
 const ApplicationReview = ({ application }: ApplicationPageProps) => {
   const intl = useIntl();
-  const locale = getLocale(intl);
   const paths = useRoutes();
   const navigate = useNavigate();
   const { currentStepOrdinal, followingPageUrl } = useApplicationContext();
@@ -446,7 +441,7 @@ const ApplicationReview = ({ application }: ApplicationPageProps) => {
                   <li key={response.id}>
                     <p className="mb-1.5 font-bold">
                       {response.screeningQuestion?.question
-                        ? response.screeningQuestion.question[locale]
+                        ? response.screeningQuestion.question.localized
                         : ""}
                     </p>
                     <p>{response.answer}</p>
@@ -498,7 +493,7 @@ const ApplicationReview = ({ application }: ApplicationPageProps) => {
                   <li key={response.id}>
                     <p className="mb-1.5 font-bold">
                       {response.generalQuestion?.question
-                        ? response.generalQuestion.question[locale]
+                        ? response.generalQuestion.question.localized
                         : ""}
                     </p>
                     <p>{response.answer}</p>

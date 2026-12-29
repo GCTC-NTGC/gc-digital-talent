@@ -71,11 +71,6 @@ export default defineMessages({
     id: "V4W5oL",
     description: "Title for the instructor led training page",
   },
-  trainingOpportunities: {
-    defaultMessage: "Training opportunities",
-    id: "V95g4E",
-    description: "Title for the index training opportunities page",
-  },
   certificationExamVouchers: {
     defaultMessage: "Certification exam vouchers",
     id: "JIvR0C",
@@ -131,5 +126,10 @@ export default defineMessages({
     defaultMessage: "Platform resources for HR professionals",
     id: "yIoVwH",
     description: "Title for professional HR resources page",
+  },
+  primeMinistersInnovationFellowsProgram: {
+    defaultMessage: "Prime Minister's Innovation Fellows Program",
+    id: "kR/Kop",
+    description: "Title for Prime Minister's Innovation Fellows Program page",
   },
 });

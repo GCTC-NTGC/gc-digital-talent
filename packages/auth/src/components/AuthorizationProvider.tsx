@@ -20,8 +20,7 @@ const authorizationQuery = graphql(/** GraphQL */ `
           isTeamBased
           permissions
           displayName {
-            en
-            fr
+            localized
           }
         }
         team {

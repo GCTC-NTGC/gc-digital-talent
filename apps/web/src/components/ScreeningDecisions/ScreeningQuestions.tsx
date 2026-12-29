@@ -3,7 +3,7 @@ import { useIntl } from "react-intl";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Accordion } from "@gc-digital-talent/ui";
 
 const ScreeningDialogScreeningQuestions_Fragment = graphql(/** GraphQL */ `
@@ -35,9 +35,7 @@ const ScreeningQuestions = ({ query }: ScreeningQuestionsProps) => {
     .filter((r) => !!r.screeningQuestion)
     .map((response) => ({
       id: response.screeningQuestion?.id,
-      question:
-        response.screeningQuestion?.question?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+      question: localizedString(response.screeningQuestion?.question, { intl }),
       answer: response.answer ?? intl.formatMessage(commonMessages.notProvided),
     }));
 

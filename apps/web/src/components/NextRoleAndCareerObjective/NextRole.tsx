@@ -3,7 +3,7 @@ import { useIntl } from "react-intl";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment } from "@gc-digital-talent/graphql";
 import { sortAlphaBy } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Ul } from "@gc-digital-talent/ui";
 
 import employeeProfileMessages from "~/messages/employeeProfileMessages";
@@ -69,8 +69,10 @@ const NextRole = ({ nextRoleQuery }: NextRoleProps) => {
         label={intl.formatMessage(employeeProfileMessages.targetRole)}
       >
         {nextRoleTargetRoleOther ??
-          nextRoleTargetRole?.label.localized ??
-          notProvided}
+          localizedString(nextRoleTargetRole?.label, {
+            intl,
+            fallback: commonMessages.missingOptionalInformation,
+          })}
       </FieldDisplay>
       <FieldDisplay
         label={intl.formatMessage(
@@ -85,7 +87,10 @@ const NextRole = ({ nextRoleQuery }: NextRoleProps) => {
         <FieldDisplay
           label={intl.formatMessage(employeeProfileMessages.cSuiteRoleTitle)}
         >
-          {nextRoleCSuiteRoleTitle?.label?.localized ?? notProvided}
+          {localizedString(nextRoleCSuiteRoleTitle?.label, {
+            intl,
+            fallback: commonMessages.missingOptionalInformation,
+          })}
         </FieldDisplay>
       )}
       <FieldDisplay

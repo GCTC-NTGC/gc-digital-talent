@@ -17,13 +17,11 @@ const ExperienceFormApplication_Query = graphql(/* GraphQL */ `
       pool {
         id
         name {
-          en
-          fr
+          localized
         }
         workStream {
           name {
-            en
-            fr
+            localized
           }
         }
         classification {

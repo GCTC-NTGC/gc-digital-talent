@@ -37,8 +37,7 @@ const EditPoolAboutUs_Fragment = graphql(/* GraphQL */ `
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     aboutUs {

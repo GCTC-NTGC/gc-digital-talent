@@ -5,7 +5,7 @@ import { useIntl } from "react-intl";
 
 import type { FragmentType, LocalizedString } from "@gc-digital-talent/graphql";
 import { graphql, getFragment } from "@gc-digital-talent/graphql";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Button, Dialog } from "@gc-digital-talent/ui";
 
 import ExperienceSkillForm, {
@@ -118,7 +118,7 @@ const ExperienceSkillFormDialog = ({
                 "Instructional text for connecting an experience with a skill",
             },
             {
-              skillName: getLocalizedName(skill?.name, intl),
+              skillName: localizedString(skill?.name, { intl }),
             },
           )}
         </Dialog.Header>

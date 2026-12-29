@@ -43,8 +43,7 @@ const OpenJobsPage_Query = graphql(/* GraphQL */ `
         status {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         ...ActiveRecruitmentSectionPool

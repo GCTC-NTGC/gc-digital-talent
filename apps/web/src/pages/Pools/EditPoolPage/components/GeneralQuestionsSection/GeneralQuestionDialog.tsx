@@ -28,8 +28,7 @@ const GeneralQuestionDialog_Fragment = graphql(/* GraphQL */ `
   fragment GeneralQuestionDialog on GeneralQuestion {
     id
     question {
-      en
-      fr
+      localized
     }
   }
 `);

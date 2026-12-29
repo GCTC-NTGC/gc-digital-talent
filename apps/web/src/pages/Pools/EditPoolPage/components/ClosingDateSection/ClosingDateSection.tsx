@@ -40,8 +40,7 @@ const EditPoolClosingDate_Fragment = graphql(/* GraphQL */ `
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     closingDate

@@ -4,7 +4,7 @@ import { useIntl } from "react-intl";
 import { formatDate, parseDateTimeUtc } from "@gc-digital-talent/date-helpers";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import type { HeadingRank } from "@gc-digital-talent/ui";
 import { PreviewList } from "@gc-digital-talent/ui";
 
@@ -72,9 +72,10 @@ const TalentNominationListItem = ({
   const statusChip = useMetaDataTalentNominationChip({
     submittedAt: talentNominationListItemFragment.submittedAt,
   });
-  const nominationEventName =
-    talentNominationListItemFragment.talentNominationEvent?.name?.localized ??
-    intl.formatMessage(commonMessages.notFound);
+  const nominationEventName = localizedString(
+    talentNominationListItemFragment.talentNominationEvent?.name,
+    { intl, fallback: commonMessages.notFound },
+  );
 
   type MetaDataProps = React.ComponentProps<
     typeof PreviewList.Item

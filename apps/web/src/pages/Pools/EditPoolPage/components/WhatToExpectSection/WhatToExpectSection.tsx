@@ -32,8 +32,7 @@ const EditPoolWhatToExpect_Fragment = graphql(/* GraphQL */ `
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     whatToExpect {

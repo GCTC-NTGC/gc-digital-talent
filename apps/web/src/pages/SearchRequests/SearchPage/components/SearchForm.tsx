@@ -9,7 +9,7 @@ import { useQuery } from "urql";
 import type { ApplicantFilterInput } from "@gc-digital-talent/graphql";
 import { graphql, TalentRequestSource } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   Container,
   Heading,
@@ -159,8 +159,7 @@ export const SearchForm = ({
       workStream.id === applicantFilter?.qualifiedInWorkStreams?.[0]?.id,
   );
   const selectedWorkStreamName = selectedWorkStream
-    ? (selectedWorkStream.name?.localized ??
-      intl.formatMessage(commonMessages.notAvailable))
+    ? localizedString(selectedWorkStream.name, { intl })
     : undefined;
 
   const handleSubmit = async (values: FormValues) => {

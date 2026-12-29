@@ -32,8 +32,7 @@ const EditPoolSpecialNote_Fragment = graphql(/* GraphQL */ `
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     specialNote {

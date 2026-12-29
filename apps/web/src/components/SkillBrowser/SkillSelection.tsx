@@ -6,7 +6,7 @@ import { Combobox, Select } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { normalizeString } from "@gc-digital-talent/helpers";
-import { commonMessages, errorMessages } from "@gc-digital-talent/i18n";
+import { localizedString, errorMessages } from "@gc-digital-talent/i18n";
 import { Notice } from "@gc-digital-talent/ui";
 
 import skillBrowserMessages from "./messages";
@@ -60,8 +60,12 @@ const SkillSelection = ({
 
   const filteredFamilies = getFilteredFamilies({ skills: [...skills] }).sort(
     (familyA, familyB) => {
-      const a = normalizeString(familyA.name?.localized ?? "");
-      const b = normalizeString(familyB.name?.localized ?? "");
+      const a = normalizeString(
+        localizedString(familyA.name, { fallback: "" }),
+      );
+      const b = normalizeString(
+        localizedString(familyB.name, { fallback: "" }),
+      );
 
       if (a === b) return 0;
 
@@ -74,8 +78,8 @@ const SkillSelection = ({
     family,
     inLibrary: inLibrary ? [...inLibrary] : undefined,
   }).sort((skillA, skillB) => {
-    const a = normalizeString(skillA.name?.localized ?? "");
-    const b = normalizeString(skillB.name?.localized ?? "");
+    const a = normalizeString(localizedString(skillA.name, { fallback: "" }));
+    const b = normalizeString(localizedString(skillB.name, { fallback: "" }));
 
     if (a === b) return 0;
 
@@ -115,7 +119,6 @@ const SkillSelection = ({
     intl,
     inLibrary?.map((librarySkill) => librarySkill.id),
   );
-  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
 
   return (
     <>
@@ -133,7 +136,7 @@ const SkillSelection = ({
             ...familyOptions,
             ...filteredFamilies.map((skillFamily) => ({
               value: skillFamily.id,
-              label: skillFamily.name?.localized ?? notAvailable,
+              label: localizedString(skillFamily.name, { intl }),
             })),
           ]}
         />
@@ -147,7 +150,7 @@ const SkillSelection = ({
             label={intl.formatMessage(skillBrowserMessages.skill)}
             options={filteredSkills.map((currentSkill) => ({
               value: currentSkill.id,
-              label: currentSkill.name?.localized ?? notAvailable,
+              label: localizedString(currentSkill.name, { intl }),
             }))}
           />
         </div>

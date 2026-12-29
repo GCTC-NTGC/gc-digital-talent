@@ -7,6 +7,7 @@ import { ROLE_NAME } from "@gc-digital-talent/auth";
 import { Combobox } from "@gc-digital-talent/forms";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   formMessages,
@@ -84,9 +85,7 @@ const EditProcessRoleDialog = ({
   );
 
   const roleOptions = processRoles.map((role) => ({
-    label:
-      role.displayName?.localized ??
-      intl.formatMessage(commonMessages.notAvailable),
+    label: localizedString(role.displayName, { intl }),
     value: role.id,
   }));
 
@@ -121,10 +120,7 @@ const EditProcessRoleDialog = ({
           </p>
           <Ul>
             <li className="font-bold">
-              <span>
-                {assignment.pool.name?.localized ??
-                  intl.formatMessage(commonMessages.notAvailable)}
-              </span>
+              <span>{localizedString(assignment.pool.name, { intl })}</span>
             </li>
           </Ul>
           <p className="my-6">

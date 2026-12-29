@@ -10,7 +10,7 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Link, Pending } from "@gc-digital-talent/ui";
 
 import Table from "~/components/Table/ResponsiveTable/ResponsiveTable";
@@ -48,9 +48,7 @@ export const SkillFamilyTable = ({ query, title }: SkillFamilyTableProps) => {
       header: intl.formatMessage(adminMessages.id),
     }),
     columnHelper.accessor(
-      (skillFamily) =>
-        skillFamily.name?.localized ??
-        intl.formatMessage(commonMessages.notAvailable),
+      (skillFamily) => localizedString(skillFamily.name, { intl }),
       {
         id: "name",
         sortingFn: normalizedText,
@@ -71,7 +69,8 @@ export const SkillFamilyTable = ({ query, title }: SkillFamilyTableProps) => {
       },
     ),
     columnHelper.accessor(
-      (skillFamily) => skillFamily.description?.localized ?? "",
+      (skillFamily) =>
+        localizedString(skillFamily.description, { fallback: "" }),
       {
         id: "description",
         sortingFn: normalizedText,

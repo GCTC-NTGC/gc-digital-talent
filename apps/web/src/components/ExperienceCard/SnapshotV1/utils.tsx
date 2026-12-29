@@ -7,7 +7,7 @@ import {
   type LocalizedString,
 } from "@gc-digital-talent/graphql";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
-import { commonMessages, getLocalizedName } from "@gc-digital-talent/i18n";
+import { commonMessages, localizedString } from "@gc-digital-talent/i18n";
 
 import experienceMessages from "~/messages/experienceMessages";
 import {
@@ -79,7 +79,7 @@ export const getV1ExperienceName = <T extends ExperienceName>(
               description:
                 "First part of education experience title for other type",
             })
-          : getLocalizedName(type?.label, intl);
+          : localizedString(type?.label, { intl });
       return intl.formatMessage(
         html
           ? experienceMessages.educationAtHtml
@@ -121,7 +121,7 @@ export const getV1ExperienceName = <T extends ExperienceName>(
           html ? experienceMessages.workWithHtml : experienceMessages.workWith,
           {
             role,
-            group: getLocalizedName(department?.name, intl),
+            group: localizedString(department?.name, { intl }),
           },
         );
       case EmploymentCategory.CanadianArmedForces:
@@ -129,7 +129,7 @@ export const getV1ExperienceName = <T extends ExperienceName>(
           html ? experienceMessages.workWithHtml : experienceMessages.workWith,
           {
             role,
-            group: getLocalizedName(cafForce?.label, intl),
+            group: localizedString(cafForce?.label, { intl }),
           },
         );
       default:

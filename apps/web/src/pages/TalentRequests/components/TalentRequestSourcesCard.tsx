@@ -9,6 +9,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   type GenericLocalizedEnum,
 } from "@gc-digital-talent/i18n";
@@ -123,8 +124,7 @@ const TalentRequestSourcesCard = ({
                   })}
                   falseLabel={intl.formatMessage(commonMessages.notSelected)}
                 >
-                  {source.label.localized ??
-                    intl.formatMessage(commonMessages.notAvailable)}
+                  {localizedString(source.label, { intl })}
                 </BoolCheckIcon>
               </li>
             ))}
@@ -140,7 +140,12 @@ const TalentRequestSourcesCard = ({
           {workStreams.length > 0 ? (
             <Ul>
               {workStreams.map(({ id, name }) => (
-                <li key={id}>{name?.localized ?? notProvided}</li>
+                <li key={id}>
+                  {localizedString(name, {
+                    intl,
+                    fallback: commonMessages.notProvided,
+                  })}
+                </li>
               ))}
             </Ul>
           ) : (
@@ -153,7 +158,10 @@ const TalentRequestSourcesCard = ({
         label={intl.formatMessage(talentRequestMessages.community)}
         className="mb-6"
       >
-        {applicantFilter?.community?.name?.localized ?? notProvided}
+        {localizedString(applicantFilter?.community?.name, {
+          intl,
+          fallback: commonMessages.notProvided,
+        })}
       </FieldDisplay>
       <FieldDisplay
         label={intl.formatMessage({
@@ -165,7 +173,12 @@ const TalentRequestSourcesCard = ({
         {pools.length > 0 ? (
           <Ul>
             {pools.map(({ id, displayName }) => (
-              <li key={id}>{displayName?.display.localized ?? notProvided}</li>
+              <li key={id}>
+                {localizedString(displayName?.display, {
+                  intl,
+                  fallback: commonMessages.notProvided,
+                })}
+              </li>
             ))}
           </Ul>
         ) : (

@@ -2,7 +2,7 @@ import { useIntl } from "react-intl";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { Caption, Ul } from "@gc-digital-talent/ui";
 
 import { getLabels } from "~/utils/languageUtils";
@@ -146,7 +146,10 @@ const LanguageInfo = ({ languageInfoQuery }: DisplayProps) => {
       {lookingForBilingual && (
         <>
           <FieldDisplay label={labels.firstOfficialLang}>
-            {firstOfficialLanguage?.label.localized ?? notProvided}
+            {localizedString(firstOfficialLanguage?.label, {
+              intl,
+              fallback: commonMessages.notProvided,
+            })}
           </FieldDisplay>
           <FieldDisplay label={labels.estimatedLanguageAbility}>
             {estimatedLanguageAbility?.label.localized ? (
@@ -194,13 +197,22 @@ const LanguageInfo = ({ languageInfoQuery }: DisplayProps) => {
               </FieldDisplay>
               <div className="grid gap-y-6 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-0">
                 <FieldDisplay label={labels.comprehensionLevel}>
-                  {comprehensionLevel?.label.localized ?? notProvided}
+                  {localizedString(comprehensionLevel?.label, {
+                    intl,
+                    fallback: commonMessages.notProvided,
+                  })}
                 </FieldDisplay>
                 <FieldDisplay label={labels.writtenLevel}>
-                  {writtenLevel?.label.localized ?? notProvided}
+                  {localizedString(writtenLevel?.label, {
+                    intl,
+                    fallback: commonMessages.notProvided,
+                  })}
                 </FieldDisplay>
                 <FieldDisplay label={labels.verbalLevel}>
-                  {verbalLevel?.label.localized ?? notProvided}
+                  {localizedString(verbalLevel?.label, {
+                    intl,
+                    fallback: commonMessages.notProvided,
+                  })}
                 </FieldDisplay>
               </div>
             </>
@@ -209,10 +221,16 @@ const LanguageInfo = ({ languageInfoQuery }: DisplayProps) => {
       )}
       <div className="grid gap-y-6 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-0">
         <FieldDisplay label={labels.prefSpokenInterviewLang}>
-          {preferredLanguageForInterview?.label.localized ?? notProvided}
+          {localizedString(preferredLanguageForInterview?.label, {
+            intl,
+            fallback: commonMessages.notProvided,
+          })}
         </FieldDisplay>
         <FieldDisplay label={labels.prefWrittenExamLang}>
-          {preferredLanguageForExam?.label.localized ?? notProvided}
+          {localizedString(preferredLanguageForExam?.label, {
+            intl,
+            fallback: commonMessages.notProvided,
+          })}
         </FieldDisplay>
       </div>
     </div>

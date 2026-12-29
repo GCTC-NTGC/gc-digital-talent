@@ -51,18 +51,18 @@ const employmentEquityGroups = defineMessages({
     description: "Group for when someone indicates they are a woman",
   },
   indigenous: {
-    defaultMessage: "Indigenous identity",
-    id: "ghhKNZ",
+    defaultMessage: "Indigenous Peoples",
+    id: "sKU3qc",
     description: "Group for when someone indicates they are indigenous",
   },
   minority: {
-    defaultMessage: "Visible minority",
-    id: "/sSeis",
+    defaultMessage: "Members of visible minorities",
+    id: "TRds8K",
     description: "Group for when someone indicates they are a visible minority",
   },
   disability: {
-    defaultMessage: "Person with a disability",
-    id: "QZpZQh",
+    defaultMessage: "Persons with disabilities",
+    id: "uE8aM+",
     description: "Group for when someone indicates they have a disability",
   },
 });

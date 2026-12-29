@@ -35,8 +35,7 @@ const EditPoolWhatToExpectAdmission_Fragment = graphql(/* GraphQL */ `
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     whatToExpectAdmission {

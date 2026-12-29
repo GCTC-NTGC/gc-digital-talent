@@ -30,8 +30,7 @@ const EditPoolGeneralQuestions_Fragment = graphql(/* GraphQL */ `
       id
       sortOrder
       question {
-        en
-        fr
+        localized
       }
       ...GeneralQuestionCard
     }

@@ -29,13 +29,11 @@ const PoolFilter_Query = graphql(/* GraphQL */ `
         workStream {
           id
           name {
-            en
-            fr
+            localized
           }
         }
         name {
-          en
-          fr
+          localized
         }
         classification {
           id

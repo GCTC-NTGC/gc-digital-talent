@@ -13,8 +13,7 @@ export const UpdateUserCommunityRoles_Mutation = graphql(/* GraphQL */ `
           name
           isTeamBased
           displayName {
-            en
-            fr
+            localized
           }
         }
       }
@@ -27,12 +26,10 @@ export const CommunityMembersPage_CommunityFragment = graphql(/* GraphQL */ `
     id
     key
     name {
-      en
-      fr
+      localized
     }
     description {
-      en
-      fr
+      localized
     }
     roleAssignments {
       id
@@ -41,8 +38,7 @@ export const CommunityMembersPage_CommunityFragment = graphql(/* GraphQL */ `
         name
         isTeamBased
         displayName {
-          en
-          fr
+          localized
         }
       }
       user {

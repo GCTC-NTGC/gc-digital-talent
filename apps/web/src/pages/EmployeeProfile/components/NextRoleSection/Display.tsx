@@ -3,7 +3,7 @@ import { useIntl } from "react-intl";
 
 import type { EmployeeProfileNextRoleFragment } from "@gc-digital-talent/graphql";
 import { sortAlphaBy } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import { CardSeparator, Ul, Notice } from "@gc-digital-talent/ui";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
@@ -105,8 +105,10 @@ const Display = ({
           label={intl.formatMessage(employeeProfileMessages.targetRole)}
         >
           {nextRoleTargetRoleOther ??
-            nextRoleTargetRole?.label.localized ??
-            notProvided}
+            localizedString(nextRoleTargetRole?.label, {
+              intl,
+              fallback: commonMessages.missingOptionalInformation,
+            })}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           label={intl.formatMessage(
@@ -121,7 +123,10 @@ const Display = ({
           <ToggleForm.FieldDisplay
             label={intl.formatMessage(employeeProfileMessages.cSuiteRoleTitle)}
           >
-            {nextRoleCSuiteRoleTitle?.label?.localized ?? notProvided}
+            {localizedString(nextRoleCSuiteRoleTitle?.label, {
+              intl,
+              fallback: commonMessages.missingOptionalInformation,
+            })}
           </ToggleForm.FieldDisplay>
         )}
         <ToggleForm.FieldDisplay

@@ -18,6 +18,7 @@ import type {
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   getLocale,
   type GenericLocalizedEnum,
@@ -416,12 +417,17 @@ const TalentEventDetails = ({ query }: TalentEventDetailsProps) => {
                   <DevelopmentProgramCard.Item
                     id={dp.developmentProgram.id}
                     key={dp.developmentProgram.id}
-                    title={dp.developmentProgram.name.localized ?? notFound}
+                    title={localizedString(dp.developmentProgram.name, {
+                      intl,
+                      fallback: commonMessages.notFound,
+                    })}
                     description={
                       <>
                         <span className="mb-3 block">
-                          {dp.developmentProgram.descriptionForProfile
-                            .localized ?? notFound}
+                          {localizedString(
+                            dp.developmentProgram.descriptionForProfile,
+                            { intl, fallback: commonMessages.notFound },
+                          )}
                         </span>
                         {dp.descriptionForNomination && (
                           <span>{dp.descriptionForNomination[locale]}</span>

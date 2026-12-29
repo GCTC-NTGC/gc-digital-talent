@@ -47,6 +47,10 @@ export default [
           route("register-info", "./pages/Auth/SignUpPage/SignUpPage.tsx"),
           route("login-info", "./pages/Auth/SignInPage/SignInPage.tsx"),
           route("logged-out", "./pages/Auth/SignedOutPage/SignedOutPage.tsx"),
+          route(
+            "prime-ministers-innovation-fellows-program",
+            "./pages/PrimeMinistersInnovationFellowsProgramPage/PrimeMinistersInnovationFellowsProgramPage.tsx",
+          ),
 
           // Registration
           ...prefix("registration", [
@@ -125,10 +129,6 @@ export default [
             route(
               "instructor-led-training",
               "./pages/InstructorLedTrainingPage/InstructorLedTrainingPage.tsx",
-            ),
-            route(
-              "instructor-led-training/:id",
-              "./pages/TrainingOpportunities/TrainingOpportunityPage.tsx",
             ),
             route(
               "certification-exam-vouchers",
@@ -454,25 +454,6 @@ export default [
                   route("tracking", "./pages/TalentRequests/Tracking.tsx"),
                 ]),
               ]),
-            ]),
-
-            // Admin - Training opportunities
-            ...prefix("training-opportunities", [
-              index(
-                "./pages/TrainingOpportunities/IndexTrainingOpportunitiesPage.tsx",
-              ),
-              route(
-                "create",
-                "./pages/TrainingOpportunities/CreateTrainingOpportunityPage.tsx",
-              ),
-              route(
-                ":trainingOpportunityId",
-                "./pages/TrainingOpportunities/ViewTrainingOpportunityPage.tsx",
-              ),
-              route(
-                ":trainingOpportunityId/edit",
-                "./pages/TrainingOpportunities/UpdateTrainingOpportunityPage.tsx",
-              ),
             ]),
 
             // Admin - Users

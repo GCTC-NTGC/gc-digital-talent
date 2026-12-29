@@ -5,7 +5,7 @@ import { useMutation } from "urql";
 import { HiddenInput } from "@gc-digital-talent/forms";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import { Dialog } from "@gc-digital-talent/ui";
 
 import type { ApplicationStatusFormProps, MutationMessages } from "../types";
@@ -67,10 +67,10 @@ const RemovedStatusForm = ({ id, onSubmit, query }: RemovedStatusFormProps) => {
           <HiddenInput name="id" />
           <Content
             query={application}
-            reason={
-              application.applicationStatusData?.removalReason?.label
-                .localized ?? intl.formatMessage(commonMessages.notAvailable)
-            }
+            reason={localizedString(
+              application.applicationStatusData?.removalReason?.label,
+              { intl },
+            )}
             submitProps={{
               color: "warning",
               label: intl.formatMessage(messages.revertSubmit),

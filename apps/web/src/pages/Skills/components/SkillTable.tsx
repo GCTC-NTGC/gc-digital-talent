@@ -16,8 +16,6 @@ import {
 import { notEmpty, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
   commonMessages,
-  getLocalizedName,
-  getIntlForLocale,
   appendShortenedLanguageName,
   getLocale,
 } from "@gc-digital-talent/i18n";
@@ -30,7 +28,6 @@ import {
 import Table from "~/components/Table/ResponsiveTable/ResponsiveTable";
 import { normalizedText } from "~/components/Table/sortingFns";
 import useRoutes from "~/hooks/useRoutes";
-import messages from "~/lang/frCompiled.json" with { type: "json" };
 import adminMessages from "~/messages/adminMessages";
 
 import { getSkillCsvData, getSkillCsvHeaders } from "./skillCsv";
@@ -136,8 +133,6 @@ const SkillTable = ({
 }: SkillTableProps) => {
   const intl = useIntl();
   const locale = getLocale(intl);
-  const intlEn = getIntlForLocale("en", messages);
-  const intlFr = getIntlForLocale("fr", messages);
 
   const [{ data, fetching, error }] = useQuery({
     query: SkillTableSkills_Query,
@@ -195,7 +190,7 @@ const SkillTable = ({
   };
 
   const columnNameEnglishAppended = columnHelper.accessor(
-    (skill) => getLocalizedName(skill.name, intlEn),
+    (skill) => skill.name.en ?? intl.formatMessage(commonMessages.notAvailable),
     {
       id: "nameEN",
       header: appendShortenedLanguageName({
@@ -209,7 +204,7 @@ const SkillTable = ({
       },
       cell: ({ row: { original: skill } }) => {
         const skillName = langCell(
-          getLocalizedName(skill.name, intlEn),
+          skill.name.en ?? intl.formatMessage(commonMessages.notAvailable),
           "en",
           locale,
         );
@@ -222,7 +217,7 @@ const SkillTable = ({
     },
   );
   const columnNameFrenchAppended = columnHelper.accessor(
-    (skill) => getLocalizedName(skill.name, intlFr),
+    (skill) => skill.name.fr ?? intl.formatMessage(commonMessages.notAvailable),
     {
       id: "nameFR",
       header: appendShortenedLanguageName({
@@ -236,7 +231,7 @@ const SkillTable = ({
       },
       cell: ({ row: { original: skill } }) => {
         const skillName = langCell(
-          getLocalizedName(skill.name, intlFr),
+          skill.name.fr ?? intl.formatMessage(commonMessages.notAvailable),
           "fr",
           locale,
         );
@@ -249,7 +244,7 @@ const SkillTable = ({
     },
   );
   const columnDescriptionEnglishAppended = columnHelper.accessor(
-    (skill) => getLocalizedName(skill.description, intlEn, true),
+    (skill) => skill.description?.en ?? "",
     {
       id: "descriptionEN",
       sortingFn: normalizedText,
@@ -262,7 +257,7 @@ const SkillTable = ({
     },
   );
   const columnDescriptionFrenchAppended = columnHelper.accessor(
-    (skill) => getLocalizedName(skill.description, intlFr, true),
+    (skill) => skill.description?.fr ?? "",
     {
       id: "descriptionFR",
       sortingFn: normalizedText,

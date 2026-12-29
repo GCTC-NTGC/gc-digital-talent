@@ -26,13 +26,11 @@ const UpdatePublishedProcessDialog_Fragment = graphql(/* GraphQL */ `
     workStream {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     name {
-      en
-      fr
+      localized
     }
     classification {
       groupAndLevel

@@ -4,7 +4,7 @@ import { useIntl } from "react-intl";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql, PoolStatus } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import type { PreviewMetaData } from "@gc-digital-talent/ui";
 import { PreviewList, Notice } from "@gc-digital-talent/ui";
 
@@ -20,8 +20,7 @@ const YourProcessesPreviewList_Fragment = graphql(/* GraphQL */ `
     status {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     classification {
@@ -95,9 +94,10 @@ const YourProcessesPreviewList = ({
                 {
                   key: "stream",
                   type: "text",
-                  children:
-                    process.workStream?.name?.localized ??
-                    intl.formatMessage(commonMessages.notFound),
+                  children: localizedString(process.workStream?.name, {
+                    intl,
+                    fallback: commonMessages.notFound,
+                  }),
                 },
               ];
 
@@ -140,10 +140,10 @@ const YourProcessesPreviewList = ({
                     <>
                       <PreviewList.Link
                         href={paths.poolView(process.id)}
-                        label={
-                          process.name?.localized ??
-                          intl.formatMessage(commonMessages.notFound)
-                        }
+                        label={localizedString(process.name, {
+                          intl,
+                          fallback: commonMessages.notFound,
+                        })}
                         icon={ArrowRightStartOnRectangleIcon}
                       />
                     </>

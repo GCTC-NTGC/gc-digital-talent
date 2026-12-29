@@ -40,8 +40,7 @@ export const PoolCard_PoolFragment = graphql(/* GraphQL */ `
   fragment PoolCard_PoolFragment on Pool {
     id
     name {
-      en
-      fr
+      localized
     }
   }
 `)
@@ -56,7 +55,7 @@ const PoolCard = ({ pool: poolFragment }: PoolCardProps) => {
 
   return (
     <>
-      <p>{getLocalizedName(pool.name, intl)}</p>
+      <p>{localizedString(pool.name?.localized, { intl })}</p>
       {/** ⚠️ This will display an error and fail to build since it was never queried it in the fragment! */}
       <p>{pool.stream}<p>
     </>

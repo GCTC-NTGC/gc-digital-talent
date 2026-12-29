@@ -12,6 +12,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   uiMessages,
@@ -163,9 +164,10 @@ const AddDialog = ({ community: communityFragment }: AddDialogProps) => {
               description: "Dialog subtitle for adding a professionalization",
             },
             {
-              communityName:
-                community?.name?.localized ??
-                intl.formatMessage(commonMessages.notProvided),
+              communityName: localizedString(community?.name, {
+                intl,
+                fallback: commonMessages.notProvided,
+              }),
             },
           )}
         >

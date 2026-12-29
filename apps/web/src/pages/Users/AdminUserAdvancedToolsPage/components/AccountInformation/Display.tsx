@@ -2,7 +2,7 @@ import { useIntl } from "react-intl";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 
 import EmailVerificationStatus from "~/components/Profile/components/EmailVerificationStatus";
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
@@ -77,7 +77,10 @@ const Display = ({ query }: DisplayProps) => {
             commonMessages.preferredCommunicationLanguage,
           )}
         >
-          {preferredLang?.label.localized ?? notProvided}
+          {localizedString(preferredLang?.label, {
+            intl,
+            fallback: commonMessages.notProvided,
+          })}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           label={intl.formatMessage(commonMessages.governmentEmployee)}

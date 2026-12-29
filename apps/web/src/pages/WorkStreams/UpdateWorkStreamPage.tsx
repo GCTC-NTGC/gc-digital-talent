@@ -66,8 +66,7 @@ export const WorkStreamUpdate_Fragment = graphql(/* GraphQL */ `
       id
       key
       name {
-        en
-        fr
+        localized
       }
     }
     talentSearchable

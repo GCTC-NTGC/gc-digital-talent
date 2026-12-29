@@ -6,7 +6,10 @@ import {
   TalentRequestPositionType,
   TalentRequestStatus,
 } from "@gc-digital-talent/graphql";
-import { EmploymentDuration } from "@gc-digital-talent/i18n";
+import {
+  EmploymentDuration,
+  getEmploymentEquityGroup,
+} from "@gc-digital-talent/i18n";
 import type { ChipProps } from "@gc-digital-talent/ui";
 
 import talentRequestMessages from "~/messages/talentRequestMessages";
@@ -62,43 +65,16 @@ export const equitySelectionsToDescriptions = (
   intl: IntlShape,
 ): string[] => [
   ...(equity?.isWoman
-    ? [
-        intl.formatMessage({
-          defaultMessage: "Woman",
-          id: "/fglL0",
-          description:
-            "Message for woman option in the employment equity section of the request page.",
-        }),
-      ]
+    ? [intl.formatMessage(getEmploymentEquityGroup("woman"))]
     : []),
   ...(equity?.isVisibleMinority
-    ? [
-        intl.formatMessage({
-          defaultMessage: "Visible Minority",
-          id: "4RK/oW",
-          description:
-            "Message for visible minority option in the employment equity section of the request page.",
-        }),
-      ]
+    ? [intl.formatMessage(getEmploymentEquityGroup("minority"))]
     : []),
   ...(equity?.isIndigenous
-    ? [
-        intl.formatMessage({
-          defaultMessage: "Indigenous",
-          id: "YoIRbn",
-          description: "Title for Indigenous",
-        }),
-      ]
+    ? [intl.formatMessage(getEmploymentEquityGroup("indigenous"))]
     : []),
   ...(equity?.hasDisability
-    ? [
-        intl.formatMessage({
-          defaultMessage: "Disability",
-          id: "GHlK/f",
-          description:
-            "Message for disability option in the employment equity section of the request page.",
-        }),
-      ]
+    ? [intl.formatMessage(getEmploymentEquityGroup("disability"))]
     : []),
 ];
 

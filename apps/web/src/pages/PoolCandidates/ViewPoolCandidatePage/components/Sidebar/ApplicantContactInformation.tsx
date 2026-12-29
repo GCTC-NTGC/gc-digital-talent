@@ -9,7 +9,7 @@ import { useIntl } from "react-intl";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import type { IconType } from "@gc-digital-talent/ui";
 import { Button, Collapsible, Link } from "@gc-digital-talent/ui";
 
@@ -156,26 +156,34 @@ const ApplicantContactInformation = ({
           icon={GlobeAltIcon}
           label={intl.formatMessage(profileMessages.citizenship)}
         >
-          {application.user.citizenship?.label.localized ??
-            intl.formatMessage(commonMessages.notProvided)}
+          {localizedString(application.user.citizenship?.label, {
+            intl,
+            fallback: commonMessages.notProvided,
+          })}
         </IconLabel>
         <FieldDisplay
           label={intl.formatMessage(profileMessages.communicationLanguage)}
         >
-          {application.user.preferredLang?.label.localized ??
-            intl.formatMessage(commonMessages.notProvided)}
+          {localizedString(application.user.preferredLang?.label, {
+            intl,
+            fallback: commonMessages.notProvided,
+          })}
         </FieldDisplay>
         <FieldDisplay
           label={intl.formatMessage(profileMessages.spokenLanguage)}
         >
-          {application.user.preferredLanguageForInterview?.label.localized ??
-            intl.formatMessage(commonMessages.notProvided)}
+          {localizedString(
+            application.user.preferredLanguageForInterview?.label,
+            { intl, fallback: commonMessages.notProvided },
+          )}
         </FieldDisplay>
         <FieldDisplay
           label={intl.formatMessage(profileMessages.writtenLanguage)}
         >
-          {application.user.preferredLanguageForExam?.label.localized ??
-            intl.formatMessage(commonMessages.notProvided)}
+          {localizedString(application.user.preferredLanguageForExam?.label, {
+            intl,
+            fallback: commonMessages.notProvided,
+          })}
         </FieldDisplay>
       </Collapsible.Content>
     </Collapsible.Root>

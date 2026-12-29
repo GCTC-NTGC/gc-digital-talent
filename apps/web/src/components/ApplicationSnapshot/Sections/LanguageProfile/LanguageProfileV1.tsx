@@ -174,7 +174,6 @@ const LanguageProfileV1 = ({ snapshot }: LanguageProfileV1Props) => {
             >
               {comprehensionLevel || writtenLevel || verbalLevel
                 ? getEvaluatedLanguageLevels(
-                    intl,
                     comprehensionLevel,
                     writtenLevel,
                     verbalLevel,

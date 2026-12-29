@@ -28,12 +28,10 @@ export const CreateUserSkill_Mutation = graphql(/* GraphQL */ `
           value
         }
         name {
-          en
-          fr
+          localized
         }
         description {
-          en
-          fr
+          localized
         }
       }
     }
@@ -51,12 +49,10 @@ export const UpdateUserSkill_Mutation = graphql(/* GraphQL */ `
           value
         }
         name {
-          en
-          fr
+          localized
         }
         description {
-          en
-          fr
+          localized
         }
       }
     }

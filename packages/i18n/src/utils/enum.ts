@@ -30,7 +30,7 @@ import { unpackMaybes } from "@gc-digital-talent/helpers";
 
 export interface GenericLocalizedEnum<T> {
   value: T;
-  label: LocalizedString;
+  label: Pick<LocalizedString, "localized">;
 }
 
 export type LocalizedEnumValue<T> = Pick<GenericLocalizedEnum<T>, "value">;

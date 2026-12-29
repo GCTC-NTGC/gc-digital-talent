@@ -8,7 +8,7 @@ import {
   getFragment,
   graphql,
 } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Button, Dialog } from "@gc-digital-talent/ui";
 
@@ -118,9 +118,8 @@ const TalentRequestEditReferralDialog = ({
     intl,
   );
 
-  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
-  const sourceLabels = trackedUser.sources.map(
-    (source) => source.label.localized ?? notAvailable,
+  const sourceLabels = trackedUser.sources.map((source) =>
+    localizedString(source.label, { intl }),
   );
 
   const methods = useForm<FormValues>({

@@ -3,6 +3,7 @@ import { useIntl } from "react-intl";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import {
+  localizedString,
   commonMessages,
   getSkillLevelDefinition,
 } from "@gc-digital-talent/i18n";
@@ -101,9 +102,7 @@ const AssessmentType = ({
     poolSkillQuery,
   );
 
-  const skillName =
-    poolSkill?.skill?.name.localized ??
-    intl.formatMessage(commonMessages.notAvailable);
+  const skillName = localizedString(poolSkill?.skill?.name, { intl });
 
   const skillLevel = getSkillLevelMessage(intl, {
     requiredLevel: poolSkill?.requiredLevel,
@@ -139,8 +138,9 @@ const AssessmentType = ({
             <Accordion.Content className="text-left">
               <p className="mb-6 font-bold">{skillName}</p>
               <p>
-                {poolSkill?.skill?.description?.localized ??
-                  intl.formatMessage(commonMessages.notAvailable)}
+                {localizedString(poolSkill?.skill?.description, {
+                  intl,
+                })}
               </p>
               {poolSkill?.requiredLevel && poolSkill.skill?.category.value ? (
                 <>

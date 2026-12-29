@@ -15,9 +15,9 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import {
+  localizedString,
   commonMessages,
   formMessages,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import {
@@ -212,8 +212,7 @@ const Department_Query = graphql(/* GraphQL */ `
   query Department($id: UUID!) {
     department(id: $id) {
       name {
-        en
-        fr
+        localized
       }
       ...DepartmentForm
     }
@@ -252,7 +251,7 @@ const UpdateDepartmentPage = () => {
       return Promise.reject(new Error(result.error?.toString()));
     });
 
-  const departmentName = getLocalizedName(data?.department?.name, intl);
+  const departmentName = localizedString(data?.department?.name, { intl });
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [

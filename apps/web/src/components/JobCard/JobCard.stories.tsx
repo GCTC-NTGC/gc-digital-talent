@@ -7,6 +7,7 @@ import {
   makeFragmentData,
   PoolAreaOfSelection,
   PoolSelectionLimitation,
+  SelectionScope,
 } from "@gc-digital-talent/graphql";
 import { allModes } from "@gc-digital-talent/storybook-helpers";
 
@@ -27,7 +28,9 @@ const nullPool = {
   classification: null,
   poolSkills: null,
   areaOfSelection: null,
+  selectionScope: null,
   selectionLimitations: null,
+  atLevel: null,
   isRemote: null,
   location: null,
   language: null,
@@ -65,6 +68,8 @@ const open = {
         value: PoolAreaOfSelection.Public,
       },
       selectionLimitations: [],
+      selectionScope: null,
+      atLevel: false,
     },
     JobCard_Fragment,
   ),
@@ -84,6 +89,8 @@ const citizen = {
           value: PoolSelectionLimitation.CanadianCitizens,
         },
       ],
+      selectionScope: null,
+      atLevel: false,
     },
     JobCard_Fragment,
   ),
@@ -98,6 +105,8 @@ const employee = {
         value: PoolAreaOfSelection.Employees,
       },
       selectionLimitations: [],
+      selectionScope: null,
+      atLevel: false,
     },
     JobCard_Fragment,
   ),
@@ -117,6 +126,8 @@ const atLevel = {
           value: PoolSelectionLimitation.AtLevelOnly,
         },
       ],
+      selectionScope: null,
+      atLevel: false,
     },
     JobCard_Fragment,
   ),
@@ -136,6 +147,8 @@ const departmental = {
           value: PoolSelectionLimitation.DepartmentalPreference,
         },
       ],
+      selectionScope: null,
+      atLevel: false,
     },
     JobCard_Fragment,
   ),
@@ -159,6 +172,119 @@ const all = {
           value: PoolSelectionLimitation.DepartmentalPreference,
         },
       ],
+      selectionScope: null,
+      atLevel: false,
+    },
+    JobCard_Fragment,
+  ),
+};
+
+const scopedExternal = {
+  poolQuery: makeFragmentData(
+    {
+      ...fakedPool,
+      areaOfSelection: null,
+      selectionLimitations: [],
+      selectionScope: {
+        __typename: "LocalizedSelectionScope",
+        value: SelectionScope.External,
+      },
+      atLevel: false,
+    },
+    JobCard_Fragment,
+  ),
+};
+
+const scopedExternalCitizen = {
+  poolQuery: makeFragmentData(
+    {
+      ...fakedPool,
+      areaOfSelection: null,
+      selectionLimitations: [
+        {
+          __typename: "LocalizedPoolSelectionLimitation",
+          value: PoolSelectionLimitation.CanadianCitizens,
+        },
+      ],
+      selectionScope: {
+        __typename: "LocalizedSelectionScope",
+        value: SelectionScope.External,
+      },
+      atLevel: false,
+    },
+    JobCard_Fragment,
+  ),
+};
+
+const scopedInternal = {
+  poolQuery: makeFragmentData(
+    {
+      ...fakedPool,
+      areaOfSelection: null,
+      selectionLimitations: [],
+      selectionScope: {
+        __typename: "LocalizedSelectionScope",
+        value: SelectionScope.Internal,
+      },
+      atLevel: false,
+    },
+    JobCard_Fragment,
+  ),
+};
+
+const scopedInternalAtLevel = {
+  poolQuery: makeFragmentData(
+    {
+      ...fakedPool,
+      areaOfSelection: null,
+      selectionLimitations: [],
+      selectionScope: {
+        __typename: "LocalizedSelectionScope",
+        value: SelectionScope.Internal,
+      },
+      atLevel: true,
+    },
+    JobCard_Fragment,
+  ),
+};
+
+const scopedInternalDepartmental = {
+  poolQuery: makeFragmentData(
+    {
+      ...fakedPool,
+      areaOfSelection: null,
+      selectionLimitations: [
+        {
+          __typename: "LocalizedPoolSelectionLimitation",
+          value: PoolSelectionLimitation.DepartmentalPreference,
+        },
+      ],
+      selectionScope: {
+        __typename: "LocalizedSelectionScope",
+        value: SelectionScope.Internal,
+      },
+      atLevel: false,
+    },
+    JobCard_Fragment,
+  ),
+};
+
+const scopedInternalAll = {
+  poolQuery: makeFragmentData(
+    {
+      ...fakedPool,
+      areaOfSelection: null,
+      selectionLimitations: [
+        {
+          __typename: "LocalizedPoolSelectionLimitation",
+          value: PoolSelectionLimitation.DepartmentalPreference,
+        },
+      ],
+      selectionScope: {
+        __typename: "LocalizedSelectionScope",
+        value: SelectionScope.Internal,
+      },
+      atLevel: true,
     },
     JobCard_Fragment,
   ),
@@ -182,6 +308,8 @@ const deadlineApproaching = {
           value: PoolSelectionLimitation.DepartmentalPreference,
         },
       ],
+      selectionScope: null,
+      atLevel: false,
       closingDate: faker.date
         .soon({ days: 2, refDate: staticDate })
         .toISOString(),
@@ -208,6 +336,8 @@ const closed = {
           value: PoolSelectionLimitation.DepartmentalPreference,
         },
       ],
+      selectionScope: null,
+      atLevel: false,
       closingDate: faker.date.past({ refDate: staticDate }).toISOString(),
     },
     JobCard_Fragment,
@@ -225,8 +355,7 @@ const longTitle = {
       ...fakedPool,
       name: {
         __typename: "LocalizedString",
-        en: `${longTitleStr} EN`,
-        fr: `${longTitleStr} FR`,
+        localized: `${longTitleStr} LOCALIZED`,
       },
     },
     JobCard_Fragment,
@@ -241,6 +370,12 @@ const Template: StoryFn<typeof JobCard> = () => (
     <JobCard {...atLevel} />
     <JobCard {...departmental} />
     <JobCard {...all} />
+    <JobCard {...scopedExternal} />
+    <JobCard {...scopedExternalCitizen} />
+    <JobCard {...scopedInternal} />
+    <JobCard {...scopedInternalAtLevel} />
+    <JobCard {...scopedInternalDepartmental} />
+    <JobCard {...scopedInternalAll} />
     <JobCard {...deadlineApproaching} />
     <JobCard {...closed} />
     <JobCard {...longTitle} />

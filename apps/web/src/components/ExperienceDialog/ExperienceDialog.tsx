@@ -37,22 +37,19 @@ export const ExperienceDialog_Fragment = graphql(/* GraphQL */ `
       educationType {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       degreeType {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       fellowshipType {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       otherEducationType
@@ -71,22 +68,19 @@ export const ExperienceDialog_Fragment = graphql(/* GraphQL */ `
       employmentCategory {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       department {
         id
         name {
-          en
-          fr
+          localized
         }
       }
       cafForce {
         value
         label {
-          en
-          fr
+          localized
         }
       }
     }

@@ -15,7 +15,7 @@ import type { GraphqlType } from "@gc-digital-talent/helpers";
 import {
   commonMessages,
   errorMessages,
-  getLocalizedName,
+  getLocale,
 } from "@gc-digital-talent/i18n";
 import { getLogger } from "@gc-digital-talent/logger";
 
@@ -133,7 +133,10 @@ const applicationDeadlineApproachingNotificationToInfo = (
   paths: ReturnType<typeof useRoutes>,
   intl: IntlShape,
 ): NotificationInfo => {
-  const poolNameLocalized = getLocalizedName(notification.poolName, intl);
+  const locale = getLocale(intl);
+  const poolNameLocalized =
+    notification.poolName?.[locale] ??
+    intl.formatMessage(commonMessages.notAvailable);
   const closingDateObject = formDateStringToDate(
     notification.closingDate ?? "1900-01-01",
   );
@@ -186,7 +189,10 @@ const applicationDeadlineExtendedNotificationToInfo = (
   paths: ReturnType<typeof useRoutes>,
   intl: IntlShape,
 ): NotificationInfo => {
-  const poolNameLocalized = getLocalizedName(notification.poolName, intl);
+  const locale = getLocale(intl);
+  const poolNameLocalized =
+    notification.poolName?.[locale] ??
+    intl.formatMessage(commonMessages.notAvailable);
   let closingDateFormatted = intl.formatMessage(commonMessages.notFound);
 
   if (notification.closingDate) {
@@ -239,7 +245,10 @@ const applicationStatusChangedNotificationToInfo = (
   paths: ReturnType<typeof useRoutes>,
   intl: IntlShape,
 ): NotificationInfo => {
-  const poolNameLocalized = getLocalizedName(notification.poolName, intl);
+  const locale = getLocale(intl);
+  const poolNameLocalized =
+    notification.poolName?.[locale] ??
+    intl.formatMessage(commonMessages.notAvailable);
 
   return {
     message: intl.formatMessage(
@@ -280,7 +289,10 @@ const newJobPostedNotificationToInfo = (
   paths: ReturnType<typeof useRoutes>,
   intl: IntlShape,
 ): NotificationInfo => {
-  const displayNameLocalized = getLocalizedName(notification.displayName, intl);
+  const locale = getLocale(intl);
+  const displayNameLocalized =
+    notification.displayName?.[locale] ??
+    intl.formatMessage(commonMessages.notAvailable);
 
   return {
     message: intl.formatMessage(
@@ -319,10 +331,15 @@ const systemNotificationToInfo = (
   notification: PlatformNotification,
   intl: IntlShape,
 ): NotificationInfo => {
+  const locale = getLocale(intl);
+  const messageLocalized =
+    notification.message?.[locale] ??
+    intl.formatMessage(commonMessages.notAvailable);
+
   return {
-    message: getLocalizedName(notification.message, intl),
-    href: getLocalizedName(notification.href, intl),
-    label: getLocalizedName(notification.message, intl),
+    message: messageLocalized,
+    href: notification.href?.[locale] ?? "#",
+    label: messageLocalized,
   };
 };
 

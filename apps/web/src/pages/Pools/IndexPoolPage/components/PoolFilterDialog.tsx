@@ -5,8 +5,8 @@ import type { FragmentType, PoolStatus } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
-  getLocalizedName,
   narrowEnumType,
 } from "@gc-digital-talent/i18n";
 
@@ -38,8 +38,7 @@ const PoolFilterDialogOptions_Fragment = graphql(/* GraphQL */ `
     workStreams {
       id
       name {
-        en
-        fr
+        localized
       }
     }
   }
@@ -80,7 +79,7 @@ const PoolFilterDialog = ({
           label={intl.formatMessage(adminMessages.streams)}
           options={unpackMaybes(data?.workStreams).map((workStream) => ({
             value: workStream.id,
-            label: getLocalizedName(workStream.name, intl),
+            label: localizedString(workStream.name, { intl }),
           }))}
         />
         <Combobox

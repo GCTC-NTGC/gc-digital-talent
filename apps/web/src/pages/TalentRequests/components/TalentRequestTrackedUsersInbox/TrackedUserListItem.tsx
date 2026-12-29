@@ -5,6 +5,7 @@ import {
   type FragmentType,
   graphql,
 } from "@gc-digital-talent/graphql";
+import { localizedString } from "@gc-digital-talent/i18n";
 import { Button } from "@gc-digital-talent/ui";
 
 import talentRequestMessages from "~/messages/talentRequestMessages";
@@ -94,14 +95,18 @@ const TrackedUserListItem = ({
   const statusInfo = getStatusIcon(trackedUser.status);
   const StatusIcon = statusInfo?.Icon;
 
-  const reason =
-    trackedUser.notSelectedReason?.label?.localized ??
-    trackedUser.notReferredReason?.label?.localized;
+  const reason = localizedString(trackedUser.notSelectedReason?.label, {
+    fallback: localizedString(trackedUser.notReferredReason?.label, {
+      fallback: "",
+    }),
+  });
 
   const source =
     trackedUser.sources.flatMap((s) => s.label.localized).join(", ") || null;
 
-  const priority = trackedUser.user.priority?.label?.localized ?? null;
+  const priority = localizedString(trackedUser.user.priority?.label, {
+    fallback: "",
+  });
 
   return (
     <Inbox.Row

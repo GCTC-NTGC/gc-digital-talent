@@ -11,8 +11,7 @@ const AvailablePool_Fragment = graphql(/* GraphQL */ `
   fragment AvailablePool on Pool {
     id
     name {
-      en
-      fr
+      localized
     }
     teamIdForRoleAssignment
   }

@@ -8,7 +8,7 @@ import type { OperationContext } from "urql";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import type { ButtonProps } from "@gc-digital-talent/ui";
 import { Button, Pending } from "@gc-digital-talent/ui";
 
@@ -163,10 +163,9 @@ const ApplicationBookmarkFlag = ({ query }: ApplicationBookmarkFlagProps) => {
             application.user.lastName,
             intl,
           )}
-          processTitle={
-            application.pool.displayName?.display.localized ??
-            intl.formatMessage(commonMessages.notAvailable)
-          }
+          processTitle={localizedString(application.pool.displayName?.display, {
+            intl,
+          })}
           isBookmarked={candidate.isBookmarked ?? false}
           isFlagged={candidate.applicationAssessmentData?.isFlagged ?? false}
         />

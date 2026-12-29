@@ -97,34 +97,29 @@ export const ExperienceFormSkill_Fragment = graphql(/* GraphQL */ `
     id
     key
     name {
-      en
-      fr
+      localized
     }
     keywords {
       en
       fr
     }
     description {
-      en
-      fr
+      localized
     }
     category {
       value
       label {
-        en
-        fr
+        localized
       }
     }
     families {
       id
       key
       name {
-        en
-        fr
+        localized
       }
       description {
-        en
-        fr
+        localized
       }
     }
   }
@@ -137,14 +132,12 @@ const ExperienceFormExperience_Fragment = graphql(/* GraphQL */ `
       id
       key
       name {
-        en
-        fr
+        localized
       }
       category {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       experienceSkillRecord {
@@ -159,15 +152,13 @@ const ExperienceFormExperience_Fragment = graphql(/* GraphQL */ `
       awardedTo {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       awardedScope {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       projectName
@@ -279,72 +270,62 @@ const ExperienceFormExperience_Fragment = graphql(/* GraphQL */ `
       employmentCategory {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       extSizeOfOrganization {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       extRoleSeniority {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       govEmploymentType {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       govPositionType {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       govContractorRoleSeniority {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       govContractorType {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       contractorFirmAgencyName
       cafEmploymentType {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       cafForce {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       cafRank {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       classification {
@@ -358,8 +339,7 @@ const ExperienceFormExperience_Fragment = graphql(/* GraphQL */ `
         id
         departmentNumber
         name {
-          en
-          fr
+          localized
         }
       }
       workStreams {

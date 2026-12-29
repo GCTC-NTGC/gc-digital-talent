@@ -6,9 +6,9 @@ import type { EditPoolCoreRequirementsFragment } from "@gc-digital-talent/graphq
 import { ProcessIntent } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   getLocale,
-  getLocalizedName,
 } from "@gc-digital-talent/i18n";
 import { Ul } from "@gc-digital-talent/ui";
 
@@ -49,13 +49,13 @@ const DeprecatedDisplay = ({
           hasError={!language}
           label={intl.formatMessage(processMessages.languageRequirement)}
         >
-          {getLocalizedName(language?.label, intl)}
+          {localizedString(language?.label, { intl })}
         </ToggleForm.FieldDisplay>
         <ToggleForm.FieldDisplay
           hasError={!securityClearance}
           label={intl.formatMessage(processMessages.securityRequirement)}
         >
-          {getLocalizedName(securityClearance?.label, intl)}
+          {localizedString(securityClearance?.label, { intl })}
         </ToggleForm.FieldDisplay>
         {isRemote ? (
           <ToggleForm.FieldDisplay

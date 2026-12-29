@@ -156,8 +156,7 @@ const CreateDepartment_Mutation = graphql(/* GraphQL */ `
       id
       departmentNumber
       name {
-        en
-        fr
+        localized
       }
     }
   }

@@ -11,7 +11,11 @@ import type {
 } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { NotFoundError, unpackMaybes } from "@gc-digital-talent/helpers";
-import { errorMessages, navigationMessages } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  errorMessages,
+  navigationMessages,
+} from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Card, Pending, ThrowNotFound } from "@gc-digital-talent/ui";
 
@@ -285,7 +289,9 @@ export const UpdateCommunityInterestPage = () => {
     queryData?.me?.employeeProfile?.communityInterests?.[0],
   );
 
-  const communityName = pageData?.community?.name?.localized ?? "";
+  const communityName = localizedString(pageData?.community?.name, {
+    fallback: "",
+  });
 
   const formattedLongPageTitle = intl.formatMessage(messages.longPageTitle, {
     communityName: communityName,

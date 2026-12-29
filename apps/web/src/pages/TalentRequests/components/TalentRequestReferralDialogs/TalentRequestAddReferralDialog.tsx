@@ -8,6 +8,7 @@ import {
   getFragment,
   graphql,
 } from "@gc-digital-talent/graphql";
+import { localizedString } from "@gc-digital-talent/i18n";
 import { toast } from "@gc-digital-talent/toast";
 import { Button, Dialog } from "@gc-digital-talent/ui";
 
@@ -89,7 +90,9 @@ const TalentRequestAddReferralDialog = ({
   );
 
   const userName = getFullNameLabel(user.firstName, user.lastName, intl);
-  const sourceLabels = result.sources.map((s) => s.label.localized ?? "");
+  const sourceLabels = result.sources.map((s) =>
+    localizedString(s.label, { fallback: "" }),
+  );
 
   const methods = useForm<FormValues>({
     defaultValues: {

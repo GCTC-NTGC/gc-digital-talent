@@ -4,7 +4,7 @@ import { useIntl } from "react-intl";
 
 import { IndigenousCommunity } from "@gc-digital-talent/graphql";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
-import { getLocalizedName } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 import { Button, Card, Ul } from "@gc-digital-talent/ui";
 
 import CommunityIcon from "~/components/Profile/components/DiversityEquityInclusion/CommunityIcon";
@@ -85,7 +85,7 @@ const EquityOption = ({
                   className="flex items-center gap-x-1.5"
                 >
                   <CommunityIcon community={community.value} />
-                  <span>{getLocalizedName(community.label, intl)}</span>
+                  <span>{localizedString(community.label, { intl })}</span>
                 </li>
               );
             })

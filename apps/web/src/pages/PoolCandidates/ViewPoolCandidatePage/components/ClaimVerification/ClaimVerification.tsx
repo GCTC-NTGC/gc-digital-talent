@@ -3,7 +3,11 @@ import { useIntl } from "react-intl";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages, getLocale } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  getLocale,
+} from "@gc-digital-talent/i18n";
 import {
   Heading,
   Separator,
@@ -109,8 +113,10 @@ const ClaimVerification = ({ verificationQuery }: ClaimVerificationProps) => {
                 {UNICODE_CHAR.BULLET}
               </span>
               <span className="font-bold">
-                {claimVerification.specialApplicationType?.label?.localized ??
-                  intl.formatMessage(commonMessages.notFound)}
+                {localizedString(
+                  claimVerification.specialApplicationType?.label,
+                  { intl, fallback: commonMessages.notFound },
+                )}
               </span>
             </p>
             <p>

@@ -5,7 +5,7 @@ import { tv } from "tailwind-variants";
 
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
-import { commonMessages, getSkillLevelName } from "@gc-digital-talent/i18n";
+import { localizedString, getSkillLevelName } from "@gc-digital-talent/i18n";
 import { Link } from "@gc-digital-talent/ui";
 
 import useRoutes from "~/hooks/useRoutes";
@@ -70,8 +70,7 @@ const SkillRankListItem = ({
     <li>
       <span className="flex items-start justify-between gap-x-1.5 gap-y-3">
         <NameWrapper {...(editable && { id: userSkill.skill.id })}>
-          {userSkill.skill.name.localized ??
-            intl.formatMessage(commonMessages.notAvailable)}
+          {localizedString(userSkill.skill.name, { intl })}
         </NameWrapper>
         {userSkill?.skillLevel ? (
           <span className={suffix()}>

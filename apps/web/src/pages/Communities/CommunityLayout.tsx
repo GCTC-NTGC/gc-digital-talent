@@ -7,7 +7,7 @@ import { useQuery } from "urql";
 import { ROLE_NAME } from "@gc-digital-talent/auth";
 import { graphql } from "@gc-digital-talent/graphql";
 import { notEmpty } from "@gc-digital-talent/helpers";
-import { getLocalizedName } from "@gc-digital-talent/i18n";
+import { localizedString } from "@gc-digital-talent/i18n";
 
 import RequireAuth from "~/components/RequireAuth/RequireAuth";
 import useBreadcrumbs from "~/hooks/useBreadcrumbs";
@@ -26,8 +26,7 @@ const CommunityLayoutCommunityName_Query = graphql(/* GraphQL */ `
   query CommunityName($id: UUID!) {
     community(id: $id) {
       name {
-        en
-        fr
+        localized
       }
       teamIdForRoleAssignment
     }
@@ -123,7 +122,7 @@ const CommunityLayout = () => {
     });
   }
 
-  const communityName = getLocalizedName(data?.community?.name, intl);
+  const communityName = localizedString(data?.community?.name, { intl });
 
   const navigationCrumbs = useBreadcrumbs({
     crumbs: [

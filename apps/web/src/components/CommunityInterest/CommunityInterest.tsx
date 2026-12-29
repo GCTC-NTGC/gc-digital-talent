@@ -4,6 +4,7 @@ import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { sortAlphaBy, unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   uiMessages,
   narrowEnumType,
@@ -107,7 +108,6 @@ const CommunityInterest = ({
     CommunityInterestOptions_Fragment,
     communityInterestOptionsQuery,
   );
-  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
   const communityWorkStreams = unpackMaybes(
     communityInterest.community.workStreams,
   );
@@ -232,7 +232,7 @@ const CommunityInterest = ({
                       "Label for user expressing they are not interested in a specific work stream",
                   })}
                 >
-                  {workStream.name?.localized ?? notAvailable}
+                  {localizedString(workStream.name, { intl })}
                 </BoolCheckIcon>
               </li>
             ))}
@@ -269,7 +269,7 @@ const CommunityInterest = ({
                     developmentProgramInterestQuery={
                       interestedProgram ?? undefined
                     }
-                    label={developmentProgram?.name?.localized ?? notAvailable}
+                    label={localizedString(developmentProgram?.name, { intl })}
                   />
                 );
               })}

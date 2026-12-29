@@ -2,7 +2,6 @@ import type { IntlShape } from "react-intl";
 import { useIntl } from "react-intl";
 import { tv } from "tailwind-variants";
 
-import { useFeatureFlags } from "@gc-digital-talent/env";
 import {
   PoolAreaOfSelection,
   PoolSelectionLimitation,
@@ -59,7 +58,6 @@ const whoCanApplyMessages = (
   selectionLimitations: PoolSelectionLimitation[],
   atLevel: boolean,
   intl: IntlShape,
-  jobPosterPolicyCompliance: boolean,
 ): string[] | null => {
   const whoCanApply = [];
 
@@ -73,7 +71,6 @@ const whoCanApplyMessages = (
     );
 
     if (
-      !jobPosterPolicyCompliance &&
       selectionLimitations?.includes(PoolSelectionLimitation.CanadianCitizens)
     ) {
       whoCanApply.push(
@@ -97,9 +94,9 @@ const whoCanApplyMessages = (
       }),
     );
 
-    const showAtLevel = jobPosterPolicyCompliance
-      ? atLevel
-      : selectionLimitations?.includes(PoolSelectionLimitation.AtLevelOnly);
+    const showAtLevel =
+      atLevel ||
+      selectionLimitations?.includes(PoolSelectionLimitation.AtLevelOnly);
 
     if (showAtLevel) {
       whoCanApply.push(
@@ -112,7 +109,6 @@ const whoCanApplyMessages = (
       );
     }
     if (
-      !jobPosterPolicyCompliance &&
       selectionLimitations?.includes(
         PoolSelectionLimitation.DepartmentalPreference,
       )
@@ -142,13 +138,11 @@ const AreaOfSelectionRibbon = ({
   atLevel: boolean;
 }) => {
   const intl = useIntl();
-  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const whoCanApply = whoCanApplyMessages(
     areaOfSelection,
     selectionLimitations,
     atLevel,
     intl,
-    jobPosterPolicyCompliance,
   );
 
   const { base, label } = ribbon();

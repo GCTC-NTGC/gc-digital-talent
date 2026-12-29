@@ -7,7 +7,11 @@ import { useIntl } from "react-intl";
 import type { Option } from "@gc-digital-talent/forms";
 import { Select, Checkbox } from "@gc-digital-talent/forms";
 import type { CreatePoolCommunityFragment as CreatePoolCommunityFragmentType } from "@gc-digital-talent/graphql";
-import { commonMessages, errorMessages } from "@gc-digital-talent/i18n";
+import {
+  localizedString,
+  commonMessages,
+  errorMessages,
+} from "@gc-digital-talent/i18n";
 import { Notice, Ul } from "@gc-digital-talent/ui";
 
 import messages from "~/messages/adminMessages";
@@ -22,13 +26,9 @@ const CommunityNotice = ({ selectedCommunity, intl }: CommunityNoticeProps) => {
     <Notice.Root color="primary">
       <Notice.Content>
         <p className="mb-1.5 font-bold">
-          {selectedCommunity.name?.localized ??
-            intl.formatMessage(commonMessages.notAvailable)}
+          {localizedString(selectedCommunity.name, { intl })}
         </p>
-        <p>
-          {selectedCommunity.description?.localized ??
-            intl.formatMessage(commonMessages.notAvailable)}
-        </p>
+        <p>{localizedString(selectedCommunity.description, { intl })}</p>
         <p className="mt-4 mb-1 font-bold">
           {intl.formatMessage({
             defaultMessage: "Community workstreams",
@@ -83,7 +83,7 @@ const FunctionalCommunitySection = ({
 
   const communityOptions: Option[] = communities.map(({ id, name }) => ({
     value: id,
-    label: name?.localized ?? intl.formatMessage(commonMessages.notAvailable),
+    label: localizedString(name, { intl }),
   }));
   const communityOptionsUnique: Option[] = uniqBy(communityOptions, "value");
 

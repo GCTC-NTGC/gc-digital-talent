@@ -11,7 +11,7 @@ import {
   makeFragmentData,
 } from "@gc-digital-talent/graphql";
 import { nodeToString } from "@gc-digital-talent/helpers";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { localizedString, commonMessages } from "@gc-digital-talent/i18n";
 import {
   Heading,
   ScrollToLink,
@@ -170,7 +170,7 @@ const SkillSnapshot = ({
       {experiencesBySkill.map(({ skill, experiences: exps }) => (
         <Fragment key={skill.id}>
           <Heading rank="h4" size="h6" className="mt-12">
-            {skill.name?.localized ?? notAvailable}
+            {localizedString(skill.name, { intl })}
           </Heading>
           {skill.description?.localized && (
             <p className="mb-6">{skill.description.localized}</p>

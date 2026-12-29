@@ -4,6 +4,7 @@ import { useIntl } from "react-intl";
 
 import type { AuthRoleAssignment } from "@gc-digital-talent/auth";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
+import { localizedString } from "@gc-digital-talent/i18n";
 import { Heading } from "@gc-digital-talent/ui";
 
 import Table from "~/components/Table/ResponsiveTable/ResponsiveTable";
@@ -33,17 +34,20 @@ const IndividualRoleTable = ({ query, optionsQuery }: RoleTableProps) => {
       }) =>
         role ? <RemoveIndividualRoleDialog query={query} role={role} /> : null,
     }),
-    columnHelper.accessor(({ role }) => role?.displayName?.localized ?? "", {
-      id: "role",
-      enableHiding: false,
-      sortingFn: normalizedText,
-      header: intl.formatMessage({
-        defaultMessage: "Role",
-        id: "uBmoxQ",
-        description: "Title displayed for the role table display name column",
-      }),
-      cell: ({ getValue }) => roleCell(getValue()),
-    }),
+    columnHelper.accessor(
+      ({ role }) => localizedString(role?.displayName, { fallback: "" }),
+      {
+        id: "role",
+        enableHiding: false,
+        sortingFn: normalizedText,
+        header: intl.formatMessage({
+          defaultMessage: "Role",
+          id: "uBmoxQ",
+          description: "Title displayed for the role table display name column",
+        }),
+        cell: ({ getValue }) => roleCell(getValue()),
+      },
+    ),
   ] as ColumnDef<AuthRoleAssignment>[];
 
   const data = unpackMaybes(user.authInfo?.roleAssignments).filter(

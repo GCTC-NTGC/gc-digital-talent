@@ -22,8 +22,8 @@ import {
 } from "@gc-digital-talent/helpers";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
 import {
+  localizedString,
   commonMessages,
-  getLocalizedName,
   navigationMessages,
 } from "@gc-digital-talent/i18n";
 import type { ChipProps, IconType } from "@gc-digital-talent/ui";
@@ -32,6 +32,7 @@ import { Link, UNICODE_CHAR } from "@gc-digital-talent/ui";
 import useRoutes from "~/hooks/useRoutes";
 import messages from "~/messages/adminMessages";
 import poolMessages from "~/messages/poolMessages";
+import processMessages from "~/messages/processMessages";
 import type { PageNavInfo } from "~/types/pages";
 import type { PageNavKeys, PoolCompleteness } from "~/types/pool";
 
@@ -113,7 +114,7 @@ export const formattedPoolPosterTitle = ({
   html: ReactNode;
   label: string;
 } => {
-  const streamString = getLocalizedName(workStream?.name, intl, true);
+  const streamString = localizedString(workStream?.name, { fallback: "" });
   const groupAndLevel = classification?.groupAndLevel ?? "";
 
   const genericTitle = short
@@ -183,7 +184,7 @@ export const poolTitle = (
       label: nodeToString(fallbackTitle),
     };
 
-  const specificTitle = getLocalizedName(pool?.name, intl);
+  const specificTitle = localizedString(pool?.name, { intl });
 
   const formattedTitle = formattedPoolPosterTitle({
     title: specificTitle,
@@ -445,7 +446,7 @@ export const getProcessStatusBadge = (
 ): StatusBadge => {
   const statusBadge: StatusBadge = {
     color: "gray",
-    label: getLocalizedName(status?.label, intl),
+    label: localizedString(status?.label, { intl }),
     icon: LockClosedIcon,
   };
 
@@ -495,4 +496,29 @@ export function getLocationName(
   }
 
   return null;
+}
+
+interface FormatEmploymentLengthArgs {
+  years?: number | null;
+  months?: number | null;
+  intl: IntlShape;
+}
+
+export function formatEmploymentLength({
+  intl,
+  years,
+  months,
+}: FormatEmploymentLengthArgs): string {
+  return !!years || !!months
+    ? [
+        years
+          ? intl.formatMessage(processMessages.yearsCount, { years })
+          : null,
+        months
+          ? intl.formatMessage(processMessages.monthsCount, { months })
+          : null,
+      ]
+        .filter(Boolean)
+        .join(", ")
+    : intl.formatMessage(commonMessages.notAvailable);
 }

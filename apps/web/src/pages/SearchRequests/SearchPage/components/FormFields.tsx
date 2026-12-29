@@ -17,6 +17,7 @@ import {
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
+  localizedString,
   commonMessages,
   errorMessages,
   getEmploymentEquityGroup,
@@ -105,9 +106,7 @@ const FormFields = ({ classifications, workStreams }: FormFieldsProps) => {
 
   const workStreamOptions = workStreams.map((workStream) => ({
     value: workStream.id,
-    label:
-      workStream.name?.localized ??
-      intl.formatMessage(commonMessages.notAvailable),
+    label: localizedString(workStream.name, { intl }),
   }));
 
   const languageAbilityOptions = localizedEnumToOptions(
@@ -180,9 +179,7 @@ const FormFields = ({ classifications, workStreams }: FormFieldsProps) => {
       }
       return {
         value: source.value,
-        label:
-          source.label?.localized ??
-          intl.formatMessage(commonMessages.notAvailable),
+        label: localizedString(source.label, { intl }),
       };
     });
 
@@ -351,8 +348,8 @@ const FormFields = ({ classifications, workStreams }: FormFieldsProps) => {
         title={intl.formatMessage(commonMessages.employmentEquity)}
         text={intl.formatMessage({
           defaultMessage:
-            "You can request candidates from employment equity groups to address current and future representation gaps in the workforce. Categories reflect employment equity groups defined under and collected following the Public Service Employment Act.",
-          id: "bhLaJ0",
+            "You can request candidates from employment equity groups to address current and future representation gaps in the workforce.",
+          id: "TMMTWm",
           description:
             "Message describing the employment equity filter in the search form.",
         })}

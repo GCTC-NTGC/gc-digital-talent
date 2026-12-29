@@ -15,7 +15,6 @@ import {
   formatDate,
   parseDateTimeUtc,
 } from "@gc-digital-talent/date-helpers";
-import { useFeatureFlags } from "@gc-digital-talent/env";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import {
   getFragment,
@@ -60,14 +59,12 @@ export const JobCard_Fragment = graphql(/* GraphQL */ `
     workStream {
       id
       name {
-        en
-        fr
+        localized
       }
     }
     closingDate
     name {
-      en
-      fr
+      localized
     }
     classification {
       id
@@ -80,8 +77,7 @@ export const JobCard_Fragment = graphql(/* GraphQL */ `
       type {
         value
         label {
-          en
-          fr
+          localized
         }
       }
       skill {
@@ -89,14 +85,12 @@ export const JobCard_Fragment = graphql(/* GraphQL */ `
         category {
           value
           label {
-            en
-            fr
+            localized
           }
         }
         key
         name {
-          en
-          fr
+          localized
         }
       }
     }
@@ -210,11 +204,10 @@ const JobCard = ({ poolQuery, headingRank = "h3" }: JobCardProps) => {
   const intl = useIntl();
   const locale = getLocale(intl);
   const paths = useRoutes();
-  const { jobPosterPolicyCompliance } = useFeatureFlags();
   const pool = getFragment(JobCard_Fragment, poolQuery);
   const now = useStableDate();
 
-  const areaOfSelection = jobPosterPolicyCompliance
+  const areaOfSelection = pool.selectionScope?.value
     ? selectionScopeToAreaOfSelection(pool.selectionScope?.value)
     : pool.areaOfSelection?.value;
 

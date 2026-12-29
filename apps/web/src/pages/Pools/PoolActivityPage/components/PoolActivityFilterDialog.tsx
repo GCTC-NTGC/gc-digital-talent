@@ -7,7 +7,7 @@ import type { ActivityEvent } from "@gc-digital-talent/graphql";
 import { graphql } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import {
-  commonMessages,
+  localizedString,
   errorMessages,
   narrowEnumType,
 } from "@gc-digital-talent/i18n";
@@ -80,8 +80,6 @@ const PoolActivityFilterDialog = ({
 }: PoolActivityFilterDialogProps) => {
   const intl = useIntl();
 
-  const notAvailable = intl.formatMessage(commonMessages.notAvailable);
-
   const [{ data }] = useQuery({
     query: PoolActivityFilterData_Query,
   });
@@ -146,7 +144,7 @@ const PoolActivityFilterDialog = ({
           "ActivityEvent",
         ).map((activityEvent) => ({
           value: activityEvent.value,
-          label: activityEvent.label.localized ?? notAvailable,
+          label: localizedString(activityEvent.label, { intl }),
         }))}
       />
     </FilterDialog>

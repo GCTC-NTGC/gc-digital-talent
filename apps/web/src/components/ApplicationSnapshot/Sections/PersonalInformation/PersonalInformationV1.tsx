@@ -2,7 +2,7 @@ import { useIntl } from "react-intl";
 
 import type { Language } from "@gc-digital-talent/graphql";
 import type { GenericLocalizedEnum } from "@gc-digital-talent/i18n";
-import { commonMessages } from "@gc-digital-talent/i18n";
+import { commonMessages, localizedString } from "@gc-digital-talent/i18n";
 import { Link } from "@gc-digital-talent/ui";
 
 import FieldDisplay from "~/components/FieldDisplay/FieldDisplay";
@@ -91,7 +91,10 @@ const PersonalInformationV1 = ({ snapshot }: PersonalInformationV1Props) => {
         hasError={!preferredLang}
         label={intl.formatMessage(profileMessages.communicationLanguage)}
       >
-        {preferredLang?.label.localized ?? notProvided}
+        {localizedString(preferredLang?.label, {
+          intl,
+          fallback: commonMessages.notProvided,
+        })}
       </FieldDisplay>
     </div>
   );
