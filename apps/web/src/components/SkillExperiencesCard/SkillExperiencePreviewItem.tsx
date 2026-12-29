@@ -43,14 +43,14 @@ const SkillExperiencePreviewItem = ({
     headingAs,
     details,
     showEdit: false,
-    renderAction: readOnly
+    renderTimelineAction: readOnly
       ? undefined
       : (experienceTitle: string) => (
           <ExperienceSkillFormDialog
             skill={skill}
             experienceQuery={experience}
             trigger={
-              <PreviewList.Button
+              <PreviewList.EditButton
                 label={intl.formatMessage(
                   {
                     defaultMessage: "Edit {experienceName}",
