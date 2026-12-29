@@ -1,76 +1,77 @@
-import { NotificationFamily } from "@gc-digital-talent/graphql";
+import {
+  NotificationFamily,
+  type UpdateEnabledNotificationsMutationVariables,
+} from "@gc-digital-talent/graphql";
 
-import type {
-  FormValues,
-  UpdateNotificationInput,
-  NotificationType,
-} from "./types";
+import type { FormValues, NotificationType } from "./types";
 
-const inputNameToFamilyMap: Record<keyof FormValues, NotificationFamily> = {
-  systemMessages: NotificationFamily.SystemMessage,
-  applicationUpdates: NotificationFamily.ApplicationUpdate,
-  jobAlerts: NotificationFamily.JobAlert,
-};
+export const formValuesToData = (
+  { systemMessages, applicationUpdates, jobAlerts }: FormValues,
+  includeWorkEmail: boolean,
+): UpdateEnabledNotificationsMutationVariables => {
+  const inApp: NotificationFamily[] = [];
+  const contactEmail: NotificationFamily[] = [];
+  const workEmail: NotificationFamily[] = [];
 
-export const formValuesToData = (values: FormValues) => {
-  const data: UpdateNotificationInput = {
-    enabledEmailNotifications: [],
-    enabledInAppNotifications: [],
+  if (systemMessages.includes("workEmail"))
+    workEmail.push(NotificationFamily.SystemMessage);
+
+  if (applicationUpdates.includes("inApp"))
+    inApp.push(NotificationFamily.ApplicationUpdate);
+  if (applicationUpdates.includes("contactEmail"))
+    contactEmail.push(NotificationFamily.ApplicationUpdate);
+  if (applicationUpdates.includes("workEmail"))
+    workEmail.push(NotificationFamily.ApplicationUpdate);
+
+  if (jobAlerts.includes("inApp")) inApp.push(NotificationFamily.JobAlert);
+  if (jobAlerts.includes("contactEmail"))
+    contactEmail.push(NotificationFamily.JobAlert);
+  if (jobAlerts.includes("workEmail"))
+    workEmail.push(NotificationFamily.JobAlert);
+
+  return {
+    enabledInAppNotifications: inApp,
+    enabledEmailNotifications: contactEmail,
+    ...(includeWorkEmail && { enabledWorkEmailNotifications: workEmail }),
   };
-
-  const keys = Object.keys(values) as (keyof FormValues)[];
-  keys.forEach((key) => {
-    const family = inputNameToFamilyMap[key];
-    const enabledTypes = values[key];
-
-    // System messages cannot be enabled
-    if (family && family !== NotificationFamily.SystemMessage) {
-      if (enabledTypes.includes("email")) {
-        data.enabledEmailNotifications = [
-          ...data.enabledEmailNotifications,
-          family,
-        ];
-      }
-
-      if (enabledTypes.includes("inApp")) {
-        data.enabledInAppNotifications = [
-          ...data.enabledInAppNotifications,
-          family,
-        ];
-      }
-    }
-  });
-
-  return data;
 };
 
 interface EnabledNotifications {
-  enabledEmailNotifications: NotificationFamily[];
   enabledInAppNotifications: NotificationFamily[];
+  enabledContactEmailNotifications: NotificationFamily[];
+  enabledWorkEmailNotifications: NotificationFamily[];
 }
 
 const getEnabledNotificationFamilyValue = (
   {
-    enabledEmailNotifications,
     enabledInAppNotifications,
+    enabledContactEmailNotifications,
+    enabledWorkEmailNotifications,
   }: EnabledNotifications,
   family: NotificationFamily,
 ): NotificationType[] => {
   let values: NotificationType[] = [];
-  if (enabledEmailNotifications.includes(family)) {
-    values = [...values, "email"];
-  }
   if (enabledInAppNotifications.includes(family)) {
     values = [...values, "inApp"];
+  }
+  if (enabledContactEmailNotifications.includes(family)) {
+    values = [...values, "contactEmail"];
+  }
+  if (enabledWorkEmailNotifications.includes(family)) {
+    values = [...values, "workEmail"];
   }
   return values;
 };
 
 export const dataValuesToFormValues = (
   enabledNotifications: EnabledNotifications,
-) => {
+): FormValues => {
   return {
-    systemMessages: ["email", "inApp"],
+    // In-app and contact email are always on for system messages; only work email is optional
+    systemMessages: getEnabledNotificationFamilyValue(
+      enabledNotifications,
+      NotificationFamily.SystemMessage,
+    ),
     applicationUpdates: getEnabledNotificationFamilyValue(
       enabledNotifications,
       NotificationFamily.ApplicationUpdate,
@@ -79,5 +80,5 @@ export const dataValuesToFormValues = (
       enabledNotifications,
       NotificationFamily.JobAlert,
     ),
-  } satisfies FormValues;
+  };
 };

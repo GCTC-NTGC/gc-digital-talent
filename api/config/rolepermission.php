@@ -58,7 +58,6 @@ return [
         'classification' => 'classification',
         'department' => 'department',
         'developmentProgram' => 'developmentProgram',
-        'genericJobTitle' => 'genericJobTitle',
         'skill' => 'skill',
         'skillFamily' => 'skillFamily',
         'user' => 'user',
@@ -77,7 +76,7 @@ return [
         'applicationAssessment' => 'applicationAssessment',
         'applicationDecision' => 'applicationDecision',
         'applicationPlacement' => 'applicationPlacement',
-        'applicationStatus' => 'applicationStatus', // TODO: remove - to be replaced by applicationAssessment and applicationDecision, but can't be fully removed until after #8671.
+        'applicationStatus' => 'applicationStatus',
         'applicantCount' => 'applicantCount',
         'jobPosterTemplate' => 'jobPosterTemplate',
         'talentRequest' => 'talentRequest',
@@ -92,7 +91,6 @@ return [
         'talentNominationGroup' => 'talentNominationGroup',
         'talentNominationGroupAsNominee' => 'talentNominationGroupAsNominee',
         'pastTalentNomination' => 'pastTalentNomination',
-        'trainingOpportunity' => 'trainingOpportunity',
         'workStream' => 'workStream',
         'communityInterest' => 'communityInterest',
         'communityTalent' => 'communityTalent',
@@ -169,23 +167,6 @@ return [
         'update-any-developmentProgram' => [
             'en' => 'Update Any Development program',
             'fr' => 'Mettre à jour tout programme de perfectionnement',
-        ],
-
-        'view-any-genericJobTitle' => [
-            'en' => 'View Any Generic Job Title',
-            'fr' => 'Visionner tout titre générique de l\'emploi',
-        ],
-        'create-any-genericJobTitle' => [
-            'en' => 'Create Any Generic Job Title',
-            'fr' => 'Créer tout titre générique de l\'emploi',
-        ],
-        'update-any-genericJobTitle' => [
-            'en' => 'Update Any Generic Job Title',
-            'fr' => 'Mettre à jour tout titre générique de l\'emploi',
-        ],
-        'delete-any-genericJobTitle' => [
-            'en' => 'Delete Any Generic Job Title',
-            'fr' => 'Supprimer tout titre générique de l\'emploi',
         ],
 
         'view-any-skill' => [
@@ -654,11 +635,6 @@ return [
             'fr' => 'Voir les membres de ce département',
         ],
 
-        'create-any-trainingOpportunity' => [
-            'en' => 'Create or update a training opportunity',
-            'fr' => 'Créer ou mettre à jour une opportunité de formation',
-        ],
-
         'view-any-talentNominationEvent' => [
             'en' => 'View any talent nomination event',
             'fr' => 'Voir tout événement de nomination de talents',
@@ -905,9 +881,6 @@ return [
                 'any' => ['view'],
             ],
             'developmentProgram' => [
-                'any' => ['view'],
-            ],
-            'genericJobTitle' => [
                 'any' => ['view'],
             ],
             'skill' => [
@@ -1160,9 +1133,6 @@ return [
             'developmentProgram' => [
                 'any' => ['create', 'update'],
             ],
-            'genericJobTitle' => [
-                'any' => ['create', 'update', 'delete'],
-            ],
             'skill' => [
                 'any' => ['create', 'update', 'delete'],
             ],
@@ -1249,9 +1219,6 @@ return [
             ],
             'departmentTeamMembers' => [
                 'any' => ['view'],
-            ],
-            'trainingOpportunity' => [
-                'any' => ['create'],
             ],
             'workStream' => [
                 'any' => ['create', 'update'],

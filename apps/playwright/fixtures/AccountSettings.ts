@@ -22,6 +22,8 @@ const FIELD = {
   UPDATE_CONTACT_EMAIL: "updateContactEmail",
   CONTACT_EMAIL_INPUT: "contactEmailInput",
   NOTIFICATION_SETTINGS_HEADING: "notificationSettingsHeading",
+  NOTIFICATION_SETTINGS_SECTION: "notificationSettingsSection",
+  UPDATE_NOTIFICATION_SETTINGS: "updateNotificationSettings",
 } as const;
 type ObjectValues<T> = T[keyof T];
 export type Field = ObjectValues<typeof FIELD>;
@@ -61,7 +63,13 @@ class AccountSettings extends AppPage {
       }),
       [FIELD.NOTIFICATION_SETTINGS_HEADING]: this.page.getByRole("heading", {
         name: /Notification settings/i,
-        level: 2,
+        level: 3,
+      }),
+      [FIELD.NOTIFICATION_SETTINGS_SECTION]: this.page.locator(
+        "#notification-settings",
+      ),
+      [FIELD.UPDATE_NOTIFICATION_SETTINGS]: this.page.getByRole("button", {
+        name: /Update notification settings/i,
       }),
     };
   }
@@ -95,13 +103,17 @@ class AccountSettings extends AppPage {
     await expect(
       this.locators[FIELD.NOTIFICATION_SETTINGS_HEADING],
     ).toBeVisible();
-    const boxes = this.page.getByRole("checkbox");
+    await this.locators[FIELD.UPDATE_NOTIFICATION_SETTINGS].click();
+    const section = this.locators[FIELD.NOTIFICATION_SETTINGS_SECTION];
+    const saveButton = section.getByRole("button", { name: /Save changes/i });
+    await expect(saveButton).toBeVisible();
+    const boxes = section.getByRole("checkbox");
     for (let i = 0; i < (await boxes.count()); i++) {
       if (await boxes.nth(i).isEnabled()) {
         await boxes.nth(i).check();
       }
     }
-    await this.locators[FIELD.SAVE_CHANGES].click();
+    await saveButton.click();
     await this.waitForGraphqlResponse("UpdateEnabledNotifications");
   }
 }

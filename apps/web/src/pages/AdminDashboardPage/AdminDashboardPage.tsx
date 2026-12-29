@@ -214,11 +214,6 @@ export const DashboardPage = ({ query }: DashboardPageProps) => {
       roles: [ROLE_NAME.PlatformAdmin],
     },
     {
-      label: intl.formatMessage(pageTitles.trainingOpportunities),
-      href: adminRoutes.trainingOpportunitiesIndex(),
-      roles: [ROLE_NAME.PlatformAdmin],
-    },
-    {
       label: intl.formatMessage(navigationMessages.users),
       href: adminRoutes.userTable(),
       roles: permissionConstants.viewUsers,

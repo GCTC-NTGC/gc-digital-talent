@@ -2,13 +2,16 @@
 
 namespace App\GraphQL\Validators;
 
+use App\Enums\AreaOfSelectionScope;
 use App\Enums\ErrorCode;
 use App\Enums\PoolAreaOfSelection;
 use App\Enums\PoolLanguage;
 use App\Enums\PoolSelectionLimitation;
+use App\Enums\PositionDuration;
 use App\Enums\ProcessIntent;
 use App\Enums\ProvinceOrTerritory;
 use App\Enums\SecurityStatus;
+use App\Enums\SelectionScope;
 use App\Rules\SkillNotDeleted;
 use Carbon\Carbon;
 use Closure;
@@ -67,13 +70,13 @@ final class PoolIsCompleteValidator extends Validator
             ...$this->coreRequirementRules(),
             'additional_information.en' => ['required_with:additional_information.fr', 'string', 'nullable'],
             'additional_information.fr' => ['required_with:additional_information.en', 'string', 'nullable'],
-            'special_note.en' => ['required_with:special_note.fr', 'string'],
-            'special_note.fr' => ['required_with:special_note.en', 'string'],
+            ...$this->specialNoteRules(),
             'about_us.en' => ['required_with:about_us.fr', 'string', 'nullable'],
             'about_us.fr' => ['required_with:about_us.en', 'string', 'nullable'],
             'what_to_expect_admission.en' => ['required_with:what_to_expect_admission.fr', 'string', 'nullable'],
             'what_to_expect_admission.fr' => ['required_with:what_to_expect_admission.en', 'string', 'nullable'],
             ...$this->advertisementDetailRules(),
+            ...$this->areaOfSelectionRules(),
             'selection_limitations' => ['nullable', 'array', 'distinct'],
             'selection_limitations.*' => [
                 Rule::in(array_column(PoolSelectionLimitation::cases(), 'name')),
@@ -85,6 +88,18 @@ final class PoolIsCompleteValidator extends Validator
                 ),
             ],
             'contact_email' => ['required', 'string'],
+        ];
+    }
+
+    private function specialNoteRules(): array
+    {
+        if (config('feature.job_poster_policy_compliance')) {
+            return [];
+        }
+
+        return [
+            'special_note.en' => ['required_with:special_note.fr', 'string'],
+            'special_note.fr' => ['required_with:special_note.en', 'string'],
         ];
     }
 
@@ -106,6 +121,28 @@ final class PoolIsCompleteValidator extends Validator
         return [
             'opportunity_length' => ['required', 'string'],
             'area_of_selection' => ['required', Rule::in(array_column(PoolAreaOfSelection::cases(), 'name'))],
+        ];
+    }
+
+    private function areaOfSelectionRules(): array
+    {
+        if (! config('feature.job_poster_policy_compliance')) {
+            return [];
+        }
+
+        return [
+            'selection_scope' => [
+                'required',
+                Rule::in(array_column(SelectionScope::cases(), 'name')),
+            ],
+            'area_of_selection_scope' => [
+                'required',
+                Rule::in(array_column(AreaOfSelectionScope::cases(), 'name')),
+            ],
+            'position_duration' => ['required', 'array'],
+            'position_duration.*' => [
+                Rule::in(array_column(PositionDuration::cases(), 'name')),
+            ],
         ];
     }
 

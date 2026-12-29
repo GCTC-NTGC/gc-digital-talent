@@ -152,15 +152,13 @@ const CommentsForm = ({
         <RichTextRenderer
           node={htmlToRichTextJSON(nominationGroup.comments ?? "")}
         />
-        <ToggleForm.Trigger>
-          <Button mode="inline" type="button" color="secondary">
-            {intl.formatMessage({
-              defaultMessage: "Edit comments",
-              id: "wrQN7E",
-              description:
-                "Button text to start editing talent nomination group comments",
-            })}
-          </Button>
+        <ToggleForm.Trigger color="secondary">
+          {intl.formatMessage({
+            defaultMessage: "Edit comments",
+            id: "wrQN7E",
+            description:
+              "Button text to start editing talent nomination group comments",
+          })}
         </ToggleForm.Trigger>
       </ToggleSection.InitialContent>
       <ToggleSection.OpenContent>

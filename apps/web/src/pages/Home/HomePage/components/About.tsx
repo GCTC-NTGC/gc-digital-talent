@@ -6,6 +6,7 @@ import { getLocale } from "@gc-digital-talent/i18n";
 import { CardFlat, Container, Heading } from "@gc-digital-talent/ui";
 
 import useRoutes from "~/hooks/useRoutes";
+import pageTitles from "~/messages/pageTitles";
 import { wrapAbbr } from "~/utils/nameUtils";
 
 const About = () => {
@@ -23,7 +24,7 @@ const About = () => {
             description: "Heading for the about section of the homepage",
           })}
         </Heading>
-        <div className="grid gap-12 pt-12 xs:gap-18 sm:grid-cols-2">
+        <div className="grid gap-12 pt-12 xs:gap-18 sm:grid-cols-3">
           <CardFlat
             color="black"
             title={intl.formatMessage({
@@ -63,6 +64,44 @@ const About = () => {
                   abbreviation: (text: React.ReactNode) => wrapAbbr(text, intl),
                 },
               )}
+            </p>
+          </CardFlat>
+          <CardFlat
+            color="black"
+            title={intl.formatMessage(
+              pageTitles.primeMinistersInnovationFellowsProgram,
+            )}
+            links={[
+              {
+                mode: "solid",
+                href: paths.primeMinistersInnovationFellowsProgram(),
+                label: intl.formatMessage({
+                  defaultMessage:
+                    "Learn more<hidden> about the Prime Minister's Innovation Fellows Program</hidden>",
+                  id: "tHDh3q",
+                  description:
+                    "Link text to the Prime Minister's Innovation Fellows Program",
+                }),
+              },
+            ]}
+          >
+            <p className="mb-3">
+              {intl.formatMessage({
+                defaultMessage:
+                  "The Prime Minister's Innovation Fellows Program is an opportunity to put specialized expertise to work in service of Canada.",
+                id: "hQqI8+",
+                description:
+                  "Paragraph 1, Prime Minister's Innovation Fellows Program home page",
+              })}
+            </p>
+            <p>
+              {intl.formatMessage({
+                defaultMessage:
+                  "The program brings experts from industry, academia, and the broader innovation ecosystem into government for targeted, time-limited assignments.",
+                id: "O6hN7m",
+                description:
+                  "Paragraph 2, Prime Minister's Innovation Fellows Program home page",
+              })}
             </p>
           </CardFlat>
           <CardFlat
@@ -107,5 +146,4 @@ const About = () => {
   );
 };
 
-// Export the component
 export default About;

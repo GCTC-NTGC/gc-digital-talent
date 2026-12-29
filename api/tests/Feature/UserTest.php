@@ -28,7 +28,6 @@ use App\Models\User;
 use App\Models\UserSkill;
 use App\Models\WorkExperience;
 use Database\Seeders\ClassificationSeeder;
-use Database\Seeders\GenericJobTitleSeeder;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Nuwave\Lighthouse\Testing\MakesGraphQLRequests;
@@ -1129,9 +1128,8 @@ class UserTest extends TestCase
 
     public function testFilterByProfileComplete(): void
     {
-        // need some generic job titles for a complete profile
+        // need some classifications for a complete profile
         $this->seed(ClassificationSeeder::class);
-        $this->seed(GenericJobTitleSeeder::class);
 
         // Create initial set of 5 users with incomplete profiles.
         User::factory()->count(5)->create([

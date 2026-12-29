@@ -7,6 +7,7 @@ import { commonMessages } from "@gc-digital-talent/i18n";
 import { Ul } from "@gc-digital-talent/ui";
 
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
+import { formatEmploymentLength } from "~/utils/poolUtils";
 
 import type { DisplayProps } from "../../types";
 import {
@@ -15,7 +16,6 @@ import {
   areaOfSelectionCriteriaLegend,
   customAreaOfSelectionLabel,
   employmentLengthLegend,
-  employmentLengthMessages,
   exclusionReasonLabel,
   positionDurationLabels,
   positionDurationLegend,
@@ -47,23 +47,11 @@ const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
     areaOfSelectionScope?.value === AreaOfSelectionScope.Exception ||
     areaOfSelectionScope?.value === AreaOfSelectionScope.Custom;
 
-  const employmentLengthDisplay =
-    employmentLengthYears != null || employmentLengthMonths != null
-      ? [
-          employmentLengthYears != null
-            ? `${intl.formatNumber(employmentLengthYears)} ${intl.formatMessage(
-                employmentLengthMessages.yearsLabel,
-              )}`
-            : null,
-          employmentLengthMonths != null
-            ? `${intl.formatNumber(
-                employmentLengthMonths,
-              )} ${intl.formatMessage(employmentLengthMessages.monthsLabel)}`
-            : null,
-        ]
-          .filter(Boolean)
-          .join(", ")
-      : notProvided;
+  const employmentLengthDisplay = formatEmploymentLength({
+    years: employmentLengthYears,
+    months: employmentLengthMonths,
+    intl,
+  });
 
   return (
     <div className="grid gap-6 xs:grid-cols-2">
@@ -113,13 +101,26 @@ const Display = ({ pool }: DisplayProps<EditPoolAreaOfSelectionFragment>) => {
               : intl.formatMessage(commonMessages.no)}
           </ToggleForm.FieldDisplay>
           <ToggleForm.FieldDisplay
-            hasError={!customAreaOfSelection?.localized}
+            hasError={!customAreaOfSelection?.en}
             label={intl.formatMessage(customAreaOfSelectionLabel)}
-            className="xs:col-span-2"
+            appendLanguageToLabel={"en"}
           >
-            {customAreaOfSelection?.localized ? (
+            {customAreaOfSelection?.en ? (
               <RichTextRenderer
-                node={htmlToRichTextJSON(customAreaOfSelection.localized)}
+                node={htmlToRichTextJSON(customAreaOfSelection.en)}
+              />
+            ) : (
+              notProvided
+            )}
+          </ToggleForm.FieldDisplay>
+          <ToggleForm.FieldDisplay
+            hasError={!customAreaOfSelection?.fr}
+            label={intl.formatMessage(customAreaOfSelectionLabel)}
+            appendLanguageToLabel={"fr"}
+          >
+            {customAreaOfSelection?.fr ? (
+              <RichTextRenderer
+                node={htmlToRichTextJSON(customAreaOfSelection.fr)}
               />
             ) : (
               notProvided

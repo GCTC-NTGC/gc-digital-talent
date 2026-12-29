@@ -8,7 +8,6 @@ use App\Models\Notification;
 use App\Models\User;
 use App\Notifications\Test;
 use Database\Seeders\ClassificationSeeder;
-use Database\Seeders\GenericJobTitleSeeder;
 use Database\Seeders\RolePermissionSeeder;
 use Database\Seeders\SkillFamilySeeder;
 use Database\Seeders\SkillSeeder;
@@ -50,7 +49,6 @@ class NotificationTest extends TestCase
         parent::setUp();
 
         $this->seed(ClassificationSeeder::class);
-        $this->seed(GenericJobTitleSeeder::class);
         $this->seed(SkillFamilySeeder::class);
         $this->seed(SkillSeeder::class);
         $this->seed(RolePermissionSeeder::class);
