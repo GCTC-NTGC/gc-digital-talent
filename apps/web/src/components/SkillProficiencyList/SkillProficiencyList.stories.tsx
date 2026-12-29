@@ -32,8 +32,8 @@ export default {
   component: SkillProficiencyList,
   args: {
     optionsQuery: optionsQuery,
-    onCreate: action("onCreate"),
-    onUpdate: action("onUpdate"),
+    onAdd: action("onAdd"),
+    onEdit: action("onEdit"),
     onRemove: action("onRemove"),
   },
   parameters: {
