@@ -11198,10 +11198,6 @@
     "defaultMessage": "Lien externe vers de l'information",
     "description": "Label displayed on the community form information URL field"
   },
-  "fWqmm5": {
-    "defaultMessage": "mois",
-    "description": "Lowercase label for the employment length months, shown inline in a sentence"
-  },
   "fY0W2V": {
     "defaultMessage": "Vous avez déjà une demande dans ce bassin.",
     "description": "Notification when a user attempts to apply to a pool when they already have an application there."
@@ -15384,10 +15380,6 @@
   "w6GbHK": {
     "defaultMessage": "Consulter un résumé de tous les événements de gestion des talents et de leur statut.",
     "description": "Subtitle for talent event table"
-  },
-  "w7CBcx": {
-    "defaultMessage": "ans",
-    "description": "Lowercase label for the employment length years, shown inline in a sentence"
   },
   "w7E0He": {
     "defaultMessage": "Compétences essentielles",
