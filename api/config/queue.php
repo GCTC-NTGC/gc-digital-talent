@@ -51,7 +51,7 @@ return [
             // Slot-private queue: each App Service slot dispatches to and works only
             // its own queue, so an idle slot's worker can't steal jobs
             'queue' => env('DEPLOYMENT_SLOT_NAME', 'default'),
-            'retry_after' => env('QUEUE_RETRY_AFTER', 400),
+            'retry_after' => env('QUEUE_RETRY_AFTER', 1000),
             'after_commit' => false,
         ],
 
@@ -59,7 +59,7 @@ return [
             'driver' => 'beanstalkd',
             'host' => 'localhost',
             'queue' => 'default',
-            'retry_after' => env('QUEUE_RETRY_AFTER', 400),
+            'retry_after' => env('QUEUE_RETRY_AFTER', 1000),
             'block_for' => 0,
             'after_commit' => false,
         ],
