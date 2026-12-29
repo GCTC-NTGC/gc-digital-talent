@@ -3,5 +3,5 @@
 return [
     'remote' => 'Remote work permitted',
     'hybrid' => 'Hybrid presence',
-    'on_site' => 'Full on-site presence required',
+    'on_site' => 'Full onsite presence required',
 ];
