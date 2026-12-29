@@ -235,10 +235,6 @@
     "defaultMessage": "Ce poste requiert de pouvoir travailler en français. Il incombe au gestionnaire de l’embauche de déterminer si vous répondez à cette exigence linguistique.",
     "description": "French essential language requirement description"
   },
-  "+qkjh+": {
-    "defaultMessage": "Cette section couvre des exigences telles que le travail à distance, la localisation sur place, la langue et la sécurité.",
-    "description": "Describes selecting additional requirements for a process."
-  },
   "+s+emq": {
     "defaultMessage": "Nom d'utilisateur :",
     "description": "Label for the user name input in the delete user dialog"
@@ -4430,6 +4426,10 @@
     "defaultMessage": "Collectivité fonctionnelle",
     "description": "Label for the select community input"
   },
+  "FIatyU": {
+    "defaultMessage": "Afin de favoriser l’inclusion des régions, les personnes retenues qui résident 125 km ou plus du bureau désigné pourraient ne pas être tenues de déménager et continuer à travailler à distance, sous réserve de l’approbation de la direction. Celles qui résident à l’intérieur de cette limite de distance pourraient devoir travailler sur place conformément à <italic>l’Orientation concernant la présence prescrite au lieu de travail</italic>.",
+    "description": "Description of remote office presence"
+  },
   "FJDA+9": {
     "defaultMessage": "Créer une demande d’emploi spéciale",
     "description": "Title for creating a special application for a user"
@@ -5807,10 +5807,6 @@
   "KghI8A": {
     "defaultMessage": "Postulez dès maintenant",
     "description": "Link text to apply for a pool advertisement"
-  },
-  "KiqJO3": {
-    "defaultMessage": "Afin de favoriser l’inclusion des régions, les personnes retenues qui résident 125 km ou plus du bureau désigné pourraient ne pas être tenues de déménager et continuer à travailler à distance, sous réserve de l’approbation de la direction. Celles qui résident à l’intérieur de cette limite de distance pourraient devoir travailler sur place conformément à l’Orientation concernant la présence prescrite au lieu de travail.",
-    "description": "Description of remote office presence"
   },
   "Kki7mk": {
     "defaultMessage": "Ma bibliothèque",
@@ -10199,6 +10195,10 @@
   "c8DrIs": {
     "defaultMessage": "Prenez une longueur d’avance pour accéder aux outils destinés aux employé(e)s en vérifiant votre adresse courriel professionnelle. Si vous le préférez, vous pouvez passer cette étape et vérifier votre adresse courriel plus tard dans votre profil d’employé(e) du GC, accessible à partir de votre tableau de bord.",
     "description": "Description about verifying work email on the getting started page"
+  },
+  "c9d13f": {
+    "defaultMessage": "Cette section couvre des exigences telles que le travail à distance, la localisation sur place, la langue et la sécurité.",
+    "description": "Describes selecting additional requirements for a process."
   },
   "cAOf3a": {
     "defaultMessage": "Je suis <strong>disponible</strong> à des fins d’embauche, et je souhaite que l’on communique avec moi au sujet de possibilités découlant de ce processus de recrutement.",

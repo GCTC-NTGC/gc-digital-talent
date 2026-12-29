@@ -198,8 +198,8 @@ export const officePresenceDescriptions: Record<
   }),
   [OfficePresence.Remote]: defineMessage({
     defaultMessage:
-      "As a measure to support regional inclusion, successful candidates residing in locations 125 km or more from the designated office location may not be required to relocate and may work remotely, pending management approval. Successful candidates who reside within the distance limit may be expected to work onsite in accordance with the Direction on Prescribed Presence in the Workplace.",
-    id: "KiqJO3",
+      "As a measure to support regional inclusion, successful candidates residing in locations 125 km or more from the designated office location may not be required to relocate and may work remotely, pending management approval. Successful candidates who reside within the distance limit may be expected to work onsite in accordance with the <italic>Direction on Prescribed Presence in the Workplace</italic>.",
+    id: "FIatyU",
     description: "Description of remote office presence",
   }),
 };
