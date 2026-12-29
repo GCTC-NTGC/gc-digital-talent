@@ -68,6 +68,7 @@ import type { ClassificationGroup } from "~/types/classificationGroup";
 import { isClassificationGroup } from "~/types/classificationGroup";
 import {
   contactEmailTag,
+  formatEmploymentLength,
   getFullPoolTitleLabel,
   getLocationName,
   getShortPoolTitleLabel,
@@ -360,9 +361,11 @@ export const PoolPoster = ({
     : localizedString(pool.location, { intl });
 
   const showAboutUs = !!pool.aboutUs?.localized;
-  const showSpecialNote = !!pool.specialNote?.localized;
+  const showSpecialNote =
+    !jobPosterPolicyCompliance && !!pool.specialNote?.localized;
   const showWhatToExpect = !!pool.whatToExpect?.localized;
   const showWhatToExpectAdmission = !!pool.whatToExpectAdmission?.localized;
+  const showAdditionalInformation = !!pool.additionalInformation?.localized;
 
   const opportunityLength = localizedString(pool.opportunityLength?.label, {
     fallback: "",
@@ -390,13 +393,11 @@ export const PoolPoster = ({
         .join(", ")
     : notAvailable;
 
-  const specifiedPeriodLength = pool.employmentLengthYears
-    ? `${intl.formatNumber(pool.employmentLengthYears)} ${intl.formatMessage({
-        defaultMessage: "Years",
-        id: "+3c9wk",
-        description: "Label for the employment length years field",
-      })}`
-    : "";
+  const specifiedPeriodLength = formatEmploymentLength({
+    years: pool.employmentLengthYears,
+    months: pool.employmentLengthMonths,
+    intl,
+  });
 
   const positionDuration = pool.positionDuration?.length
     ? unpackMaybes(pool.positionDuration)
@@ -1161,6 +1162,18 @@ export const PoolPoster = ({
                   <RichTextRenderer
                     node={htmlToRichTextJSON(
                       localizedString(pool.aboutUs, { intl }),
+                    )}
+                  />
+                </>
+              )}
+              {showAdditionalInformation && (
+                <>
+                  <Heading rank="h3" size="h4" className="mb-6 font-bold">
+                    {intl.formatMessage(processMessages.additionalInformation)}
+                  </Heading>
+                  <RichTextRenderer
+                    node={htmlToRichTextJSON(
+                      localizedString(pool.additionalInformation, { intl }),
                     )}
                   />
                 </>

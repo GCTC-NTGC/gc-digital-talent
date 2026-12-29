@@ -14,7 +14,6 @@ use App\Models\User;
 use Database\Seeders\ClassificationSeeder;
 use Database\Seeders\CommunitySeeder;
 use Database\Seeders\DepartmentSeeder;
-use Database\Seeders\GenericJobTitleSeeder;
 use Database\Seeders\PoolTestSeeder;
 use Database\Seeders\RolePermissionSeeder;
 use Database\Seeders\SkillFamilySeeder;
@@ -438,7 +437,6 @@ class ApplicantFilterTest extends TestCase
         $this->seed([
             ClassificationSeeder::class,
             CommunitySeeder::class,
-            GenericJobTitleSeeder::class,
             WorkStreamSeeder::class,
             SkillFamilySeeder::class,
             SkillSeeder::class,

@@ -24,8 +24,8 @@
     "@gc-digital-talent/rich-text-elements": "workspace:*",
     "axe-core": "^4.14.1",
     "react-intl": "^10.1.26",
-    "react-router": "^8.5.4",
-    "vite": "^8.4.2",
+    "react-router": "^8.5.5",
+    "vite": "^8.4.4",
     "vitest": "^5.0.5",
     "vitest-axe": "1.0.0-pre.5",
     "vitest-fail-on-console": "^0.10.1"
@@ -35,7 +35,7 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
     "@types/react": "^19.3.3",
-    "jsdom": "^31.0.0",
+    "jsdom": "^31.3.0",
     "react": "^19.3.1",
     "tsconfig": "workspace:*",
     "typescript": "^6.0.3"

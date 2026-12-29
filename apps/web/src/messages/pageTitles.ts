@@ -71,11 +71,6 @@ export default defineMessages({
     id: "V4W5oL",
     description: "Title for the instructor led training page",
   },
-  trainingOpportunities: {
-    defaultMessage: "Training opportunities",
-    id: "V95g4E",
-    description: "Title for the index training opportunities page",
-  },
   certificationExamVouchers: {
     defaultMessage: "Certification exam vouchers",
     id: "JIvR0C",

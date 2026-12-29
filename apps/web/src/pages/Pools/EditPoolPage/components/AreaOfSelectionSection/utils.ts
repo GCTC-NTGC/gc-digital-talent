@@ -248,37 +248,6 @@ export const employmentLengthLegend = defineMessage({
   description: "Legend for the employment length field",
 });
 
-export const employmentLengthMessages = defineMessages({
-  yearsLabel: {
-    defaultMessage: "Years",
-    id: "+3c9wk",
-    description: "Label for the employment length years field",
-  },
-  monthsLabel: {
-    defaultMessage: "Months",
-    id: "Oqa0HN",
-    description: "Label for the employment length months field",
-  },
-  yearsLabelLowercase: {
-    defaultMessage: "years",
-    id: "w7CBcx",
-    description:
-      "Lowercase label for the employment length years, shown inline in a sentence",
-  },
-  monthsLabelLowercase: {
-    defaultMessage: "months",
-    id: "fWqmm5",
-    description:
-      "Lowercase label for the employment length months, shown inline in a sentence",
-  },
-  minimumError: {
-    defaultMessage: "Employment length must be at least one month.",
-    id: "nLCKh7",
-    description:
-      "Error shown when the employment length is set to zero years and zero months",
-  },
-});
-
 export const atLevelOpportunityMessages = defineMessages({
   legend: {
     defaultMessage: "At-level opportunity",

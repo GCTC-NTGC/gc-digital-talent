@@ -176,7 +176,6 @@ class Pool extends Model
             'name',
             'your_impact',
             'key_tasks',
-            'special_note',
             'about_us',
             'what_to_expect_admission',
         ],
@@ -195,6 +194,7 @@ class Pool extends Model
 
         'bilingual' => [
             'advertisement_location',
+            'special_note',
         ],
     ];
 
@@ -202,6 +202,9 @@ class Pool extends Model
     protected $policyComplianceRequirements = [
         'fields' => [
             'process_intent',
+            'selection_scope',
+            'area_of_selection_scope',
+            'position_duration',
         ],
 
         'booleans' => [],

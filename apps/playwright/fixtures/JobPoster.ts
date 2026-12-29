@@ -93,6 +93,14 @@ class JobPosterPage extends AppPage {
     }
   }
 
+  private employmentLengthPart(
+    count: number | null | undefined,
+    locale: Locale,
+    units: Record<Locale, [string, string]>,
+  ) {
+    return count ? `${count} ${units[locale][count === 1 ? 0 : 1]}` : null;
+  }
+
   private skillLevelText(poolSkill: PoolSkill, locale: Locale) {
     const category = poolSkill.skill?.category.value ?? SkillCategory.Technical;
     const levelName = poolSkill.requiredLevel
@@ -208,7 +216,7 @@ class JobPosterPage extends AppPage {
               - listitem:
                 - paragraph: ${JSON.stringify({ en: `Specified period staffing mechanism: ${specificStaffing}`, fr: `Mécanismes de dotation pour une période déterminée : ${specificStaffing}` }[locale].trim())}
               - listitem:
-                - paragraph: ${JSON.stringify({ en: `Employment length: ${pool.employmentLengthYears ?? ""} years`, fr: `Durée de l'emploi : ${pool.employmentLengthYears ?? ""} ans` }[locale].trim())}`;
+                - paragraph: ${JSON.stringify({ en: `Employment length: ${employmentLength}`, fr: `Durée de l'emploi : ${employmentLength}` }[locale].trim())}`;
       await expect(this.locators[FIELD.ARCHIVE]).toMatchAriaSnapshot(
         {
           en: `

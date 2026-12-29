@@ -32,6 +32,7 @@ import { Link, UNICODE_CHAR } from "@gc-digital-talent/ui";
 import useRoutes from "~/hooks/useRoutes";
 import messages from "~/messages/adminMessages";
 import poolMessages from "~/messages/poolMessages";
+import processMessages from "~/messages/processMessages";
 import type { PageNavInfo } from "~/types/pages";
 import type { PageNavKeys, PoolCompleteness } from "~/types/pool";
 
@@ -495,4 +496,29 @@ export function getLocationName(
   }
 
   return null;
+}
+
+interface FormatEmploymentLengthArgs {
+  years?: number | null;
+  months?: number | null;
+  intl: IntlShape;
+}
+
+export function formatEmploymentLength({
+  intl,
+  years,
+  months,
+}: FormatEmploymentLengthArgs): string {
+  return !!years || !!months
+    ? [
+        years
+          ? intl.formatMessage(processMessages.yearsCount, { years })
+          : null,
+        months
+          ? intl.formatMessage(processMessages.monthsCount, { months })
+          : null,
+      ]
+        .filter(Boolean)
+        .join(", ")
+    : intl.formatMessage(commonMessages.notAvailable);
 }
