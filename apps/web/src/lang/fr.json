@@ -1018,10 +1018,6 @@
     "defaultMessage": "Statut visible par le (la) candidat(e)",
     "description": "Title displayed on the Pool Candidates table candidate-facing status column"
   },
-  "1ru8HO": {
-    "defaultMessage": "Appuyez le cheminement de carrière des peuples des Premières Nations, des Inuit et des Métis, qui sont passionnés par les TI, et contribuez à créer une fonction publique diversifiée, équitable et inclusive. Embauchez par le biais du Programme d'apprentissage en TI pour les personnes autochtones.",
-    "description": "Description for the IT Apprenticeship Program for Indigenous Peoples"
-  },
   "1syFdp": {
     "defaultMessage": "<strong>{role}</strong> à {group}",
     "description": "Role with group, HTML"
@@ -5117,10 +5113,6 @@
     "defaultMessage": "<strong>Non</strong>, c’est une compétence que j’ai utilisée dans le passé.",
     "description": "Option for when a skill was only used in the past"
   },
-  "IDhld2": {
-    "defaultMessage": "Embaucher des talents autochtones",
-    "description": "Heading for the IT Apprenticeship Program for Indigenous Peoples section"
-  },
   "IEp0sR": {
     "defaultMessage": "Un grade est quand même requis. Cependant, la spécialisation en économie, en sociologie ou en statistique peut également être formée d’un agencement acceptable d’études, de formation ou d’expérience.",
     "description": "Description for the `other education with specialization` option for EC education requirements"
@@ -8144,10 +8136,6 @@
   "TiOiHX": {
     "defaultMessage": "Ajouter au tableau de bord",
     "description": "Button label to add back application to your dashboard"
-  },
-  "TjvnvR": {
-    "defaultMessage": "Embauchez un(e) apprenti(e) en TI",
-    "description": "Link text to the IT Apprenticeship Program for Indigenous Peoples page"
   },
   "To1Tf5": {
     "defaultMessage": "Vous avez créé votre identifiant ConnexionCanada avec succès.",

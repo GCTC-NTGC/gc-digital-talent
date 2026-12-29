@@ -146,5 +146,4 @@ const About = () => {
   );
 };
 
-// Export the component
 export default About;

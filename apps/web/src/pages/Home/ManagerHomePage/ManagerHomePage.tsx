@@ -101,7 +101,7 @@ const ManagerHomePage = () => {
             description: "Heading for the manager opportunities",
           })}
         </Heading>
-        <div className="grid gap-12 pt-12 xs:grid-cols-2 xs:gap-18 sm:grid-cols-3">
+        <div className="grid gap-12 pt-12 xs:grid-cols-2 xs:gap-18 sm:grid-cols-2">
           <CardFlat
             color="warning"
             title={intl.formatMessage(navigationMessages.findTalent)}
@@ -158,37 +158,6 @@ const ManagerHomePage = () => {
                   "Work with our team to run your own recruitment process on the GC Digital Talent platform and take advantage of modern features like our applicant tracking system, skills-based hiring, and equity advancement approaches.",
                 id: "Bpr9Cs",
                 description: "Description for starting a recruitment process",
-              })}
-            </p>
-          </CardFlat>
-          <CardFlat
-            color="error"
-            title={intl.formatMessage({
-              defaultMessage: "Hire Indigenous talent",
-              id: "IDhld2",
-              description:
-                "Heading for the IT Apprenticeship Program for Indigenous Peoples section",
-            })}
-            links={[
-              {
-                href: paths.iapManager(),
-                mode: "solid",
-                label: intl.formatMessage({
-                  defaultMessage: "Hire an IT apprentice",
-                  id: "TjvnvR",
-                  description:
-                    "Link text to the IT Apprenticeship Program for Indigenous Peoples page",
-                }),
-              },
-            ]}
-          >
-            <p>
-              {intl.formatMessage({
-                defaultMessage:
-                  "Support career pathways for First Nations, Inuit and Métis apprentices with a passion for IT and help create a more diverse, equitable and inclusive public service. Hire through the IT Apprenticeship Program for Indigenous Peoples.",
-                id: "1ru8HO",
-                description:
-                  "Description for the IT Apprenticeship Program for Indigenous Peoples",
               })}
             </p>
           </CardFlat>
