@@ -1362,10 +1362,7 @@ export const getExperienceName = <T extends ExperienceName>(
   return intl.formatMessage(commonMessages.notProvided);
 };
 
-export interface ExperienceOrganization extends SimpleAnyExperience {
-  issuedBy?: string | null;
-  organization?: string | null;
-  institution?: string | null;
+export interface ExperienceOrganizationGroup extends ExperienceOrganization {
   employmentCategory?: LocalizedEnumValue<EmploymentCategory> | null;
   department?: {
     name?: Pick<LocalizedString, "localized"> | null;
@@ -1375,7 +1372,9 @@ export interface ExperienceOrganization extends SimpleAnyExperience {
   } | null;
 }
 
-export const getExperienceOrganization = <T extends ExperienceOrganization>(
+export const getExperienceOrganization = <
+  T extends ExperienceOrganizationGroup,
+>(
   experience: T,
   intl: IntlShape,
 ): string => {
