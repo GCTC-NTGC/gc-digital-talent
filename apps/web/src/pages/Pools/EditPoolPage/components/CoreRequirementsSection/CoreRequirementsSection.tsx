@@ -284,8 +284,8 @@ const CoreRequirementsSection = ({
 
   const subtitle = intl.formatMessage({
     defaultMessage:
-      "This section covers requirements such as remote work, on-site locations, language, and security.",
-    id: "+qkjh+",
+      "This section covers requirements such as remote work, onsite locations, language, and security.",
+    id: "c9d13f",
     description: "Describes selecting additional requirements for a process.",
   });
 

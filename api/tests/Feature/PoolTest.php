@@ -592,16 +592,8 @@ class PoolTest extends TestCase
                 'process_intent' => ProcessIntent::POOL_CANDIDATES->name,
                 'is_remote' => false,
                 'advertisement_location' => null,
-                'position_duration' => [],
                 'office_presence' => [],
             ]);
-
-        $pool->forceFill([
-            'selection_scope' => null,
-            'area_of_selection_scope' => null,
-            'area_of_selection_criteria' => null,
-            'custom_area_of_selection' => null,
-        ])->save();
 
         $this->actingAs($this->adminUser, 'api')
             ->graphQL($queryPool, ['id' => $pool->id])
@@ -1660,6 +1652,7 @@ class PoolTest extends TestCase
         $original = Pool::factory()
             ->draft()
             ->withPoolSkills(3, 3)
+            ->withLocations(3)
             ->create(['closing_reason' => 'Closed early']);
 
         $response = $this->actingAs($this->communityRecruiter, 'api')
@@ -1679,7 +1672,7 @@ class PoolTest extends TestCase
 
         $responseJson = $response->json();
 
-        $duplicated = Pool::with('poolSkills.skill')->find($responseJson['data']['duplicatePool']['id']);
+        $duplicated = Pool::with(['poolSkills.skill', 'locations'])->find($responseJson['data']['duplicatePool']['id']);
 
         $this->assertStringContainsString($original->name['en'], $duplicated->name['en']);
         $this->assertStringContainsString($original->name['fr'], $duplicated->name['fr']);
@@ -1696,6 +1689,12 @@ class PoolTest extends TestCase
         $duplicatedSkills = array_map([$this, 'filterSkillKeys'], $duplicated->poolSkills->toArray());
 
         $this->assertEqualsCanonicalizing($originalSkills, $duplicatedSkills);
+
+        $this->assertEqualsCanonicalizing(
+            $original->locations->pluck('id')->all(),
+            $duplicated->locations->pluck('id')->all()
+        );
+        $this->assertEquals($original->mainOffice->id, $duplicated->mainOffice->id);
 
         $this->assertNull($duplicated->closing_reason);
     }
