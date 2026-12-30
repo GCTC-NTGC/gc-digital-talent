@@ -521,12 +521,13 @@ const PoolNameSection = ({
                         id: "9tR2Dv",
                         description: "Hidden process description",
                       })}
+                      {intl.formatMessage(commonMessages.dividingColon)}
                       <Ul>
                         <li>
                           {intl.formatMessage({
                             defaultMessage:
-                              "it will not show on the browse jobs page,",
-                            id: "RRuIK8",
+                              "it will not show on the browse jobs page",
+                            id: "BSIGCI",
                             description:
                               "Hidden process description list item 1",
                           })}
@@ -534,8 +535,8 @@ const PoolNameSection = ({
                         <li>
                           {intl.formatMessage({
                             defaultMessage:
-                              "users will not receive notifications when the process is published,",
-                            id: "roZTVA",
+                              "users will not receive notifications when the process is published",
+                            id: "/4oe7T",
                             description:
                               "Hidden process description list item 2",
                           })}
@@ -543,8 +544,8 @@ const PoolNameSection = ({
                         <li>
                           {intl.formatMessage({
                             defaultMessage:
-                              "users must be provided a direct link to the job poster page in order to apply,",
-                            id: "JfpbJV",
+                              "users must be provided a direct link to the job poster page in order to apply",
+                            id: "dI2g+y",
                             description:
                               "Hidden process description list item 3",
                           })}
@@ -552,8 +553,8 @@ const PoolNameSection = ({
                         <li>
                           {intl.formatMessage({
                             defaultMessage:
-                              "the process and its candidates will not appear in talent requests.",
-                            id: "XOKWZb",
+                              "the process and its candidates will not appear in talent requests",
+                            id: "ToPnW+",
                             description:
                               "Hidden process description list item 4",
                           })}

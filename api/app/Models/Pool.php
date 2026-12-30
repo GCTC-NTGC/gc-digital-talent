@@ -202,6 +202,9 @@ class Pool extends Model
     protected $policyComplianceRequirements = [
         'fields' => [
             'process_intent',
+            'selection_scope',
+            'area_of_selection_scope',
+            'position_duration',
         ],
 
         'booleans' => [],

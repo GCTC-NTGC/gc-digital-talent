@@ -7,16 +7,21 @@ import type {
   Pool,
   PoolSkill,
   UpdatePoolInput,
+  UpdateProcessAreaOfSelectionInput,
   UpdateProcessCoreRequirementsInput,
 } from "@gc-digital-talent/graphql/schema-types";
 import {
+  AreaOfSelectionScope,
   AssessmentStepType,
+  IndeterminateType,
   PoolAreaOfSelection,
   PoolLanguage,
   PoolOpportunityLength,
   PoolSkillType,
+  PositionDuration,
   ProcessIntent,
   SecurityStatus,
+  SelectionScope,
   SkillCategory,
   SkillLevel,
 } from "@gc-digital-talent/graphql/schema-types";
@@ -181,6 +186,49 @@ export const updateProcessCoreRequirements: GraphQLRequestFunc<
     )
     .then((res) => {
       return res.updateProcessCoreRequirements;
+    });
+};
+
+const Test_UpdateProcessAreaOfSelectionMutationDocument = /* GraphQL */ `
+  mutation Test_UpdateProcessAreaOfSelection(
+    $poolId: UUID!
+    $pool: UpdateProcessAreaOfSelectionInput!
+  ) {
+    updateProcessAreaOfSelection(id: $poolId, pool: $pool) {
+      id
+    }
+  }
+`;
+
+interface UpdateProcessAreaOfSelectionArgs {
+  poolId: string;
+  pool?: UpdateProcessAreaOfSelectionInput;
+}
+
+export const defaultAreaOfSelection: UpdateProcessAreaOfSelectionInput = {
+  selectionScope: SelectionScope.External,
+  areaOfSelectionScope: AreaOfSelectionScope.National,
+  positionDuration: [PositionDuration.Permanent],
+  indeterminateType: [IndeterminateType.Appointment],
+};
+
+export const updateProcessAreaOfSelection: GraphQLRequestFunc<
+  Pool,
+  UpdateProcessAreaOfSelectionArgs
+> = async (ctx, { poolId, pool }) => {
+  return ctx
+    .post<GraphQLResponse<"updateProcessAreaOfSelection", Pool>>(
+      Test_UpdateProcessAreaOfSelectionMutationDocument,
+      {
+        isPrivileged: true,
+        variables: {
+          poolId,
+          pool: { ...defaultAreaOfSelection, ...pool },
+        },
+      },
+    )
+    .then((res) => {
+      return res.updateProcessAreaOfSelection;
     });
 };
 
@@ -396,6 +444,17 @@ export const createAndPublishPool: GraphQLRequestFunc<
     await updateProcessCoreRequirements(ctx, {
       poolId: pool.id,
       pool: { processIntent: ProcessIntent.PoolCandidates },
+    });
+
+    await updateProcessAreaOfSelection(ctx, {
+      poolId: pool.id,
+      pool: {
+        selectionScope:
+          (input?.areaOfSelection ?? defaultPool.areaOfSelection) ===
+          PoolAreaOfSelection.Employees
+            ? SelectionScope.Internal
+            : SelectionScope.External,
+      },
     });
 
     if (skillIds) {

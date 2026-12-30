@@ -592,16 +592,8 @@ class PoolTest extends TestCase
                 'process_intent' => ProcessIntent::POOL_CANDIDATES->name,
                 'is_remote' => false,
                 'advertisement_location' => null,
-                'position_duration' => [],
                 'office_presence' => [],
             ]);
-
-        $pool->forceFill([
-            'selection_scope' => null,
-            'area_of_selection_scope' => null,
-            'area_of_selection_criteria' => null,
-            'custom_area_of_selection' => null,
-        ])->save();
 
         $this->actingAs($this->adminUser, 'api')
             ->graphQL($queryPool, ['id' => $pool->id])

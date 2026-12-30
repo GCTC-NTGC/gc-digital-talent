@@ -50,6 +50,7 @@ import {
   advertisementScopeLegend,
   applicantScopeLegend,
   areaOfSelectionCriteriaLegend,
+  areaOfSelectionCriteriaRequiredError,
   areaOfSelectionLearnMore,
   atLevelOpportunityMessages,
   customAreaOfSelectionLabel,
@@ -65,7 +66,9 @@ import {
   selectionScopeDescriptions,
   slidingAreaMessages,
   specifiedPeriodStaffingLegend,
+  specifiedPeriodStaffingRequiredError,
   indeterminateStaffingLegend,
+  indeterminateStaffingRequiredError,
 } from "./utils";
 
 const EditPoolAreaOfSelection_Fragment = graphql(/* GraphQL */ `
@@ -250,7 +253,13 @@ const AREA_OF_SELECTION_SPOTLIGHT_URL =
   "https://www.canada.ca/en/public-service-commission/services/appointment-framework/guides-tools-appointment-framework/spotlight-on-area-of-selection.html";
 
 const spotlightLink = (chunks: ReactNode) => (
-  <Link newTab external href={AREA_OF_SELECTION_SPOTLIGHT_URL} color="primary">
+  <Link
+    newTab
+    external
+    href={AREA_OF_SELECTION_SPOTLIGHT_URL}
+    color="primary"
+    inHeading
+  >
     {chunks}
   </Link>
 );
@@ -556,7 +565,9 @@ const AreaOfSelectionSection = ({
                       legend={intl.formatMessage(areaOfSelectionCriteriaLegend)}
                       disabled={formDisabled}
                       rules={{
-                        required: intl.formatMessage(errorMessages.required),
+                        required: intl.formatMessage(
+                          areaOfSelectionCriteriaRequiredError,
+                        ),
                       }}
                       items={areaOfSelectionCriteriaItems}
                     />
@@ -687,7 +698,9 @@ const AreaOfSelectionSection = ({
                     legend={intl.formatMessage(indeterminateStaffingLegend)}
                     disabled={formDisabled}
                     rules={{
-                      required: intl.formatMessage(errorMessages.required),
+                      required: intl.formatMessage(
+                        indeterminateStaffingRequiredError,
+                      ),
                     }}
                     items={indeterminateTypeItems}
                   />
@@ -700,7 +713,9 @@ const AreaOfSelectionSection = ({
                     legend={intl.formatMessage(specifiedPeriodStaffingLegend)}
                     disabled={formDisabled}
                     rules={{
-                      required: intl.formatMessage(errorMessages.required),
+                      required: intl.formatMessage(
+                        specifiedPeriodStaffingRequiredError,
+                      ),
                     }}
                     items={specificStaffingItems}
                   />
