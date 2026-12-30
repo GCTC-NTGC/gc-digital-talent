@@ -139,21 +139,6 @@ type LocalizedCommunityInterestAdditionalDuty implements LocalizedEnumOption {
   label: LocalizedString!
 }
 
-type LocalizedCourseFormat implements LocalizedEnumOption {
-  value: CourseFormat!
-  label: LocalizedString!
-}
-
-type LocalizedCourseLanguage implements LocalizedEnumOption {
-  value: CourseLanguage!
-  label: LocalizedString!
-}
-
-type LocalizedDeadlineStatus implements LocalizedEnumOption {
-  value: DeadlineStatus!
-  label: LocalizedString!
-}
-
 type LocalizedDegreeType implements LocalizedEnumOption {
   value: DegreeType!
   label: LocalizedString!
@@ -703,7 +688,6 @@ enum Permission {
   ViewTeamCommunityTeamMembers
   ViewAnyDepartmentTeamMembers
   ViewTeamDepartmentTeamMembers
-  CreateAnyTrainingOpportunity
   ViewAnyTalentNominationEvent
   CreateAnyTalentNominationEvent
   CreateTeamTalentNominationEvent
@@ -965,22 +949,6 @@ enum CommunityInterestAdditionalDuty {
   PROCUREMENT
   PROJECT_MANAGEMENT
   REAL_PROPERTY_MANAGEMENT
-}
-
-enum CourseFormat {
-  ON_SITE
-  VIRTUAL
-}
-
-enum CourseLanguage {
-  ENGLISH
-  FRENCH
-  BILINGUAL
-}
-
-enum DeadlineStatus {
-  PUBLISHED
-  EXPIRED
 }
 
 enum DegreeType {
@@ -1928,15 +1896,6 @@ type NotificationPaginator {
   data: [Notification!]!
 }
 
-"A paginated list of TrainingOpportunity items."
-type TrainingOpportunityPaginator {
-  "Pagination information about the list of items."
-  paginatorInfo: PaginatorInfo!
-
-  "A list of TrainingOpportunity items."
-  data: [TrainingOpportunity!]!
-}
-
 "A paginated list of CommunityInterestWithSkillCount items."
 type CommunityInterestWithSkillCountPaginator {
   "Pagination information about the list of items."
@@ -1995,15 +1954,6 @@ input QueryPoolsPaginatedOrderByRelationOrderByClause {
 input QueryPublishedPoolsSearchOrderByOrderByClause {
   "The column that is used for ordering."
   column: PublishedPoolsSearchOrderByColumn!
-
-  "The direction that is used for ordering."
-  order: SortOrder!
-}
-
-"Order by clause for Query.trainingOpportunitiesPaginated.orderBy."
-input QueryTrainingOpportunitiesPaginatedOrderByOrderByClause {
-  "The column that is used for ordering."
-  column: TrainingOpportunitiesOrderByColumn!
 
   "The direction that is used for ordering."
   order: SortOrder!

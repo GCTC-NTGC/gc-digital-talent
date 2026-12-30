@@ -162,6 +162,13 @@ export const areaOfSelectionCriteriaLegend = defineMessage({
   description: "Legend for the area of selection criteria field",
 });
 
+export const areaOfSelectionCriteriaRequiredError = defineMessage({
+  defaultMessage:
+    "This field is required when you select a custom area of selection. Select at least one of the options.",
+  id: "XB7RwS",
+  description: "Required error for the area of selection criteria field",
+});
+
 export const customAreaOfSelectionLabel = defineMessage({
   defaultMessage: "Area of selection",
   id: "zNgDex",
@@ -209,9 +216,16 @@ export const indeterminateAppointmentNote = defineMessage({
 });
 
 export const indeterminateStaffingLegend = defineMessage({
-  defaultMessage: "Indeterminate staffing mechanism",
-  id: "XxmrLU",
+  defaultMessage: "Indeterminate staffing mechanisms",
+  id: "ZQsVhw",
   description: "Legend for the indeterminate staffing mechanism field",
+});
+
+export const indeterminateStaffingRequiredError = defineMessage({
+  defaultMessage:
+    "The position duration includes indeterminate. Select at least one indeterminate period staffing mechanism.",
+  id: "zOlQhG",
+  description: "Required error for the indeterminate staffing mechanism field",
 });
 
 export const specifiedPeriodStaffingLegend = defineMessage({
@@ -220,29 +234,18 @@ export const specifiedPeriodStaffingLegend = defineMessage({
   description: "Legend for the specified period staffing mechanism field",
 });
 
+export const specifiedPeriodStaffingRequiredError = defineMessage({
+  defaultMessage:
+    "The position duration includes a specified period. Select at least one specified period staffing mechanism.",
+  id: "wOA4HF",
+  description:
+    "Required error for the specified period staffing mechanism field",
+});
+
 export const employmentLengthLegend = defineMessage({
   defaultMessage: "Employment length",
   id: "rJzbtJ",
   description: "Legend for the employment length field",
-});
-
-export const employmentLengthMessages = defineMessages({
-  yearsLabel: {
-    defaultMessage: "Years",
-    id: "+3c9wk",
-    description: "Label for the employment length years field",
-  },
-  monthsLabel: {
-    defaultMessage: "Months",
-    id: "Oqa0HN",
-    description: "Label for the employment length months field",
-  },
-  minimumError: {
-    defaultMessage: "Employment length must be at least one month.",
-    id: "nLCKh7",
-    description:
-      "Error shown when the employment length is set to zero years and zero months",
-  },
 });
 
 export const atLevelOpportunityMessages = defineMessages({
@@ -289,8 +292,8 @@ export const nationalAreaOfSelectionNotice = defineMessages({
   },
   body: {
     defaultMessage:
-      "“Persons residing in Canada, and Canadian citizens and permanent residents abroad”",
-    id: "PnVs9d",
+      "Persons residing in Canada, and Canadian citizens and permanent residents abroad.",
+    id: "SibgjN",
     description: "Body for the national area of selection informational notice",
   },
 });
@@ -303,8 +306,8 @@ export const departmentalAreaOfSelectionNotice = defineMessages({
       "Title for the departmental area of selection informational notice",
   },
   body: {
-    defaultMessage: "“Standard text provided by each department.”",
-    id: "0/uqUK",
+    defaultMessage: "Standard text provided by each department.",
+    id: "GhKt6X",
     description:
       "Body for the departmental area of selection informational notice",
   },
