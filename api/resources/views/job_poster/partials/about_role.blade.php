@@ -6,10 +6,14 @@
 <h3>@lang('job_poster.about_role.label_common_tasks')</h3>
 @richtext($pool->key_tasks)
 
-<h3>@lang('job_poster.about_role.label_about_us')</h3>
-@richtext($pool->about_us)
+@localized($pool->about_us)
+    <h3>@lang('job_poster.about_role.label_about_us')</h3>
+    @richtext($pool->about_us)
+@endlocalized
 
 @if ($policyCompliance)
-    <h3>@lang('job_poster.about_role.label_additional_information')</h3>
-    @richtext($pool->additional_information)
+    @localized($pool->additional_information)
+        <h3>@lang('job_poster.about_role.label_additional_information')</h3>
+        @richtext($pool->additional_information)
+    @endlocalized
 @endif
