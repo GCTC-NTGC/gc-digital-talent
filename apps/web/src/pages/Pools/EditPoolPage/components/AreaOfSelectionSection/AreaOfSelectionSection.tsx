@@ -292,6 +292,13 @@ const AreaOfSelectionSection = ({
     defaultValues: dataToFormValues(pool),
   });
 
+  const handleOpenChange = (newIsEditing: boolean) => {
+    if (!newIsEditing) {
+      methods.reset(dataToFormValues(pool), { keepDirty: false });
+    }
+    setIsEditing(newIsEditing);
+  };
+
   const handleSave = async (formValues: FormValues) => {
     return onSave(formValuesToSubmitData(formValues))
       .then(() => {
@@ -505,7 +512,7 @@ const AreaOfSelectionSection = ({
     <ToggleSection.Root
       id={`${sectionMetadata.id}-form`}
       open={isEditing}
-      onOpenChange={setIsEditing}
+      onOpenChange={handleOpenChange}
     >
       <ToggleSection.Header
         icon={icon.icon}
