@@ -62,7 +62,7 @@
     "jsdom": "^31.3.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.99.0",
-    "oxlint-tsgolint": "^7.0.2009",
+    "oxlint-tsgolint": "^7.1.2000",
     "playwright": "^1.66.1",
     "storybook": "^10.6.10",
     "storybook-react-intl": "^10.2.2",
