@@ -1,11 +1,39 @@
-@php
-    $policyCompliance = config('feature.job_poster_policy_compliance');
-    $languageRequirementFootnote = $policyCompliance ? 3 : 4;
-    $securityClearanceFootnote = $policyCompliance ? 4 : 5;
-@endphp
 @use('App\Enums\AreaOfSelectionScope')
 @use('App\Enums\LandClaimAgreements')
+@use('App\Enums\PositionDuration')
+@use('App\Enums\ProcessIntent')
 @use('App\Enums\SelectionScope')
+@php
+    $policyCompliance = config('feature.job_poster_policy_compliance');
+
+    $footnoteNumber = 2;
+    $positionDurationFootnote = null;
+    $staffingMechanismFootnote = null;
+    $processIntentFootnote = null;
+    $officeLocationFootnote = null;
+    $officePresenceFootnote = null;
+
+    if ($policyCompliance) {
+        $positionDuration = $pool->position_duration ?? [];
+        $positionDurationFootnote = ++$footnoteNumber;
+        if (
+            in_array(PositionDuration::PERMANENT->name, $positionDuration) ||
+            in_array(PositionDuration::TEMPORARY->name, $positionDuration)
+        ) {
+            $staffingMechanismFootnote = ++$footnoteNumber;
+        }
+        $processIntentFootnote = ++$footnoteNumber;
+        $officeLocationFootnote = ++$footnoteNumber;
+        if ($pool->process_intent !== ProcessIntent::POOL_CANDIDATES->name) {
+            $officePresenceFootnote = ++$footnoteNumber;
+        }
+    } else {
+        $footnoteNumber++;
+    }
+
+    $languageRequirementFootnote = ++$footnoteNumber;
+    $securityClearanceFootnote = ++$footnoteNumber;
+@endphp
 
 <h1>{{ $pool->display_name['display'] }}</h1>
 
@@ -80,9 +108,19 @@
     <h2 id="footnotes">@lang('footnote.heading')</h2>
     @include('job_poster.partials.salary_range')
     @include('job_poster.partials.deadline')
-    @unless ($policyCompliance)
+    @if ($policyCompliance)
+        @include('job_poster.partials.position_duration')
+        @if ($staffingMechanismFootnote)
+            @include('job_poster.partials.staffing_mechanism')
+        @endif
+        @include('job_poster.partials.process_intent')
+        @include('job_poster.partials.office_location')
+        @if ($officePresenceFootnote)
+            @include('job_poster.partials.office_presence')
+        @endif
+    @else
         @include('job_poster.partials.work_location')
-    @endunless
+    @endif
     @include('job_poster.partials.language_requirement')
     @include('job_poster.partials.security_clearance')
 </section>
