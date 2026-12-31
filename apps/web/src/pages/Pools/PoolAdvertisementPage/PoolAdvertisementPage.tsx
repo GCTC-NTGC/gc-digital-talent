@@ -10,7 +10,7 @@ import RocketLaunchIcon from "@heroicons/react/24/outline/RocketLaunchIcon";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { defineMessage, useIntl } from "react-intl";
-import { Navigate } from "react-router";
+import { Navigate, useMatches } from "react-router";
 import { useQuery } from "urql";
 
 import { useAuthorization } from "@gc-digital-talent/auth";
@@ -62,6 +62,7 @@ import SEO from "~/components/SEO/SEO";
 import useBreadcrumbs from "~/hooks/useBreadcrumbs";
 import useRequiredParams from "~/hooks/useRequiredParams";
 import useRoutes from "~/hooks/useRoutes";
+import pageTitles from "~/messages/pageTitles";
 import processMessages from "~/messages/processMessages";
 import { positionDurationLabels } from "~/pages/Pools/EditPoolPage/components/AreaOfSelectionSection/utils";
 import type { ClassificationGroup } from "~/types/classificationGroup";
@@ -322,12 +323,14 @@ interface PoolAdvertisementProps {
   poolQuery: FragmentType<typeof PoolAdvertisement_Fragment>;
   applicationId?: string;
   hasApplied?: boolean;
+  isPreview?: boolean;
 }
 
 export const PoolPoster = ({
   poolQuery,
   applicationId,
   hasApplied,
+  isPreview = false,
 }: PoolAdvertisementProps) => {
   const intl = useIntl();
   const locale = getLocale(intl);
@@ -501,16 +504,35 @@ export const PoolPoster = ({
   };
 
   const links = useBreadcrumbs({
-    crumbs: [
-      {
-        label: intl.formatMessage(navigationMessages.browseJobs),
-        url: paths.jobs(),
-      },
-      {
-        label: poolTitle,
-        url: paths.jobPoster(pool.id),
-      },
-    ],
+    crumbs: isPreview
+      ? [
+          {
+            label: intl.formatMessage(pageTitles.processes),
+            url: paths.poolTable(),
+          },
+          {
+            label: poolTitle,
+            url: paths.poolView(pool.id),
+          },
+          {
+            label: intl.formatMessage({
+              defaultMessage: "Preview advertisement",
+              id: "AhZlU1",
+              description: "Link text to preview a specific pool advertisement",
+            }),
+            url: paths.poolPreview(pool.id),
+          },
+        ]
+      : [
+          {
+            label: intl.formatMessage(navigationMessages.browseJobs),
+            url: paths.jobs(),
+          },
+          {
+            label: poolTitle,
+            url: paths.jobPoster(pool.id),
+          },
+        ],
   });
 
   const sections: Record<string, SectionContent> = {
@@ -1585,6 +1607,9 @@ export const Component = () => {
   const { poolId } = useRequiredParams<RouteParams>("poolId", true);
   const auth = useAuthorization();
   const paths = useRoutes();
+  const isPreview = useMatches().some(
+    (match) => match.id === "admin-job-advert-preview",
+  );
 
   const [{ data, fetching, error }] = useQuery({
     query: PoolAdvertisementPage_Query,
@@ -1614,6 +1639,7 @@ export const Component = () => {
           poolQuery={data?.pool}
           applicationId={application?.id}
           hasApplied={notEmpty(application?.submittedAt)}
+          isPreview={isPreview}
         />
       ) : (
         <PoolNotFound />
