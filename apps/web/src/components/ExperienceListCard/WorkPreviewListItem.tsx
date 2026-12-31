@@ -69,6 +69,7 @@ const WorkPreviewListItem = ({
   showEdit,
   headingAs,
   renderAction,
+  renderTimelineAction,
   details,
 }: ExperienceItemProps<FragmentType<typeof WorkExperienceItem_Fragment>>) => {
   const intl = useIntl();
@@ -145,6 +146,7 @@ const WorkPreviewListItem = ({
         )
       }
       mode="experience"
+      timelineAction={renderTimelineAction?.(title)}
       headingAs={headingAs}
       details={details}
       index={index}

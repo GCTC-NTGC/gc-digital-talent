@@ -39,6 +39,7 @@ import { Button, Link, Notice, ToggleSection } from "@gc-digital-talent/ui";
 import ToggleForm from "~/components/ToggleForm/ToggleForm";
 import { FRENCH_WORDS_PER_ENGLISH_WORD } from "~/constants/talentSearchConstants";
 import useToggleSectionInfo from "~/hooks/useToggleSectionInfo";
+import processMessages from "~/messages/processMessages";
 
 import type { SectionProps } from "../../types";
 import ActionWrapper from "../ActionWrapper";
@@ -49,6 +50,7 @@ import {
   advertisementScopeLegend,
   applicantScopeLegend,
   areaOfSelectionCriteriaLegend,
+  areaOfSelectionCriteriaRequiredError,
   areaOfSelectionLearnMore,
   atLevelOpportunityMessages,
   customAreaOfSelectionLabel,
@@ -56,7 +58,6 @@ import {
   departmentalAreaOfSelectionNotice,
   employmentLengthLegend,
   exclusionReasonLabel,
-  employmentLengthMessages,
   formValuesToSubmitData,
   indeterminateAppointmentNote,
   nationalAreaOfSelectionNotice,
@@ -65,7 +66,9 @@ import {
   selectionScopeDescriptions,
   slidingAreaMessages,
   specifiedPeriodStaffingLegend,
+  specifiedPeriodStaffingRequiredError,
   indeterminateStaffingLegend,
+  indeterminateStaffingRequiredError,
 } from "./utils";
 
 const EditPoolAreaOfSelection_Fragment = graphql(/* GraphQL */ `
@@ -250,7 +253,13 @@ const AREA_OF_SELECTION_SPOTLIGHT_URL =
   "https://www.canada.ca/en/public-service-commission/services/appointment-framework/guides-tools-appointment-framework/spotlight-on-area-of-selection.html";
 
 const spotlightLink = (chunks: ReactNode) => (
-  <Link newTab external href={AREA_OF_SELECTION_SPOTLIGHT_URL} color="primary">
+  <Link
+    newTab
+    external
+    href={AREA_OF_SELECTION_SPOTLIGHT_URL}
+    color="primary"
+    inHeading
+  >
     {chunks}
   </Link>
 );
@@ -433,7 +442,7 @@ const AreaOfSelectionSection = ({
   const validateEmploymentLength = (): string | true =>
     Number(selectedEmploymentLengthYears) === 0 &&
     Number(selectedEmploymentLengthMonths) === 0
-      ? intl.formatMessage(employmentLengthMessages.minimumError)
+      ? intl.formatMessage(processMessages.minimumError)
       : true;
 
   const atLevelOpportunityItems: CheckboxOption[] = [
@@ -556,7 +565,9 @@ const AreaOfSelectionSection = ({
                       legend={intl.formatMessage(areaOfSelectionCriteriaLegend)}
                       disabled={formDisabled}
                       rules={{
-                        required: intl.formatMessage(errorMessages.required),
+                        required: intl.formatMessage(
+                          areaOfSelectionCriteriaRequiredError,
+                        ),
                       }}
                       items={areaOfSelectionCriteriaItems}
                     />
@@ -687,7 +698,9 @@ const AreaOfSelectionSection = ({
                     legend={intl.formatMessage(indeterminateStaffingLegend)}
                     disabled={formDisabled}
                     rules={{
-                      required: intl.formatMessage(errorMessages.required),
+                      required: intl.formatMessage(
+                        indeterminateStaffingRequiredError,
+                      ),
                     }}
                     items={indeterminateTypeItems}
                   />
@@ -700,7 +713,9 @@ const AreaOfSelectionSection = ({
                     legend={intl.formatMessage(specifiedPeriodStaffingLegend)}
                     disabled={formDisabled}
                     rules={{
-                      required: intl.formatMessage(errorMessages.required),
+                      required: intl.formatMessage(
+                        specifiedPeriodStaffingRequiredError,
+                      ),
                     }}
                     items={specificStaffingItems}
                   />
@@ -714,9 +729,7 @@ const AreaOfSelectionSection = ({
                       <Select
                         id="employmentLengthYears"
                         name="employmentLengthYears"
-                        label={intl.formatMessage(
-                          employmentLengthMessages.yearsLabel,
-                        )}
+                        label={intl.formatMessage(processMessages.yearsLabel)}
                         nullSelection={intl.formatMessage(
                           uiMessages.nullSelectionOption,
                         )}
@@ -731,9 +744,7 @@ const AreaOfSelectionSection = ({
                       <Select
                         id="employmentLengthMonths"
                         name="employmentLengthMonths"
-                        label={intl.formatMessage(
-                          employmentLengthMessages.monthsLabel,
-                        )}
+                        label={intl.formatMessage(processMessages.monthsLabel)}
                         nullSelection={intl.formatMessage(
                           uiMessages.nullSelectionOption,
                         )}

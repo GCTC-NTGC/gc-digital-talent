@@ -43,6 +43,7 @@ import {
 } from "~/utils/poolUtils";
 
 import AreaOfSelectionFlag from "./AreaOfSelectionRibbon";
+import { getWorkLocation } from "./utils";
 
 const postedOnDate = tv({
   base: "flex items-center gap-3 text-gray-600 dark:text-gray-200",
@@ -108,6 +109,7 @@ export const JobCard_Fragment = graphql(/* GraphQL */ `
     location {
       localized
     }
+    ...JobCardWorkLocation
     language {
       value
       label {
@@ -212,9 +214,10 @@ const JobCard = ({ poolQuery, headingRank = "h3" }: JobCardProps) => {
     : pool.areaOfSelection?.value;
 
   const department = pool.department?.name.localized;
-  const location = pool.isRemote
+  const deprecatedLocation = pool.isRemote
     ? intl.formatMessage(commonMessages.remote)
     : pool.location?.localized;
+  const location = getWorkLocation(intl, pool) ?? deprecatedLocation;
   const salaryRange = getSalaryRange(locale, pool.classification);
   const languageRequirement = pool.language?.value;
   const localizedLanguageLabel = pool.language?.label.localized;

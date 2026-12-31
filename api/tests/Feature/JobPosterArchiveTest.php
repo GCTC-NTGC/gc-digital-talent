@@ -175,6 +175,50 @@ class JobPosterArchiveTest extends TestCase
         $this->assertEquals($published->toJobPosterHtml('fr'), $archive->html['fr']);
     }
 
+    public function testCloseStoresClosedArchive()
+    {
+        $community = Community::factory()->create();
+
+        $pool = Pool::factory()
+            ->published()
+            ->for($community)
+            ->create(['closing_date' => config('constants.far_future_datetime')]);
+
+        $communityAdmin = User::factory()
+            ->asCommunityAdmin($community->id)
+            ->create(['sub' => 'community-admin@test.com']);
+
+        $this->actingAs($communityAdmin, 'api')
+            ->graphQL(<<<'GRAPHQL'
+                mutation ClosePool($id: ID!, $reason: String!) {
+                    closePool(id: $id, reason: $reason) {
+                        id
+                    }
+                }
+            GRAPHQL,
+                ['id' => $pool->id, 'reason' => 'No longer required'])
+            ->assertJson([
+                'data' => [
+                    'closePool' => ['id' => $pool->id],
+                ],
+            ]);
+
+        $archive = $pool->jobPosterArchives()
+            ->where('type', JobPosterArchiveType::CLOSED->name)
+            ->sole();
+        $closed = Pool::with(JobPosterArchive::$generationEagerLoads)->find($pool->id);
+
+        $this->assertEquals($closed->toJobPosterHtml('en'), $archive->html['en']);
+        $this->assertEquals($closed->toJobPosterHtml('fr'), $archive->html['fr']);
+
+        Artisan::call(ArchiveClosedJobPosters::class);
+
+        $this->assertEquals($archive->id, $pool->jobPosterArchives()
+            ->where('type', JobPosterArchiveType::CLOSED->name)
+            ->sole()
+            ->id);
+    }
+
     public function testRichTextFieldsRenderAsHtml()
     {
         $html = $this->pool->jobPosterArchives()

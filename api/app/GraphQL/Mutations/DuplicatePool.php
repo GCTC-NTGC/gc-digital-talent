@@ -15,7 +15,7 @@ final class DuplicatePool
     public function __invoke($_, array $args)
     {
         /** @var Pool $pool */
-        $pool = Pool::with('poolSkills.skill')->find($args['id']);
+        $pool = Pool::with(['poolSkills.skill', 'locations'])->find($args['id']);
 
         $newPool = $pool->replicate()->fill([
             'name' => [
@@ -43,6 +43,12 @@ final class DuplicatePool
 
         $newPool->poolSkills()->createMany($skillsToSync);
         $newPool->syncApplicationScreeningStepPoolSkills();
+
+        foreach ($pool->locations as $location) {
+            $newPool->locations()->attach($location->id, [
+                'is_main_office' => $location->pivot->is_main_office,
+            ]);
+        }
 
         foreach ($pool->generalQuestions as $generalQuestion) {
             $newQuestion = $generalQuestion->replicate();

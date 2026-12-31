@@ -93,6 +93,14 @@ class JobPosterPage extends AppPage {
     }
   }
 
+  private employmentLengthPart(
+    count: number | null | undefined,
+    locale: Locale,
+    units: Record<Locale, [string, string]>,
+  ) {
+    return count ? `${count} ${units[locale][count === 1 ? 0 : 1]}` : null;
+  }
+
   private skillLevelText(poolSkill: PoolSkill, locale: Locale) {
     const category = poolSkill.skill?.category.value ?? SkillCategory.Technical;
     const levelName = poolSkill.requiredLevel
@@ -203,12 +211,24 @@ class JobPosterPage extends AppPage {
                 - paragraph: ${JSON.stringify({ en: `Position duration: ${positionDurationLabel}`, fr: `Durée du poste : ${positionDurationLabel}` }[locale].trim())}`;
       const indeterminateStaffingItem = `
               - listitem:
-                - paragraph: ${JSON.stringify({ en: `Indeterminate Staffing mechanism: ${indeterminateStaffing}`, fr: `Mécanisme de dotation pour une durée indéterminée : ${indeterminateStaffing}` }[locale].trim())}`;
+                - paragraph: ${JSON.stringify({ en: `Indeterminate staffing mechanisms: ${indeterminateStaffing}`, fr: `Mécanismes de dotation pour une durée indéterminée : ${indeterminateStaffing}` }[locale].trim())}`;
+      const employmentLength = [
+        this.employmentLengthPart(pool.employmentLengthYears, locale, {
+          en: ["year", "years"],
+          fr: ["an", "ans"],
+        }),
+        this.employmentLengthPart(pool.employmentLengthMonths, locale, {
+          en: ["month", "months"],
+          fr: ["mois", "mois"],
+        }),
+      ]
+        .filter(Boolean)
+        .join(", ");
       const specifiedPeriodItems = `
               - listitem:
                 - paragraph: ${JSON.stringify({ en: `Specified period staffing mechanism: ${specificStaffing}`, fr: `Mécanismes de dotation pour une période déterminée : ${specificStaffing}` }[locale].trim())}
               - listitem:
-                - paragraph: ${JSON.stringify({ en: `Employment length: ${pool.employmentLengthYears ?? ""} years`, fr: `Durée de l'emploi : ${pool.employmentLengthYears ?? ""} ans` }[locale].trim())}`;
+                - paragraph: ${JSON.stringify({ en: `Employment length: ${employmentLength}`, fr: `Durée de l'emploi : ${employmentLength}` }[locale].trim())}`;
       await expect(this.locators[FIELD.ARCHIVE]).toMatchAriaSnapshot(
         {
           en: `
@@ -503,19 +523,21 @@ class JobPosterPage extends AppPage {
       await this.expectRichText(pool.keyTasks?.[locale]);
     });
 
-    await test.step("About us", async () => {
-      await expect(this.locators[FIELD.ARCHIVE]).toMatchAriaSnapshot(
-        {
-          en: `
-            - heading "About us" [level=3]
-          `,
-          fr: `
-            - heading "À propos de nous" [level=3]
-          `,
-        }[locale],
-      );
-      await this.expectRichText(pool.aboutUs?.[locale]);
-    });
+    if (pool.aboutUs?.[locale]) {
+      await test.step("About us", async () => {
+        await expect(this.locators[FIELD.ARCHIVE]).toMatchAriaSnapshot(
+          {
+            en: `
+              - heading "About us" [level=3]
+            `,
+            fr: `
+              - heading "À propos de nous" [level=3]
+            `,
+          }[locale],
+        );
+        await this.expectRichText(pool.aboutUs?.[locale]);
+      });
+    }
 
     await test.step("More information", async () => {
       await expect(this.locators[FIELD.ARCHIVE]).toMatchAriaSnapshot(
@@ -525,19 +547,6 @@ class JobPosterPage extends AppPage {
           `,
           fr: `
             - heading "Informations complémentaires" [level=2]
-          `,
-        }[locale],
-      );
-    });
-
-    await test.step("Who can apply to this recruitment process?", async () => {
-      await expect(this.locators[FIELD.ARCHIVE]).toMatchAriaSnapshot(
-        {
-          en: `
-            - heading "Who can apply to this recruitment process?" [level=3]
-          `,
-          fr: `
-            - heading "À qui s'adresse ce processus de recrutement?" [level=3]
           `,
         }[locale],
       );

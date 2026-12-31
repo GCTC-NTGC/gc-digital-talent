@@ -11,7 +11,7 @@
     "lint:fix": "oxlint --fix"
   },
   "dependencies": {
-    "@dr.pogodin/react-helmet": "^3.3.3",
+    "@dr.pogodin/react-helmet": "^3.3.4",
     "@gc-digital-talent/env": "workspace:*",
     "@gc-digital-talent/theme": "workspace:*",
     "@urql/core": "^6.0.3",
@@ -19,7 +19,7 @@
     "graphql": "^17.1.0",
     "lodash": "^4.18.1",
     "motion": "^15.0.2",
-    "react-router": "^8.5.4",
+    "react-router": "^8.5.5",
     "urql": "^5.0.5",
     "wonka": "^6.3.6"
   },
