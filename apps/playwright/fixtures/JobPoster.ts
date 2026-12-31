@@ -236,7 +236,7 @@ class JobPosterPage extends AppPage {
       const indeterminateStaffingItem = `
               - listitem:
                 - paragraph:
-                  - text: ${JSON.stringify({ en: `Indeterminate staffing mechanism: ${indeterminateStaffing}`, fr: `Mécanismes de dotation pour une durée indéterminée : ${indeterminateStaffing}` }[locale].trim())}
+                  - text: ${JSON.stringify({ en: `Indeterminate staffing mechanisms: ${indeterminateStaffing}`, fr: `Mécanismes de dotation pour une durée indéterminée : ${indeterminateStaffing}` }[locale].trim())}
                   - link "[${staffingMechanismFootnote}]":
                     - /url: /${locale}/jobs/closed/${pool.id}#footnote-${staffingMechanismFootnote}`;
       const employmentLength = [
