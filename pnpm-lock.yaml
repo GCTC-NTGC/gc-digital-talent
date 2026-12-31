@@ -331,7 +331,7 @@ importers:
         version: 2.2.0(react@19.3.1)
       '@microsoft/applicationinsights-web':
         specifier: ^3.4.8
-        version: 3.4.8(tslib@2.8.1)
+        version: 3.4.8(tslib@2.9.1)
       '@react-router/node':
         specifier: ^8.5.5
         version: 8.5.5(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
@@ -470,10 +470,10 @@ importers:
         version: link:../env
       '@microsoft/applicationinsights-react-js':
         specifier: ^19.4.2
-        version: 19.4.2(@microsoft/applicationinsights-core-js@3.4.8(tslib@2.8.1))(history@5.3.0)(react@19.3.1)(tslib@2.8.1)
+        version: 19.4.2(@microsoft/applicationinsights-core-js@3.4.8(tslib@2.9.1))(history@5.3.0)(react@19.3.1)(tslib@2.9.1)
       '@microsoft/applicationinsights-web':
         specifier: ^3.4.8
-        version: 3.4.8(tslib@2.8.1)
+        version: 3.4.8(tslib@2.9.1)
     devDependencies:
       '@types/react':
         specifier: ^19.3.4
@@ -817,8 +817,8 @@ importers:
         specifier: ^6.2.0
         version: 6.2.3(graphql@17.1.0)
       '@graphql-codegen/typescript':
-        specifier: ^6.1.2
-        version: 6.1.2(graphql@17.1.0)
+        specifier: ^7.0.2
+        version: 7.0.2(graphql@17.1.0)
       '@parcel/watcher':
         specifier: ^2.6.0
         version: 2.6.0
@@ -1292,6 +1292,11 @@ packages:
     peerDependencies:
       graphql: '*'
 
+  '@ardatan/relay-compiler@13.0.6':
+    resolution: {integrity: sha512-Tc0Z2NmfUAIIs7y+Z/jI5na6OrIiFjs66XR1GR5RNNTrugq4t8Fkr5vxL2GNKE6l7a0lEL3JjyFNCiCmUYhBsQ==}
+    peerDependencies:
+      graphql: '*'
+
   '@axe-core/playwright@4.14.1':
     resolution: {integrity: sha512-cSN1ijrWLnlOof22sPN4RtWGSoPpt7GzOVyOKomyhnPsy1fPNoRdBiJAUziuCRs8KoK50kKufiMUFt7itAuwOg==}
     engines: {node: '>=22.12.0'}
@@ -1363,6 +1368,9 @@ packages:
 
   '@babel/runtime@8.0.7':
     resolution: {integrity: sha512-k0hagDDq/6w4v+0Sp4wFvIz/yswH5O7Va6aRTnD7N62Tnborp4X+YB+H3XUcWVSR4aE47WPEXiIIZchBs0GmYg==}
+
+  '@babel/runtime@8.1.8':
+    resolution: {integrity: sha512-Ic76uDp4SBqEaSlti7RZxkC7ncrBzYlSVU3ZuSvvDqk2VKMjYBvFPuAYVLC8gXcky9Y4EBK6bLye4chPwLIyWQ==}
 
   '@babel/template@7.29.7':
     resolution: {integrity: sha512-puq+Gf35oI24FeN11LkoUQFqv9uwNeWpxXZi/Ji3rRIoKAzKnxRaZ+Gkj0vKS9ZCiTESfng1N9LyOyXvo+m+Gg==}
@@ -1827,11 +1835,23 @@ packages:
     peerDependencies:
       graphql: ^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
 
+  '@graphql-codegen/plugin-helpers@8.0.0':
+    resolution: {integrity: sha512-0hrr9xnXIpOU9TM/UOCdap79IiPFN9AIxHCfCNn/RnyXeZ992jQ+UvvB732MPGgZXa0lgk7IwieCY+uTwKje+A==}
+    engines: {node: '>=22.18.0'}
+    peerDependencies:
+      graphql: ^16.0.0 || ^17.0.0
+
   '@graphql-codegen/schema-ast@6.1.1':
     resolution: {integrity: sha512-9THb+iRVIDdRBVBL/FIAXIVXx++XkGxynqVCco7F5lKY4NYy07fB4oRcLGIpKuLGNeGNcRkTaQ3x7DNyojbC+A==}
     engines: {node: '>=16'}
     peerDependencies:
       graphql: ^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
+
+  '@graphql-codegen/schema-ast@7.0.0':
+    resolution: {integrity: sha512-iH0yUbu6HjEh/IPdttCm1daOPsLFr75dyS+vyfu7bJbXZhlukmjEFrRvlyqJLiZyuD5/GXK/Rn4Exc9v95v7oA==}
+    engines: {node: '>=22.18.0'}
+    peerDependencies:
+      graphql: ^16.0.0 || ^17.0.0
 
   '@graphql-codegen/typed-document-node@7.2.0':
     resolution: {integrity: sha512-+QS4FeRsUE0WwqdGpBf8CuYUCYtenfnEJ5KBfElv1eRdmooD8MH8Txy5Okk6E8hK75QZ+rAYBf1at2h/4CF1mg==}
@@ -1855,11 +1875,23 @@ packages:
     peerDependencies:
       graphql: ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
 
+  '@graphql-codegen/typescript@7.0.2':
+    resolution: {integrity: sha512-UqVMqwqp/J0O4BYi7BSd0MM6/vA+R7GUsgq8oXgMUqBhLkniQLnIDaWOnKEw9HXr3LlvSsyETNpceVii8S0aoQ==}
+    engines: {node: '>=22.18.0'}
+    peerDependencies:
+      graphql: ^16.0.0 || ^17.0.0
+
   '@graphql-codegen/visitor-plugin-common@7.3.0':
     resolution: {integrity: sha512-XS+VizbHubOXwk6TKK24FLiaicm5p210vufhhpQK78+0ETLhOiMGPBnkz6ieT3OOPJkakKXQoit948ekxE4ohg==}
     engines: {node: '>=16'}
     peerDependencies:
       graphql: ^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
+
+  '@graphql-codegen/visitor-plugin-common@8.0.5':
+    resolution: {integrity: sha512-d30afqFrIdlnMBuWWQWPVAzOkN4lBRmsDtxTUV3jJ2WCOQ0UjtVf9Dt4mdFke5mFHmd5+vhTbw9YVa0BE9BktQ==}
+    engines: {node: '>=22.18.0'}
+    peerDependencies:
+      graphql: ^16.0.0 || ^17.0.0
 
   '@graphql-hive/signal@2.0.0':
     resolution: {integrity: sha512-Pz8wB3K0iU6ae9S1fWfsmJX24CcGeTo6hE7T44ucmV/ALKRj+bxClmqrYcDT7v3f0d12Rh4FAXBb6gon+WkDpQ==}
@@ -1870,6 +1902,12 @@ packages:
     engines: {node: '>=16.0.0'}
     peerDependencies:
       graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
+
+  '@graphql-tools/apollo-engine-loader@9.0.11':
+    resolution: {integrity: sha512-NTJMTiGax4SU+Eufm9j+wlXbYtmwoUPirSHkdyjMd+l+QawyU5hQwGL+IzKeJT9JifciP6qdIRGNkr3R9W0icA==}
+    engines: {node: '>=22.18.0'}
+    peerDependencies:
+      graphql: ^16.0.0 || ^17.0.0
 
   '@graphql-tools/batch-execute@10.0.8':
     resolution: {integrity: sha512-Kobt37qrVTFhX4HUK5/vPgMXFw/5f97AzmAlfmDBSRh/GnoAmLKCb48FrEI3gdeIwZB2fEhVHJyDqsojldnLQA==}
@@ -1979,11 +2017,23 @@ packages:
     peerDependencies:
       graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
 
+  '@graphql-tools/optimize@3.0.0':
+    resolution: {integrity: sha512-ICKFgs4VIcAPtQAbNrrp8HnpV7RdHY6m189cUqxjcmAtzxHrfVftWV+QBHqYuzXZW7eyKZP9bDerzQUE8QMS4Q==}
+    engines: {node: '>=22.18.0'}
+    peerDependencies:
+      graphql: ^16.0.0 || ^17.0.0
+
   '@graphql-tools/relay-operation-optimizer@7.1.13':
     resolution: {integrity: sha512-mgCaOvins1QJ7gLdmd8QPHyxrLIDYnxk/tlCKVnJgpQ4QNYuMUFbl6x4KQ0l7a7OqApi3bnBADUEjhKSTKXAuw==}
     engines: {node: '>=16.0.0'}
     peerDependencies:
       graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
+
+  '@graphql-tools/relay-operation-optimizer@8.0.12':
+    resolution: {integrity: sha512-miwPmuqVoucLBXdz3NWotqyAXps4387tKCgfMUWmkihyoM7aRO6F6puQQSG3wB0s2p7fdbosXbT9/odkSIYlZw==}
+    engines: {node: '>=22.18.0'}
+    peerDependencies:
+      graphql: ^16.0.0 || ^17.0.0
 
   '@graphql-tools/schema@10.1.3':
     resolution: {integrity: sha512-N1ZpzguxzqTy5fpurqWQ5BXyjirlrtvVLeSafsu+SCDNjDeRnVxf9n5PVbdgzwFPAmP/7NK9sq9UB/kyR8oFiw==}
@@ -2014,6 +2064,12 @@ packages:
     engines: {node: '>=16.0.0'}
     peerDependencies:
       graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
+
+  '@graphql-tools/utils@13.2.4':
+    resolution: {integrity: sha512-O+9hvoRLZ3r+0TPxzFrjPzo2Qi8DD3i8czEJ6fkSod85rSC9y4n9tz3wkADo+KQRB2mhJdVeOOyU9s+lsat9cg==}
+    engines: {node: '>=22.18.0'}
+    peerDependencies:
+      graphql: ^16.0.0 || ^17.0.0
 
   '@graphql-tools/wrap@11.1.14':
     resolution: {integrity: sha512-ebSVT7apxr+88q3Wy0i4AyRmJ42I0SuMqjPIn1fqW14yCTQRZG8YLuIALG1gKR936+GkfMLOrADh6egJvdlN6Q==}
@@ -4212,6 +4268,10 @@ packages:
     resolution: {integrity: sha512-/i9CS0Z96o+cPwaYoAyVxAThDiUX1wV3tDmNWPJbn+vtdR+JftuCDg1NGCXBrzIYVDGkJ8uT6ctwmrBOUzOpKQ==}
     engines: {node: '>=22.15.0'}
 
+  '@whatwg-node/promise-helpers@2.0.2':
+    resolution: {integrity: sha512-RKVGTBAuYfObHxUFjlTFmlDndmuXBxkN56yj3z6EQpNpT55R/xaMhTi4+9yXZ5UoDXbKLAsZHCP8ycoWHM/Vdg==}
+    engines: {node: '>=22.15.0'}
+
   '@xmldom/xmldom@0.8.15':
     resolution: {integrity: sha512-/5NV/vDALVFDXgLmfsy9TRCBlKwO2LNBFzpzvb9iIj+jR+eSc6DLYYvVOdivT/jm7MtU6TebYuRmzEOI7w40UA==}
     engines: {node: '>=10.0.0'}
@@ -5051,6 +5111,12 @@ packages:
     peerDependencies:
       graphql: ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0
 
+  graphql-tag@2.13.0:
+    resolution: {integrity: sha512-8M0RhYj4TYS3K5e1TfplDa5x4MEHf0/RbXYfG/Y9ltWtaMr6OxFaaAZoEV8sdUadaQMkV9ACEmmLSnxTA8DAPw==}
+    engines: {node: '>=10'}
+    peerDependencies:
+      graphql: ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
+
   graphql-ws@6.0.8:
     resolution: {integrity: sha512-m3EOaNsUBXwAnkBWbzPfe0Nq8pXUfxsWnolC54sru3FzHvhTZL0Ouf/BoQsaGAXqM+YPerXOJ47BUnmgmoupCw==}
     engines: {node: '>=20'}
@@ -5113,6 +5179,9 @@ packages:
 
   immutable@5.1.9:
     resolution: {integrity: sha512-m8nVez3rwrgmWxtLMt1ZYXB2Lv7OKYn/disyxAlSDYAlKSlFoPPfIAmAM/M5xqL4m4C/wAPw7S2/CNaUii1Hxg==}
+
+  immutable@5.2.1:
+    resolution: {integrity: sha512-CgXNM1BhKqpMjFHTyqQSk09OWqzHNJ/U4BdeBgXoBdR2DdgBdOSv131cO1/YMgzopqnka3B/i949UaMLEKUxOA==}
 
   import-fresh@3.3.1:
     resolution: {integrity: sha512-TR3KfrTZTYLPB6jUjfx6MF9WcWrHL9su5TObK4ZkYgBdWKPOFoSoQIdEuTuR82pmtxH2spWG9h6etwfr1pLBqQ==}
@@ -6416,6 +6485,9 @@ packages:
   tslib@2.8.1:
     resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
 
+  tslib@2.9.1:
+    resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
+
   tsx@4.23.16:
     resolution: {integrity: sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==}
     engines: {node: '>=18.0.0'}
@@ -6755,6 +6827,13 @@ snapshots:
       immutable: 5.1.9
       invariant: 2.2.4
 
+  '@ardatan/relay-compiler@13.0.6(graphql@17.1.0)':
+    dependencies:
+      '@babel/runtime': 8.1.8
+      graphql: 17.1.0
+      immutable: 5.2.1
+      invariant: 2.2.4
+
   '@axe-core/playwright@4.14.1(playwright-core@1.66.1)':
     dependencies:
       axe-core: 4.14.1
@@ -6842,6 +6921,8 @@ snapshots:
   '@babel/runtime@7.29.7': {}
 
   '@babel/runtime@8.0.7': {}
+
+  '@babel/runtime@8.1.8': {}
 
   '@babel/template@7.29.7':
     dependencies:
@@ -7287,10 +7368,26 @@ snapshots:
       import-from: 4.0.0
       tslib: 2.8.1
 
+  '@graphql-codegen/plugin-helpers@8.0.0(graphql@17.1.0)':
+    dependencies:
+      '@graphql-tools/apollo-engine-loader': 9.0.11(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
+      change-case-all: 2.1.0
+      common-tags: 1.8.2
+      graphql: 17.1.0
+      import-from: 4.0.0
+      tslib: 2.8.1
+
   '@graphql-codegen/schema-ast@6.1.1(graphql@17.1.0)':
     dependencies:
       '@graphql-codegen/plugin-helpers': 7.4.2(graphql@17.1.0)
       '@graphql-tools/utils': 12.0.4(graphql@17.1.0)
+      graphql: 17.1.0
+      tslib: 2.8.1
+
+  '@graphql-codegen/schema-ast@7.0.0(graphql@17.1.0)':
+    dependencies:
+      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@17.1.0)
       graphql: 17.1.0
       tslib: 2.8.1
 
@@ -7321,6 +7418,15 @@ snapshots:
       graphql: 17.1.0
       tslib: 2.8.1
 
+  '@graphql-codegen/typescript@7.0.2(graphql@17.1.0)':
+    dependencies:
+      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@17.1.0)
+      '@graphql-codegen/schema-ast': 7.0.0(graphql@17.1.0)
+      '@graphql-codegen/visitor-plugin-common': 8.0.5(graphql@17.1.0)
+      auto-bind: 5.0.1
+      graphql: 17.1.0
+      tslib: 2.8.1
+
   '@graphql-codegen/visitor-plugin-common@7.3.0(graphql@17.1.0)':
     dependencies:
       '@graphql-codegen/plugin-helpers': 7.4.2(graphql@17.1.0)
@@ -7335,11 +7441,33 @@ snapshots:
       parse-filepath: 1.0.2
       tslib: 2.8.1
 
+  '@graphql-codegen/visitor-plugin-common@8.0.5(graphql@17.1.0)':
+    dependencies:
+      '@graphql-codegen/plugin-helpers': 8.0.0(graphql@17.1.0)
+      '@graphql-tools/optimize': 3.0.0(graphql@17.1.0)
+      '@graphql-tools/relay-operation-optimizer': 8.0.12(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
+      auto-bind: 5.0.1
+      change-case-all: 2.1.0
+      dependency-graph: 1.0.0
+      graphql: 17.1.0
+      graphql-tag: 2.13.0(graphql@17.1.0)
+      parse-filepath: 1.0.2
+      tslib: 2.8.1
+
   '@graphql-hive/signal@2.0.0': {}
 
   '@graphql-tools/apollo-engine-loader@8.0.38(graphql@17.1.0)':
     dependencies:
       '@graphql-tools/utils': 12.0.4(graphql@17.1.0)
+      '@whatwg-node/fetch': 0.12.1
+      graphql: 17.1.0
+      sync-fetch: 0.7.1
+      tslib: 2.8.1
+
+  '@graphql-tools/apollo-engine-loader@9.0.11(graphql@17.1.0)':
+    dependencies:
+      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
       '@whatwg-node/fetch': 0.12.1
       graphql: 17.1.0
       sync-fetch: 0.7.1
@@ -7522,10 +7650,22 @@ snapshots:
       graphql: 17.1.0
       tslib: 2.8.1
 
+  '@graphql-tools/optimize@3.0.0(graphql@17.1.0)':
+    dependencies:
+      graphql: 17.1.0
+      tslib: 2.8.1
+
   '@graphql-tools/relay-operation-optimizer@7.1.13(graphql@17.1.0)':
     dependencies:
       '@ardatan/relay-compiler': 13.0.2(graphql@17.1.0)
       '@graphql-tools/utils': 12.0.4(graphql@17.1.0)
+      graphql: 17.1.0
+      tslib: 2.8.1
+
+  '@graphql-tools/relay-operation-optimizer@8.0.12(graphql@17.1.0)':
+    dependencies:
+      '@ardatan/relay-compiler': 13.0.6(graphql@17.1.0)
+      '@graphql-tools/utils': 13.2.4(graphql@17.1.0)
       graphql: 17.1.0
       tslib: 2.8.1
 
@@ -7579,6 +7719,13 @@ snapshots:
       '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
       '@whatwg-node/promise-helpers': 2.0.0
       cross-inspect: 1.0.1
+      graphql: 17.1.0
+      tslib: 2.8.1
+
+  '@graphql-tools/utils@13.2.4(graphql@17.1.0)':
+    dependencies:
+      '@graphql-typed-document-node/core': 3.2.0(graphql@17.1.0)
+      '@whatwg-node/promise-helpers': 2.0.2
       graphql: 17.1.0
       tslib: 2.8.1
 
@@ -7780,52 +7927,52 @@ snapshots:
     dependencies:
       '@types/react': 19.3.4
 
-  '@microsoft/applicationinsights-analytics-js@3.4.8(tslib@2.8.1)':
+  '@microsoft/applicationinsights-analytics-js@3.4.8(tslib@2.9.1)':
     dependencies:
-      '@microsoft/applicationinsights-core-js': 3.4.8(tslib@2.8.1)
+      '@microsoft/applicationinsights-core-js': 3.4.8(tslib@2.9.1)
       '@microsoft/applicationinsights-shims': 3.0.1
       '@microsoft/dynamicproto-js': 2.0.5
       '@nevware21/ts-utils': 0.16.0
-      tslib: 2.8.1
+      tslib: 2.9.1
 
-  '@microsoft/applicationinsights-cfgsync-js@3.4.8(tslib@2.8.1)':
+  '@microsoft/applicationinsights-cfgsync-js@3.4.8(tslib@2.9.1)':
     dependencies:
-      '@microsoft/applicationinsights-core-js': 3.4.8(tslib@2.8.1)
-      '@microsoft/applicationinsights-shims': 3.0.1
-      '@microsoft/dynamicproto-js': 2.0.5
-      '@nevware21/ts-async': 0.5.5
-      '@nevware21/ts-utils': 0.16.0
-      tslib: 2.8.1
-
-  '@microsoft/applicationinsights-channel-js@3.4.8(tslib@2.8.1)':
-    dependencies:
-      '@microsoft/applicationinsights-core-js': 3.4.8(tslib@2.8.1)
+      '@microsoft/applicationinsights-core-js': 3.4.8(tslib@2.9.1)
       '@microsoft/applicationinsights-shims': 3.0.1
       '@microsoft/dynamicproto-js': 2.0.5
       '@nevware21/ts-async': 0.5.5
       '@nevware21/ts-utils': 0.16.0
-      tslib: 2.8.1
+      tslib: 2.9.1
 
-  '@microsoft/applicationinsights-core-js@3.4.8(tslib@2.8.1)':
+  '@microsoft/applicationinsights-channel-js@3.4.8(tslib@2.9.1)':
+    dependencies:
+      '@microsoft/applicationinsights-core-js': 3.4.8(tslib@2.9.1)
+      '@microsoft/applicationinsights-shims': 3.0.1
+      '@microsoft/dynamicproto-js': 2.0.5
+      '@nevware21/ts-async': 0.5.5
+      '@nevware21/ts-utils': 0.16.0
+      tslib: 2.9.1
+
+  '@microsoft/applicationinsights-core-js@3.4.8(tslib@2.9.1)':
     dependencies:
       '@microsoft/applicationinsights-shims': 3.0.1
       '@microsoft/dynamicproto-js': 2.0.5
       '@nevware21/ts-async': 0.5.5
       '@nevware21/ts-utils': 0.16.0
-      tslib: 2.8.1
+      tslib: 2.9.1
 
-  '@microsoft/applicationinsights-dependencies-js@3.4.8(tslib@2.8.1)':
+  '@microsoft/applicationinsights-dependencies-js@3.4.8(tslib@2.9.1)':
     dependencies:
-      '@microsoft/applicationinsights-core-js': 3.4.8(tslib@2.8.1)
+      '@microsoft/applicationinsights-core-js': 3.4.8(tslib@2.9.1)
       '@microsoft/applicationinsights-shims': 3.0.1
       '@microsoft/dynamicproto-js': 2.0.5
       '@nevware21/ts-async': 0.5.5
       '@nevware21/ts-utils': 0.16.0
-      tslib: 2.8.1
+      tslib: 2.9.1
 
-  '@microsoft/applicationinsights-osplugin-js@3.4.8(tslib@2.8.1)':
+  '@microsoft/applicationinsights-osplugin-js@3.4.8(tslib@2.9.1)':
     dependencies:
-      '@microsoft/applicationinsights-core-js': 3.4.8(tslib@2.8.1)
+      '@microsoft/applicationinsights-core-js': 3.4.8(tslib@2.9.1)
       '@microsoft/applicationinsights-shims': 3.0.1
       '@microsoft/dynamicproto-js': 2.0.5
       '@nevware21/ts-async': 0.5.5
@@ -7833,42 +7980,42 @@ snapshots:
     transitivePeerDependencies:
       - tslib
 
-  '@microsoft/applicationinsights-properties-js@3.4.8(tslib@2.8.1)':
+  '@microsoft/applicationinsights-properties-js@3.4.8(tslib@2.9.1)':
     dependencies:
-      '@microsoft/applicationinsights-core-js': 3.4.8(tslib@2.8.1)
+      '@microsoft/applicationinsights-core-js': 3.4.8(tslib@2.9.1)
       '@microsoft/applicationinsights-shims': 3.0.1
       '@microsoft/dynamicproto-js': 2.0.5
       '@nevware21/ts-utils': 0.16.0
-      tslib: 2.8.1
+      tslib: 2.9.1
 
-  '@microsoft/applicationinsights-react-js@19.4.2(@microsoft/applicationinsights-core-js@3.4.8(tslib@2.8.1))(history@5.3.0)(react@19.3.1)(tslib@2.8.1)':
+  '@microsoft/applicationinsights-react-js@19.4.2(@microsoft/applicationinsights-core-js@3.4.8(tslib@2.9.1))(history@5.3.0)(react@19.3.1)(tslib@2.9.1)':
     dependencies:
-      '@microsoft/applicationinsights-core-js': 3.4.8(tslib@2.8.1)
+      '@microsoft/applicationinsights-core-js': 3.4.8(tslib@2.9.1)
       '@microsoft/applicationinsights-shims': 3.0.1
       '@microsoft/dynamicproto-js': 2.0.5
       '@nevware21/ts-utils': 0.16.0
       history: 5.3.0
       react: 19.3.1
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@microsoft/applicationinsights-shims@3.0.1':
     dependencies:
       '@nevware21/ts-utils': 0.16.0
 
-  '@microsoft/applicationinsights-web@3.4.8(tslib@2.8.1)':
+  '@microsoft/applicationinsights-web@3.4.8(tslib@2.9.1)':
     dependencies:
-      '@microsoft/applicationinsights-analytics-js': 3.4.8(tslib@2.8.1)
-      '@microsoft/applicationinsights-cfgsync-js': 3.4.8(tslib@2.8.1)
-      '@microsoft/applicationinsights-channel-js': 3.4.8(tslib@2.8.1)
-      '@microsoft/applicationinsights-core-js': 3.4.8(tslib@2.8.1)
-      '@microsoft/applicationinsights-dependencies-js': 3.4.8(tslib@2.8.1)
-      '@microsoft/applicationinsights-osplugin-js': 3.4.8(tslib@2.8.1)
-      '@microsoft/applicationinsights-properties-js': 3.4.8(tslib@2.8.1)
+      '@microsoft/applicationinsights-analytics-js': 3.4.8(tslib@2.9.1)
+      '@microsoft/applicationinsights-cfgsync-js': 3.4.8(tslib@2.9.1)
+      '@microsoft/applicationinsights-channel-js': 3.4.8(tslib@2.9.1)
+      '@microsoft/applicationinsights-core-js': 3.4.8(tslib@2.9.1)
+      '@microsoft/applicationinsights-dependencies-js': 3.4.8(tslib@2.9.1)
+      '@microsoft/applicationinsights-osplugin-js': 3.4.8(tslib@2.9.1)
+      '@microsoft/applicationinsights-properties-js': 3.4.8(tslib@2.9.1)
       '@microsoft/applicationinsights-shims': 3.0.1
       '@microsoft/dynamicproto-js': 2.0.5
       '@nevware21/ts-async': 0.5.5
       '@nevware21/ts-utils': 0.16.0
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@microsoft/dynamicproto-js@2.0.5':
     dependencies:
@@ -9469,6 +9616,10 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
+  '@whatwg-node/promise-helpers@2.0.2':
+    dependencies:
+      tslib: 2.9.1
+
   '@xmldom/xmldom@0.8.15': {}
 
   acorn-jsx@5.3.2(acorn@8.19.2):
@@ -10311,6 +10462,11 @@ snapshots:
       graphql: 17.1.0
       tslib: 2.8.1
 
+  graphql-tag@2.13.0(graphql@17.1.0):
+    dependencies:
+      graphql: 17.1.0
+      tslib: 2.8.1
+
   graphql-ws@6.0.8(graphql@17.1.0)(ws@8.23.4):
     dependencies:
       graphql: 17.1.0
@@ -10355,6 +10511,8 @@ snapshots:
   immediate@3.0.6: {}
 
   immutable@5.1.9: {}
+
+  immutable@5.2.1: {}
 
   import-fresh@3.3.1:
     dependencies:
@@ -11672,6 +11830,8 @@ snapshots:
       strip-bom: 3.0.0
 
   tslib@2.8.1: {}
+
+  tslib@2.9.1: {}
 
   tsx@4.23.16:
     dependencies:
