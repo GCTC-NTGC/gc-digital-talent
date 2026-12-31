@@ -1,5 +1,6 @@
 @use('App\Enums\AreaOfSelectionScope')
 @use('App\Enums\LandClaimAgreements')
+@use('App\Enums\PoolAreaOfSelection')
 @use('App\Enums\PositionDuration')
 @use('App\Enums\ProcessIntent')
 @use('App\Enums\SelectionScope')
@@ -46,7 +47,9 @@
 
 @if (config('feature.job_poster_policy_compliance'))
     @php
-        $isInternal = $pool->selection_scope === SelectionScope::INTERNAL->name;
+        $isInternal = $pool->selection_scope
+            ? $pool->selection_scope === SelectionScope::INTERNAL->name
+            : $pool->area_of_selection === PoolAreaOfSelection::EMPLOYEES->name;
         $landClaimAgreements = $pool->land_claim_agreements ?? [];
         $areaOfSelectionScopeMsg = $pool->custom_area_of_selection ?? null;
 
