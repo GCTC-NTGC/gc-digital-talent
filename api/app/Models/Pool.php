@@ -64,6 +64,7 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property array $selection_limitations
  * @property bool $at_level
  * @property bool $is_remote
+ * @property ?string $selection_scope
  * @property ?string $area_of_selection_scope
  * @property ?array $area_of_selection_criteria
  * @property ?string $area_of_selection_exclusion_reason
