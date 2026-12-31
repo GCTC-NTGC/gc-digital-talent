@@ -4,6 +4,7 @@ namespace App\Rules;
 
 use App\Enums\ErrorCode;
 use App\Enums\PoolAreaOfSelection;
+use App\Enums\SelectionScope;
 use App\Models\Pool;
 use App\Models\User;
 use Closure;
@@ -31,8 +32,11 @@ class EmployeeWorkEmailVerified implements ValidationRule
         /** @var Pool $pool */
         $pool = Pool::find($value);
 
-        if ($pool->area_of_selection === PoolAreaOfSelection::EMPLOYEES->name
-             && ! $this->user->has_a_verified_work_email_address) {
+        $isInternal = filled($pool->selection_scope)
+            ? $pool->selection_scope === SelectionScope::INTERNAL->name
+            : $pool->area_of_selection === PoolAreaOfSelection::EMPLOYEES->name;
+
+        if ($isInternal && ! $this->user->has_a_verified_work_email_address) {
             $fail(ErrorCode::APPLICATION_WORK_EMAIL_NOT_VERIFIED->name);
         }
     }

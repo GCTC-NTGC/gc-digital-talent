@@ -9,6 +9,7 @@ import {
   SelectionScope,
   AreaOfSelectionScope,
   LandClaimAgreements,
+  PoolAreaOfSelection,
 } from "@gc-digital-talent/graphql";
 import { unpackMaybes } from "@gc-digital-talent/helpers";
 import { getLocale, type Locales } from "@gc-digital-talent/i18n";
@@ -31,6 +32,9 @@ const veteranMobilityLink = (locale: Locales, chunks: ReactNode) => (
 const WhoCanApplySection_Fragment = graphql(/** GraphQL */ `
   fragment WhoCanApplySection on Pool {
     selectionScope {
+      value
+    }
+    areaOfSelection {
       value
     }
     areaOfSelectionScope {
@@ -58,7 +62,9 @@ const WhoCanApplySection = ({ query }: WhoCanApplySectionProps) => {
   const intl = useIntl();
   const locale = getLocale(intl);
   const pool = getFragment(WhoCanApplySection_Fragment, query);
-  const isInternal = pool.selectionScope?.value === SelectionScope.Internal;
+  const isInternal = pool.selectionScope?.value
+    ? pool.selectionScope.value === SelectionScope.Internal
+    : pool.areaOfSelection?.value === PoolAreaOfSelection.Employees;
   const landClaimAgreements = unpackMaybes(pool.landClaimAgreements).flatMap(
     (agreement) => agreement.value,
   );

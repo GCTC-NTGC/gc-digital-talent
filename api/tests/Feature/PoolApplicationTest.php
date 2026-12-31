@@ -11,6 +11,7 @@ use App\Enums\EducationRequirementOption;
 use App\Enums\ErrorCode;
 use App\Enums\PoolAreaOfSelection;
 use App\Enums\PoolLanguage;
+use App\Enums\SelectionScope;
 use App\Enums\SkillCategory;
 use App\Facades\Notify;
 use App\Models\AssessmentStep;
@@ -179,6 +180,7 @@ class PoolApplicationTest extends TestCase
         $pool = Pool::factory()->published()->create([
             'advertisement_language' => PoolLanguage::ENGLISH->name, // avoid language requirements
             'area_of_selection' => PoolAreaOfSelection::PUBLIC->name, // avoid email requirements
+            'selection_scope' => SelectionScope::EXTERNAL->name,
         ]);
 
         $variables = [
@@ -231,6 +233,7 @@ class PoolApplicationTest extends TestCase
             'closing_date' => config('constants.far_future_date'),
             'advertisement_language' => PoolLanguage::ENGLISH->name, // avoid language requirements
             'area_of_selection' => PoolAreaOfSelection::PUBLIC->name, // avoid email requirements
+            'selection_scope' => SelectionScope::EXTERNAL->name,
         ]);
 
         $variables = [
@@ -259,6 +262,7 @@ class PoolApplicationTest extends TestCase
             'closing_date' => config('constants.far_past_date'),
             'advertisement_language' => PoolLanguage::ENGLISH->name, // avoid language requirements
             'area_of_selection' => PoolAreaOfSelection::PUBLIC->name, // avoid email requirements
+            'selection_scope' => SelectionScope::EXTERNAL->name,
         ]);
 
         $variables = [
@@ -287,6 +291,7 @@ class PoolApplicationTest extends TestCase
             'closing_date' => Carbon::now()->addDays(1),
             'advertisement_language' => PoolLanguage::ENGLISH->name, // avoid language requirements
             'area_of_selection' => PoolAreaOfSelection::PUBLIC->name, // avoid email requirements
+            'selection_scope' => SelectionScope::EXTERNAL->name,
         ]);
         $newPool->essentialSkills()->sync([]);
 
@@ -370,6 +375,7 @@ class PoolApplicationTest extends TestCase
             'closing_date' => Carbon::now()->addDays(1),
             'advertisement_language' => PoolLanguage::ENGLISH->name, // avoid language requirements
             'area_of_selection' => PoolAreaOfSelection::PUBLIC->name, // avoid email requirements
+            'selection_scope' => SelectionScope::EXTERNAL->name,
         ]);
         $newPool->essentialSkills()->sync([]);
 
@@ -436,6 +442,7 @@ class PoolApplicationTest extends TestCase
             'closing_date' => Carbon::now()->addDays(1),
             'advertisement_language' => PoolLanguage::ENGLISH->name, // avoid language requirements
             'area_of_selection' => PoolAreaOfSelection::PUBLIC->name, // avoid email requirements
+            'selection_scope' => SelectionScope::EXTERNAL->name,
         ]);
 
         // technical essential skills are required
@@ -478,6 +485,7 @@ class PoolApplicationTest extends TestCase
             'closing_date' => Carbon::now()->addDays(1),
             'advertisement_language' => PoolLanguage::ENGLISH->name, // avoid language requirements
             'area_of_selection' => PoolAreaOfSelection::PUBLIC->name, // avoid email requirements
+            'selection_scope' => SelectionScope::EXTERNAL->name,
         ]);
 
         // technical essential skills are required
@@ -527,6 +535,7 @@ class PoolApplicationTest extends TestCase
             'closing_date' => Carbon::now()->addDays(1),
             'advertisement_language' => PoolLanguage::ENGLISH->name, // avoid language requirements
             'area_of_selection' => PoolAreaOfSelection::PUBLIC->name, // avoid email requirements
+            'selection_scope' => SelectionScope::EXTERNAL->name,
         ]);
         $newPool->essentialSkills()->sync([]);
 
@@ -559,6 +568,7 @@ class PoolApplicationTest extends TestCase
             'closing_date' => Carbon::now()->subDays(1),
             'advertisement_language' => PoolLanguage::ENGLISH->name, // avoid language requirements
             'area_of_selection' => PoolAreaOfSelection::PUBLIC->name, // avoid email requirements
+            'selection_scope' => SelectionScope::EXTERNAL->name,
         ]);
         $newPool->essentialSkills()->sync([]);
 
@@ -613,6 +623,7 @@ class PoolApplicationTest extends TestCase
             'closing_date' => Carbon::now()->addDays(1),
             'advertisement_language' => PoolLanguage::ENGLISH->name, // avoid language requirements
             'area_of_selection' => PoolAreaOfSelection::PUBLIC->name, // avoid email requirements
+            'selection_scope' => SelectionScope::EXTERNAL->name,
         ]);
         $newPool->essentialSkills()->sync([]);
         $assessmentStep = AssessmentStep::factory()->create([
@@ -677,6 +688,7 @@ class PoolApplicationTest extends TestCase
             'closing_date' => Carbon::now()->addDays(1),
             'advertisement_language' => PoolLanguage::ENGLISH->name, // avoid language requirements
             'area_of_selection' => PoolAreaOfSelection::PUBLIC->name, // avoid email requirements
+            'selection_scope' => SelectionScope::EXTERNAL->name,
         ]);
         $newPool->essentialSkills()->sync([]);
         GeneralQuestion::where('pool_id', $newPool->id)->delete();
@@ -826,6 +838,7 @@ class PoolApplicationTest extends TestCase
             'closing_date' => Carbon::now()->addDays(1),
             'advertisement_language' => PoolLanguage::ENGLISH->name,
             'area_of_selection' => PoolAreaOfSelection::PUBLIC->name, // avoid email requirements
+            'selection_scope' => SelectionScope::EXTERNAL->name,
         ]);
         $newPool->essentialSkills()->sync([]);
         $newPoolCandidate = PoolCandidate::factory()
@@ -890,6 +903,7 @@ class PoolApplicationTest extends TestCase
             'closing_date' => Carbon::now()->addDays(1),
             'advertisement_language' => PoolLanguage::ENGLISH->name,
             'area_of_selection' => PoolAreaOfSelection::PUBLIC->name, // avoid email requirements
+            'selection_scope' => SelectionScope::EXTERNAL->name,
         ]);
         $newPool->essentialSkills()->sync([]);
         $newPoolCandidate = PoolCandidate::factory()
@@ -950,6 +964,7 @@ class PoolApplicationTest extends TestCase
             'closing_date' => Carbon::now()->addDays(1),
             'advertisement_language' => PoolLanguage::ENGLISH->name,
             'area_of_selection' => PoolAreaOfSelection::PUBLIC->name, // avoid email requirements
+            'selection_scope' => SelectionScope::EXTERNAL->name,
         ]);
         $newPool->essentialSkills()->sync([]);
 
@@ -994,6 +1009,7 @@ class PoolApplicationTest extends TestCase
             ->create([
                 'closing_date' => Carbon::now()->addDays(1),
                 'area_of_selection' => PoolAreaOfSelection::EMPLOYEES->name,
+                'selection_scope' => SelectionScope::INTERNAL->name,
             ]);
 
         $pool->essentialSkills()->sync([]);
@@ -1064,6 +1080,7 @@ class PoolApplicationTest extends TestCase
             ->create([
                 'closing_date' => Carbon::now()->addDay(),
                 'area_of_selection' => PoolAreaOfSelection::PUBLIC->name,
+                'selection_scope' => SelectionScope::EXTERNAL->name,
                 'advertisement_language' => $lang->name,
             ]);
         $pool->essentialSkills()->sync([]);
