@@ -7,6 +7,7 @@ import { useId } from "react";
 import { useIntl } from "react-intl";
 import { tv, type VariantProps } from "tailwind-variants";
 
+import { useFeatureFlags } from "@gc-digital-talent/env";
 import type { FragmentType } from "@gc-digital-talent/graphql";
 import { getFragment, graphql } from "@gc-digital-talent/graphql";
 import { commonMessages } from "@gc-digital-talent/i18n";
@@ -77,6 +78,7 @@ const EmployeeVerificationSection = ({
 }: EmployeeVerificationSectionProps) => {
   const intl = useIntl();
   const paths = useRoutes();
+  const { careerExperience } = useFeatureFlags();
   const workEmailCardHeadingId = useId();
   const workExperienceCardHeadingId = useId();
   const communityCardHeadingId = useId();
@@ -279,7 +281,11 @@ const EmployeeVerificationSection = ({
                   </Link>
                 ) : (
                   <Link
-                    href={paths.createExperienceType("work")}
+                    href={
+                      careerExperience
+                        ? paths.createExperienceType("work")
+                        : paths.createExperience()
+                    }
                     mode="inline"
                     color="secondary"
                   >
