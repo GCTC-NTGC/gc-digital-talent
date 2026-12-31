@@ -36,6 +36,24 @@ class CommunityInterest extends AppPage {
     await this.page.getByRole("button", { name: /save changes/i }).click();
   }
 
+  async saveCommunityInterest() {
+    await Promise.all([
+      this.waitForGraphqlResponse(
+        "UpdateCommunityInterestWithDevelopmentPrograms",
+      ),
+      this.page.getByRole("button", { name: /save changes/i }).click(),
+    ]);
+  }
+
+  async markDevelopmentProgramCompleted(programName: string) {
+    await this.page
+      .getByRole("group", {
+        name: new RegExp(`Program participation.*${programName}`, "i"),
+      })
+      .getByRole("radio", { name: /successfully completed/i })
+      .click();
+  }
+
   async reviewCommunityInterest(name: string) {
     // reviews the dialog on the applicant dashboard
     await this.page

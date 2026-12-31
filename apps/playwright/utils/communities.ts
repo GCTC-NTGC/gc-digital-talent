@@ -4,6 +4,7 @@ import type {
   CommunityInterest,
   CreateCommunityInput,
   CreateCommunityInterestWithDevelopmentProgramsInput,
+  CreateDevelopmentProgramInput,
   DevelopmentProgram,
 } from "@gc-digital-talent/graphql/schema-types";
 
@@ -99,6 +100,10 @@ function defaultCommunity(): Partial<CreateCommunityInput> {
     name: {
       en: `Playwright test community EN ${uniqueTestId}`,
       fr: `Playwright test community FR ${uniqueTestId}`,
+    },
+    description: {
+      en: `Description for playwright test community EN ${uniqueTestId}`,
+      fr: `Description for playwright test community FR ${uniqueTestId}`,
     },
   };
 }
@@ -210,26 +215,21 @@ const Test_CreateDevelopmentProgramMutation = /* GraphQL */ `
   }
 `;
 
+interface CreateDevelopmentProgramArgs {
+  developmentProgram: CreateDevelopmentProgramInput;
+}
+
 export const createDevelopmentProgram: GraphQLRequestFunc<
   DevelopmentProgram,
-  {
-    name: { en: string; fr: string };
-    descriptionForProfile?: { en: string; fr: string };
-  }
-> = async (ctx, { name, descriptionForProfile }) => {
+  CreateDevelopmentProgramArgs
+> = async (ctx, { developmentProgram }) => {
   return ctx
     .post<GraphQLResponse<"createDevelopmentProgram", DevelopmentProgram>>(
       Test_CreateDevelopmentProgramMutation,
       {
         isPrivileged: true,
         variables: {
-          developmentProgram: {
-            name,
-            descriptionForProfile: descriptionForProfile ?? {
-              en: "Test development program description EN",
-              fr: "Test development program description FR",
-            },
-          },
+          developmentProgram,
         },
       },
     )
