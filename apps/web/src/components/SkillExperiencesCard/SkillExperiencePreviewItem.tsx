@@ -25,6 +25,8 @@ interface SkillExperiencePreviewItemProps {
   skill: SkillExperiencesCardSkill;
   headingAs: HeadingRank;
   readOnly: boolean;
+  index?: number;
+  listLength?: number;
   details?: ReactNode;
 }
 
@@ -33,13 +35,15 @@ const SkillExperiencePreviewItem = ({
   skill,
   headingAs,
   readOnly,
+  index = 0,
+  listLength = 1,
   details,
 }: SkillExperiencePreviewItemProps) => {
   const intl = useIntl();
 
   const itemProps = {
-    index: 0,
-    listLength: 1,
+    index,
+    listLength,
     headingAs,
     details,
     showEdit: false,
