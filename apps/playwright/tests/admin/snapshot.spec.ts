@@ -16,11 +16,12 @@ import {
 import { test, expect } from "~/fixtures";
 import { createAndSubmitApplication } from "~/utils/applications";
 import { loginBySub } from "~/utils/auth";
+import type { GraphQLContext } from "~/utils/graphql";
 import graphql from "~/utils/graphql";
 import { generateUniqueTestId } from "~/utils/id";
 import { createAndPublishPool } from "~/utils/pools";
 import { getSkills } from "~/utils/skills";
-import { createUserWithRoles, me } from "~/utils/user";
+import { createUserWithRoles, deleteUser, me } from "~/utils/user";
 
 const LOCALIZED_STRING = {
   en: "test snapshot EN",
@@ -32,11 +33,13 @@ test.describe("Snapshot", () => {
   let sub: string;
   let candidate: PoolCandidate;
   let technicalSkill: Skill | undefined;
+  let adminCtx: GraphQLContext;
+  let userId: string | undefined;
 
   test.beforeAll(async () => {
     uniqueTestId = generateUniqueTestId();
     sub = `playwright.sub.${uniqueTestId}`;
-    const adminCtx = await graphql.newContext();
+    adminCtx = await graphql.newContext();
 
     technicalSkill = await getSkills(adminCtx, {}).then((skills) => {
       return skills.find(
@@ -86,6 +89,7 @@ test.describe("Snapshot", () => {
         },
       },
     });
+    userId = createdUser?.id;
 
     const admin = await me(adminCtx, {});
     const createdPool = await createAndPublishPool(adminCtx, {
@@ -106,6 +110,12 @@ test.describe("Snapshot", () => {
     });
 
     candidate = application;
+  });
+
+  test.afterAll(async () => {
+    if (userId) {
+      await deleteUser(adminCtx, { id: userId });
+    }
   });
 
   test("Renders content", async ({ appPage }) => {

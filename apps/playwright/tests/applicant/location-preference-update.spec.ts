@@ -1,4 +1,3 @@
-/* oxlint-disable playwright/no-conditional-in-test */
 import type { User } from "@gc-digital-talent/graphql/schema-types";
 import {
   FlexibleWorkLocation,
@@ -18,6 +17,12 @@ test.describe("Location Preference Update", () => {
   let uniqueTestId: string;
   let adminCtx: GraphQLContext;
   let user: User;
+
+  test.afterAll(async () => {
+    if (user?.id) {
+      await deleteUser(adminCtx, { id: user.id });
+    }
+  });
 
   test("Work Location Update for Existing users", async ({ appPage }) => {
     locationPrefPage = new LocationPreferenceUpdatePage(appPage.page);
@@ -83,10 +88,5 @@ test.describe("Location Preference Update", () => {
     );
     // Once the changes are saved, validate the updated selected flexible work location options
     await locationPrefPage.validateSelectedFlexWorkLocOptions();
-
-    //Delete the new user created for the test
-    if (user) {
-      await deleteUser(adminCtx, { id: user.id });
-    }
   });
 });

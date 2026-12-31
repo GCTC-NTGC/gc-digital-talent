@@ -208,25 +208,6 @@ test.describe("Talent event and nominations management", () => {
             includeLeadershipCompetencies: true,
             includeNineBox: true,
           }));
-  });
-
-  test.afterAll(async () => {
-    if (nominatorId) {
-      await deleteUser(platformAdminCtx, { id: nominatorId });
-    }
-    if (nomineeId) {
-      await deleteUser(platformAdminCtx, { id: nomineeId });
-    }
-    if (referenceId) {
-      await deleteUser(platformAdminCtx, { id: referenceId });
-    }
-    if (unVerifiedNominatorId) {
-      await deleteUser(platformAdminCtx, { id: unVerifiedNominatorId });
-    }
-  });
-
-  test("Create a talent nomination", { tag: "@uat" }, async ({ appPage }) => {
-    test.setTimeout(90_000);
     activeEventNomination = await OtherTalentNominationDetails(
       talentCoordinatorCtx,
       {
@@ -247,6 +228,25 @@ test.describe("Talent event and nominations management", () => {
           : [],
       },
     );
+  });
+
+  test.afterAll(async () => {
+    if (nominatorId) {
+      await deleteUser(platformAdminCtx, { id: nominatorId });
+    }
+    if (nomineeId) {
+      await deleteUser(platformAdminCtx, { id: nomineeId });
+    }
+    if (referenceId) {
+      await deleteUser(platformAdminCtx, { id: referenceId });
+    }
+    if (unVerifiedNominatorId) {
+      await deleteUser(platformAdminCtx, { id: unVerifiedNominatorId });
+    }
+  });
+
+  test("Create a talent nomination", { tag: "@uat" }, async ({ appPage }) => {
+    test.setTimeout(90_000);
     await loginBySub(appPage.page, talentCoordinatorSub);
     await appPage.page.goto("/en");
     const talentManagement = new TalentManagement(appPage.page);
@@ -513,6 +513,10 @@ test.describe("Talent event and nominations management", () => {
     appPage,
   }) => {
     const talentManagement = new TalentManagement(appPage.page);
+    const developmentProgramName =
+      talentEvent?.communityDevelopmentPrograms?.[0]?.developmentProgram.name
+        .en ?? "";
+    const nominationContext = `Playwright nomination context ${uniqueTestId}`;
 
     await test.step("Go to the talent management table", async () => {
       await loginBySub(appPage.page, talentCoordinatorSub);
@@ -536,6 +540,14 @@ test.describe("Talent event and nominations management", () => {
       ).toBeVisible();
     });
 
+    await test.step("Add a development opportunity with nomination specific context", async () => {
+      await talentManagement.addDevelopmentOpportunity(
+        developmentProgramName,
+        nominationContext,
+      );
+      await expect(appPage.page.getByText(nominationContext)).toBeVisible();
+    });
+
     await test.step("Change the start date to today", async () => {
       await talentManagement.updateTalentEventStartDate(currentDate());
       await expect(
@@ -544,6 +556,18 @@ test.describe("Talent event and nominations management", () => {
           { exact: true },
         ),
       ).toBeVisible();
+    });
+
+    await test.step("Saved development opportunity can be edited but not removed once the event is active", async () => {
+      await talentManagement.openDevelopmentOpportunityActions(
+        developmentProgramName,
+      );
+      await expect(
+        talentManagement.locators.editDevelopmentOpportunity,
+      ).toBeVisible();
+      await expect(
+        talentManagement.locators.removeDevelopmentOpportunity,
+      ).toBeHidden();
     });
   });
 });

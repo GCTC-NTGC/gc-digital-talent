@@ -2,12 +2,13 @@ import { test, expect } from "~/fixtures";
 import { loginBySub } from "~/utils/auth";
 import type { GraphQLContext } from "~/utils/graphql";
 import graphql from "~/utils/graphql";
-import { createPool } from "~/utils/pools";
+import { createPool, deletePool } from "~/utils/pools";
 
 const UPDATE_MUTATION = "UpdatePool";
 
 test.describe("Update pool", { tag: "@uat" }, () => {
   let adminCtx: GraphQLContext;
+  let poolId: string | undefined;
   const adminSub =
     process.env.PLAYWRIGHT_COMMUNITY_ADMIN_SUB ?? "community@test.com";
 
@@ -16,6 +17,7 @@ test.describe("Update pool", { tag: "@uat" }, () => {
       process.env.PLAYWRIGHT_COMMUNITY_ADMIN_SUB ?? "community@test.com",
     );
     const createdPool = await createPool(adminCtx, {});
+    poolId = createdPool.id;
     await loginBySub(appPage.page, adminSub);
     await appPage.page.goto(`/en/admin/pools/${createdPool.id}`);
     await appPage.waitForGraphqlResponse("ViewPoolPage");
@@ -23,6 +25,12 @@ test.describe("Update pool", { tag: "@uat" }, () => {
       .getByRole("link", { name: /edit advertisement/i })
       .click();
     await appPage.waitForGraphqlResponse("EditPoolPage");
+  });
+
+  test.afterEach(async () => {
+    if (poolId) {
+      await deletePool(adminCtx, { id: poolId });
+    }
   });
 
   test("Update pool general questions", async ({ appPage }) => {

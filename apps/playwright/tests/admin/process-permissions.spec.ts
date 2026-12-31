@@ -5,7 +5,7 @@ import { loginBySub } from "~/utils/auth";
 import type { GraphQLContext } from "~/utils/graphql";
 import graphql from "~/utils/graphql";
 import { generateUniqueTestId } from "~/utils/id";
-import { createPool, updatePool } from "~/utils/pools";
+import { createPool, deletePool, updatePool } from "~/utils/pools";
 
 test.describe("Process permissions", { tag: "@uat" }, () => {
   let poolName: string;
@@ -34,6 +34,12 @@ test.describe("Process permissions", { tag: "@uat" }, () => {
     });
 
     pool = createdPool;
+  });
+
+  test.afterAll(async () => {
+    if (pool?.id) {
+      await deletePool(adminCtx, { id: pool.id });
+    }
   });
 
   test("Platform admin can view", async ({ appPage }) => {
