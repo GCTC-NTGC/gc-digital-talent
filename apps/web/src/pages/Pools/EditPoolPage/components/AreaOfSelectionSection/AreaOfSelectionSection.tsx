@@ -2,6 +2,7 @@ import BuildingIcon from "@heroicons/react/24/outline/BuildingOffice2Icon";
 import NewspaperIcon from "@heroicons/react/24/outline/NewspaperIcon";
 import GlobeAmericasIcon from "@heroicons/react/24/solid/GlobeAmericasIcon";
 import type { JSX, ReactNode } from "react";
+import { useEffect } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { useIntl } from "react-intl";
 import { useQuery } from "urql";
@@ -318,6 +319,41 @@ const AreaOfSelectionSection = ({
 
   const isExternal = selectedSelectionScope === SelectionScope.External;
   const isInternal = selectedSelectionScope === SelectionScope.Internal;
+
+  const { resetField } = methods;
+  useEffect(() => {
+    const resetDirtyField = (
+      name: keyof FormValues,
+      defaultValue: null | string | string[],
+    ) => {
+      resetField(name, { keepDirty: false, defaultValue });
+    };
+
+    const applicantScopes = isInternal
+      ? INTERNAL_APPLICANT_SCOPE_VALUES
+      : EXTERNAL_APPLICANT_SCOPE_VALUES;
+
+    if (
+      selectedAreaOfSelectionScope &&
+      !applicantScopes.includes(selectedAreaOfSelectionScope)
+    ) {
+      resetDirtyField("areaOfSelectionScope", null);
+    }
+
+    if (selectedAreaOfSelectionScope !== AreaOfSelectionScope.Exception) {
+      resetDirtyField("areaOfSelectionExclusionReason", null);
+    }
+
+    if (
+      selectedAreaOfSelectionScope !== AreaOfSelectionScope.Exception &&
+      selectedAreaOfSelectionScope !== AreaOfSelectionScope.Custom
+    ) {
+      resetDirtyField("areaOfSelectionCriteria", []);
+      resetDirtyField("includesSlidingArea", []);
+      resetDirtyField("customAreaOfSelectionEn", "");
+      resetDirtyField("customAreaOfSelectionFr", "");
+    }
+  }, [isInternal, resetField, selectedAreaOfSelectionScope]);
 
   const isPermanent = !!selectedPositionDuration?.includes(
     PositionDuration.Permanent,
