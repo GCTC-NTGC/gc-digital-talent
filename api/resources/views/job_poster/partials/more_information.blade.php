@@ -1,7 +1,9 @@
 <h2>@lang('job_poster.more_information.title')</h2>
 
-<h3>@lang('job_poster.more_information.label_who_can_apply')</h3>
-@include('job_poster.partials.who_can_apply')
+@unless ($policyCompliance)
+    <h3>@lang('job_poster.more_information.label_who_can_apply')</h3>
+    @include('job_poster.partials.who_can_apply')
+@endunless
 
 <h3>@lang('job_poster.more_information.label_equity')</h3>
 <p>@lang('job_poster.more_information.value_equity')</p>
