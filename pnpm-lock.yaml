@@ -282,8 +282,8 @@ importers:
   apps/web:
     dependencies:
       '@dr.pogodin/react-helmet':
-        specifier: ^3.3.3
-        version: 3.3.3(react@19.3.1)
+        specifier: ^3.3.4
+        version: 3.3.4(react@19.3.1)
       '@gc-digital-talent/app-insights':
         specifier: workspace:*
         version: link:../../packages/app-insights
@@ -988,8 +988,8 @@ importers:
   packages/storybook-helpers:
     dependencies:
       '@dr.pogodin/react-helmet':
-        specifier: ^3.3.3
-        version: 3.3.3(react@19.3.1)
+        specifier: ^3.3.4
+        version: 3.3.4(react@19.3.1)
       '@gc-digital-talent/env':
         specifier: workspace:*
         version: link:../env
@@ -1222,8 +1222,8 @@ importers:
   packages/vitest-helpers:
     dependencies:
       '@dr.pogodin/react-helmet':
-        specifier: ^3.3.3
-        version: 3.3.3(react@19.3.1)
+        specifier: ^3.3.4
+        version: 3.3.4(react@19.3.1)
       '@gc-digital-talent/rich-text-elements':
         specifier: workspace:*
         version: link:../rich-text-elements
@@ -1412,8 +1412,8 @@ packages:
   '@date-fns/tz@1.5.0':
     resolution: {integrity: sha512-lwYN/vDPeNRULcepoE/LO2Pgx+7/RV+S9ARfbc9lr2DtGkOD7pAiruHvbR1RX3Qyf6ja47EWJDMsNK5vK08DJg==}
 
-  '@dr.pogodin/react-helmet@3.3.3':
-    resolution: {integrity: sha512-7OD14TzgrZ9q+xk+6L6Uq8sqS4EKu/Pw5dzaQxQCgd07rhg7eMO/AJouahosQjoz+EOsd+6yRFL3gU/7a/J3lg==}
+  '@dr.pogodin/react-helmet@3.3.4':
+    resolution: {integrity: sha512-31lEwjiSGMFqV3vQksl0y7dleeUsVD6WmpPs5ZdmYut9Fq6FtHoN1c06V9tGtzg6ufDj3jaF1LZIdK59nYnR+A==}
     peerDependencies:
       react: '19'
 
@@ -6897,7 +6897,7 @@ snapshots:
 
   '@date-fns/tz@1.5.0': {}
 
-  '@dr.pogodin/react-helmet@3.3.3(react@19.3.1)':
+  '@dr.pogodin/react-helmet@3.3.4(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
