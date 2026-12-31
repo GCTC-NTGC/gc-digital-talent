@@ -46,12 +46,6 @@ export const parameters = {
     },
   },
 
-  options: {
-    storySort: {
-      method: "alphabetical",
-    },
-  },
-
   reactIntl: {
     defaultLocale: "en",
     locales: ["en", "fr"],

@@ -53,6 +53,7 @@ const main: StorybookConfig = {
       },
     });
   },
+  storySorts: [{ method: "alphabetical" }],
 };
 
 export default main;

@@ -60,9 +60,4 @@ WithLongText.args = {
   context: "This is a really long string.",
   rules: { required: "This must be accepted to continue." },
 };
-
-WithLongText.parameters = {
-  viewport: {
-    defaultViewport: VIEWPORT.PHONE,
-  },
-};
+WithLongText.globals = { viewport: { value: VIEWPORT.PHONE } };

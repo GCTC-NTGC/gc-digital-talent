@@ -74,11 +74,6 @@ Elements.args = {
 };
 
 export const Large = Template.bind({});
-Large.parameters = {
-  viewport: {
-    defaultViewport: VIEWPORT.PHONE,
-  },
-};
 Large.args = {
   idPrefix: "radiogroup",
   legend: "Which item do you want to check?",
@@ -94,6 +89,7 @@ Large.args = {
   ],
   columns: 2,
 };
+Large.globals = { viewport: { value: VIEWPORT.PHONE } };
 
 export const LongLegend = Template.bind({});
 LongLegend.args = {
